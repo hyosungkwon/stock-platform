@@ -14,8 +14,8 @@
 |---|---|---|
 | 🧩 앱 모음(포털) | <https://hyosungkwon.github.io/> | 만든 페이지를 한곳에서 골라 들어가는 허브 |
 | 🏠 SweetHome | <https://hyosungkwon.github.io/sweethome/> | 성남·용인 아파트 실거래 분석 · 예측 |
-| 🎮 mind-arena | <https://github.com/hyosungkwon/mind-arena> | 두뇌·심리전 게임 아케이드 |
-| 🗺️ land-rpg | <https://github.com/hyosungkwon/land-rpg> | 부동산 통합 방치형 RPG |
+| 🎮 mind-arena | <https://hyosungkwon.github.io/mind-arena/> | 두뇌·심리전 게임 아케이드 |
+| 🗺️ land-rpg | <https://hyosungkwon.github.io/land-rpg/> | 부동산 통합 방치형 RPG |
 
 > 상단 링크는 `docs/index.html`의 `.app-links`(390px 이하에서는 아이콘만), 푸터는 `.footer-app-links`입니다. 모바일 하단 탭바는 시장·종목·모의투자 3개 그대로 둡니다.
 
