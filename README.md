@@ -2,6 +2,12 @@
 
 한국(KOSPI·KOSDAQ)·미국(NYSE·NASDAQ) 증시 데이터 분석, 포트폴리오·자산 관리, 전략 백테스팅 및 로컬 LLM(Ollama) 기반 AI 자율 매매 데몬을 제공하는 Streamlit 기반 통합 투자 분석 플랫폼입니다.
 
+## 🗺️ 로드맵 — 인터넷 웹앱 · NAS 통합
+
+이 앱을 ① 폰에서 열리는 인터넷 웹페이지(**GitHub Pages 정적 웹 + JSON 스냅샷**)로 넓히고, ② 시놀로지 NAS `n8n` 실시간 알림과 기술적 지표를 하나로 맞추고, ③ `SweetHome`(부동산)과 합쳐 **총자산·내집마련 준비도**를 관리하는 4단계 계획은 **[`ROADMAP_NAS_WEB.md`](ROADMAP_NAS_WEB.md)** 에 정리되어 있습니다.
+
+> 웹 버전(준비 중): `https://hyosungkwon.github.io/stock-platform/` — 공개 페이지에는 지표·신호·모의투자만 올리고, 실제 보유·자산 금액은 공개하지 않습니다.
+
 ## 주요 기능
 
 - **🌐 시장 분석**: 주요 거시 시장 지표 대시보드, 조건별 종목 스크리너, 테마·지표 기반 종목 추천
@@ -24,6 +30,7 @@
 ```text
 stock-platform/
 ├── main.py                  # Streamlit 메인 앱 엔트리포인트
+├── ROADMAP_NAS_WEB.md       # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                # 종목 후보군, 매핑, 환경변수 설정
 ├── ai_trader_daemon.py      # AI 자율 매매 백그라운드 엔진
 ├── check_tickers.py         # 종목 시그널 점검 유틸리티
