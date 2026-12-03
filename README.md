@@ -34,16 +34,18 @@ stock-platform/
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── watchlist.json               # n8n 실시간 감시 기준선 (읽기 전용 계약)
 ├── core/                        # Streamlit 의존 없는 계산·스냅샷 계층
-├── scripts/                     # build_snapshot.py, validate_snapshot.py, check_tickers.py
-├── docs/                        # GitHub Pages 정적 웹앱 + n8n v5 워크플로(docs/n8n/)
+├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
+├── scripts/                     # build_snapshot.py, build_ai_brief.py, validate_snapshot.py, check_tickers.py
+├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
 ├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
-├── utils/                       # 주가·지표·뉴스·AI 로직·OCR·엑셀·알림 유틸리티
+├── utils/                       # 주가·지표·LLM(Gemini/Ollama)·뉴스·OCR·엑셀·알림 유틸리티
 ├── views/                       # Streamlit 탭별 UI 페이지
 ├── .env.example                 # 환경변수 설정 템플릿
 ├── requirements.txt             # PC 전체 Python 의존성
-└── requirements-snapshot.txt    # Actions 스냅샷 경량 의존성
+├── requirements-snapshot.txt    # Actions 스냅샷 경량 의존성
+└── requirements-nas.txt         # NAS 경량판 의존성 (ollama·easyocr 제외)
 ```
 
 ## 시작하기

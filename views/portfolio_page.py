@@ -3,7 +3,6 @@ import pandas as pd
 import plotly.graph_objects as go
 import yfinance as yf
 import numpy as np
-import ollama
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -1299,15 +1298,15 @@ def portfolio_management_page():
                          type="primary", key="sec_diag_run"):
                 with st.spinner("🧠 분석 중..."):
                     try:
-                        res = ollama.generate(
-                            model=_AI_MODEL,
+                        from utils import llm as _llm
+                        ans_text = _llm.generate(
                             prompt=(
                                 f"나는 주식 투자자입니다. 내 포트폴리오 섹터 비중은 다음과 같습니다: {summary}.\n"
                                 f"섹터 집중 리스크를 분석하고, 분산 투자 관점에서 구체적인 개선 방향을 "
                                 f"한국어 마크다운으로 제안해주세요."
                             ),
-                        )
-                        ans_text = res.get("response", "응답 생성 실패")
+                            model=_AI_MODEL,
+                        ) or "AI 응답 생성 실패 (LLM 설정을 확인해 주세요)"
                         from data.ai import save_ai_analysis
                         save_ai_analysis("report", "SECTOR", "섹터 정밀 진단", ans_text)
                         st.session_state["sec_diag_result"] = ans_text

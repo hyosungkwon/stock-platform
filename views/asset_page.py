@@ -4,7 +4,6 @@ import plotly.graph_objects as go
 from datetime import datetime
 import json
 import yfinance as yf
-import ollama
 
 from data.assets import (
     load_assets, save_assets, load_asset_history, save_asset_history,

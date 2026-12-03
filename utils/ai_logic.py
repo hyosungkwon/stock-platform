@@ -1,46 +1,43 @@
 """
-ai_logic.py — Ollama 기반 AI 분석 로직 (v3 최종 통합판)
+ai_logic.py — LLM 기반 AI 분석 로직 (v4: utils/llm.py 경유 Gemini · Ollama 공용 지원)
 """
 import re
 import json
 import logging
-import time
 from typing import TypedDict
 from data.ai import save_ai_analysis
+from utils import llm
 
 logger = logging.getLogger(__name__)
-
-try:
-    import ollama
-    OLLAMA_AVAILABLE = True
-except ImportError:
-    OLLAMA_AVAILABLE = False
-    logger.warning("ollama 패키지가 설치되지 않았습니다.")
 
 # 설정값
 MAX_CONTEXT_LENGTH  = 3000
 MAX_NEWS_FOR_SAFETY = 20
 INFERENCE_TEMPERATURE = 0.1
 
-_ollama_cache = {}
 _CACHE_TTL_SEC = 300
 
-def _check_ollama(model: str) -> bool:
-    if not OLLAMA_AVAILABLE: return False
-    now = time.time()
-    if model in _ollama_cache and (now - _ollama_cache[model][1]) < _CACHE_TTL_SEC:
-        return _ollama_cache[model][0]
+
+def _detect_llm_installed() -> bool:
+    """하위 호환용(views/report_page.py 등): 네트워크 호출 없이 LLM 사용 가능 여부 확인."""
+    if llm.get_provider() == "gemini":
+        return bool(llm.get_gemini_key())
     try:
-        available = [m.model for m in ollama.list().models]
-        ok = model in available
-        _ollama_cache[model] = (ok, now)
-        return ok
-    except:
+        import ollama  # noqa: F401
+        return True
+    except ImportError:
         return False
 
+
+OLLAMA_AVAILABLE = _detect_llm_installed()
+
+
+def _check_ollama(model: str) -> bool:
+    return llm.available(model)
+
+
 def _generate(model: str, prompt: str) -> str:
-    response = ollama.generate(model=model, prompt=prompt, options={"temperature": INFERENCE_TEMPERATURE})
-    return response.get('response', '').strip()
+    return llm.generate(prompt, model=model, temperature=INFERENCE_TEMPERATURE)
 
 def _extract_json(raw: str) -> dict | None:
     match = re.search(r'\{.*\}', raw, re.DOTALL)
@@ -68,24 +65,28 @@ def generate_market_briefing(model: str, market_data: dict) -> str:
         f"- 주요 뉴스: {market_data.get('news_titles', 'N/A')}\n\n"
         f"지침: 현재 시장의 핵심 성격(과열/침체/중립), 주의해야 할 리스크, 그리고 투자자가 취해야 할 태도를 한국어로 간결하게 답하세요."
     )
-    return _generate(model, prompt)
+    reply = _generate(model, prompt)
+    return reply or "AI 브리핑 생성에 일시적으로 실패했습니다. 거시 지표를 직접 확인해 주세요."
 
 def analyze_news_sentiment(model: str, news_titles: list[str]) -> dict | None:
     if not _check_ollama(model): return None
     prompt = f"뉴스 분석하세요. JSON으로 답하세요: {news_titles}"
     raw = _generate(model, prompt)
-    return _extract_json(raw)
+    return _extract_json(raw) if raw else None
 
 def generate_trade_rationale(model: str, ticker: str, action: str, sig_details: str, market_trend: str) -> str:
     if not _check_ollama(model): return f"{action} 신호 감지"
     prompt = f"전문 트레이더로서 {ticker} {action} 이유를 한 문장으로 요약하세요. 지표: {sig_details}, 시장: {market_trend}"
-    return _generate(model, prompt)
+    reply = _generate(model, prompt)
+    return reply or f"{action} 신호 감지"
 
 def check_buy_safety_with_news(model: str, ticker: str, news_list: list) -> tuple[bool, str]:
     """[백그라운드 전용] 뉴스 악재 점검 — 매매 판단 메인 흐름에서 호출하지 말 것."""
     if not news_list or not _check_ollama(model): return True, "안전"
     prompt = f"전문가로서 {ticker} 뉴스 확인. 악재가 있나? 결과: SAFE/DANGER, 이유: <30자> 형식으로 답하라. 뉴스: {news_list[:5]}"
     reply = _generate(model, prompt)
+    if not reply:
+        return True, "안전 (AI 응답 없음 — 기본 폴백)"
     is_safe = "SAFE" in reply.upper()
     return is_safe, reply
 

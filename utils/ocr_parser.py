@@ -6,7 +6,6 @@ import re
 import io
 import difflib
 import numpy as np
-from PIL import Image, ImageEnhance
 
 _reader = None  # 지연 초기화
 
@@ -22,6 +21,7 @@ def _get_reader():
 # ── 이미지 전처리 ─────────────────────────────────────────────────
 
 def preprocess(image_bytes: bytes) -> np.ndarray:
+    from PIL import Image, ImageEnhance
     img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     w, h = img.size
     if w < 800:
