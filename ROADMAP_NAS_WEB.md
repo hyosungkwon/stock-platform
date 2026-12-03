@@ -528,7 +528,17 @@ def generate(prompt: str, model: str = "", temperature: float = 0.1) -> str:
                            options={"temperature": temperature}).get("response", "").strip()
 ```
 
-- `ai_logic.py`에서 `_check_ollama`/`_generate` 본문만 `llm.available`/`llm.generate` 위임으로 교체. **12개 함수 시그니처·반환형은 그대로** → `ai_trader_daemon.py`, `views/*` 호출부 수정 불필요.
+- `ai_logic.py`에서 `_check_ollama`/`_generate` 본문만 `llm.available`/`llm.generate` 위임으로 교체한다. 호출부 인자 순서가 다르므로 **어댑터 본문은 아래 두 줄 그대로**:
+
+  ```python
+  def _check_ollama(model: str) -> bool:
+      return llm.available(model)
+
+  def _generate(model: str, prompt: str) -> str:
+      return llm.generate(prompt, model=model, temperature=INFERENCE_TEMPERATURE)
+  ```
+
+  **12개 함수 시그니처·반환형은 그대로** → `ai_trader_daemon.py`, `views/*` 호출부 수정 불필요.
 - REST(`requests`)를 쓰면 **SDK 설치 불필요** → NAS 이미지 크기 그대로.
 - 5분 TTL 캐시(`_CACHE_TTL_SEC = 300`)는 유지 → 무료 등급 호출 수 절감.
 - 실패 시 폴백: Gemini 응답 없음 → 기존 룰 기반 문구(`"{action} 신호 감지"` 등) 반환. **알림이 AI 때문에 멈추지 않게.**
