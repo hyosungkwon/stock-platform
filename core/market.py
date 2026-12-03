@@ -453,3 +453,43 @@ def fetch_sectors() -> dict:
         logger.warning("KR sectors fetch failed: %s", e)
 
     return {"us": us_rows, "kr": kr_rows}
+
+
+_BATCH_PRICE_CACHE: dict[str, tuple[float, float]] = {}
+
+
+def fetch_batch_prices(tickers: list[str], ttl_sec: int = 300) -> dict[str, float]:
+    """여러 종목의 최신 종가를 단일 배치 yf.download + 메모리 캐시로 조회합니다 (Streamlit 비의존)."""
+    now = time.time()
+    result: dict[str, float] = {}
+    missing: list[str] = []
+
+    for t in tickers:
+        cached = _BATCH_PRICE_CACHE.get(t)
+        if cached and ttl_sec > 0 and (now - cached[1]) < ttl_sec:
+            result[t] = cached[0]
+        else:
+            missing.append(t)
+
+    if not missing:
+        return result
+
+    try:
+        raw = yf.download(
+            missing if len(missing) > 1 else missing[0],
+            period="5d",
+            interval="1d",
+            progress=False,
+            auto_adjust=True,
+        )
+        for t in missing:
+            s = _extract_batch_close(raw, t)
+            if not s.empty:
+                val = float(s.iloc[-1])
+                if np.isfinite(val) and val > 0:
+                    result[t] = val
+                    _BATCH_PRICE_CACHE[t] = (val, now)
+    except Exception as e:
+        logger.warning("배치 시세 조회 실패 (%d종목): %s", len(missing), e)
+
+    return result

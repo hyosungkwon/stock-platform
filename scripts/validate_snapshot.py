@@ -30,6 +30,11 @@ FORBIDDEN_L2_KEYS = frozenset({
     "savings",
     "cash",
     "real_portfolio",
+    "target_price_krw",
+    "max_loan_krw",
+    "down_payment_krw",
+    "required_krw",
+    "monthly_interest_krw",
 })
 
 
@@ -209,6 +214,12 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         _validate_charts(loaded["charts.json"], errors)
     if "sim.json" in loaded:
         _validate_sim(loaded["sim.json"], errors)
+    if "networth_public.json" in loaded:
+        nw = loaded["networth_public.json"]
+        if nw.get("show_amounts") is not False:
+            errors.append("[networth_public.json] show_amounts는 반드시 false여야 합니다.")
+        if not isinstance(nw.get("readiness_pct"), (int, float)):
+            errors.append("[networth_public.json] readiness_pct는 숫자여야 합니다.")
 
     return errors
 

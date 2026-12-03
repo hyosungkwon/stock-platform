@@ -1,0 +1,14 @@
+{
+  "complex": "기흥역더퍼스트푸르지오",
+  "complex_id": 1040,
+  "area_m2": 84.92,
+  "target_price_krw": 970000000,
+  "target_date": "2026-12-31",
+  "ltv_pct": 40,
+  "acquisition_cost_krw": 34000000,
+  "loan_rate_pct": 5.1,
+  "lease_reminder_date": "2026-12-26",
+  "show_amounts_public": false,
+  "sweethome_base_url": "https://raw.githubusercontent.com/hyosungkwon/sweethome/main/frontend/public/data",
+  "signals_url": "https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/signals.json"
+}

@@ -33,6 +33,32 @@
 
     <!-- ═══ TAB 1: 시장 ═══════════════════════════════════════════ -->
     <section id="tab-market" class="tab-panel active" aria-labelledby="tab-btn-market">
+      <section id="ai-brief-section" class="section hidden">
+        <div class="card ai-brief-card">
+          <div class="section-head" style="margin-bottom:8px">
+            <h2>✨ AI 시장 브리핑</h2>
+            <span class="badge badge-muted" id="ai-brief-meta">—</span>
+          </div>
+          <p id="ai-brief-text" class="ai-brief-text"></p>
+        </div>
+      </section>
+
+      <section id="home-readiness-section" class="section hidden">
+        <div class="card readiness-card">
+          <div class="section-head" style="margin-bottom:8px">
+            <h2 id="readiness-title">🏠 내집마련 준비도</h2>
+            <span class="badge badge-emerald" id="readiness-band">금액 비공개</span>
+          </div>
+          <div class="readiness-row">
+            <strong class="readiness-pct" id="readiness-pct">0.0%</strong>
+            <span class="hint" id="readiness-target">목표일 —</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="readiness-bar" style="width:0%"></div>
+          </div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
           <h2>주요 지수 · 환율</h2>

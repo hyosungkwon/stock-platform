@@ -14,7 +14,9 @@ venv/
 !watchlist.json
 !docs/data/*.json
 !docs/n8n/*.json
+!hub/config/*.json
 *.xlsx
+*.db
 !.env.example
 
 # 로컬 시세 파일 캐시 (core/market.py)
@@ -25,6 +27,8 @@ cache/
 *.txt
 !requirements.txt
 !requirements-snapshot.txt
+!requirements-nas.txt
+!hub/requirements-hub.txt
 
 # 로컬 도구 / 디버그 폴더
 .claude/

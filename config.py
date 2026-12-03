@@ -8,17 +8,19 @@ try:
 except ImportError:
     pass
 
-# --- 파일 경로 설정 ---
-FAVORITES_FILE = "favorites.json"
-PORTFOLIO_FILE = "portfolio.json"
-ASSETS_FILE = "assets.json"
-ASSET_HISTORY_FILE = "asset_history.json"
-ASSET_GOAL_FILE = "asset_goal.json"
-INCOME_FILE = "income.json"
-SIMULATION_FILE = "simulation.json"
-SIM_HISTORY_FILE = "sim_history.json"
-CANDIDATE_POOL_FILE = "candidate_pool.json"
-AI_HISTORY_FILE = "ai_history.json"
+# --- 파일 경로 설정 (DATA_DIR 환경변수 기반) ---
+DATA_DIR = os.getenv("DATA_DIR", ".")
+
+FAVORITES_FILE      = os.path.join(DATA_DIR, "favorites.json")
+PORTFOLIO_FILE      = os.path.join(DATA_DIR, "portfolio.json")
+ASSETS_FILE         = os.path.join(DATA_DIR, "assets.json")
+ASSET_HISTORY_FILE  = os.path.join(DATA_DIR, "asset_history.json")
+ASSET_GOAL_FILE     = os.path.join(DATA_DIR, "asset_goal.json")
+INCOME_FILE         = os.path.join(DATA_DIR, "income.json")
+SIMULATION_FILE     = os.path.join(DATA_DIR, "simulation.json")
+SIM_HISTORY_FILE    = os.path.join(DATA_DIR, "sim_history.json")
+CANDIDATE_POOL_FILE = os.path.join(DATA_DIR, "candidate_pool.json")
+AI_HISTORY_FILE     = os.path.join(DATA_DIR, "ai_history.json")
 
 # --- 주식 관련 상수 ---
 DEFAULT_CANDIDATES = [

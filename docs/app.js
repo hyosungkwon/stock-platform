@@ -1087,15 +1087,46 @@
     return res.json();
   }
 
+  async function fetchOptionalJson(path) {
+    try {
+      return await fetchJson(path);
+    } catch {
+      return null;
+    }
+  }
+
+  function renderOptionalCards(networthPub, aiBrief) {
+    if (aiBrief && aiBrief.summary) {
+      const sec = document.getElementById("ai-brief-section");
+      sec.classList.remove("hidden");
+      document.getElementById("ai-brief-text").textContent = aiBrief.summary;
+      const metaLabel = aiBrief.provider ? `${aiBrief.provider.toUpperCase()} · ${fmtKstDateTime(aiBrief.generated_at)}` : fmtKstDateTime(aiBrief.generated_at);
+      document.getElementById("ai-brief-meta").textContent = metaLabel;
+    }
+
+    if (networthPub && typeof networthPub.readiness_pct === "number" && networthPub.show_amounts === false) {
+      const sec = document.getElementById("home-readiness-section");
+      sec.classList.remove("hidden");
+      const pct = Math.max(0, Math.min(100, Number(networthPub.readiness_pct)));
+      document.getElementById("readiness-title").textContent = `🏠 ${networthPub.complex || "내집마련"} 준비도`;
+      document.getElementById("readiness-band").textContent = networthPub.gap_band ? `잔여 구간: ${networthPub.gap_band}` : "금액 비공개";
+      document.getElementById("readiness-pct").textContent = `${pct.toFixed(1)}%`;
+      document.getElementById("readiness-target").textContent = `목표일 ${networthPub.target_date || "—"}${networthPub.bargain_detected ? " · 🔥 급매 감지" : ""}`;
+      document.getElementById("readiness-bar").style.width = `${pct}%`;
+    }
+  }
+
   async function init() {
     bindEvents();
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief] = await Promise.all([
         fetchJson("data/meta.json"),
         fetchJson("data/market.json"),
         fetchJson("data/signals.json"),
         fetchJson("data/charts.json"),
         fetchJson("data/sim.json"),
+        fetchOptionalJson("data/networth_public.json"),
+        fetchOptionalJson("data/ai_brief.json"),
       ]);
 
       state.meta = meta;
@@ -1110,6 +1141,7 @@
       const firstWl = signalsDoc.watchlist?.[0]?.ticker;
       state.selectedTicker = firstWl || signalsDoc.signals?.[0]?.ticker || null;
 
+      renderOptionalCards(networthPub, aiBrief);
       renderMarketTab();
       renderStockList();
       renderStockDetail();
