@@ -34,11 +34,10 @@ stock-platform/
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── watchlist.json               # n8n 실시간 감시 기준선 (읽기 전용 계약)
 ├── core/                        # Streamlit 의존 없는 계산·스냅샷 계층
-├── scripts/                     # 스냅샷 빌더(build_snapshot.py) 및 검증기(validate_snapshot.py)
-├── docs/                        # GitHub Pages 정적 웹앱 (index.html, app.js, style.css, data/*.json)
+├── scripts/                     # build_snapshot.py, validate_snapshot.py, check_tickers.py
+├── docs/                        # GitHub Pages 정적 웹앱 + n8n v5 워크플로(docs/n8n/)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
-├── check_tickers.py             # 종목 시그널 점검 유틸리티
 ├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
 ├── utils/                       # 주가·지표·뉴스·AI 로직·OCR·엑셀·알림 유틸리티
 ├── views/                       # Streamlit 탭별 UI 페이지

@@ -1,0 +1,294 @@
+{
+  "name": "Stock Alert v5 (Realtime Price + Python signals.json)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/2 9-15 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Schedule (2m Market Hours)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 260]
+    },
+    {
+      "parameters": {},
+      "id": "node-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 480]
+    },
+    {
+      "parameters": {
+        "jsCode": "const isManual = ($input.first()?.json?.timestamp === undefined && $execution.mode === 'manual');\nconst nowMs = Date.now();\nreturn [{ json: { isManual, nowMs, cacheBust: Math.floor(nowMs / 1000) } }];"
+      },
+      "id": "node-ctx",
+      "name": "Build Run Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 360]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/watchlist.json?t={{ $json.cacheBust }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "node-fetch-wl",
+      "name": "HTTP: Fetch watchlist.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Build Run Context').first().json;\nconst raw = $input.first().json;\nconst doc = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst watchlist = Array.isArray(doc.watchlist) ? doc.watchlist : [];\nconst codes = watchlist.map((w) => String(w.code || '').trim()).filter(Boolean);\nif (!codes.length) {\n  return [];\n}\nreturn [{ json: { isManual: ctx.isManual, watchlist, codesCsv: codes.join(',') } }];"
+      },
+      "id": "node-parse-wl",
+      "name": "Code: Parse Watchlist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 180]
+    },
+    {
+      "parameters": {
+        "url": "=https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:{{ $json.codesCsv }}",
+        "options": {
+          "headers": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ]
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "node-naver-rt",
+      "name": "HTTP: Naver Realtime Batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const wlNode = $('Code: Parse Watchlist').first().json;\nconst isManual = !!wlNode.isManual;\nconst watchlist = wlNode.watchlist || [];\nconst raw = $input.first().json;\nconst payload = typeof raw === 'string' ? JSON.parse(raw) : raw;\n\nconst areas = payload?.result?.areas || [];\nconst itemMap = {};\nfor (const area of areas) {\n  for (const d of (area.datas || [])) {\n    if (d && d.cd) itemMap[String(d.cd)] = d;\n  }\n}\n\nconst staticData = $getWorkflowStaticData('global');\nconst todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);\nif (staticData.priceDate !== todayKst) {\n  staticData.priceDate = todayKst;\n  staticData.sentPrice = {};\n}\nconst sent = staticData.sentPrice || (staticData.sentPrice = {});\n\nconst alerts = [];\nfor (const w of watchlist) {\n  const code = String(w.code);\n  const rt = itemMap[code];\n  if (!rt) continue;\n  const price = Number(rt.nv || 0);\n  const ratio = Number(rt.cr || 0) * (rt.rf === '5' || rt.rf === '4' ? -1 : 1);\n  if (!price) continue;\n\n  const checks = [\n    { key: 'buy2', hit: w.buy2 && price <= Number(w.buy2), title: `🟦 [2차 매수선] ${w.name} (${code})`, body: `현재가 ${price.toLocaleString()}원 ≤ 2차선 ${Number(w.buy2).toLocaleString()}원 (${ratio >= 0 ? '+' : ''}${ratio.toFixed(2)}%)` },\n    { key: 'buy1', hit: w.buy1 && price <= Number(w.buy1), title: `🟩 [1차 매수선] ${w.name} (${code})`, body: `현재가 ${price.toLocaleString()}원 ≤ 1차선 ${Number(w.buy1).toLocaleString()}원 (${ratio >= 0 ? '+' : ''}${ratio.toFixed(2)}%)` },\n    { key: 'surge', hit: w.surgePct && ratio >= Number(w.surgePct), title: `🔥 [급등] ${w.name} (${code})`, body: `현재가 ${price.toLocaleString()}원 (+${ratio.toFixed(2)}% ≥ +${w.surgePct}%)` },\n    { key: 'drop', hit: w.dropPct && ratio <= Number(w.dropPct), title: `⚠️ [급락] ${w.name} (${code})`, body: `현재가 ${price.toLocaleString()}원 (${ratio.toFixed(2)}% ≤ ${w.dropPct}%)` }\n  ];\n\n  for (const c of checks) {\n    if (!c.hit) continue;\n    const dedupeKey = `${code}_${c.key}`;\n    if (!isManual && sent[dedupeKey]) continue;\n    sent[dedupeKey] = Date.now();\n    alerts.push({ source: 'realtime', code, name: w.name, text: `${c.title}\\n${c.body}` });\n  }\n}\n\nreturn [{ json: { source: 'realtime', isManual, alerts } }];"
+      },
+      "id": "node-eval-price",
+      "name": "Code: Evaluate Price Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Build Run Context').first().json;\nconst staticData = $getWorkflowStaticData('global');\nconst TTL_MS = 10 * 60 * 1000;\nconst now = ctx.nowMs || Date.now();\nconst hasCache = !!staticData.signalsCache && (now - (staticData.signalsCachedAt || 0) < TTL_MS);\nconst needFetch = ctx.isManual || !hasCache;\nreturn [{ json: { isManual: ctx.isManual, cacheBust: ctx.cacheBust, needFetch, cachedDoc: hasCache ? staticData.signalsCache : null } }];"
+      },
+      "id": "node-sig-cache-gate",
+      "name": "Code: Signals 10m Cache Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 500]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.needFetch }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-fetch-sig",
+      "name": "IF: Cache Expired?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [920, 500]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/signals.json?t={{ $json.cacheBust }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 12000
+        }
+      },
+      "id": "node-fetch-sig",
+      "name": "HTTP: Fetch signals.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "const gate = $('Code: Signals 10m Cache Gate').first().json;\nconst isManual = !!gate.isManual;\nconst staticData = $getWorkflowStaticData('global');\n\nlet doc = gate.cachedDoc;\nif (gate.needFetch) {\n  const raw = $input.first().json;\n  doc = typeof raw === 'string' ? JSON.parse(raw) : raw;\n  if (doc && Array.isArray(doc.signals)) {\n    staticData.signalsCache = doc;\n    staticData.signalsCachedAt = Date.now();\n  }\n}\n\nif (!doc || !Array.isArray(doc.signals)) {\n  return [{ json: { source: 'signals', isManual, alerts: [] } }];\n}\n\nconst todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);\nif (staticData.sigDate !== todayKst) {\n  staticData.sigDate = todayKst;\n  staticData.sentSignal = {};\n}\nconst sent = staticData.sentSignal || (staticData.sentSignal = {});\nconst prevScores = staticData.prevScores || (staticData.prevScores = {});\n\nconst wlCodes = new Set((doc.watchlist || []).map((w) => String(w.code)));\nconst targets = doc.signals.filter((s) => wlCodes.has(String(s.code)));\nconst alerts = [];\n\nfor (const s of targets) {\n  const code = String(s.code);\n  const snap = s.daily?.snapshot || {};\n  const rsi = Number(s.rsi ?? snap.rsi ?? 50);\n  const stochK = Number(snap.stoch_k ?? 50);\n  const price = Number(s.price ?? snap.price ?? 0);\n  const bbLower = Number(s.bb_lower ?? snap.bb_lower ?? 0);\n  const score = Number(s.final_score ?? 0);\n  const prevScore = prevScores[code];\n  prevScores[code] = score;\n\n  const reasonText = (s.signals || []).slice(0, 2).join('\\n');\n  const emit = (key, title, detail) => {\n    const dedupeKey = `${code}_${key}`;\n    if (!isManual && sent[dedupeKey]) return;\n    sent[dedupeKey] = Date.now();\n    alerts.push({ source: 'signals', code, name: s.name, text: `${title}\\n${detail}\\n${reasonText}` });\n  };\n\n  if (rsi < 30) {\n    const strong = stochK < 20 ? '강한 ' : '';\n    emit('rsi_low', `🟢 [RSI ${strong}과매도] ${s.name} (${code})`, `RSI ${rsi.toFixed(1)} · Stoch %K ${stochK.toFixed(1)} · 점수 ${score}`);\n  } else if (rsi > 70) {\n    emit('rsi_high', `🔴 [RSI 과매수] ${s.name} (${code})`, `RSI ${rsi.toFixed(1)} · 점수 ${score}`);\n  }\n\n  if (price > 0 && bbLower > 0 && price < bbLower) {\n    emit('bb_low', `📉 [볼린저 하단 이탈] ${s.name} (${code})`, `현재가 ${price.toLocaleString()}원 < 하단 ${bbLower.toLocaleString()}원 · 점수 ${score}`);\n  }\n\n  if (snap.breakout_52w === true) {\n    emit('bo_52w', `🚀 [52주 신고가 돌파] ${s.name} (${code})`, `현재가 ${price.toLocaleString()}원 · 점수 ${score}`);\n  }\n\n  const enteredBuy = score >= 5 && (prevScore === undefined || prevScore < 5);\n  const enteredSell = score <= -5 && (prevScore === undefined || prevScore > -5);\n  if (enteredBuy) {\n    emit('score_buy', `📈 [점수 매수 진입] ${s.name} (${code})`, `종합 점수 ${score}점 (${s.status}) · ${s.tf_agreement}`);\n  } else if (enteredSell) {\n    emit('score_sell', `📉 [점수 매도 진입] ${s.name} (${code})`, `종합 점수 ${score}점 (${s.status}) · ${s.tf_agreement}`);\n  }\n}\n\nconst kospi = doc.market?.KOSPI;\nif (kospi && kospi.trend === 'bearish') {\n  if (isManual || !sent['market_kospi_bear']) {\n    sent['market_kospi_bear'] = Date.now();\n    alerts.push({ source: 'signals', code: 'KOSPI', name: 'KOSPI', text: `⚠️ [시장 경고] ${kospi.description}` });\n  }\n}\n\nreturn [{ json: { source: 'signals', isManual, generated_at: doc.generated_at, alerts } }];"
+      },
+      "id": "node-eval-sig",
+      "name": "Code: Evaluate Python Signals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 500]
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "node-merge",
+      "name": "Merge Realtime + Signals",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [1660, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map((i) => i.json);\nconst isManual = items.some((i) => i.isManual);\nconst allAlerts = items.flatMap((i) => Array.isArray(i.alerts) ? i.alerts : []);\n\nif (!allAlerts.length && isManual) {\n  const sigItem = items.find((i) => i.source === 'signals');\n  return [{ json: { send: true, message: `✅ [v5 수동 테스트 정상]\\n신호 기준: ${sigItem?.generated_at || 'N/A'}\\n현재 트리거된 알림 없음 (실시간 + signals.json 정상 연동)` } }];\n}\n\nif (!allAlerts.length) {\n  return [{ json: { send: false, message: '' } }];\n}\n\nconst header = isManual ? '🧪 [v5 테스트 알림]' : '📡 [Stock Alert v5]';\nconst body = allAlerts.map((a) => a.text).join('\\n\\n');\nreturn [{ json: { send: true, message: `${header}\\n\\n${body}` } }];"
+      },
+      "id": "node-format",
+      "name": "Code: Format Telegram Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1900, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.send }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-send",
+      "name": "IF: Has Alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [2120, 340]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || 'REPLACE_WITH_CHAT_ID' }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "node-telegram",
+      "name": "Telegram (@Stock_Kwonbot)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2360, 320],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL_ID",
+          "name": "Stock_Kwonbot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule (2m Market Hours)": {
+      "main": [
+        [{ "node": "Build Run Context", "type": "main", "index": 0 }]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [{ "node": "Build Run Context", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build Run Context": {
+      "main": [
+        [
+          { "node": "HTTP: Fetch watchlist.json", "type": "main", "index": 0 },
+          { "node": "Code: Signals 10m Cache Gate", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "HTTP: Fetch watchlist.json": {
+      "main": [
+        [{ "node": "Code: Parse Watchlist", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Parse Watchlist": {
+      "main": [
+        [{ "node": "HTTP: Naver Realtime Batch", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Naver Realtime Batch": {
+      "main": [
+        [{ "node": "Code: Evaluate Price Alerts", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Evaluate Price Alerts": {
+      "main": [
+        [{ "node": "Merge Realtime + Signals", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Signals 10m Cache Gate": {
+      "main": [
+        [{ "node": "IF: Cache Expired?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: Cache Expired?": {
+      "main": [
+        [{ "node": "HTTP: Fetch signals.json", "type": "main", "index": 0 }],
+        [{ "node": "Code: Evaluate Python Signals", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Fetch signals.json": {
+      "main": [
+        [{ "node": "Code: Evaluate Python Signals", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Evaluate Python Signals": {
+      "main": [
+        [{ "node": "Merge Realtime + Signals", "type": "main", "index": 1 }]
+      ]
+    },
+    "Merge Realtime + Signals": {
+      "main": [
+        [{ "node": "Code: Format Telegram Message", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Format Telegram Message": {
+      "main": [
+        [{ "node": "IF: Has Alert?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: Has Alert?": {
+      "main": [
+        [{ "node": "Telegram (@Stock_Kwonbot)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Seoul",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

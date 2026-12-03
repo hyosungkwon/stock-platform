@@ -1,7 +1,4 @@
-복사
-
 @echo off
 cd /d "%~dp0"
-python check_tickers.py
+python -m scripts.check_tickers %*
 pause
- 

@@ -13,6 +13,7 @@ venv/
 *.json
 !watchlist.json
 !docs/data/*.json
+!docs/n8n/*.json
 *.xlsx
 !.env.example
 
