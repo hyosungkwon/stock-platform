@@ -13,7 +13,9 @@ from __future__ import annotations
 import json
 import logging
 import math
-from datetime import datetime, timedelta, timezone
+import os
+import statistics
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
@@ -25,6 +27,14 @@ from core.valuation import safe_number
 logger = logging.getLogger(__name__)
 KST = timezone(timedelta(hours=9))
 SCHEMA_VERSION = 1
+
+# SweetHome tx_*.json 압축 행 규격 (sweethome/backend/scripts/export_static.py)
+#   [id, unit_type_id, 계약일(YYYY-MM-DD), 가격(만원), 층, 전용면적, 거래유형코드, 해제여부]
+#   거래유형코드: 0=미상, 1=직거래, 2=중개거래 / 해제여부: 1=해제(취소)
+TX_DEAL_TYPE_DIRECT = 1
+TX_CACHE_TTL_SEC = 24 * 3600
+TX_DEFAULT_BASE_URL = "https://raw.githubusercontent.com/hyosungkwon/sweethome/main/frontend/public/data"
+TX_WINDOW_DAYS = 90
 
 
 def now_kst_iso() -> str:
@@ -46,7 +56,9 @@ def load_home_config(config_path: str | Path) -> dict:
     defaults = {
         "complex": "기흥역더퍼스트푸르지오",
         "complex_id": 1040,
+        "lawd_code": "41463",
         "area_m2": 84.92,
+        "area_tol_m2": 0.5,
         "target_price_krw": 970_000_000,
         "target_date": "2026-12-31",
         "ltv_pct": 40,
@@ -139,6 +151,220 @@ def fetch_sweethome_source(home_cfg: dict, timeout: int = 10) -> dict:
     return source
 
 
+def _tx_cache_dir(cache_dir: str | Path | None = None) -> Path:
+    """tx 스냅샷 캐시 디렉터리. 기본값은 HUB_DATA_DIR/cache (NAS: /volume1/docker/hub/data/cache)."""
+    if cache_dir is not None:
+        return Path(cache_dir)
+    base = Path(os.getenv("HUB_DATA_DIR", str(Path(__file__).resolve().parents[1] / "data")))
+    return base / "cache"
+
+
+def tx_cache_path(lawd: str = "41463", cache_dir: str | Path | None = None) -> Path:
+    return _tx_cache_dir(cache_dir) / f"tx_{lawd}.json"
+
+
+def _parse_tx_date(value: Any) -> Optional[date]:
+    try:
+        return datetime.strptime(str(value)[:10], "%Y-%m-%d").date()
+    except Exception:
+        return None
+
+
+def parse_tx_rows(rows: Any, area_m2: float = 84.92, tol: float = 0.5) -> list[dict]:
+    """
+    SweetHome tx_*.json의 단지별 압축 행을 유효 매매 거래 리스트로 변환합니다.
+
+    제외 규칙:
+      - 해제(취소) 1건 → 제외
+      - 직거래(거래유형 1) → 기본 제외
+      - 전용면적이 area_m2 ± tol 밖 → 제외
+    정렬: 계약일 내림차순(같은 날은 id 내림차순).
+    """
+    deals: list[dict] = []
+    for row in rows or []:
+        if not isinstance(row, (list, tuple)) or len(row) < 8:
+            continue
+        tid, _utid, raw_date, raw_price, floor, raw_area, deal_type, is_canceled = row[:8]
+        if int(round(safe_number(is_canceled))) != 0:
+            continue
+        if int(round(safe_number(deal_type))) == TX_DEAL_TYPE_DIRECT:
+            continue
+        area = safe_number(raw_area)
+        if area <= 0 or abs(area - float(area_m2)) > float(tol):
+            continue
+        price_man = safe_number(raw_price)
+        if price_man <= 0:
+            continue
+        deal_date = _parse_tx_date(raw_date)
+        if deal_date is None:
+            continue
+        deals.append({
+            "id": tid,
+            "date": deal_date.isoformat(),
+            "krw": int(round(price_man * 10_000)),
+            "floor": int(round(safe_number(floor))) if floor is not None else None,
+            "area_m2": round(area, 2),
+            "deal_type": int(round(safe_number(deal_type))),
+            "_date": deal_date,
+        })
+    deals.sort(key=lambda d: (d["_date"], str(d["id"])), reverse=True)
+    return deals
+
+
+def _median_krw(items: list[dict]) -> Optional[int]:
+    vals = [int(i["krw"]) for i in items if i.get("krw")]
+    if not vals:
+        return None
+    return int(round(statistics.median(vals)))
+
+
+def summarize_tx(deals: list[dict]) -> Optional[dict]:
+    """유효 거래 리스트 → 3개월 중위·전분기 대비·연도별 중위·최근 3건·52주 최저."""
+    if not deals:
+        return None
+    anchor = deals[0]["_date"]
+
+    def _window(start_days: int, end_days: int) -> list[dict]:
+        lo = anchor - timedelta(days=start_days)
+        hi = anchor - timedelta(days=end_days)
+        return [d for d in deals if lo <= d["_date"] <= hi]
+
+    last3m = _window(TX_WINDOW_DAYS, 0)
+    prev3m = _window(TX_WINDOW_DAYS * 2, TX_WINDOW_DAYS + 1)
+    last3y = _window(365 * 3, 0)
+    last52w = _window(365, 0)
+
+    median_3m = _median_krw(last3m)
+    median_prev3m = _median_krw(prev3m)
+    chg_pct = None
+    if median_3m and median_prev3m:
+        chg_pct = round((median_3m / median_prev3m - 1.0) * 100.0, 2)
+
+    median_by_year: dict[str, int] = {}
+    for year in range(anchor.year - 2, anchor.year + 1):
+        year_items = [d for d in deals if d["_date"].year == year]
+        med = _median_krw(year_items)
+        if med:
+            median_by_year[str(year)] = med
+
+    min_52w = min((int(d["krw"]) for d in last52w), default=None)
+    max_52w = max((int(d["krw"]) for d in last52w), default=None)
+
+    return {
+        "anchor_date": anchor.isoformat(),
+        "median_3m_krw": median_3m,
+        "median_prev3m_krw": median_prev3m,
+        "chg_pct": chg_pct,
+        "median_3y_krw": _median_krw(last3y),
+        "median_by_year": median_by_year,
+        "min_52w_krw": min_52w,
+        "max_52w_krw": max_52w,
+        "recent3": [
+            {"date": d["date"], "krw": int(d["krw"]), "floor": d.get("floor")}
+            for d in deals[:3]
+        ],
+        "counts": {
+            "valid": len(deals),
+            "last_3m": len(last3m),
+            "prev_3m": len(prev3m),
+            "last_52w": len(last52w),
+            "last_3y": len(last3y),
+        },
+    }
+
+
+def fetch_sweethome_tx(
+    lawd: str = "41463",
+    complex_id: int = 1040,
+    area: float = 84.92,
+    tol: float = 0.5,
+    base_url: Optional[str] = None,
+    cache_dir: str | Path | None = None,
+    cache_ttl_sec: int = TX_CACHE_TTL_SEC,
+    timeout: int = 20,
+    force: bool = False,
+    session: Any = None,
+    now: Optional[datetime] = None,
+) -> Optional[dict]:
+    """
+    SweetHome 3년 실거래 스냅샷(tx_{lawd}.json)을 읽어 단지·면적 기준 시세 요약을 반환합니다.
+
+    캐시 정책(ROADMAP §7 Phase 3):
+      - 하루 1회 다운로드, 결과는 HUB_DATA_DIR/cache/tx_{lawd}.json 에 보관
+      - 다운로드 실패 시 직전 캐시(stale) 사용
+      - 캐시도 없으면 None 반환 → 호출측은 기존 latest.json 경로로 폴백
+    """
+    lawd = str(lawd or "41463").strip()
+    base = str(base_url or TX_DEFAULT_BASE_URL).rstrip("/")
+    cpath = tx_cache_path(lawd, cache_dir)
+    now_dt = now or datetime.now(KST)
+
+    payload: Any = None
+    origin: Optional[str] = None
+
+    cache_fresh = False
+    if cpath.exists():
+        try:
+            cache_fresh = (now_dt.timestamp() - cpath.stat().st_mtime) < int(cache_ttl_sec)
+        except Exception:
+            cache_fresh = False
+
+    if cache_fresh and not force:
+        payload = load_json_file(cpath)
+        origin = "fresh_cache" if payload else None
+
+    if not isinstance(payload, dict):
+        getter = getattr(session, "get", None) or requests.get
+        try:
+            resp = getter(f"{base}/tx_{lawd}.json", timeout=timeout)
+            if getattr(resp, "ok", False):
+                payload = resp.json()
+                origin = "network"
+                try:
+                    cpath.parent.mkdir(parents=True, exist_ok=True)
+                    cpath.write_text(
+                        json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
+                        encoding="utf-8",
+                    )
+                except Exception as e:
+                    logger.warning("tx 캐시 저장 실패 (%s): %s", cpath, e)
+            else:
+                logger.warning(
+                    "SweetHome tx_%s.json 응답 이상: HTTP %s", lawd, getattr(resp, "status_code", "?")
+                )
+        except Exception as e:
+            logger.warning("SweetHome tx_%s.json 조회 실패: %s", lawd, e)
+
+    if not isinstance(payload, dict) and cpath.exists():
+        payload = load_json_file(cpath)
+        origin = "stale_cache" if payload else None
+
+    if not isinstance(payload, dict):
+        logger.warning("tx_%s.json 사용 불가 — latest.json 경로로 폴백합니다.", lawd)
+        return None
+
+    rows = payload.get(str(complex_id))
+    if rows is None:
+        rows = payload.get(complex_id)
+    deals = parse_tx_rows(rows or [], area_m2=area, tol=tol)
+    if not deals:
+        logger.warning(
+            "tx_%s.json에 단지 %s / %.2f㎡(±%s) 유효 거래가 없습니다.", lawd, complex_id, area, tol
+        )
+        return None
+
+    summary = summarize_tx(deals) or {}
+    summary.update({
+        "source": f"tx_{lawd}.json",
+        "lawd": lawd,
+        "complex_id": int(safe_number(complex_id)),
+        "area_m2": round(float(area), 2),
+        "area_tol_m2": float(tol),
+        "origin": origin,
+    })
+    return summary
+
+
 def _sum_asset_bucket(bucket: Any) -> tuple[int, int]:
     """
     assets.json의 cash / savings 항목을 dict, list, 숫자 형태 모두 호환 파싱합니다.
@@ -209,6 +435,7 @@ def calculate_networth(
     price_map: dict[str, float],
     usdkrw: float,
     sweethome_source: Optional[dict] = None,
+    sweethome_tx: Optional[dict] = None,
     as_of: Optional[str] = None,
 ) -> dict:
     """
@@ -222,6 +449,9 @@ def calculate_networth(
       - gap_krw             = max(0, required_krw - have_krw)
       - readiness_pct       = have_krw / required_krw * 100
       - monthly_interest_krw = actual_loan_krw * (loan_rate_pct / 100) / 12
+
+    sweethome_tx(fetch_sweethome_tx 결과)가 있으면 home.market에 3년 실거래 시세를 덧붙입니다.
+    금액은 L2(networth.json, NAS 내부)에만 두고 networth_public.json에는 넣지 않습니다.
     """
     as_of_iso = as_of or now_kst_iso()
     stock_eval = evaluate_holdings(holdings, price_map, usdkrw)
@@ -261,11 +491,40 @@ def calculate_networth(
     actual_loan_krw = min(max_loan_krw, max(0, total_need - have_krw))
     monthly_interest_krw = int(round(actual_loan_krw * (loan_rate_pct / 100.0) / 12.0))
 
-    src = sweethome_source or {
+    src = dict(sweethome_source) if sweethome_source else {
         "latest_tx": None,
         "latest_tx_krw": target_price_krw,
         "bargain": False,
     }
+
+    # tx_41463.json(3년 실거래) 요약이 있으면 시세 블록과 최신 거래를 덮어씁니다.
+    market_block: Optional[dict] = None
+    target_vs_median_pct: Optional[float] = None
+    if isinstance(sweethome_tx, dict) and sweethome_tx.get("median_3m_krw"):
+        market_block = {
+            "median_3m_krw": sweethome_tx.get("median_3m_krw"),
+            "median_prev3m_krw": sweethome_tx.get("median_prev3m_krw"),
+            "chg_pct": sweethome_tx.get("chg_pct"),
+            "median_3y_krw": sweethome_tx.get("median_3y_krw"),
+            "median_by_year": dict(sweethome_tx.get("median_by_year") or {}),
+            "min_52w_krw": sweethome_tx.get("min_52w_krw"),
+            "max_52w_krw": sweethome_tx.get("max_52w_krw"),
+            "recent3": list(sweethome_tx.get("recent3") or []),
+            "anchor_date": sweethome_tx.get("anchor_date"),
+            "source": sweethome_tx.get("source", "tx_41463.json"),
+            "cache": sweethome_tx.get("origin"),
+            "counts": dict(sweethome_tx.get("counts") or {}),
+        }
+        target_vs_median_pct = round(
+            (target_price_krw / float(market_block["median_3m_krw"]) - 1.0) * 100.0, 1
+        )
+        recent = market_block["recent3"]
+        if market_block.get("anchor_date"):
+            src["latest_tx"] = market_block["anchor_date"]
+        if recent and recent[0].get("krw"):
+            src["latest_tx_krw"] = int(recent[0]["krw"])
+        src["market_source"] = market_block["source"]
+        src["market_cache"] = market_block.get("cache")
 
     return {
         "schema": SCHEMA_VERSION,
@@ -294,6 +553,8 @@ def calculate_networth(
             "loan_rate_pct": round(loan_rate_pct, 2),
             "monthly_interest_krw": monthly_interest_krw,
             "source": src,
+            "market": market_block,
+            "target_vs_median_pct": target_vs_median_pct,
         },
         "public": {
             "readiness_pct": readiness_pct,
@@ -362,6 +623,16 @@ def format_daily_briefing(networth_doc: dict, lease_reminder_date: str = "2026-1
         f"🏦 [아침 자산 · 내집마련 브리핑] ({today})",
         f"• 총자산: {_fmt_manwon(total_krw)} (유동 {_fmt_manwon(liquid_krw)} · 주식 {stock.get('pnl_pct', 0):+.2f}%)",
         f"• 목표: {home.get('complex', '')} ({home.get('area_m2', 0)}㎡ · 목표가 {_fmt_manwon(int(home.get('target_price_krw', 0)))})",
+    ]
+    market = home.get("market") or {}
+    if market.get("median_3m_krw"):
+        market_line = f"• 시세: 3개월 중위 {_fmt_manwon(int(market['median_3m_krw']))}"
+        if market.get("chg_pct") is not None:
+            market_line += f" (전분기 {float(market['chg_pct']):+.1f}%)"
+        if home.get("target_vs_median_pct") is not None:
+            market_line += f" · 목표가 대비 {float(home['target_vs_median_pct']):+.1f}%"
+        lines.append(market_line)
+    lines += [
         f"• 준비도: {home.get('readiness_pct', 0):.1f}% (필요 {_fmt_manwon(int(home.get('required_krw', 0)))} / 부족 {_fmt_manwon(int(home.get('gap_krw', 0)))})",
         f"• 예상 월 이자: {int(home.get('monthly_interest_krw', 0)):,}원 (금리 {home.get('loan_rate_pct', 5.1)}% 기준)",
     ]

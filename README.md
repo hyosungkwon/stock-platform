@@ -8,6 +8,17 @@
 
 > 🌐 **웹 버전 (GitHub Pages)**: [https://hyosungkwon.github.io/stock-platform/](https://hyosungkwon.github.io/stock-platform/) — 하루 3회(07:30 · 09:05 · 15:45 KST) GitHub Actions가 갱신하며, 공개 페이지에는 지표·신호·가상 모의투자(L1)만 올리고 실제 보유·자산 금액(L2)은 공개하지 않습니다.
 
+## 🔗 관련 앱 (상단 아이콘 · 푸터에서 이동)
+
+| 앱 | 주소 | 역할 |
+|---|---|---|
+| 🧩 앱 모음(포털) | <https://hyosungkwon.github.io/> | 만든 페이지를 한곳에서 골라 들어가는 허브 |
+| 🏠 SweetHome | <https://hyosungkwon.github.io/sweethome/> | 성남·용인 아파트 실거래 분석 · 예측 |
+| 🎮 mind-arena | <https://github.com/hyosungkwon/mind-arena> | 두뇌·심리전 게임 아케이드 |
+| 🗺️ land-rpg | <https://github.com/hyosungkwon/land-rpg> | 부동산 통합 방치형 RPG |
+
+> 상단 링크는 `docs/index.html`의 `.app-links`(390px 이하에서는 아이콘만), 푸터는 `.footer-app-links`입니다. 모바일 하단 탭바는 시장·종목·모의투자 3개 그대로 둡니다.
+
 ## 주요 기능
 
 - **🌐 시장 분석**: 주요 거시 시장 지표 대시보드, 조건별 종목 스크리너, 테마·지표 기반 종목 추천
@@ -92,4 +103,22 @@ pip install -r requirements-snapshot.txt
 python scripts/build_snapshot.py --out docs/data --max-tickers 35
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
+```
+
+## 🏠 NAS 허브 — SweetHome 3년 실거래 연동 (Phase 3)
+
+`hub/calc/networth.py`는 두 경로로 대상 단지 시세를 읽습니다.
+
+| 소스 | 용도 | 실패 시 |
+|---|---|---|
+| `latest.json` · `bargains.json` | 최신 1건 실거래·급매 여부 (`home.source`, `home.source.bargain`) | 해당 없음 |
+| `tx_41463.json` (기흥구 3년, 약 789KB) | 3개월 중위·전분기 대비·연도별 중위·최근 3건·52주 최저 (`home.market`) | 직전 캐시 → 캐시도 없으면 `latest.json` 값 유지 |
+
+- 캐시: `HUB_DATA_DIR/cache/tx_41463.json` (NAS 기본 `/volume1/docker/hub/data/cache`), **24시간 TTL**. 다운로드는 `POST /refresh` 때 하루 1회만 발생합니다.
+- 계산 규칙(LTV 40% · 최대 대출 3.88억 · 필요자본 6.16억)은 `ROADMAP_NAS_WEB.md` §5.2 그대로이며, tx 연동은 **필드 추가만** 합니다.
+- 금액은 L2(`networth.json`, NAS 내부)에만 두고 `networth_public.json`에는 넣지 않습니다(준비도 %·구간 표기만).
+
+```bash
+# 단위 테스트 (네트워크 없이 파싱·캐시 폴백 검증)
+python -m pytest tests/test_phase3.py -q
 ```

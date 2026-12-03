@@ -116,6 +116,38 @@ def load_json_if_exists(path: Path) -> Optional[dict]:
         return None
 
 
+def enrich_watchlist(watchlist_items: list[dict], signals_by_code: dict[str, dict]) -> list[dict]:
+    """
+    watchlist.json 항목을 그대로 복사하고 신호 요약만 덧붙입니다(원본 파일 수정 금지).
+
+    작업 2 스키마: holding(bool)·tpPrice·slPrice 같은 선택 필드는 손대지 않고 통과시키며,
+    1차/2차 매수선·급등·급락 기준(buy1·buy2·surgePct·dropPct)도 그대로 보존합니다.
+    """
+    enriched_items: list[dict] = []
+    for raw_item in watchlist_items or []:
+        if not isinstance(raw_item, dict):
+            continue
+        enriched = dict(raw_item)
+        code = str(raw_item.get("code", "")).strip()
+        matched = signals_by_code.get(code)
+        if matched:
+            snap = matched.get("daily", {}).get("snapshot", {})
+            enriched.update({
+                "ticker": matched["ticker"],
+                "price": matched["price"],
+                "price_pct_1d": matched["price_pct_1d"],
+                "status": matched["status"],
+                "color": matched["color"],
+                "final_score": matched["final_score"],
+                "rsi": matched["rsi"],
+                "bb_lower": matched["bb_lower"],
+                "bb_upper": matched["bb_upper"],
+                "breakout_52w": bool(snap.get("breakout_52w", False)),
+            })
+        enriched_items.append(enriched)
+    return enriched_items
+
+
 def select_universe(
     watchlist_items: list[dict],
     max_tickers: int = 35,
@@ -486,26 +518,7 @@ def build_all_snapshots(
 
     # 3) watchlist.json 항목 그대로 복사 + 신호 요약 덧붙임 (원본 파일 수정 금지)
     sig_by_code = {s["code"]: s for s in signals_list}
-    watchlist_enriched: list[dict] = []
-    for raw_item in wl_items:
-        enriched = dict(raw_item)
-        code = str(raw_item.get("code", "")).strip()
-        matched = sig_by_code.get(code)
-        if matched:
-            snap = matched.get("daily", {}).get("snapshot", {})
-            enriched.update({
-                "ticker": matched["ticker"],
-                "price": matched["price"],
-                "price_pct_1d": matched["price_pct_1d"],
-                "status": matched["status"],
-                "color": matched["color"],
-                "final_score": matched["final_score"],
-                "rsi": matched["rsi"],
-                "bb_lower": matched["bb_lower"],
-                "bb_upper": matched["bb_upper"],
-                "breakout_52w": bool(snap.get("breakout_52w", False)),
-            })
-        watchlist_enriched.append(enriched)
+    watchlist_enriched = enrich_watchlist(wl_items, sig_by_code)
 
     # 4) 최종 페이로드 5종 조립
     signals_payload = sanitize_json({

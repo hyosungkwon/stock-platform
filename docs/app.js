@@ -303,11 +303,14 @@
           const dist1 = w.price && w.buy1 ? ((w.price / w.buy1 - 1) * 100) : null;
           const dist2 = w.price && w.buy2 ? ((w.price / w.buy2 - 1) * 100) : null;
           const score = w.final_score ?? 0;
+          const holdingBadge = w.holding === true ? ` <span class="badge badge-emerald">보유</span>` : "";
+          const tpLabel = w.tpPrice ? `${fmtNum(w.tpPrice)}원` : w.tp_pct != null ? `+${w.tp_pct}%` : "—";
+          const slLabel = w.slPrice ? `${fmtNum(w.slPrice)}원` : w.sl_pct != null ? `${w.sl_pct}%` : "—";
           return `
             <div class="wl-card" data-open-ticker="${esc(w.ticker || `${w.code}.KS`)}">
               <div class="wl-head">
                 <div>
-                  <div class="wl-name">${esc(w.name)} <span class="wl-code">${esc(w.code)}</span></div>
+                  <div class="wl-name">${esc(w.name)} <span class="wl-code">${esc(w.code)}</span>${holdingBadge}</div>
                   <div class="row-sub">
                     <span>${fmtPrice(w.price, "KRW")}</span>
                     <span class="${pctClass(w.price_pct_1d)}">${fmtPct(w.price_pct_1d)}</span>
@@ -332,7 +335,7 @@
                 <div>
                   <span>볼린저 하단</span>
                   <strong>${fmtNum(w.bb_lower)}원</strong>
-                  <span>익절 +${w.tp_pct}% / 손절 ${w.sl_pct}%</span>
+                  <span>익절 ${tpLabel} / 손절 ${slLabel}</span>
                 </div>
               </div>
             </div>`;
@@ -528,12 +531,15 @@
     );
     const wlBar = document.getElementById("detail-watchlist-bar");
     if (wlMatch) {
+      const holdBadge = wlMatch.holding === true ? `<span class="badge badge-emerald">보유</span>` : "";
+      const tpText = wlMatch.tpPrice ? `${fmtNum(wlMatch.tpPrice)}원` : wlMatch.tp_pct != null ? `+${wlMatch.tp_pct}%` : "—";
+      const slText = wlMatch.slPrice ? `${fmtNum(wlMatch.slPrice)}원` : wlMatch.sl_pct != null ? `${wlMatch.sl_pct}%` : "—";
       wlBar.classList.remove("hidden");
       wlBar.innerHTML = `
-        <span>🎯 <strong>감시 기준선</strong></span>
+        <span>🎯 <strong>감시 기준선</strong> ${holdBadge}</span>
         <span>1차 매수: <strong>${fmtNum(wlMatch.buy1)}원</strong></span>
         <span>2차 매수: <strong>${fmtNum(wlMatch.buy2)}원</strong></span>
-        <span>익절/손절: <strong>+${wlMatch.tp_pct}% / ${wlMatch.sl_pct}%</strong></span>`;
+        <span>익절/손절: <strong>${tpText} / ${slText}</strong></span>`;
     } else {
       wlBar.classList.add("hidden");
     }

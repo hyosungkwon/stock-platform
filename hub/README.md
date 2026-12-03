@@ -61,3 +61,13 @@ curl -X POST -H "x-api-key: $HUB_TOKEN" http://172.30.1.14:8000/refresh
 ```
 
 n8n에서는 `docs/n8n/n8n-hub-daily-networth.json`을 임포트하여 매일 **07:30 KST**에 `/refresh`를 호출하고 `telegram_text`를 `@Stock_Kwonbot`으로 발송합니다.
+
+## 4. SweetHome 3년 실거래 캐시 (`tx_41463.json`)
+
+`POST /refresh`는 SweetHome 공개 데이터에서 `tx_41463.json`(기흥구 3년, 약 789KB)을 읽어
+`networth.json`의 `home.market`(3개월 중위·연도별 중위·최근 3건·52주 최저)을 만듭니다.
+
+- 다운로드는 **하루 1회**(24시간 TTL). 컨테이너 안 `HUB_DATA_DIR=/data` 기준 `/data/cache/tx_41463.json` = NAS `/volume1/docker/hub/data/cache/tx_41463.json`
+- 다운로드 실패 → 직전 캐시 사용(`market.cache = "stale_cache"`), 캐시도 없으면 `latest.json` 단일 거래로 폴백(`market = null`)
+- 단지·면적 기준은 `hub/config/home.json`의 `complex_id` · `lawd_code` · `area_m2` · `area_tol_m2`(84.92㎡ ±0.5)
+- 해제(취소)·직거래 행은 집계에서 제외합니다.

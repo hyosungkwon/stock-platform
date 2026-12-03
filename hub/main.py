@@ -33,6 +33,7 @@ from hub.calc.networth import (  # noqa: E402
     build_public_networth,
     calculate_networth,
     fetch_sweethome_source,
+    fetch_sweethome_tx,
     format_daily_briefing,
     load_home_config,
     load_json_file,
@@ -123,6 +124,18 @@ def _refresh_networth_state(fetch_remote: bool = True) -> dict:
         price_map.update(fetch_batch_prices(missing_tickers))
 
     sh_source = fetch_sweethome_source(cfg) if fetch_remote else None
+    sh_tx = None
+    if fetch_remote:
+        sh_tx = fetch_sweethome_tx(
+            lawd=str(cfg.get("lawd_code", "41463")),
+            complex_id=int(cfg.get("complex_id", 1040)),
+            area=float(cfg.get("area_m2", 84.92)),
+            tol=float(cfg.get("area_tol_m2", 0.5)),
+            base_url=str(cfg.get("sweethome_base_url", "")) or None,
+        )
+        if sh_tx is None:
+            logger.warning("3년 실거래(tx) 시세 없음 — latest.json 단일 거래로 폴백")
+
     doc = calculate_networth(
         holdings=holdings or {},
         assets_data=assets or {},
@@ -130,6 +143,7 @@ def _refresh_networth_state(fetch_remote: bool = True) -> dict:
         price_map=price_map,
         usdkrw=usdkrw,
         sweethome_source=sh_source,
+        sweethome_tx=sh_tx,
     )
 
     # L2 파일 및 SQLite 기록 (NAS 내부 전용)

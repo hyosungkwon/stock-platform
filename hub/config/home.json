@@ -1,7 +1,9 @@
 {
   "complex": "기흥역더퍼스트푸르지오",
   "complex_id": 1040,
+  "lawd_code": "41463",
   "area_m2": 84.92,
+  "area_tol_m2": 0.5,
   "target_price_krw": 970000000,
   "target_date": "2026-12-31",
   "ltv_pct": 40,

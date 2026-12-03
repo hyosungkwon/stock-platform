@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.snapshot import load_watchlist, sanitize_json  # noqa: E402
+from core.snapshot import enrich_watchlist, load_watchlist, sanitize_json  # noqa: E402
 from core.valuation import evaluate_virtual_portfolio  # noqa: E402
 from scripts.validate_snapshot import validate_directory  # noqa: E402
 
@@ -193,6 +193,71 @@ def test_watchlist_load_is_read_only():
     after = wl_path.read_text(encoding="utf-8")
     assert before == after
     assert len(doc["watchlist"]) >= 2
+
+
+def test_watchlist_schema_backward_compatible_and_new_fields_pass_through(tmp_path: Path):
+    """작업 2: 기존 스키마는 그대로 동작하고, holding/tpPrice/slPrice는 signals.json까지 통과한다."""
+    legacy = {
+        "updated_at": "2026-12-04T01:05:00+09:00",
+        "watchlist": [
+            {"code": "267260", "name": "HD현대일렉트릭", "buy1": 493000, "buy2": 481000,
+             "tp_pct": 2.5, "sl_pct": -2.0, "surgePct": 3.0, "dropPct": -2.5},
+        ],
+    }
+    wl_path = tmp_path / "watchlist.json"
+    wl_path.write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+    doc = load_watchlist(wl_path)
+    item = doc["watchlist"][0]
+    assert item["buy1"] == 493000 and item["tp_pct"] == 2.5
+    assert "holding" not in item
+
+    new_schema = {
+        "updated_at": "2026-12-04T01:05:00+09:00",
+        "watchlist": [
+            {"code": "005930", "name": "삼성전자", "buy1": 198000, "buy2": 195000,
+             "tp_pct": 2.5, "sl_pct": -2.0, "surgePct": 3.0, "dropPct": -2.5,
+             "holding": True, "tpPrice": 203000, "slPrice": 192000},
+        ],
+    }
+    wl_path.write_text(json.dumps(new_schema, ensure_ascii=False), encoding="utf-8")
+    loaded = load_watchlist(wl_path)["watchlist"]
+    assert loaded[0]["holding"] is True
+
+    enriched = enrich_watchlist(
+        loaded,
+        {"005930": {"ticker": "005930.KS", "price": 198000, "price_pct_1d": 0.5, "status": "관망",
+                     "color": "gray", "final_score": 2, "rsi": 48.0, "bb_lower": 189000,
+                     "bb_upper": 205000, "daily": {"snapshot": {"breakout_52w": False}}}},
+    )
+    assert enriched[0]["holding"] is True
+    assert enriched[0]["tpPrice"] == 203000 and enriched[0]["slPrice"] == 192000
+    assert enriched[0]["buy1"] == 198000 and enriched[0]["surgePct"] == 3.0
+    assert enriched[0]["price"] == 198000  # 신호 요약도 덧붙음
+
+
+def test_validator_rejects_l2_keys_in_watchlist(tmp_path: Path):
+    """watchlist에 수량·평단·계좌가 들어오면 검증기가 차단해야 합니다(공개 저장소)."""
+    _write_valid_fixture(tmp_path)
+    signals = json.loads((tmp_path / "signals.json").read_text(encoding="utf-8"))
+    signals["watchlist"][0]["avg_price"] = 190000
+    signals["watchlist"][1]["account"] = "123-456-789"
+    (tmp_path / "signals.json").write_text(json.dumps(signals, ensure_ascii=False), encoding="utf-8")
+
+    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    assert any("avg_price" in e for e in errors)
+    assert any("'account'" in e for e in errors)
+
+
+def test_validator_rejects_bad_watchlist_field_types(tmp_path: Path):
+    _write_valid_fixture(tmp_path)
+    signals = json.loads((tmp_path / "signals.json").read_text(encoding="utf-8"))
+    signals["watchlist"][0]["holding"] = "yes"
+    signals["watchlist"][1]["tpPrice"] = "203000"
+    (tmp_path / "signals.json").write_text(json.dumps(signals, ensure_ascii=False), encoding="utf-8")
+
+    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    assert any("holding" in e for e in errors)
+    assert any("tpPrice" in e for e in errors)
 
 
 def test_analyze_index_drops_trailing_nan():

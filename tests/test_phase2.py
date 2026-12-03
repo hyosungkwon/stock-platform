@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 N8N_V5_PATH = ROOT / "docs" / "n8n" / "n8n-stock-alert-v5.json"
 
@@ -59,6 +61,15 @@ def test_n8n_v5_workflow_structure_and_rules():
     assert "docs/data/signals.json" in raw_text
     assert "polling.finance.naver.com/api/realtime" in raw_text
 
+    # 매도(익절·손절) 알림은 holding 플래그로만 동작해야 함
+    price_node = next(n for n in nodes if n["name"] == "Code: Evaluate Price Alerts")
+    price_js = price_node["parameters"]["jsCode"]
+    assert "key: 'tp'" in price_js and "key: 'sl'" in price_js
+    assert "w.holding === true" in price_js
+    assert "tpPrice" in price_js and "slPrice" in price_js
+    for key in ("quantity", "avg_price", "value_krw", "cost_krw"):
+        assert key not in raw_text, f"n8n 워크플로에 L2 키 '{key}'가 있으면 안 됩니다."
+
     # 각 Code 노드의 JavaScript 문법을 node로 검증 (node 설치 시)
     code_nodes = [n for n in nodes if n.get("type") == "n8n-nodes-base.code"]
     assert len(code_nodes) >= 4
@@ -75,3 +86,52 @@ def test_n8n_v5_workflow_structure_and_rules():
             assert proc.returncode == 0, f"JS syntax error in {cn['name']}: {proc.stderr}"
         except FileNotFoundError:
             break
+
+
+def test_n8n_v5_sell_alert_runtime_holding_gate():
+    """매도 알림 실행 검증: holding:true+tpPrice면 익절 1회, 같은 날 재실행은 0건, holding 없으면 0건.
+
+    quickjs가 설치된 환경에서만 실행합니다(`pip install quickjs`).
+    """
+    quickjs = pytest.importorskip("quickjs")
+    doc = json.loads(N8N_V5_PATH.read_text(encoding="utf-8"))
+    node = next(n for n in doc["nodes"] if n["name"] == "Code: Evaluate Price Alerts")
+    js = node["parameters"]["jsCode"]
+
+    prelude = "\n".join([
+        "var __store = {};",
+        "function $getWorkflowStaticData(){ return __store; }",
+        "function $(name){ return { first: function(){ return { json: { isManual: globalThis.IS_MANUAL, watchlist: globalThis.WL } }; } }; }",
+        "var $input = { first: function(){ return { json: JSON.parse(globalThis.PAYLOAD) }; } };",
+    ])
+
+    def _set(ctx, watchlist, areas, is_manual):
+        ctx.eval("globalThis.WL = " + json.dumps(watchlist, ensure_ascii=False) + ";")
+        ctx.eval("globalThis.IS_MANUAL = " + ("true" if is_manual else "false") + ";")
+        payload = {"result": {"areas": [{"datas": areas}]}}
+        ctx.eval("globalThis.PAYLOAD = " + json.dumps(json.dumps(payload)) + ";")
+
+    def _run(ctx):
+        ctx.eval("var __alerts = (function(){\n" + js + "\n})();")
+        return json.loads(ctx.eval("JSON.stringify(__alerts)"))[0]["json"]["alerts"]
+
+    holding_wl = [
+        {"code": "005930", "name": "삼성전자", "buy1": 198000, "holding": True, "tpPrice": 203000, "slPrice": 192000}
+    ]
+    areas = [{"cd": "005930", "nv": "203500", "cr": "2.50", "rf": "1"}]
+
+    ctx = quickjs.Context()
+    ctx.eval(prelude)
+    _set(ctx, holding_wl, areas, is_manual=True)
+    first = _run(ctx)
+    assert len(first) == 1, first
+    assert "익절" in first[0]["text"]
+
+    _set(ctx, holding_wl, areas, is_manual=False)
+    second = _run(ctx)
+    assert second == [], "같은 날 재실행 시 익절 알림이 중복 발송되면 안 됩니다."
+
+    legacy_ctx = quickjs.Context()
+    legacy_ctx.eval(prelude)
+    _set(legacy_ctx, [{"code": "005930", "name": "삼성전자", "buy1": 198000}], areas, is_manual=True)
+    assert _run(legacy_ctx) == [], "holding 필드가 없으면 매도 알림이 나가면 안 됩니다." 

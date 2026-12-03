@@ -37,6 +37,38 @@ FORBIDDEN_L2_KEYS = frozenset({
     "monthly_interest_krw",
 })
 
+# watchlist.json / signals.json watchlist[] 전용 추가 금지 키 (§2.4 L2)
+#   - 금액이 아니라도 평단·수량·계좌 식별자는 공개 저장소에 두지 않는다.
+#   - sim.json은 "가상" 모의투자라 shares/avg_price를 쓰므로 이 목록을 적용하지 않는다.
+WATCHLIST_FORBIDDEN_KEYS = frozenset({
+    "quantity",
+    "shares",
+    "avg_price",
+    "buy_price",
+    "value_krw",
+    "cost_krw",
+    "pnl_krw",
+    "account",
+    "account_no",
+    "account_number",
+    "account_id",
+})
+
+def _validate_watchlist_item(item: Any, label: str, errors: list[str]) -> None:
+    """watchlist 항목의 L2 누출과 선택 필드(holding / tpPrice / slPrice) 타입 검증."""
+    if not isinstance(item, dict):
+        errors.append(f"{label}는 dict여야 합니다.")
+        return
+    for k in item:
+        if str(k).lower() in WATCHLIST_FORBIDDEN_KEYS:
+            errors.append(f"{label} L2 금지 키 발견: '{k}' (수량·평단·계좌는 NAS hub/data에만)")
+    if "holding" in item and not isinstance(item["holding"], bool):
+        errors.append(f"{label}.holding은 true/false 불리언이어야 합니다.")
+    for key in ("tpPrice", "slPrice", "tp_pct", "sl_pct"):
+        if key in item and item[key] is not None:
+            if not isinstance(item[key], (int, float)) or isinstance(item[key], bool):
+                errors.append(f"{label}.{key}는 숫자여야 합니다.")
+
 
 def _reject_nonstandard_json_constant(token: str) -> Any:
     raise ValueError(f"허용되지 않는 JSON 상수 발견: {token}")
@@ -112,10 +144,14 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
     if not isinstance(watchlist, list):
         errors.append("[signals.json] watchlist는 list여야 합니다.")
         watchlist = []
+    for i, item in enumerate(watchlist):
+        _validate_watchlist_item(item, f"[signals.json] watchlist[{i}]", errors)
 
     if watchlist_path.exists():
         try:
             raw_wl = json.loads(watchlist_path.read_text(encoding="utf-8")).get("watchlist", [])
+            for i, raw_item in enumerate(raw_wl):
+                _validate_watchlist_item(raw_item, f"[watchlist.json] watchlist[{i}]", errors)
             wl_codes_in_doc = {str(x.get("code")) for x in watchlist if isinstance(x, dict)}
             for raw_item in raw_wl:
                 code = str(raw_item.get("code", ""))
