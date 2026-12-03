@@ -11,13 +11,19 @@ venv/
 
 # 런타임 데이터 및 개인 금융 정보 (로컬 상태 파일)
 *.json
+!watchlist.json
+!docs/data/*.json
 *.xlsx
 !.env.example
 
-# 로그 및 로컬 메모 (requirements.txt 제외)
+# 로컬 시세 파일 캐시 (core/market.py)
+cache/
+
+# 로그 및 로컬 메모 (requirements*.txt 제외)
 *.log
 *.txt
 !requirements.txt
+!requirements-snapshot.txt
 
 # 로컬 도구 / 디버그 폴더
 .claude/

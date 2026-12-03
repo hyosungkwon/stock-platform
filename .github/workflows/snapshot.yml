@@ -1,0 +1,35 @@
+name: Snapshot for Pages
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # 07:30 KST
+    - cron: "5 0 * * *"     # 09:05 KST
+    - cron: "45 6 * * *"    # 15:45 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install snapshot dependencies
+        run: pip install -r requirements-snapshot.txt
+      - name: Build public JSON snapshots
+        run: python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache
+      - name: Validate snapshots (schema, NaN, size, L2 guard)
+        run: python scripts/validate_snapshot.py --dir docs/data
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --quiet --cached || git commit -m "chore(snapshot): $(date -u +%FT%TZ)"
+          git push

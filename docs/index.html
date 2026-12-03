@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Stock Platform — 시장 · 기술적 신호 · 모의투자</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">📈</span>
+        <div>
+          <h1 class="brand-title">Stock Platform</h1>
+          <p class="brand-sub" id="updated-at">스냅샷 불러오는 중…</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <button class="nav-pill active" data-tab="market">시장</button>
+        <button class="nav-pill" data-tab="stocks">종목</button>
+        <button class="nav-pill" data-tab="sim">모의투자</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="load-error" class="alert-banner hidden" role="alert"></div>
+
+    <!-- ═══ TAB 1: 시장 ═══════════════════════════════════════════ -->
+    <section id="tab-market" class="tab-panel active" aria-labelledby="tab-btn-market">
+      <section class="section">
+        <div class="section-head">
+          <h2>주요 지수 · 환율</h2>
+          <span class="badge badge-muted" id="usdkrw-pill">USD/KRW —</span>
+        </div>
+        <div id="indices-grid" class="indices-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>시장 흐름 필터</h2>
+          <span class="hint">utils/indicators.py 기준</span>
+        </div>
+        <div id="regimes-grid" class="regimes-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>🎯 감시 종목 (n8n 연동)</h2>
+          <span class="hint">watchlist.json 기준 · 탭하여 상세</span>
+        </div>
+        <div id="watchlist-grid" class="watchlist-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>섹터 히트맵</h2>
+          <div class="seg-group" role="group" aria-label="섹터 시장 선택">
+            <button class="seg-btn active" data-sector-mkt="us">미국 11섹터</button>
+            <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
+          </div>
+        </div>
+        <div id="sector-heatmap" class="heatmap-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>신호 상위 TOP 10</h2>
+          <span class="hint">종합 점수순 · 탭하여 차트 보기</span>
+        </div>
+        <div id="top-candidates" class="candidate-list"></div>
+      </section>
+    </section>
+
+    <!-- ═══ TAB 2: 종목 ═══════════════════════════════════════════ -->
+    <section id="tab-stocks" class="tab-panel" aria-labelledby="tab-btn-stocks">
+      <div class="stocks-layout">
+        <aside class="stocks-sidebar">
+          <div class="search-box">
+            <input
+              type="search"
+              id="stock-search"
+              placeholder="종목명 · 티커 · 코드 검색 (예: 삼성전자, NVDA)"
+              autocomplete="off"
+            />
+          </div>
+          <div class="filter-bar">
+            <div class="chip-row" id="stock-filter-chips">
+              <button class="chip active" data-filter="all">전체</button>
+              <button class="chip" data-filter="watchlist">🎯 감시</button>
+              <button class="chip" data-filter="fav">⭐ 즐겨찾기</button>
+              <button class="chip" data-filter="KR">🇰🇷 국내</button>
+              <button class="chip" data-filter="US">🇺🇸 미국</button>
+            </div>
+            <select id="stock-sort" class="sort-select" aria-label="정렬 기준">
+              <option value="score">점수순</option>
+              <option value="rsi_asc">RSI 낮은순</option>
+              <option value="pct_desc">등락률순</option>
+            </select>
+          </div>
+          <div id="stock-list" class="stock-list"></div>
+        </aside>
+
+        <div class="stock-detail" id="stock-detail">
+          <div class="card detail-header-card">
+            <div class="detail-top">
+              <div>
+                <div class="detail-title-row">
+                  <h2 id="detail-name">—</h2>
+                  <span class="badge badge-muted" id="detail-ticker">—</span>
+                  <span class="badge badge-muted" id="detail-market">—</span>
+                </div>
+                <div class="detail-price-row">
+                  <span class="detail-price" id="detail-price">—</span>
+                  <span class="detail-pct" id="detail-pct">—</span>
+                </div>
+              </div>
+              <button id="fav-toggle-btn" class="fav-btn" title="내 즐겨찾기 (브라우저 저장)">☆</button>
+            </div>
+
+            <div id="detail-watchlist-bar" class="wl-strip hidden"></div>
+
+            <div class="signal-summary">
+              <div class="score-box">
+                <span class="score-label">종합 점수</span>
+                <strong id="detail-score" class="score-num">0</strong>
+                <span id="detail-status" class="status-pill">관망</span>
+              </div>
+              <div class="score-meta">
+                <div><span>일봉 점수</span><strong id="detail-daily-score">—</strong></div>
+                <div><span>주봉 점수</span><strong id="detail-weekly-score">—</strong></div>
+                <div><span>타임프레임</span><strong id="detail-tf">—</strong></div>
+              </div>
+            </div>
+
+            <div id="detail-tags" class="tag-row"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-toolbar">
+              <div class="seg-group" id="range-group">
+                <button class="seg-btn" data-days="65">3M</button>
+                <button class="seg-btn" data-days="130">6M</button>
+                <button class="seg-btn active" data-days="252">1Y</button>
+              </div>
+              <div class="toggle-group">
+                <label class="toggle-chk"><input type="checkbox" id="chk-bb" checked /> 볼린저</label>
+                <label class="toggle-chk"><input type="checkbox" id="chk-ma" checked /> 이평선</label>
+              </div>
+            </div>
+            <div class="chart-wrap main-chart-wrap">
+              <canvas id="price-chart"></canvas>
+            </div>
+
+            <div class="subchart-head">
+              <div class="seg-group" id="subchart-group">
+                <button class="seg-btn active" data-sub="rsi">RSI (14)</button>
+                <button class="seg-btn" data-sub="macd">MACD (12,26,9)</button>
+              </div>
+              <span class="hint" id="subchart-caption">과매도 30 / 과매수 70</span>
+            </div>
+            <div class="chart-wrap sub-chart-wrap">
+              <canvas id="sub-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">주요 기술 지표 스냅샷</h3>
+            <div id="detail-metrics" class="metrics-grid"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">신호 판단 근거</h3>
+            <ul id="detail-reasons" class="reasons-list"></ul>
+          </div>
+
+          <details class="card mc-card" id="mc-details">
+            <summary class="mc-summary">
+              <span>🎲 간이 몬테카를로 30일 시뮬레이션 (브라우저 연산)</span>
+              <span class="hint">열기 / 실행</span>
+            </summary>
+            <div class="mc-body">
+              <div class="mc-controls">
+                <span class="hint">최근 1년 일간 로그수익률 기반 200경로 추산 (참고용)</span>
+                <button id="mc-run-btn" class="btn-secondary">다시 시뮬레이션</button>
+              </div>
+              <div id="mc-stats" class="mc-stats"></div>
+              <div class="chart-wrap sub-chart-wrap">
+                <canvas id="mc-chart"></canvas>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TAB 3: 모의투자 ════════════════════════════════════════ -->
+    <section id="tab-sim" class="tab-panel" aria-labelledby="tab-btn-sim">
+      <div class="l1-banner">
+        <strong>🧪 가상 1,000만 원 공개 모의투자</strong>
+        <span>신호 기반 자동 정산 스냅샷이며, 실제 계좌 보유·현금 데이터는 공개 페이지에 포함되지 않습니다.</span>
+      </div>
+
+      <div id="sim-kpis" class="kpi-grid"></div>
+
+      <div class="sim-charts-grid">
+        <div class="card">
+          <h3 class="card-title">자산 구성 비중</h3>
+          <div class="chart-wrap sim-chart-wrap">
+            <canvas id="sim-alloc-chart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">누적 자산 추이</h3>
+          <div class="chart-wrap sim-chart-wrap">
+            <canvas id="sim-equity-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>모의 보유 종목</h2>
+          <span class="hint">탭하면 종목 차트로 이동</span>
+        </div>
+        <div id="sim-positions" class="sim-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>최근 모의 거래 내역</h2>
+          <span class="hint" id="sim-usdkrw-note"></span>
+        </div>
+        <div id="sim-trades" class="trade-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Stock Platform Public Snapshot (L1) · 하루 3회 GitHub Actions 자동 갱신 (07:30 · 09:05 · 15:45 KST)</p>
+    <p class="footer-sub">투자 판단의 책임은 본인에게 있으며, 실제 보유·자산 금액은 공개되지 않습니다.</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
+    <button id="tab-btn-market" class="bottom-btn active" data-tab="market">
+      <span class="bottom-ico">🌐</span>
+      <span>시장</span>
+    </button>
+    <button id="tab-btn-stocks" class="bottom-btn" data-tab="stocks">
+      <span class="bottom-ico">📊</span>
+      <span>종목</span>
+    </button>
+    <button id="tab-btn-sim" class="bottom-btn" data-tab="sim">
+      <span class="bottom-ico">🎮</span>
+      <span>모의투자</span>
+    </button>
+  </nav>
+</body>
+</html>

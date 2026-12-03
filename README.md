@@ -6,7 +6,7 @@
 
 이 앱을 ① 폰에서 열리는 인터넷 웹페이지(**GitHub Pages 정적 웹 + JSON 스냅샷**)로 넓히고, ② 시놀로지 NAS `n8n` 실시간 알림과 기술적 지표를 하나로 맞추고, ③ `SweetHome`(부동산)과 합쳐 **총자산·내집마련 준비도**를 관리하는 4단계 계획은 **[`ROADMAP_NAS_WEB.md`](ROADMAP_NAS_WEB.md)** 에 정리되어 있습니다.
 
-> 웹 버전(준비 중): `https://hyosungkwon.github.io/stock-platform/` — 공개 페이지에는 지표·신호·모의투자만 올리고, 실제 보유·자산 금액은 공개하지 않습니다.
+> 🌐 **웹 버전 (GitHub Pages)**: [https://hyosungkwon.github.io/stock-platform/](https://hyosungkwon.github.io/stock-platform/) — 하루 3회(07:30 · 09:05 · 15:45 KST) GitHub Actions가 갱신하며, 공개 페이지에는 지표·신호·가상 모의투자(L1)만 올리고 실제 보유·자산 금액(L2)은 공개하지 않습니다.
 
 ## 주요 기능
 
@@ -29,16 +29,22 @@
 
 ```text
 stock-platform/
-├── main.py                  # Streamlit 메인 앱 엔트리포인트
-├── ROADMAP_NAS_WEB.md       # 웹앱·NAS(n8n) 통합 4단계 로드맵
-├── config.py                # 종목 후보군, 매핑, 환경변수 설정
-├── ai_trader_daemon.py      # AI 자율 매매 백그라운드 엔진
-├── check_tickers.py         # 종목 시그널 점검 유틸리티
-├── data/                    # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
-├── utils/                   # 주가·지표·뉴스·AI 로직·OCR·엑셀·알림 유틸리티
-├── views/                   # Streamlit 탭별 UI 페이지
-├── .env.example             # 환경변수 설정 템플릿
-└── requirements.txt         # Python 의존성 패키지
+├── main.py                      # Streamlit 메인 앱 엔트리포인트 (PC 전체 기능)
+├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
+├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
+├── watchlist.json               # n8n 실시간 감시 기준선 (읽기 전용 계약)
+├── core/                        # Streamlit 의존 없는 계산·스냅샷 계층
+├── scripts/                     # 스냅샷 빌더(build_snapshot.py) 및 검증기(validate_snapshot.py)
+├── docs/                        # GitHub Pages 정적 웹앱 (index.html, app.js, style.css, data/*.json)
+├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
+├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
+├── check_tickers.py             # 종목 시그널 점검 유틸리티
+├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
+├── utils/                       # 주가·지표·뉴스·AI 로직·OCR·엑셀·알림 유틸리티
+├── views/                       # Streamlit 탭별 UI 페이지
+├── .env.example                 # 환경변수 설정 템플릿
+├── requirements.txt             # PC 전체 Python 의존성
+└── requirements-snapshot.txt    # Actions 스냅샷 경량 의존성
 ```
 
 ## 시작하기
@@ -77,4 +83,12 @@ streamlit run main.py
 **AI 자율 매매 데몬 실행 (선택)**
 ```bash
 python ai_trader_daemon.py
+```
+
+**정적 웹 스냅샷 생성 및 로컬 미리보기 (Streamlit 불필요)**
+```bash
+pip install -r requirements-snapshot.txt
+python scripts/build_snapshot.py --out docs/data --max-tickers 35
+python scripts/validate_snapshot.py --dir docs/data
+python -m http.server -d docs 8000
 ```

@@ -4,9 +4,9 @@ indicators.py — 다중 타임프레임 기술적 분석 + 교차검증 신호 
 [기존 버그 수정 유지]
 - Bug 1~3, Bug Fix: NaN/Inf/분모0 방어 (_safe_float 등)
 
-[v2 신규 개선]
-- 개선 1: final_score 임계값 완화 (>= 7 → >= 5) — 너무 적은 신호 발생 문제 해결
-          단, 거래량 급등 조건을 추가 필터로 적용하여 신호 품질 유지
+[v2~v3 주요 개선]
+- 개선 1: final_score 임계값 기준 — 적극 매수 >= 8, 매수 검토 >= 5, 매도 검토 <= -5, 적극 매도 <= -8
+          거래량 급등 조건을 추가 필터로 적용하여 신호 품질 유지
 - 개선 2: 거래량 급등 신호 추가 (20일 평균 대비 1.5배 이상 = 세력 진입 확인)
 - 개선 3: 52주 신고가 돌파 신호 추가 (매물대 소화 완료 모멘텀)
 - 개선 4: ATR 활용 — 고변동성 구간에서 점수 가중치 조절
@@ -358,7 +358,10 @@ def _analyze_index(index_prices: pd.Series, index_name: str) -> dict:
                 "description": f"{index_name} 데이터 없음 (필터 미적용)",
                 "index_rsi": None, "index_ma_above": None, "index_name": index_name}
 
-    if index_prices is None or len(index_prices) < 60:
+    if index_prices is None:
+        return _unknown
+    index_prices = index_prices.dropna()
+    if len(index_prices) < 60:
         return _unknown
 
     idx_rsi   = _safe_float(calculate_rsi(index_prices).iloc[-1], 50.0)
@@ -419,7 +422,9 @@ def get_market_filter(spy_prices: Optional[pd.Series] = None,
             df = yf.download(index_symbol, period="2y", progress=False)
             if not df.empty:
                 idx_prices = df["Close"][index_symbol] if isinstance(df.columns, pd.MultiIndex) else df["Close"]
-                return _analyze_index(idx_prices, index_name)
+                idx_prices = idx_prices.dropna()
+                if not idx_prices.empty:
+                    return _analyze_index(idx_prices, index_name)
         except Exception:
             pass
         # 실패 시 SPY로 fallback

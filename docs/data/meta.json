@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-04T01:52:54+09:00",
+  "watchlist_updated_at": "2026-12-04T01:05:00+09:00",
+  "counts": {
+    "signals": 35,
+    "watchlist": 2,
+    "charts": 35,
+    "indices": 7,
+    "us_sectors": 11,
+    "kr_sectors": 15,
+    "sim_positions": 5
+  },
+  "files": [
+    "meta.json",
+    "market.json",
+    "signals.json",
+    "charts.json",
+    "sim.json"
+  ]
+}

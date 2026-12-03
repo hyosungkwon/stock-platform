@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""
+scripts/validate_snapshot.py — 공개 스냅샷 JSON 스키마 · NaN · 크기 · L2 누출 차단 검증기.
+
+사용 예시:
+    python scripts/validate_snapshot.py --dir docs/data
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+from typing import Any
+
+REQUIRED_FILES = ("meta.json", "market.json", "signals.json", "charts.json", "sim.json")
+
+# §2.4 / §8 L2 개인 금융 정보 금지 키 목록 (공개 JSON 어디에도 존재 금지)
+FORBIDDEN_L2_KEYS = frozenset({
+    "value_krw",
+    "quantity",
+    "cost_krw",
+    "total_krw",
+    "liquid_krw",
+    "have_krw",
+    "gap_krw",
+    "jeonse_deposit",
+    "savings",
+    "cash",
+    "real_portfolio",
+})
+
+
+def _reject_nonstandard_json_constant(token: str) -> Any:
+    raise ValueError(f"허용되지 않는 JSON 상수 발견: {token}")
+
+
+def _check_recursive(obj: Any, file_label: str, path: str, errors: list[str]) -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            cur_path = f"{path}.{k}" if path else str(k)
+            if k in FORBIDDEN_L2_KEYS:
+                errors.append(f"[{file_label}] L2 금지 키 발견: '{cur_path}'")
+            _check_recursive(v, file_label, cur_path, errors)
+    elif isinstance(obj, list):
+        for idx, item in enumerate(obj):
+            _check_recursive(item, file_label, f"{path}[{idx}]", errors)
+    elif isinstance(obj, float):
+        if not math.isfinite(obj):
+            errors.append(f"[{file_label}] NaN/Inf 수치 발견: '{path}'")
+
+
+def _validate_meta(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[meta.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"]:
+        errors.append("[meta.json] generated_at 누락")
+    if "git_sha" in doc:
+        errors.append("[meta.json] 커밋 폭주 방지를 위해 git_sha 키를 제외해야 합니다.")
+    if not isinstance(doc.get("counts"), dict):
+        errors.append("[meta.json] counts는 dict여야 합니다.")
+
+
+def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[signals.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"]:
+        errors.append("[signals.json] generated_at 누락")
+
+    market = doc.get("market")
+    if not isinstance(market, dict):
+        errors.append("[signals.json] market 누락")
+    else:
+        for key in ("usdkrw", "KOSPI", "KOSDAQ", "SPY"):
+            if key not in market:
+                errors.append(f"[signals.json] market.{key} 누락")
+
+    signals = doc.get("signals")
+    if not isinstance(signals, list) or len(signals) == 0:
+        errors.append("[signals.json] signals는 비어있지 않은 리스트여야 합니다.")
+        signals = []
+
+    required_sig_keys = (
+        "ticker", "code", "name", "market", "currency", "price",
+        "status", "color", "final_score", "tf_agreement",
+        "rsi", "macd", "bb_upper", "bb_lower", "daily", "weekly", "signals",
+    )
+    sig_codes: set[str] = set()
+    for i, item in enumerate(signals):
+        if not isinstance(item, dict):
+            errors.append(f"[signals.json] signals[{i}]는 dict여야 합니다.")
+            continue
+        for k in required_sig_keys:
+            if k not in item:
+                errors.append(f"[signals.json] signals[{i}] ({item.get('ticker', '?')}) 필수 키 누락: {k}")
+        if not isinstance(item.get("final_score"), int):
+            errors.append(f"[signals.json] signals[{i}].final_score는 int여야 합니다.")
+        daily = item.get("daily", {})
+        if not isinstance(daily, dict) or not isinstance(daily.get("snapshot"), dict):
+            errors.append(f"[signals.json] signals[{i}].daily.snapshot 누락")
+        if "code" in item:
+            sig_codes.add(str(item["code"]))
+
+    watchlist = doc.get("watchlist")
+    if not isinstance(watchlist, list):
+        errors.append("[signals.json] watchlist는 list여야 합니다.")
+        watchlist = []
+
+    if watchlist_path.exists():
+        try:
+            raw_wl = json.loads(watchlist_path.read_text(encoding="utf-8")).get("watchlist", [])
+            wl_codes_in_doc = {str(x.get("code")) for x in watchlist if isinstance(x, dict)}
+            for raw_item in raw_wl:
+                code = str(raw_item.get("code", ""))
+                if code and code not in wl_codes_in_doc:
+                    errors.append(f"[signals.json] watchlist.json의 감시 종목 {code}가 watchlist[]에 누락")
+                if code and code not in sig_codes:
+                    errors.append(f"[signals.json] watchlist.json의 감시 종목 {code}가 signals[]에 누락")
+        except Exception as e:
+            errors.append(f"[watchlist.json] 읽기 실패: {e}")
+
+
+def _validate_market(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[market.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str):
+        errors.append("[market.json] generated_at 누락")
+    usdkrw = doc.get("usdkrw")
+    if not isinstance(usdkrw, (int, float)) or usdkrw <= 0:
+        errors.append("[market.json] usdkrw는 양수여야 합니다.")
+    if not isinstance(doc.get("indices"), list):
+        errors.append("[market.json] indices는 list여야 합니다.")
+    sectors = doc.get("sectors")
+    if not isinstance(sectors, dict) or "us" not in sectors or "kr" not in sectors:
+        errors.append("[market.json] sectors.us / sectors.kr 누락")
+    if not isinstance(doc.get("top_candidates"), list):
+        errors.append("[market.json] top_candidates는 list여야 합니다.")
+
+
+def _validate_charts(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[charts.json] schema는 1이어야 합니다.")
+    tickers = doc.get("tickers")
+    if not isinstance(tickers, dict) or len(tickers) == 0:
+        errors.append("[charts.json] tickers는 비어있지 않은 dict여야 합니다.")
+        return
+    for sym, series in tickers.items():
+        if not isinstance(series, dict):
+            errors.append(f"[charts.json] tickers.{sym}은 dict여야 합니다.")
+            continue
+        d = series.get("d")
+        c = series.get("c")
+        if not isinstance(d, list) or not isinstance(c, list) or len(d) != len(c) or len(d) == 0:
+            errors.append(f"[charts.json] tickers.{sym}의 d/c 배열 길이 불일치 또는 비어있음")
+
+
+def _validate_sim(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[sim.json] schema는 1이어야 합니다.")
+    if doc.get("virtual") is not True:
+        errors.append("[sim.json] virtual 플래그는 반드시 true여야 합니다.")
+    for k in ("initial_capital_krw", "sim_total_krw", "sim_cash_krw", "sim_stock_krw", "return_pct"):
+        if not isinstance(doc.get(k), (int, float)):
+            errors.append(f"[sim.json] {k}는 숫자여야 합니다.")
+    for k in ("positions", "trades", "equity_curve"):
+        if not isinstance(doc.get(k), list):
+            errors.append(f"[sim.json] {k}는 list여야 합니다.")
+
+
+def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
+    errors: list[str] = []
+    max_bytes = max_kb * 1024
+
+    if not data_dir.exists() or not data_dir.is_dir():
+        return [f"디렉터리가 존재하지 않습니다: {data_dir}"]
+
+    # 필수 파일 존재 확인
+    for fname in REQUIRED_FILES:
+        if not (data_dir / fname).exists():
+            errors.append(f"필수 파일 누락: {data_dir / fname}")
+
+    # 디렉터리 내 모든 JSON 파일 검증 (L2 금지 키, 크기, NaN 차단)
+    loaded: dict[str, dict] = {}
+    for jpath in sorted(data_dir.glob("*.json")):
+        size = jpath.stat().st_size
+        if size > max_bytes:
+            errors.append(f"[{jpath.name}] 파일 크기 초과: {size / 1024:.1f}KB > {max_kb}KB")
+        try:
+            raw = jpath.read_text(encoding="utf-8")
+            doc = json.loads(raw, parse_constant=_reject_nonstandard_json_constant)
+        except Exception as e:
+            errors.append(f"[{jpath.name}] JSON 파싱 실패: {e}")
+            continue
+        if not isinstance(doc, dict):
+            errors.append(f"[{jpath.name}] 최상위 구조는 JSON 객체(dict)여야 합니다.")
+            continue
+        _check_recursive(doc, jpath.name, "", errors)
+        loaded[jpath.name] = doc
+
+    if "meta.json" in loaded:
+        _validate_meta(loaded["meta.json"], errors)
+    if "signals.json" in loaded:
+        _validate_signals(loaded["signals.json"], watchlist_path, errors)
+    if "market.json" in loaded:
+        _validate_market(loaded["market.json"], errors)
+    if "charts.json" in loaded:
+        _validate_charts(loaded["charts.json"], errors)
+    if "sim.json" in loaded:
+        _validate_sim(loaded["sim.json"], errors)
+
+    return errors
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Validate generated public snapshot JSON files.")
+    parser.add_argument("--dir", default="docs/data", help="검증 대상 디렉터리 (기본: docs/data)")
+    parser.add_argument("--max-kb", type=int, default=200, help="파일당 최대 크기 KB (기본: 200)")
+    parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로")
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    errors = validate_directory(
+        data_dir=Path(args.dir),
+        max_kb=args.max_kb,
+        watchlist_path=Path(args.watchlist),
+    )
+    if errors:
+        print(f"VALIDATION FAILED ({len(errors)}건):", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    print(f"VALIDATION PASSED: {args.dir} ({len(REQUIRED_FILES)}개 핵심 스냅샷 정상, L2 누출 없음)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

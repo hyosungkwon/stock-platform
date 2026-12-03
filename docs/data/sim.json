@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-04T01:52:54+09:00",
+  "virtual": true,
+  "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
+  "usdkrw": 1320.33,
+  "initial_capital_krw": 10000000,
+  "sim_total_krw": 10000001,
+  "sim_cash_krw": 1868761,
+  "sim_stock_krw": 8131240,
+  "sim_pnl_krw": 1,
+  "return_pct": 0.0,
+  "cash_weight_pct": 18.7,
+  "positions": [
+    {
+      "ticker": "068270.KS",
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 8,
+      "avg_price": 222500.0,
+      "current_price": 222500.0,
+      "eval_krw": 1780000,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-04",
+      "weight_pct": 17.8
+    },
+    {
+      "ticker": "055550.KS",
+      "code": "055550",
+      "name": "신한지주",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 20,
+      "avg_price": 87500.0,
+      "current_price": 87500.0,
+      "eval_krw": 1750000,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-04",
+      "weight_pct": 17.5
+    },
+    {
+      "ticker": "V",
+      "code": "V",
+      "name": "Visa",
+      "market": "US",
+      "currency": "USD",
+      "shares": 3,
+      "avg_price": 430.28,
+      "current_price": 430.28,
+      "eval_krw": 1704335,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-04",
+      "weight_pct": 17.0
+    },
+    {
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 10,
+      "avg_price": 166200.0,
+      "current_price": 166200.0,
+      "eval_krw": 1662000,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-04",
+      "weight_pct": 16.6
+    },
+    {
+      "ticker": "MSFT",
+      "code": "MSFT",
+      "name": "Microsoft",
+      "market": "US",
+      "currency": "USD",
+      "shares": 2,
+      "avg_price": 467.65,
+      "current_price": 467.65,
+      "eval_krw": 1234905,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-04",
+      "weight_pct": 12.3
+    }
+  ],
+  "trades": [
+    {
+      "date": "2026-12-04",
+      "action": "BUY",
+      "ticker": "MSFT",
+      "name": "Microsoft",
+      "currency": "USD",
+      "shares": 2,
+      "price": 467.65,
+      "amount_krw": 1234905,
+      "return_pct": 0.0,
+      "reason": "신호 편입 (점수 2, 관망 (중립))"
+    },
+    {
+      "date": "2026-12-04",
+      "action": "BUY",
+      "ticker": "055550.KS",
+      "name": "신한지주",
+      "currency": "KRW",
+      "shares": 20,
+      "price": 87500.0,
+      "amount_krw": 1750000,
+      "return_pct": 0.0,
+      "reason": "신호 편입 (점수 3, 관망 (중립))"
+    },
+    {
+      "date": "2026-12-04",
+      "action": "BUY",
+      "ticker": "V",
+      "name": "Visa",
+      "currency": "USD",
+      "shares": 3,
+      "price": 430.28,
+      "amount_krw": 1704335,
+      "return_pct": 0.0,
+      "reason": "신호 편입 (점수 5, 매수 검토)"
+    },
+    {
+      "date": "2026-12-04",
+      "action": "BUY",
+      "ticker": "035420.KS",
+      "name": "NAVER",
+      "currency": "KRW",
+      "shares": 10,
+      "price": 166200.0,
+      "amount_krw": 1662000,
+      "return_pct": 0.0,
+      "reason": "신호 편입 (점수 5, 매수 검토)"
+    },
+    {
+      "date": "2026-12-04",
+      "action": "BUY",
+      "ticker": "068270.KS",
+      "name": "셀트리온",
+      "currency": "KRW",
+      "shares": 8,
+      "price": 222500.0,
+      "amount_krw": 1780000,
+      "return_pct": 0.0,
+      "reason": "신호 편입 (점수 6, 매수 검토)"
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-12-04",
+      "sim_total_krw": 10000001,
+      "return_pct": 0.0
+    }
+  ]
+}
