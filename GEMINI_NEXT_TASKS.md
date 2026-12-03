@@ -2,7 +2,7 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-04 03:15 KST · `main` = `b9b899b`(스냅샷 커밋) ← `26e65ef`(Pickle 구현분) · 라이브 <https://hyosungkwon.github.io/stock-platform/>
+> **작성 기준**: 2026-12-04 03:20 KST · 구현 `26e65ef` → 스냅샷 `b9b899b` → 이 문서 커밋(그다음) · 라이브 <https://hyosungkwon.github.io/stock-platform/>
 > **작업 순서**: 아래 1~4 중 남은 항목만. 작업마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`.
 
 ---
@@ -199,4 +199,4 @@ python -m pytest tests/test_phase3.py -q
 git add -A && git commit -m "feat(v1.x.x): ..." && git push origin main
 ```
 
-*기준 커밋 `b9b899b` · 다음 갱신: `GEMINI_API_KEY` 등록 후 첫 정기 실행(07:30 KST) 확인 시*
+*기준 스냅샷 커밋 `b9b899b` · 구현 커밋 `26e65ef` · 다음 갱신: `GEMINI_API_KEY` 등록 후 첫 정기 실행(07:30 KST) 확인 시*
