@@ -1,0 +1,28 @@
+# 환경변수 (절대 커밋 금지)
+.env
+
+# Python 캐시
+__pycache__/
+*.py[cod]
+
+# 가상환경
+.venv/
+venv/
+
+# 런타임 데이터 및 개인 금융 정보 (로컬 상태 파일)
+*.json
+*.xlsx
+!.env.example
+
+# 로그 및 로컬 메모 (requirements.txt 제외)
+*.log
+*.txt
+!requirements.txt
+
+# 로컬 도구 / 디버그 폴더
+.claude/
+trouble shot/
+
+# filelock 임시 파일
+*.lock
+*.tmp

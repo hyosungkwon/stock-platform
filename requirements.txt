@@ -1,0 +1,15 @@
+streamlit
+numpy
+pandas
+plotly
+yfinance
+urllib3
+certifi
+ollama
+requests
+filelock
+python-dotenv
+finance-datareader
+easyocr
+pillow
+openpyxl
