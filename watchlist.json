@@ -7,8 +7,8 @@
       "buy1": 1337000,
       "buy2": 1305000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -17,8 +17,8 @@
       "buy1": 198000,
       "buy2": 195000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -27,8 +27,8 @@
       "buy1": 575000,
       "buy2": 555000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -37,8 +37,8 @@
       "buy1": 2350000,
       "buy2": 2250000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -47,8 +47,8 @@
       "buy1": 165000,
       "buy2": 158000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -57,8 +57,8 @@
       "buy1": 52000,
       "buy2": 49500,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -67,8 +67,8 @@
       "buy1": 725000,
       "buy2": 700000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -77,8 +77,8 @@
       "buy1": 72000,
       "buy2": 69000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -87,8 +87,8 @@
       "buy1": 260000,
       "buy2": 250000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -97,8 +97,8 @@
       "buy1": 50500,
       "buy2": 48500,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -107,8 +107,8 @@
       "buy1": 215000,
       "buy2": 208000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -117,8 +117,8 @@
       "buy1": 166000,
       "buy2": 160000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -127,8 +127,8 @@
       "buy1": 350000,
       "buy2": 338000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -137,8 +137,8 @@
       "buy1": 180000,
       "buy2": 172000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
     },
     {
@@ -147,9 +147,19 @@
       "buy1": 470000,
       "buy2": 455000,
       "tp_pct": 2.5,
-      "sl_pct": -2.0,
-      "surgePct": 3.0,
+      "sl_pct": -2,
+      "surgePct": 3,
       "dropPct": -2.5
+    },
+    {
+      "code": "035720",
+      "name": "카카오",
+      "buy1": 30400,
+      "buy2": 29800,
+      "tp_pct": 2.5,
+      "sl_pct": -2,
+      "surgePct": 3,
+      "dropPct": -3
     }
   ]
 }
