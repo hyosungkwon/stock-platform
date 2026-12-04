@@ -1164,8 +1164,81 @@ html, body {
 .bottom-ico { font-size: 18px; line-height: 1.1; }
 .bottom-btn.active { color: var(--accent); }
 
+/* ── Mobile Master-Detail (Stocks Tab) ──────────────────────── */
+@media (max-width: 767px) {
+  /* 1) 화면 전환: 한 번에 하나만 */
+  #tab-stocks.view-list .stock-detail { display: none; }
+  #tab-stocks.view-detail .stocks-sidebar { display: none; }
+
+  /* 2) 목록은 페이지 스크롤 (내부 310px 스크롤 제거) */
+  #tab-stocks .stock-list {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  /* 3) 검색은 상단 고정 — 목록을 내려도 검색 가능 */
+  #tab-stocks .stocks-sidebar .search-box {
+    position: sticky;
+    top: var(--topbar-h, 68px);
+    z-index: 6;
+    background: var(--bg);
+    padding: 6px 0 8px;
+  }
+
+  /* 4) 상세 화면 상단 바 (뒤로·종목명·이전/다음) */
+  .detail-mobile-bar {
+    position: sticky;
+    top: var(--topbar-h, 68px);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    margin: -8px 0 10px;
+    padding: 0 2px;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-mobile-bar .detail-mobile-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-back {
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+  .detail-mobile-bar .icon-btn { width: 40px; height: 40px; }
+
+  /* 모바일 상세 헤더에서는 중복 이전/다음 버튼 숨김 */
+  .detail-actions .icon-btn { display: none; }
+
+  /* 5) 목록 행 터치 영역 */
+  #tab-stocks .stock-row { min-height: 56px; padding: 10px 10px; }
+  #tab-stocks .stocks-sidebar .filter-bar { margin: 6px 0 10px; }
+}
+
 /* ── Desktop Responsive ─────────────────────────────────────── */
 @media (min-width: 768px) {
+  .detail-mobile-bar { display: none; }
   .desktop-nav { display: flex; }
   .bottom-nav { display: none; }
   .container { padding: 22px 24px 40px; }

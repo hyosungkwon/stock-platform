@@ -20,6 +20,8 @@
     sort: "score",
     search: "",
     selectedTicker: null,
+    stockView: "list",
+    listScrollTop: 0,
     rangeDays: 252,
     subChart: "rsi",
     showBB: true,
@@ -255,14 +257,44 @@
   }
 
   // ── URL Hash 동기화 & 탭 전환 ────────────────────────────────
-  function syncHash() {
+  function updateTopbarHeightVar() {
+    const topbar = document.querySelector(".topbar");
+    if (topbar) {
+      document.documentElement.style.setProperty("--topbar-h", `${topbar.offsetHeight}px`);
+    }
+  }
+
+  function setStockView(view) {
+    state.stockView = view;
+    const tab = document.getElementById("tab-stocks");
+    if (tab) {
+      tab.classList.toggle("view-list", view === "list");
+      tab.classList.toggle("view-detail", view === "detail");
+    }
+    const nameEl = document.getElementById("detail-mobile-name");
+    if (nameEl) {
+      nameEl.textContent = findSignal(state.selectedTicker)?.name || "종목";
+    }
+  }
+
+  function syncHash(push = false) {
     const target =
-      state.activeTab === "stocks" && state.selectedTicker
+      state.activeTab === "stocks" && state.stockView === "detail" && state.selectedTicker
         ? `#stocks/${encodeURIComponent(state.selectedTicker)}`
         : `#${state.activeTab}`;
     if (window.location.hash !== target) {
-      history.replaceState(null, "", target);
+      if (push) history.pushState(null, "", target);
+      else history.replaceState(null, "", target);
     }
+  }
+
+  function backToStockList(opts = {}) {
+    setStockView("list");
+    renderStockList();
+    if (opts.updateHash !== false) syncHash(false);
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: state.listScrollTop || 0, behavior: "auto" });
+    });
   }
 
   function applyHashFromLocation() {
@@ -270,15 +302,19 @@
     if (!raw) return false;
     const [tab, param] = raw.split("/");
     if (!["market", "stocks", "sim"].includes(tab)) return false;
-    if (tab === "stocks" && param) {
-      const decoded = decodeURIComponent(param);
-      if (findSignal(decoded)) state.selectedTicker = decoded;
+    if (tab === "stocks") {
+      if (param) {
+        const decoded = decodeURIComponent(param);
+        if (findSignal(decoded)) {
+          openTicker(decoded, { push: false });
+          return true;
+        }
+      }
+      switchTab("stocks", { updateHash: false, scroll: false });
+      backToStockList({ updateHash: false });
+      return true;
     }
     switchTab(tab, { updateHash: false });
-    if (tab === "stocks") {
-      renderStockList();
-      renderStockDetail();
-    }
     return true;
   }
 
@@ -290,20 +326,25 @@
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
     });
-    if (tab === "stocks" && state.selectedTicker) {
-      renderStockDetail();
+    if (tab === "stocks") {
+      if (!state.selectedTicker) setStockView("list");
+      else if (state.selectedTicker) renderStockDetail();
     } else if (tab === "sim") {
       renderSimTab();
     }
-    if (opts.updateHash !== false) syncHash();
+    if (opts.updateHash !== false) syncHash(!!opts.push);
     if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function openTicker(ticker) {
+  function openTicker(ticker, opts = {}) {
     state.selectedTicker = ticker;
-    switchTab("stocks");
+    setStockView("detail");
+    switchTab("stocks", { updateHash: false, scroll: false });
     renderStockList();
     renderStockDetail();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (opts.push !== false) syncHash(true);
+    else syncHash(false);
   }
 
   function jumpToStockFilter(filterKey) {
@@ -318,7 +359,8 @@
     if (items.length && !items.some((s) => s.ticker === state.selectedTicker)) {
       state.selectedTicker = items[0].ticker;
     }
-    switchTab("stocks");
+    setStockView("list");
+    switchTab("stocks", { push: true });
     renderStockList();
     renderStockDetail();
   }
@@ -744,15 +786,16 @@
     return out;
   }
 
-  function stepSelectedStock(delta) {
+  function stepSelectedStock(delta, scrollTop = false) {
     const items = getFilteredSignals();
     if (!items.length) return;
     const idx = items.findIndex((s) => s.ticker === state.selectedTicker);
     const nextIdx = idx < 0 ? 0 : (idx + delta + items.length) % items.length;
     state.selectedTicker = items[nextIdx].ticker;
-    syncHash();
+    syncHash(false);
     renderStockList();
     renderStockDetail();
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   function renderStockList() {
@@ -800,13 +843,8 @@
 
     listEl.querySelectorAll("[data-ticker]").forEach((el) => {
       el.addEventListener("click", () => {
-        state.selectedTicker = el.dataset.ticker;
-        syncHash();
-        renderStockList();
-        renderStockDetail();
-        if (window.innerWidth < 768) {
-          document.getElementById("stock-detail").scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        state.listScrollTop = window.scrollY;
+        openTicker(el.dataset.ticker);
       });
     });
   }
@@ -964,6 +1002,9 @@
     if (document.getElementById("mc-details").open) {
       runMonteCarlo(sig);
     }
+
+    const mobileName = document.getElementById("detail-mobile-name");
+    if (mobileName) mobileName.textContent = sig.name;
   }
 
   function destroyChart(key) {
@@ -1497,8 +1538,20 @@
   // ── 이벤트 바인딩 ────────────────────────────────────────────
   function bindEvents() {
     document.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        const targetTab = btn.dataset.tab;
+        if (targetTab === "stocks" && state.activeTab === "stocks" && state.stockView === "detail") {
+          backToStockList();
+          return;
+        }
+        switchTab(targetTab, { push: true });
+      });
     });
+
+    document.getElementById("stock-back-btn")?.addEventListener("click", () => backToStockList());
+    document.getElementById("m-prev-btn")?.addEventListener("click", () => stepSelectedStock(-1, true));
+    document.getElementById("m-next-btn")?.addEventListener("click", () => stepSelectedStock(1, true));
+    window.addEventListener("resize", updateTopbarHeightVar);
 
     const refreshEl = document.getElementById("updated-at");
     if (refreshEl) {
@@ -1647,7 +1700,12 @@
       });
     });
 
-    // Hash change & keyboard shortcuts
+    // Hash / history navigation & keyboard shortcuts
+    window.addEventListener("popstate", () => {
+      if (!applyHashFromLocation()) {
+        switchTab("market", { updateHash: false });
+      }
+    });
     window.addEventListener("hashchange", () => applyHashFromLocation());
 
     document.addEventListener("keydown", (e) => {
@@ -1767,8 +1825,10 @@
   }
 
   async function init() {
+    updateTopbarHeightVar();
     bindEvents();
     await loadAllData(false);
+    updateTopbarHeightVar();
   }
 
   document.addEventListener("DOMContentLoaded", init);
