@@ -45,3 +45,30 @@ n8n JS 안에서 RSI·볼린저를 재계산하던 v4의 중복 계산을 완전
 3. `Telegram (@Stock_Kwonbot)` 노드에서 기존 Telegram Bot Credential 선택 및 `chatId` 확인(또는 NAS n8n 환경변수 `TELEGRAM_CHAT_ID` 설정).
 4. **Test workflow** 버튼으로 수동 테스트 1회 실행 → 텔레그램에 `✅ [v5 수동 테스트 정상]` 수신 확인.
 5. 기존 v4 워크플로를 비활성화하고, v5를 **Active(Publish)** 로 전환합니다.
+
+---
+
+# 🤖 모의투자 체결 텔레그램 알림 (`n8n-sim-trade-alert.json`)
+
+GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.json`에서 **신규 가상 매수·매도 체결**만 감지해 `@Stock_Kwonbot`으로 발송합니다.
+
+## 노드별 역할 및 중복 방지
+
+| 노드 | 주기 / 소스 | 판정 조건 및 역할 |
+|---|---|---|
+| `Schedule (30m after snapshot)` | `Asia/Seoul` · `40 7` · `10,40 9-15` · `50 15` (월~금) | Actions 스냅샷 커밋(07·37·47분) 직후 3분 여유로 폴링 |
+| `Manual Test Trigger` | 수동 실행 | 연결 확인용 1건 발송 (`✅ [모의투자 알림 연결됨]`) |
+| `Build Run Context (Manual)` | `$execution.mode` | 수동/정기 구분 + 캐시버스터(`Date.now()`) 생성 |
+| `HTTP: Fetch sim.json` | GitHub raw `docs/data/sim.json` | 최신 모의투자 스냅샷 로드 |
+| `Code: Diff New Trades` | Workflow Static Data (`simSent`) | 중복 방지 키 `date\|action\|ticker\|shares\|price` 비교 · 7일 지난 키 자동 정리 |
+| `IF: Has New Trade?` | `$json.message` 비어있지 않음 | 신규 체결이 0건이면 조용히 종료 |
+| `Telegram (@Stock_Kwonbot)` | Telegram Bot API | 체결가·수량·사유·점수/RSI·수수료·세후손익·총자산 발송 |
+
+## 적용 절차 및 주의사항
+1. n8n 웹 UI → **Workflows → Import from File** → `docs/n8n/n8n-sim-trade-alert.json` 선택.
+2. `Telegram (@Stock_Kwonbot)` 노드에서 기존 Telegram Credential 및 `chatId`(`$env.TELEGRAM_CHAT_ID`) 확인.
+3. **Test workflow** 버튼으로 수동 테스트 1회 실행 → `✅ [모의투자 알림 연결됨]` 1건 수신 확인 (같은 상태에서 재실행 시 0건).
+4. **Active(Publish)** 로 전환.
+   - **첫 정기 실행**: 수동 테스트 없이 바로 Active해도 과거 체결을 폭탄 발송하지 않고 `simSent`에 조용히 기록만 한 뒤, 그다음 정산의 신규 체결부터 발송합니다.
+   - **L2 보안**: 메시지에는 실제 계좌·보유 수량이 전혀 포함되지 않으며, 공개 `sim.json`의 가상 모의투자 수치만 전송합니다.
+

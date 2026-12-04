@@ -1,0 +1,146 @@
+{
+  "name": "Sim Trade Alert (sim.json -> @Stock_Kwonbot)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "40 7 * * 1-5"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "10,40 9-15 * * 1-5"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "50 15 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-sim-schedule",
+      "name": "Schedule (30m after snapshot)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 240]
+    },
+    {
+      "parameters": {},
+      "id": "node-sim-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [180, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "const isManual = ($input.first()?.json?.timestamp === undefined && $execution.mode === 'manual');\nreturn [{ json: { isManual, cacheBust: Date.now() } }];"
+      },
+      "id": "node-sim-ctx",
+      "name": "Build Run Context (Manual)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [420, 340]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/sim.json?t={{ $json.cacheBust }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "node-sim-fetch",
+      "name": "HTTP: Fetch sim.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Build Run Context (Manual)').first().json;\nconst isManual = !!ctx.isManual;\nconst raw = $input.first().json;\nconst sim = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst trades = Array.isArray(sim.trades) ? sim.trades : [];\nconst fmt = (n) => Number(n || 0).toLocaleString('ko-KR');\nconst keyOf = (t) => [t.date, t.action, t.ticker, t.shares, t.price].join('|');\n\nconst sd = $getWorkflowStaticData('global');\nconst sent = sd.simSent || (sd.simSent = {});\nconst firstRun = Object.keys(sent).length === 0;\n\nconst sorted = [...trades].reverse();\nconst fresh = sorted.filter((t) => !sent[keyOf(t)]);\nfor (const t of sorted) sent[keyOf(t)] = t.at || t.date;\n\nlet targets = fresh;\nif (firstRun && !isManual) targets = [];\nif (isManual) targets = fresh.length ? [fresh[fresh.length - 1]] : (firstRun ? sorted.slice(-1) : []);\n\nconst CODE = {\n  ENTRY_SCORE: '종합 점수 편입',\n  ENTRY_COLDSTART: '최초 시드 편입',\n  ENTRY_RR: '손익비 통과 편입',\n  EXIT_SCORE: '매도 신호',\n  EXIT_STOP: '손절',\n  EXIT_TAKE: '익절',\n  EXIT_TRAILING: '트레일링 스톱',\n};\n\nconst out = targets.map((t) => {\n  const buy = t.action === 'BUY';\n  const at = String(t.at || t.date).slice(5, 16).replace('T', ' ');\n  const lines = [\n    `${buy ? '🔵' : '🔴'} 모의투자 ${buy ? '매수' : '매도'} · ${t.name}(${t.ticker})`,\n    `체결가 ${fmt(t.price)} · ${fmt(t.shares)}주 · ${fmt(t.amount_krw)}원`,\n    `사유: ${CODE[t.reason_code] || ''} ${t.reason || ''}`.trim(),\n    t.signal ? `근거: 점수 ${t.signal.final_score}${t.signal.composite ? ` (종합 ${t.signal.composite})` : ''} · RSI ${Number(t.signal.rsi || 0).toFixed(1)}` : '',\n    buy\n      ? `수수료 ${fmt(t.fee_krw)}원`\n      : `수수료 ${fmt(t.fee_krw)}원 · 세금 ${fmt(t.tax_krw)}원 · 세후손익 ${t.net_pnl_krw > 0 ? '+' : ''}${fmt(t.net_pnl_krw)}원`,\n    `현금 ${fmt(sim.sim_cash_krw)}원 · 총자산 ${fmt(sim.sim_total_krw)}원 (${sim.return_pct > 0 ? '+' : ''}${sim.return_pct}%)`,\n    `${at} KST · 엔진 GitHub Actions`,\n  ].filter(Boolean);\n  return {\n    json: {\n      message: (isManual && firstRun ? '✅ [모의투자 알림 연결됨]\\n' : '') + lines.join('\\n'),\n    },\n  };\n});\n\nconst cutoff = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);\nfor (const [k, v] of Object.entries(sent)) {\n  if (String(v).slice(0, 10) < cutoff) delete sent[k];\n}\nreturn out;"
+      },
+      "id": "node-sim-diff",
+      "name": "Code: Diff New Trades",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 340]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.message }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "node-sim-if",
+      "name": "IF: Has New Trade?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1140, 340]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || 'REPLACE_WITH_CHAT_ID' }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "node-sim-telegram",
+      "name": "Telegram (@Stock_Kwonbot)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1380, 340]
+    }
+  ],
+  "connections": {
+    "Schedule (30m after snapshot)": {
+      "main": [
+        [{ "node": "Build Run Context (Manual)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [{ "node": "Build Run Context (Manual)", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build Run Context (Manual)": {
+      "main": [
+        [{ "node": "HTTP: Fetch sim.json", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Fetch sim.json": {
+      "main": [
+        [{ "node": "Code: Diff New Trades", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Diff New Trades": {
+      "main": [
+        [{ "node": "IF: Has New Trade?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: Has New Trade?": {
+      "main": [
+        [{ "node": "Telegram (@Stock_Kwonbot)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Seoul",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
