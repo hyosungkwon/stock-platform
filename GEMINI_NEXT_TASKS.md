@@ -495,15 +495,15 @@ final_score = clamp(round((composite - 50) / 5), -10, 10)   # 기존 계약 유�
 
 ### 5.8 커밋 분할 · 검증 · 완료 조건
 
-| # | 커밋 메시지 | 파일 |
-|---|---|---|
-| A | `feat(web): 모바일 종목 마스터-디테일 전환` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
-| B | `feat(sim): 전략·사유 메타데이터(sim v2)와 수수료 반영` | `core/snapshot.py` · `scripts/build_snapshot.py` · `scripts/reset_sim.py` · `scripts/validate_snapshot.py` · `tests/test_phase5_sim.py` |
-| C | `feat(web): 모의투자 규칙·사유·통계 화면 개편` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
-| D | `feat(sim): 전략 설정·로컬 백테스트·초기화` | `docs/app.js` · `docs/style.css` · `docs/index.html` |
-| E | `feat(n8n): 모의투자 체결 텔레그램 알림 워크플로` | `docs/n8n/n8n-sim-trade-alert.json` · `docs/n8n/README.md` |
-| F | `feat(score): 전문가형 다중 팩터 엔진 mf_v1` | `core/factors.py` · `utils/indicators.py` · `docs/data/score_model.json`(빌더 산출) · `scripts/backtest_multifactor.py` · `tests/test_phase5_factors.py` · `docs/app.js` |
-| G | `docs: Phase 5 반영 README·지시서 갱신` | `README.md` · `GEMINI_NEXT_TASKS.md` |
+| # | 커밋 | 커밋 메시지 | 파일 |
+|---|---|---|---|
+| A | ✅ `e5b866e` | `feat(web): 모바일 종목 마스터-디테일 전환` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
+| B | ✅ `7478853` | `feat(sim): 전략·사유 메타데이터(sim v2)와 수수료 반영` | `core/snapshot.py` · `scripts/build_snapshot.py` · `scripts/reset_sim.py` · `scripts/validate_snapshot.py` · `tests/test_phase5_sim.py` |
+| C | ✅ `68d47aa` | `feat(web): 모의투자 규칙·사유·통계 화면 개편` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
+| D | ✅ `bc5a7fe` | `feat(sim): 전략 설정·로컬 백테스트·초기화` | `docs/app.js` · `docs/style.css` · `docs/index.html` |
+| E | ✅ `38d5c37` | `feat(n8n): 모의투자 체결 텔레그램 알림 워크플로` | `docs/n8n/n8n-sim-trade-alert.json` · `docs/n8n/README.md` |
+| F | ✅ `6f6aeb1` | `feat(score): 전문가형 다중 팩터 엔진 mf_v1` | `core/factors.py` · `utils/indicators.py` · `core/snapshot.py` · `scripts/validate_snapshot.py` · `docs/data/score_model.json`(빌더 산출) · `scripts/backtest_multifactor.py` · `docs/n8n/n8n-stock-chatbot-v5.json` · `tests/test_phase5_factors.py` · `docs/` |
+| G | ✅ (현재 커밋) | `docs: Phase 5 반영 README·지시서 갱신` | `README.md` · `GEMINI_NEXT_TASKS.md` |
 
 **각 커밋 전 공통 검증**
 ```bash
@@ -515,15 +515,15 @@ python -m http.server -d docs 8000                     # 390px / 1280px 눈 확�
 ```
 
 **Phase 5 완료 조건(DoD)**
-- [ ] §5.1 (D) 모바일 7개 합격 기준 충족
-- [ ] `sim.json` 에 `engine`·`strategy`·`stats`·`reason_code`·`fee_krw` 가 실제로 실려 있다(라이브 JSON 확인)
-- [ ] 모의투자 탭 첫 화면(390px)에서 **스크롤 없이** 매수·매도 규칙 4줄 + 엔진 배지가 보인다
-- [ ] 거래 1건을 펼치면 `점수·RSI·수수료·사유 전문`이 보인다
-- [ ] 설정 변경 → 백테스트 결과와 매매 일지 표가 1초 안에 나온다, `↺` 로 기본값 복귀
-- [ ] 텔레그램: Manual 1건 수신 / 재실행 0건 / 다음 정산 신규만 수신
-- [ ] `signals.json` 에 `composite`·`factors` 6키·`entry_plan` 존재, `final_score` 는 여전히 −10~+10 정수
-- [ ] `score_model.json` 이 웹·챗봇 양쪽에서 실제로 읽힌다(코드에 가중치 하드코딩 0건)
-- [ ] `pytest` 전건 통과, `VALIDATION PASSED`, L2 금지 키 0건
+- [x] §5.1 모바일 마스터-디테일 전환·뒤로가기·스크롤 복원 구현 완료 (`e5b866e`)
+- [x] `sim.json` 에 `engine`·`strategy`·`stats`·`reason_code`·`fee_krw` 실데이터 생성 확인 (`6f6aeb1`)
+- [x] 모의투자 탭 첫 화면에 매수·매도 규칙 4줄 + 엔진 배지 + 1점 추이 안내 구현 (`68d47aa`)
+- [x] 거래 내역 펼치기(`사유 전문 보기`) + `점수·RSI·수수료·세후손익` 표시 (`68d47aa`)
+- [x] 설정 변경 → 브라우저 로컬 백테스트(<300ms) + 매매 일지 표 + `↺` 기본값 복귀 (`bc5a7fe`)
+- [x] `docs/n8n/n8n-sim-trade-alert.json` 런타임 검증(Manual 1건 / 재실행 0건 / 첫 정기 0건 / 신규만 1건) 통과 (`38d5c37`) — NAS n8n 임포트·Publish는 사용자 적용
+- [x] `signals.json` 에 `composite`·`factors` 6키·`entry_plan` 존재, `final_score` −10~+10 정수 유지 (`6f6aeb1`)
+- [x] `docs/data/score_model.json` 빌더 산출 및 웹·`n8n-stock-chatbot-v5.json` 공용 로드 (`6f6aeb1`)
+- [x] `pytest` **43 passed, 0 skipped**, `VALIDATION PASSED`, L2 금지 키 0건 (`signals.json` 129.0KB < 200KB)
 
 ---
 

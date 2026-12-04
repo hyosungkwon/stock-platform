@@ -44,10 +44,10 @@ stock-platform/
 ├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── watchlist.json               # n8n 실시간 감시 기준선 (읽기 전용 계약)
-├── core/                        # Streamlit 의존 없는 계산·스냅샷 계층
+├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1) 계층
 ├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
-├── scripts/                     # build_snapshot.py, build_ai_brief.py, validate_snapshot.py, check_tickers.py
-├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/)
+├── scripts/                     # build_snapshot.py, build_ai_brief.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
+├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
 ├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
@@ -104,6 +104,13 @@ python scripts/build_snapshot.py --out docs/data --max-tickers 35
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
+
+## 🧠 Phase 5 — 다중 팩터(mf_v1) · 모의투자 v2 · 모바일 UI 개편
+
+- **모바일 마스터-디테일**: 768px 미만 종목 탭이 목록 ↔ 상세 화면 전환으로 동작하며, `← 목록` 및 브라우저/안드로이드 뒤로가기 시 목록 스크롤 위치를 복원합니다.
+- **모의투자 v2 (`docs/data/sim.json`)**: 매수·매도 전략 규칙(`strategy`), 엔진 메타(`engine`), 토스증권 기준 수수료(0.015%)·국내 거래세(0.20%) 반영 세후손익, 체결 사유(`reason_code`/`signal`), 통계(`stats`)를 포함하며 `scripts/reset_sim.py --token now --commit`으로 콜드 스타트 초기화할 수 있습니다.
+- **로컬 백테스트 & n8n 체결 알림**: 모의투자 `전략·설정` 탭에서 1년 종가 기반 즉시 백테스트와 `sim_config.json` 복사를 지원하며, `docs/n8n/n8n-sim-trade-alert.json`으로 신규 체결을 `@Stock_Kwonbot` 텔레그램으로 받을 수 있습니다.
+- **전문가형 6요인 다중 팩터(`mf_v1`)**: `core/factors.py`가 추세·눌림목(0.25), 거래량·수급(0.20), 상대강도(0.20), 손익비(0.15), 모멘텀(0.10), 변동성 리스크(0.10)를 `0~100` 종합점수로 산출하고 기존 `-10~+10` 계약으로 호환 매핑합니다. 단일 기준 가중치표는 `docs/data/score_model.json`이며 웹 스코어보드·모의투자·`docs/n8n/n8n-stock-chatbot-v5.json`이 공통으로 읽습니다.
 
 ## 🏠 NAS 허브 — SweetHome 3년 실거래 연동 (Phase 3)
 
