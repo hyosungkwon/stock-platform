@@ -3,7 +3,7 @@
 
   const FAV_KEY = "stock_platform_favorites_v1";
   const SIM_SETTINGS_KEY = "stock_platform_sim_settings_v1";
-  const WL_DEFAULT_LIMIT = 6;
+  const WL_DEFAULT_LIMIT = 4;
 
   const DEFAULT_SIM_SETTINGS = {
     initial_capital_krw: 10000000,
@@ -46,6 +46,7 @@
     showBB: true,
     showMA: true,
     showLevels: true,
+    showLegend: false,
     simTradeFilter: "ALL",
     favorites: loadFavorites(),
     charts: {
@@ -168,6 +169,30 @@
     const hrs = Math.floor(mins / 60);
     if (hrs < 24) return `${hrs}시간 전`;
     return `${Math.floor(hrs / 24)}일 전`;
+  }
+
+  function fmtKstTimeOnly(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString("ko-KR", {
+        timeZone: "Asia/Seoul",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    } catch {
+      return "—";
+    }
+  }
+
+  function fmtNextRefreshTimeOnly() {
+    const iso = state.meta?.generated_at || state.sim?.generated_at;
+    if (!iso) return "—";
+    try {
+      return fmtKstTimeOnly(new Date(new Date(iso).getTime() + 30 * 60000).toISOString());
+    } catch {
+      return "—";
+    }
   }
 
   function fmtKstDateTime(iso, withRel = false) {
@@ -500,19 +525,19 @@
     const dist2 = hasPrice && w.buy2 ? (p / w.buy2 - 1) * 100 : null;
 
     if (w.holding === true && hasPrice && w.tpPrice > 0 && p >= w.tpPrice) {
-      return { cls: "wl-tp", badge: `<span class="badge badge-up">🟥 익절선 도달</span>`, dist1, dist2, isNear: true };
+      return { cls: "wl-tp", badge: `<span class="badge badge-up">🟥 익절 도달</span>`, dist1, dist2, isNear: true };
     }
     if (w.holding === true && hasPrice && w.slPrice > 0 && p <= w.slPrice) {
-      return { cls: "wl-sl", badge: `<span class="badge badge-down">🟦 손절선 도달</span>`, dist1, dist2, isNear: true };
+      return { cls: "wl-sl", badge: `<span class="badge badge-down">🟦 손절 도달</span>`, dist1, dist2, isNear: true };
     }
     if (hasPrice && w.buy2 && p <= w.buy2) {
-      return { cls: "wl-hit", badge: `<span class="badge badge-emerald">🟢 2차 매수 도달</span>`, dist1, dist2, isNear: true };
+      return { cls: "wl-hit", badge: `<span class="badge badge-emerald">🟢 매수권</span>`, dist1, dist2, isNear: true };
     }
     if (hasPrice && w.buy1 && p <= w.buy1) {
-      return { cls: "wl-hit", badge: `<span class="badge badge-emerald">🟡 1차 매수 도달</span>`, dist1, dist2, isNear: true };
+      return { cls: "wl-hit", badge: `<span class="badge badge-emerald">🟡 매수 진입</span>`, dist1, dist2, isNear: true };
     }
     if (dist1 !== null && dist1 <= 3.0) {
-      return { cls: "wl-near", badge: `<span class="badge badge-amber">⚡ 1차 근접</span>`, dist1, dist2, isNear: true };
+      return { cls: "wl-near", badge: `<span class="badge badge-amber">⚡ 매수 근접</span>`, dist1, dist2, isNear: true };
     }
     return { cls: "", badge: "", dist1, dist2, isNear: false };
   }
@@ -572,13 +597,16 @@
 
     wlGrid.innerHTML = visible
       .map((w) => {
-        const { cls, badge, dist1, dist2 } = w._st;
+        const { cls, badge, dist1 } = w._st;
         const score = w.final_score ?? 0;
-        const holdingBadge = w.holding === true ? ` <span class="badge badge-emerald">보유</span>` : "";
-        const tpLabel = w.tpPrice ? `${fmtNum(w.tpPrice)}원` : w.tp_pct != null ? `+${w.tp_pct}%` : "—";
-        const slLabel = w.slPrice ? `${fmtNum(w.slPrice)}원` : w.sl_pct != null ? `${w.sl_pct}%` : "—";
+        const holdIcon = w.holding === true ? "💼 " : "";
+        const distTxt =
+          dist1 !== null
+            ? `<span class="${pctClass(dist1)}">(${dist1 >= 0 ? "▲" : "▼"}${Math.abs(dist1).toFixed(1)}%)</span>`
+            : "";
+        const cardTitle = `${w.name} (${w.code})${w.buy2 ? ` · 2차 ${fmtNum(w.buy2)}원` : ""}`;
 
-        // 미니 위치 게이지: min(buy2, bb_lower, price) ~ max(bb_upper, buy1, price)
+        // 라벨 없는 미니 게이지 트랙 (현재가 위치 + 1차 매수선 tick)
         let gaugeHtml = "";
         const lows = [w.buy2, w.bb_lower, w.price].filter((v) => Number.isFinite(Number(v)) && v > 0);
         const highs = [w.bb_upper, w.buy1, w.price].filter((v) => Number.isFinite(Number(v)) && v > 0);
@@ -595,47 +623,27 @@
                   ${buy1Pct !== null ? `<div class="wl-gauge-tick" style="left:${buy1Pct.toFixed(1)}%" title="1차 매수선 ${fmtNum(w.buy1)}원"></div>` : ""}
                   <div class="wl-gauge-marker" style="left:${posPct.toFixed(1)}%" title="현재가 ${fmtNum(w.price)}원"></div>
                 </div>
-                <div class="wl-gauge-labels">
-                  <span>하단 ${fmtNum(lo)}</span>
-                  <span>1차 ${fmtNum(w.buy1)}</span>
-                  <span>상단 ${fmtNum(hi)}</span>
-                </div>
               </div>`;
           }
         }
 
         return `
-          <div class="wl-card ${cls}" data-open-ticker="${esc(w.ticker || `${w.code}.KS`)}">
-            <div class="wl-head">
-              <div>
-                <div class="wl-name">${esc(w.name)} <span class="wl-code">${esc(w.code)}</span>${holdingBadge}</div>
-                <div class="row-sub">
-                  <span>${fmtPrice(w.price, "KRW")}</span>
-                  <span class="${pctClass(w.price_pct_1d)}">${fmtPct(w.price_pct_1d)}</span>
-                  ${badge}
-                </div>
+          <div class="wl-card ${cls}" data-open-ticker="${esc(w.ticker || `${w.code}.KS`)}" title="${esc(cardTitle)}">
+            <div class="wl-row-1">
+              <div class="wl-title-wrap">
+                <span class="wl-name">${holdIcon}${esc(w.name)}</span>
               </div>
-              <div style="text-align:right">
-                <span class="score-pill" style="${scoreBadgeStyle(score)}">${score > 0 ? "+" : ""}${score}점</span>
-                <div class="hint" style="margin-top:3px">RSI ${fmtNum(w.rsi, 1)}</div>
-              </div>
+              ${badge}
             </div>
-            <div class="wl-levels">
-              <div>
-                <span>1차 매수선</span>
-                <strong>${fmtNum(w.buy1)}원</strong>
-                <span class="${pctClass(dist1)}">${dist1 !== null ? fmtPct(dist1) : "—"}</span>
+            <div class="wl-row-2">
+              <div class="wl-price-wrap">
+                <strong class="wl-price">${fmtPrice(w.price, w.currency || "KRW")}</strong>
+                <span class="wl-pct ${pctClass(w.price_pct_1d)}">${fmtPct(w.price_pct_1d)}</span>
               </div>
-              <div>
-                <span>2차 매수선</span>
-                <strong>${fmtNum(w.buy2)}원</strong>
-                <span class="${pctClass(dist2)}">${dist2 !== null ? fmtPct(dist2) : "—"}</span>
-              </div>
-              <div>
-                <span>볼린저 하단</span>
-                <strong>${fmtNum(w.bb_lower)}원</strong>
-                <span>익절 ${tpLabel} / 손절 ${slLabel}</span>
-              </div>
+              <span class="wl-meta"><strong class="wl-score ${score > 0 ? "text-up" : score < 0 ? "text-down" : ""}">${score > 0 ? "+" : ""}${score}점</strong> · RSI ${fmtNum(w.rsi, 1)}</span>
+            </div>
+            <div class="wl-row-3">
+              <span class="wl-buy1">매수선 <strong>${fmtNum(w.buy1)}</strong> ${distTxt}</span>
             </div>
             ${gaugeHtml}
           </div>`;
@@ -1014,33 +1022,31 @@
     favBtn.textContent = isFav ? "★" : "☆";
     favBtn.classList.toggle("active", isFav);
 
-    // Phase 5.7: 점수 신선도 표시
+    // Phase 5.7/6.2: 점수 신선도 표시 (간결 1줄)
     const freshEl = document.getElementById("detail-freshness");
     if (freshEl) {
       const genIso = state.signalsDoc?.generated_at || state.meta?.generated_at;
-      const baseTxt = genIso ? fmtKstDateTime(genIso).replace(/^업데이트\s*/, "") : "—";
-      freshEl.innerHTML = `<span>🕒 지표 기준 <strong>${esc(baseTxt)}</strong></span><span>· 다음 갱신 ${esc(fmtNextRefreshKst())}</span>`;
+      freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtKstTimeOnly(genIso))}</strong></span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
     }
 
     renderPeriodReturnsAnd52W(sig);
 
-    // Watchlist bar
+    // Watchlist bar (간결 1줄: 1차·2차 기준선, 익절/손절은 툴팁)
     const wlMatch = ((state.signalsDoc && state.signalsDoc.watchlist) || []).find(
       (w) => String(w.code) === String(sig.code)
     );
     const wlBar = document.getElementById("detail-watchlist-bar");
     if (wlMatch) {
-      const holdBadge = wlMatch.holding === true ? `<span class="badge badge-emerald">보유</span>` : "";
+      const holdIcon = wlMatch.holding === true ? "💼 " : "";
       const dist1 = sig.price && wlMatch.buy1 ? ` (${fmtPct((sig.price / wlMatch.buy1 - 1) * 100, 1)})` : "";
-      const dist2 = sig.price && wlMatch.buy2 ? ` (${fmtPct((sig.price / wlMatch.buy2 - 1) * 100, 1)})` : "";
       const tpText = wlMatch.tpPrice ? `${fmtNum(wlMatch.tpPrice)}원` : wlMatch.tp_pct != null ? `+${wlMatch.tp_pct}%` : "—";
       const slText = wlMatch.slPrice ? `${fmtNum(wlMatch.slPrice)}원` : wlMatch.sl_pct != null ? `${wlMatch.sl_pct}%` : "—";
       wlBar.classList.remove("hidden");
+      wlBar.title = `익절 ${tpText} / 손절 ${slText}`;
       wlBar.innerHTML = `
-        <span>🎯 <strong>감시 기준선</strong> ${holdBadge}</span>
-        <span>1차 매수: <strong>${fmtNum(wlMatch.buy1)}원</strong>${dist1}</span>
-        <span>2차 매수: <strong>${fmtNum(wlMatch.buy2)}원</strong>${dist2}</span>
-        <span>익절/손절: <strong>${tpText} / ${slText}</strong></span>`;
+        <span>${holdIcon}🎯 <strong>매수선</strong></span>
+        <span>1차 <strong>${fmtNum(wlMatch.buy1)}</strong>${dist1}</span>
+        <span>2차 <strong>${fmtNum(wlMatch.buy2)}</strong></span>`;
     } else {
       wlBar.classList.add("hidden");
     }
@@ -1060,52 +1066,71 @@
       : "데이터 부족";
     document.getElementById("detail-tf").textContent = sig.tf_agreement || "—";
 
-    // Condition tags
+    // Condition tags (최대 2개)
     const snap = sig.daily?.snapshot || {};
     const tags = [];
     if (snap.bullish_align) tags.push(`<span class="badge badge-up">이평 정배열</span>`);
     if (snap.vol_surge) tags.push(`<span class="badge badge-amber">거래량 급등 ${fmtNum(snap.vol_ratio, 1)}x</span>`);
-    if (snap.breakout_52w) tags.push(`<span class="badge badge-emerald">52주 신고가 돌파</span>`);
-    if (snap.high_volatility) tags.push(`<span class="badge badge-down">고변동성 (ATR ${fmtNum((snap.atr_ratio || 0) * 100, 1)}%)</span>`);
+    if (snap.breakout_52w) tags.push(`<span class="badge badge-emerald">52주 신고가</span>`);
+    if (snap.high_volatility) tags.push(`<span class="badge badge-down">고변동성</span>`);
     if (sig.rsi < 30) tags.push(`<span class="badge badge-up">RSI 과매도</span>`);
     if (sig.rsi > 70) tags.push(`<span class="badge badge-down">RSI 과매수</span>`);
-    document.getElementById("detail-tags").innerHTML = tags.join("");
+    document.getElementById("detail-tags").innerHTML = tags.slice(0, 2).join("");
 
-    // Multi-Factor Scoreboard (§5.6-F)
+    // Multi-Factor Scoreboard (§5.6-F + §6.2-D)
     renderMultiFactorCard(sig);
 
-    // Metrics grid
-    const metrics = [
-      ["RSI (14)", fmtNum(snap.rsi, 1)],
-      ["Stoch K / D", `${fmtNum(snap.stoch_k, 1)} / ${fmtNum(snap.stoch_d, 1)}`],
-      ["MACD / Sig", `${fmtNum(snap.macd, 2)} / ${fmtNum(snap.macd_signal, 2)}`],
-      ["볼린저 상단", fmtPrice(snap.bb_upper, sig.currency)],
-      ["볼린저 중심(20)", fmtPrice(snap.bb_sma, sig.currency)],
-      ["볼린저 하단", fmtPrice(snap.bb_lower, sig.currency)],
-      ["거래량 배수(20D)", `${fmtNum(snap.vol_ratio, 2)}x`],
+    // Metrics grid: 핵심 4개 노출 + 나머지 4개 <details>
+    const coreMetrics = [
+      ["RSI", fmtNum(snap.rsi, 1)],
+      ["MACD", `${fmtNum(snap.macd, 1)}`],
+      ["거래량 배수", `${fmtNum(snap.vol_ratio, 2)}x`],
       ["ATR 변동성", `${fmtNum((snap.atr_ratio || 0) * 100, 2)}%`],
     ];
-    document.getElementById("detail-metrics").innerHTML = metrics
-      .map(([k, v]) => `<div class="metric-item"><span>${k}</span><strong>${v}</strong></div>`)
-      .join("");
+    const extraMetrics = [
+      ["MACD Signal", fmtNum(snap.macd_signal, 2)],
+      ["Stoch K / D", `${fmtNum(snap.stoch_k, 1)} / ${fmtNum(snap.stoch_d, 1)}`],
+      ["볼린저 상단", fmtPrice(snap.bb_upper, sig.currency)],
+      ["볼린저 중심", fmtPrice(snap.bb_sma, sig.currency)],
+      ["볼린저 하단", fmtPrice(snap.bb_lower, sig.currency)],
+    ];
+    const renderMetricItems = (arr) =>
+      arr.map(([k, v]) => `<div class="metric-item"><span>${k}</span><strong>${v}</strong></div>`).join("");
+    document.getElementById("detail-metrics").innerHTML = renderMetricItems(coreMetrics);
+    const moreMetricsEl = document.getElementById("detail-metrics-more");
+    if (moreMetricsEl) moreMetricsEl.innerHTML = renderMetricItems(extraMetrics);
 
-    // Signal reasons (mf_v1 요인 notes 직접 인용 + 기존 신호)
+    // Signal reasons: 상위 3줄 노출 + 나머지 <details>
     const reasonItems = [];
     if (sig.factors && typeof sig.factors === "object") {
       const fLabels = { trend: "추세", volume: "거래량", rs: "상대강도", rr: "손익비", momentum: "모멘텀", risk: "리스크" };
       for (const fk of Object.keys(sig.factors)) {
         const fNotes = sig.factors[fk]?.notes || [];
         if (fNotes.length) {
-          reasonItems.push(`[${fLabels[fk] || fk} ${Math.round(sig.factors[fk].score ?? 50)}] ${fNotes.join(" · ")}`);
+          reasonItems.push(`[${fLabels[fk] || fk}] ${fNotes[0]}`);
         }
       }
     }
     for (const line of sig.signals || []) {
       if (!String(line).startsWith("[mf_v1]")) reasonItems.push(line);
     }
-    document.getElementById("detail-reasons").innerHTML = reasonItems
+    const topReasons = reasonItems.slice(0, 3);
+    const restReasons = reasonItems.slice(3);
+    document.getElementById("detail-reasons").innerHTML = topReasons
       .map((line) => `<li>${esc(line)}</li>`)
       .join("");
+    const reasonsFold = document.getElementById("detail-reasons-fold");
+    const reasonsMoreEl = document.getElementById("detail-reasons-more");
+    const reasonsSummary = document.getElementById("detail-reasons-summary");
+    if (reasonsFold && reasonsMoreEl) {
+      if (restReasons.length) {
+        reasonsFold.classList.remove("hidden");
+        if (reasonsSummary) reasonsSummary.textContent = "근거 전체 보기";
+        reasonsMoreEl.innerHTML = restReasons.map((line) => `<li>${esc(line)}</li>`).join("");
+      } else {
+        reasonsFold.classList.add("hidden");
+      }
+    }
 
     // Charts
     renderStockCharts(sig, wlMatch);
@@ -1138,7 +1163,7 @@
     if (legEl) {
       legEl.textContent =
         sig.final_score_legacy != null
-          ? `기존 점수 ${sig.final_score_legacy > 0 ? "+" : ""}${sig.final_score_legacy}점과 비교`
+          ? `구모델 ${sig.final_score_legacy > 0 ? "+" : ""}${sig.final_score_legacy}`
           : "";
     }
 
@@ -1147,17 +1172,17 @@
       const scoreCls = comp >= 75 ? "text-up" : comp <= 25 ? "text-down" : "";
       headEl.innerHTML = `
         <div>
-          <span class="mf-comp-score ${scoreCls}">${comp.toFixed(1)}</span>
+          <span class="mf-comp-score ${scoreCls}">종합 ${comp.toFixed(1)}</span>
           <span class="mf-comp-max">/ 100</span>
         </div>
-        <span class="status-pill" style="${scoreBadgeStyle(sig.final_score)}">${esc(sig.status)} (${sig.final_score > 0 ? "+" : ""}${sig.final_score})</span>`;
+        <span class="hint">${esc(sig.status)}</span>`;
     }
 
     const factorDefs = [
       ["trend", "추세·눌림목"],
       ["volume", "거래량·수급"],
       ["rs", "상대강도"],
-      ["rr", "손익비(RR)"],
+      ["rr", "손익비"],
       ["momentum", "모멘텀"],
       ["risk", "변동성안정"],
     ];
@@ -1169,7 +1194,7 @@
           const f = sig.factors[k] || {};
           const sc = clampPct(Number(f.score ?? 50));
           const w = weights[k] != null ? Number(weights[k]) : Number(f.weight ?? 0);
-          const wPct = w > 0 ? `${Math.round(w * 100)}%` : "";
+          const wTitle = w > 0 ? `${label} (가중치 ${Math.round(w * 100)}%)` : label;
           const fillColor =
             sc >= 70
               ? "linear-gradient(90deg,#f87171,#ef4444)"
@@ -1177,8 +1202,8 @@
               ? "linear-gradient(90deg,#60a5fa,#3b82f6)"
               : "linear-gradient(90deg,#38bdf8,#818cf8)";
           return `
-            <div class="mf-bar-row">
-              <span class="mf-bar-label">${label}<small>${wPct}</small></span>
+            <div class="mf-bar-row" title="${esc(wTitle)}">
+              <span class="mf-bar-label">${label}</span>
               <div class="mf-bar-track"><div class="mf-bar-fill" style="width:${sc.toFixed(1)}%;background:${fillColor}"></div></div>
               <span class="mf-bar-val">${Math.round(sc)}</span>
             </div>`;
@@ -1223,6 +1248,7 @@
     const flagsEl = document.getElementById("mf-flags");
     if (flagsEl) {
       flagsEl.innerHTML = (sig.flags || [])
+        .slice(0, 2)
         .map((fl) => {
           const [cls, txt] = flagMeta[fl] || ["badge-muted", fl];
           return `<span class="badge ${cls}">${txt}</span>`;
@@ -1384,7 +1410,7 @@
         maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         plugins: {
-          legend: { labels: { color: "#94a3b8", boxWidth: 10, font: { size: 11 } } },
+          legend: { display: state.showLegend, labels: { color: "#94a3b8", boxWidth: 10, font: { size: 11 } } },
           tooltip: {
             callbacks: {
               label: (ctx) => `${ctx.dataset.label}: ${fmtPrice(ctx.parsed.y, sig.currency)}`,
@@ -2646,6 +2672,13 @@
         );
         renderStockDetail();
       });
+    });
+
+    document.getElementById("chart-legend-btn")?.addEventListener("click", (e) => {
+      state.showLegend = !state.showLegend;
+      e.currentTarget.classList.toggle("active", state.showLegend);
+      e.currentTarget.setAttribute("aria-pressed", String(state.showLegend));
+      renderStockDetail();
     });
 
     document.getElementById("chk-bb").addEventListener("change", (e) => {
