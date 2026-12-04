@@ -35,7 +35,7 @@
 | 라이브 반영 | ✅ `meta.json.generated_at = 2026-12-04T03:11:48+09:00`, Pages deploy success | run `47171053106` |
 | L2 누출 | ✅ `quantity`·`value_krw`·`cost_krw`·`pnl_krw`·계좌번호 0건 | 스냅샷 diff grep |
 | Gemini 브리핑 | ⬜ **키 미등록** — 로그 `GEMINI_API_KEY:` 빈 값, `ai_brief.json`은 `provider: rule / source: fallback` 유지 | `Build daily AI market brief` 로그 |
-| 정기 스케줄 3회 | ⬜ 미확인 — 첫 정기 실행은 **2026-12-04 07:30 KST** | 워크플로 cron `30 22 * * *` 등 |
+| 정기 스케줄 3회 | ⬜ 미확인 — 정기 cron은 **2026-12-04부터 평일 장중 30분마다**(`37 22 * * 0-4` · `7,37 0-5 * * 1-5` · `7,47 6 * * 1-5`) | 워크플로 `snapshot.yml` |
 
 ---
 
@@ -55,7 +55,8 @@
   - `watchlist.json`·`signals.json watchlist[]`에 대해 `quantity`·`shares`·`avg_price`·`buy_price`·`value_krw`·`cost_krw`·`pnl_krw`·`account*` 차단 + `holding`(bool)·`tpPrice`/`slPrice`(숫자) 타입 검사
   - ⚠️ **`sim.json`에는 적용하지 않음**: 가상 모의투자 `positions[]`가 `shares`·`avg_price`를 정당하게 쓰기 때문. `avg_price`를 전역 금지 키로 올리면 가상 모의투자 스냅샷이 매번 실패한다.
 - [x] 5. **실행 시간 여유** — 전체 40~49초(빌드 8~18초), `timeout-minutes: 15` 대비 충분. `--max-tickers 35` 유지.
-- [ ] 6. 정기 스케줄 3회 success 확인 — 2026-12-04 오전(07:30·09:05 KST) 미실행 확인 → **비피크 cron(`37 22` · `11 0` · `47 6` UTC = `07:37` · `09:11` · `15:47` KST) 분산 + `actions/checkout@v7` · `actions/setup-python@v7`(Node 24) 적용 완료**, 이후 정기 실행 확인 필요
+- [ ] 6. 정기 스케줄 3회 success 확인 — 2026-12-04 오전(07:30·09:05 KST) 미실행 확인 → **비피크 cron(`37 22` · `7,37 0-5` · `7,47 6` UTC = `07:37` · `09:07~14:37` · `15:07`·`15:47` KST) 분산 + `actions/checkout@v7` · `actions/setup-python@v7`(Node 24) 적용 완료**, 이후 정기 실행 확인 필요
+  - **2026-12-04 변경: 스냅샷 주기를 `하루 3회` → `평일 장중 30분마다`로 확대.** 평일 장전`07:37` · 장중 `09:07~14:37`(매시 :07·:37) · 마감 `15:07`·`15:47` KST = 평일 14회/일. UTC `:00`·`:30` 피크를 피해 `:07`/`:37`/`:47`로 분산. 주말은 실행하지 않는다(`* * 0-4`·`* * 1-5`). Actions 무료 한도: 공개 저장소라 실행 시간 과금 없음.
 
 ---
 
@@ -199,4 +200,4 @@ python -m pytest tests/test_phase3.py -q
 git add -A && git commit -m "feat(v1.x.x): ..." && git push origin main
 ```
 
-*기준 스냅샷 커밋 `b9b899b` · 구현 커밋 `26e65ef` · 다음 갱신: `GEMINI_API_KEY` 등록 후 첫 정기 실행(07:30 KST) 확인 시*
+*기준 스냅샷 커밋 `b9b899b` · 구현 커밋 `26e65ef` · 스냅샷 주기 `평일 장중 30분마다`(장전 07:37 · 마감 15:47 KST) · 다음 확인: `GEMINI_API_KEY` 등록 후 첫 정기 실행 확인*
