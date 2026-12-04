@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-04T16:06:39+09:00",
+  "generated_at": "2026-12-04T22:46:17+09:00",
   "virtual": true,
   "reset_token": "",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1322.88,
+  "usdkrw": 1316.48,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -67,12 +67,12 @@
     "mdd_pct": 0.0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 9919629,
+  "sim_total_krw": 9905401,
   "sim_cash_krw": 1868761,
-  "sim_stock_krw": 8050868,
-  "sim_pnl_krw": -80371,
-  "return_pct": -0.8,
-  "cash_weight_pct": 18.8,
+  "sim_stock_krw": 8036640,
+  "sim_pnl_krw": -94599,
+  "return_pct": -0.95,
+  "cash_weight_pct": 18.9,
   "positions": [
     {
       "ticker": "055550.KS",
@@ -119,11 +119,11 @@
       "shares": 3,
       "avg_price": 430.28,
       "current_price": 429.62,
-      "eval_krw": 1705007,
-      "sim_pnl_krw": -2619,
+      "eval_krw": 1696758,
+      "sim_pnl_krw": -2607,
       "return_pct": -0.15,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.2,
+      "weight_pct": 17.1,
       "peak_price": 430.28,
       "entry_fee_krw": 0,
       "hold_days": 0
@@ -155,11 +155,11 @@
       "shares": 2,
       "avg_price": 467.65,
       "current_price": 467.11,
-      "eval_krw": 1235861,
-      "sim_pnl_krw": -1429,
+      "eval_krw": 1229882,
+      "sim_pnl_krw": -1422,
       "return_pct": -0.12,
       "entry_date": "2026-12-04",
-      "weight_pct": 12.5,
+      "weight_pct": 12.4,
       "peak_price": 467.65,
       "entry_fee_krw": 0,
       "hold_days": 0
@@ -230,8 +230,8 @@
   "equity_curve": [
     {
       "date": "2026-12-04",
-      "sim_total_krw": 9919629,
-      "return_pct": -0.8
+      "sim_total_krw": 9905401,
+      "return_pct": -0.95
     }
   ]
 }
