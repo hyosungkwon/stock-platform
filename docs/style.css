@@ -123,6 +123,7 @@ button, input, select, textarea {
 
 .brand-refresh:hover { color: var(--accent); }
 .brand-refresh.loading { opacity: 0.65; }
+.brand-refresh.stale { color: var(--amber); }
 
 .desktop-nav {
   display: none;
@@ -734,7 +735,7 @@ button, input, select, textarea {
 /* ── Watchlist Cards ────────────────────────────────────────── */
 .watchlist-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -749,6 +750,8 @@ button, input, select, textarea {
   flex-direction: column;
   gap: 1px;
   line-height: 1.2;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .wl-card .badge {
@@ -1103,16 +1106,51 @@ button, input, select, textarea {
 
 .chip-row::-webkit-scrollbar { display: none; }
 
+.wl-sort-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-sheet-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-pos-row {
+  padding: 9px 11px;
+  min-height: 44px;
+}
+
+.sim-pos-reason {
+  margin-top: 3px;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .chip {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
   border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--fs-12);
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-more {
+  border-style: dashed;
+  color: var(--accent);
 }
 
 .chip.active {
@@ -1919,8 +1957,13 @@ button, input, select, textarea {
 .badge-reason-buy { background: var(--emerald-bg); color: var(--emerald); }
 .badge-reason-take { background: var(--up-bg); color: var(--up); }
 .badge-reason-stop { background: var(--down-bg); color: var(--down); }
+.badge-reason-score { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
 .badge-reason-trailing { background: var(--amber-bg); color: var(--amber); }
 .badge-reason-cold { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+.sim-charts-grid.single-col {
+  grid-template-columns: 1fr;
+}
 
 /* ── Sim Settings & Local Backtest (Phase 5.5) ──────────────── */
 .sim-form-grid {
@@ -2184,7 +2227,7 @@ button, input, select, textarea {
 
   .indices-grid { grid-template-columns: repeat(4, 1fr); }
   .regimes-grid { grid-template-columns: repeat(3, 1fr); }
-  .watchlist-grid { grid-template-columns: repeat(2, 1fr); }
+  .watchlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .heatmap-grid { grid-template-columns: repeat(4, 1fr); }
   .kpi-grid { grid-template-columns: repeat(4, 1fr); }
   .sim-charts-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2201,7 +2244,7 @@ button, input, select, textarea {
 }
 
 @media (min-width: 1080px) {
-  .watchlist-grid { grid-template-columns: repeat(3, 1fr); }
+  .watchlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1440px) {

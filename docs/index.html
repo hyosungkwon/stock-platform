@@ -103,12 +103,15 @@
           <button class="chip" data-wl-filter="value" aria-pressed="false">📉 저평가</button>
           <button class="chip" data-wl-filter="holding" aria-pressed="false">💼 보유</button>
         </div>
-        <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
-          <option value="near_buy1">매수선 근접순</option>
-          <option value="score">점수순</option>
-          <option value="pct_desc">등락률순</option>
-          <option value="rsi_asc">RSI 낮은순</option>
-        </select>
+        <div class="wl-sort-group">
+          <button type="button" id="wl-pin-fav-btn" class="btn-secondary btn-compact active" aria-pressed="true" title="즐겨찾기·보유 종목을 상단에 고정">⭐·💼 고정</button>
+          <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
+            <option value="near_buy1">매수선 근접순</option>
+            <option value="score">점수순</option>
+            <option value="pct_desc">등락률순</option>
+            <option value="rsi_asc">RSI 낮은순</option>
+          </select>
+        </div>
       </div>
       <div id="watchlist-grid" class="watchlist-grid"></div>
       <div id="wl-more-wrap" class="wl-more-wrap hidden">
@@ -159,27 +162,25 @@
           </div>
           <div class="filter-bar">
             <div class="chip-row" id="stock-filter-chips">
-              <button class="chip active" data-filter="all">전체</button>
-              <button class="chip" data-filter="watchlist">🎯 감시</button>
-              <button class="chip" data-filter="fav">⭐ 즐겨찾기</button>
-              <button class="chip" data-filter="KR">🇰🇷 국내</button>
-              <button class="chip" data-filter="US">🇺🇸 미국</button>
-              <button class="chip" data-filter="buy">📈 매수신호</button>
-              <button class="chip" data-filter="aligned">🧭 정배열</button>
-              <button class="chip" data-filter="oversold">💧 과매도</button>
-              <button class="chip" data-filter="breakout">🚀 신고가</button>
-              <button class="chip" data-filter="vol_surge">⚡ 거래량급등</button>
-              <button class="chip" data-filter="overbought">🔥 과매수</button>
+              <button class="chip active" data-filter="all" aria-pressed="true">전체</button>
+              <button class="chip" data-filter="watchlist" aria-pressed="false">🎯 감시</button>
+              <button class="chip" data-filter="fav" aria-pressed="false">⭐ 즐겨찾기</button>
+              <button class="chip" data-filter="buy" aria-pressed="false">📈 매수신호</button>
+              <button type="button" class="chip chip-extra hidden" id="stock-extra-chip" data-filter="" aria-pressed="false"></button>
+              <button type="button" class="chip chip-more" id="stock-filter-more-btn" aria-haspopup="dialog">필터 더 ▾</button>
             </div>
             <div class="sort-row">
               <span class="hint" id="stock-count">—</span>
-              <select id="stock-sort" class="sort-select" aria-label="정렬 기준">
-                <option value="score">점수순</option>
-                <option value="rsi_asc">RSI 낮은순</option>
-                <option value="pct_desc">등락률순</option>
-                <option value="near_buy1">매수선 근접순</option>
-                <option value="atr_desc">변동성 높은순</option>
-              </select>
+              <div class="wl-sort-group">
+                <button type="button" id="stock-pin-fav-btn" class="btn-secondary btn-compact active" aria-pressed="true" title="즐겨찾기·보유 종목을 상단에 고정">⭐·💼 고정</button>
+                <select id="stock-sort" class="sort-select" aria-label="정렬 기준">
+                  <option value="score">점수순</option>
+                  <option value="rsi_asc">RSI 낮은순</option>
+                  <option value="pct_desc">등락률순</option>
+                  <option value="near_buy1">매수선 근접순</option>
+                  <option value="atr_desc">변동성 높은순</option>
+                </select>
+              </div>
             </div>
           </div>
           <div id="stock-list" class="stock-list"></div>
@@ -341,9 +342,9 @@
     <!-- ═══ TAB 3: 모의투자 ════════════════════════════════════════ -->
     <section id="tab-sim" class="tab-panel" aria-labelledby="tab-btn-sim">
       <div class="sim-subnav seg-group" id="sim-subnav" role="tablist" aria-label="모의투자 화면">
-        <button type="button" class="seg-btn active" data-sim-sub="summary">요약</button>
-        <button type="button" class="seg-btn" data-sim-sub="trades">보유·거래</button>
-        <button type="button" class="seg-btn" data-sim-sub="strategy">전략·설정</button>
+        <button type="button" class="seg-btn active" data-sim-sub="summary" role="tab" aria-selected="true">요약</button>
+        <button type="button" class="seg-btn" data-sim-sub="trades" role="tab" aria-selected="false">보유·거래</button>
+        <button type="button" class="seg-btn" data-sim-sub="strategy" role="tab" aria-selected="false">전략·설정</button>
       </div>
 
       <!-- 서브패널 1: 요약 -->
@@ -353,17 +354,17 @@
         <div id="sim-pickle-section" class="pickle-notice-wrap"></div>
 
         <div id="sim-kpis" class="kpi-grid"></div>
+        <div id="sim-equity-note" class="pickle-notice hidden" style="margin-bottom:12px"></div>
 
-        <div class="sim-charts-grid">
+        <div class="sim-charts-grid" id="sim-charts-grid">
           <div class="card">
             <h3 class="card-title">자산 구성 비중</h3>
             <div class="chart-wrap sim-chart-wrap">
               <canvas id="sim-alloc-chart"></canvas>
             </div>
           </div>
-          <div class="card">
+          <div class="card" id="sim-equity-card">
             <h3 class="card-title">누적 자산 추이</h3>
-            <div id="sim-equity-empty" class="equity-empty hidden"></div>
             <div class="chart-wrap sim-chart-wrap" id="sim-equity-wrap">
               <canvas id="sim-equity-chart"></canvas>
             </div>
@@ -421,6 +422,25 @@
     </nav>
     <p class="footer-sub">투자 판단의 책임은 본인에게 있으며, 실제 보유·자산 금액은 공개되지 않습니다.</p>
   </footer>
+
+  <!-- Extra Stock Filters Sheet (Phase 6.6) -->
+  <div id="stock-filter-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stock-filter-sheet-title">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="stock-filter-sheet-title">추가 종목 필터</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="stock-filter-sheet" aria-label="닫기">✕</button>
+      </div>
+      <div class="filter-sheet-grid" id="stock-filter-sheet-grid">
+        <button type="button" class="chip" data-extra-filter="KR" aria-pressed="false">🇰🇷 국내</button>
+        <button type="button" class="chip" data-extra-filter="US" aria-pressed="false">🇺🇸 미국</button>
+        <button type="button" class="chip" data-extra-filter="aligned" aria-pressed="false">🧭 정배열</button>
+        <button type="button" class="chip" data-extra-filter="oversold" aria-pressed="false">💧 과매도</button>
+        <button type="button" class="chip" data-extra-filter="breakout" aria-pressed="false">🚀 신고가</button>
+        <button type="button" class="chip" data-extra-filter="vol_surge" aria-pressed="false">⚡ 거래량급등</button>
+        <button type="button" class="chip" data-extra-filter="overbought" aria-pressed="false">🔥 과매수</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Indices Bottom Sheet -->
   <div id="indices-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="indices-sheet-title">
