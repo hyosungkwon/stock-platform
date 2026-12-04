@@ -54,8 +54,8 @@
 - [x] 4. **L2 누출 0건** — `scripts/validate_snapshot.py`에 `WATCHLIST_FORBIDDEN_KEYS` 추가
   - `watchlist.json`·`signals.json watchlist[]`에 대해 `quantity`·`shares`·`avg_price`·`buy_price`·`value_krw`·`cost_krw`·`pnl_krw`·`account*` 차단 + `holding`(bool)·`tpPrice`/`slPrice`(숫자) 타입 검사
   - ⚠️ **`sim.json`에는 적용하지 않음**: 가상 모의투자 `positions[]`가 `shares`·`avg_price`를 정당하게 쓰기 때문. `avg_price`를 전역 금지 키로 올리면 가상 모의투자 스냅샷이 매번 실패한다.
-- [x] 5. **실행 시간 여유** — 전체 40초(빌드 8.2초), `timeout-minutes: 15` 대비 충분. `--max-tickers 35` 유지.
-- [ ] 6. 정기 스케줄 07:30 · 09:05 · 15:45 KST 3회 success 확인 (2026-12-04 첫날)
+- [x] 5. **실행 시간 여유** — 전체 40~49초(빌드 8~18초), `timeout-minutes: 15` 대비 충분. `--max-tickers 35` 유지.
+- [ ] 6. 정기 스케줄 3회 success 확인 — 2026-12-04 오전(07:30·09:05 KST) 미실행 확인 → **비피크 cron(`37 22` · `11 0` · `47 6` UTC = `07:37` · `09:11` · `15:47` KST) 분산 + `actions/checkout@v7` · `actions/setup-python@v7`(Node 24) 적용 완료**, 이후 정기 실행 확인 필요
 
 ---
 
@@ -81,9 +81,9 @@
   - 중복 방지 키 `code_tp` / `code_sl` (KST 날짜 변경 시 리셋, 기존 패턴 동일)
   - **`holding`이 없으면 매수선·급등·급락만 동작** (기존 watchlist.json 그대로 사용 가능)
 - [x] 3. `core/snapshot.py` — `enrich_watchlist()`로 분리해 새 필드가 `signals.json watchlist[]`에 그대로 통과됨을 테스트로 고정. `docs/app.js`는 `holding:true`에 `보유` 배지 + `tpPrice`/`slPrice`가 있으면 금액으로 표시
-- [x] 4. 테스트 — `tests/test_phase2.py`(JSON 규칙 + quickjs 실행: 익절 1회 → 같은 날 재실행 0건 → holding 없음 0건), `tests/test_snapshot_phase1.py`(스키마·pass-through·L2 차단·타입)
-- [ ] 5. **n8n 반영(사용자)** — n8n 화면에서 `docs/n8n/n8n-stock-alert-v5.json` Import → Telegram Credential 확인 → Test workflow 1회 → Publish
-- [ ] 6. 실제 보유 종목에 `holding`/`tpPrice`/`slPrice` 값을 넣는 것은 **사용자 결정** (Pickle은 임의로 보유 사실을 쓰지 않음)
+- [x] 4. 테스트 — `tests/test_phase2.py`(JSON 규칙 + `quickjs`/`node` 런타임 실행: 익절 1회 → 같은 날 재실행 0건 → holding 없음 0건), `tests/test_snapshot_phase1.py`(스키마·pass-through·L2 차단·타입) — 전체 `31 passed`
+- [x] 5. **n8n 반영(사용자)** — v5 적용 완료 확인 (2026-12-04)
+- [ ] 6. 실제 보유 종목에 `holding`/`tpPrice`/`slPrice` 값을 넣는 것은 **사용자 결정** (임의로 보유 사실을 쓰지 않음)
 
 ---
 
@@ -121,7 +121,7 @@
 - [x] tx 실패 시 캐시 → `latest.json` 순 폴백(테스트 `test_tx_fetch_cache_fallback`)
 - [ ] NAS RAM 70% 미만 유지 확인 — 컨테이너 메모리 상한 256MB 유지 권장(`tx` 789KB 파싱은 1회성, 상시 보관 없음)
 - [x] 테스트 3건 + 연동 1건: `tests/test_phase3.py` (`pytest` 31 passed)
-- ⬜ **웹 준비도 게이지(`networth_public.json`)는 여전히 비워 둔다** — 게시 경로 미정(§사용자 결정)
+- [x] **웹 준비도 게이지(`networth_public.json`) 비공개 유지 확정** — 사용자 결정(③ 비공개 유지, 공개 페이지 게이지 숨김 유지)
 
 ---
 
@@ -143,9 +143,9 @@
 | 항목 | 현재 | 결정할 사람 |
 |---|---|---|
 | `GEMINI_API_KEY` Secret | **미등록 확정**(워크플로 로그 `GEMINI_API_KEY:` 빈 값) | 사용자 — GitHub 웹에서 등록 |
-| `docs/data/networth_public.json` 게시 경로 | 없음(준비도 게이지 숨김) | 사용자 — ①NAS에서 `git push` ②n8n이 GitHub API로 커밋(토큰 필요) 중 선택 |
-| n8n 워크플로 반영 | 저장소에 JSON만 있음 | 사용자 — n8n 화면에서 임포트·Publish |
-| `watchlist.json`의 `holding`/`tpPrice`/`slPrice` 실제 값 | 없음(기존 2종목은 매수선만) | 사용자 — 실제 보유 종목·평단 기준으로 입력 |
+| `docs/data/networth_public.json` 게시 경로 | **③ 비공개 유지 확정** (준비도 게이지 숨김) | 결정 완료 (2026-12-04) |
+| n8n 워크플로 반영 | **v5 적용 완료** | 완료 (2026-12-04) |
+| `watchlist.json`의 `holding`/`tpPrice`/`slPrice` 실제 값 | 없음(15종목 매수선 중심) | 사용자 — 실제 보유 종목·평단 기준으로 입력 시 반영 |
 
 ---
 

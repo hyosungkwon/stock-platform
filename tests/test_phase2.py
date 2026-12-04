@@ -91,12 +91,11 @@ def test_n8n_v5_workflow_structure_and_rules():
 def test_n8n_v5_sell_alert_runtime_holding_gate():
     """매도 알림 실행 검증: holding:true+tpPrice면 익절 1회, 같은 날 재실행은 0건, holding 없으면 0건.
 
-    quickjs가 설치된 환경에서만 실행합니다(`pip install quickjs`).
+    quickjs가 설치되어 있으면 quickjs로, 미설치(예: Windows Python 3.14)면 node로 실행합니다.
     """
-    quickjs = pytest.importorskip("quickjs")
     doc = json.loads(N8N_V5_PATH.read_text(encoding="utf-8"))
-    node = next(n for n in doc["nodes"] if n["name"] == "Code: Evaluate Price Alerts")
-    js = node["parameters"]["jsCode"]
+    node_obj = next(n for n in doc["nodes"] if n["name"] == "Code: Evaluate Price Alerts")
+    js = node_obj["parameters"]["jsCode"]
 
     prelude = "\n".join([
         "var __store = {};",
@@ -105,33 +104,76 @@ def test_n8n_v5_sell_alert_runtime_holding_gate():
         "var $input = { first: function(){ return { json: JSON.parse(globalThis.PAYLOAD) }; } };",
     ])
 
-    def _set(ctx, watchlist, areas, is_manual):
-        ctx.eval("globalThis.WL = " + json.dumps(watchlist, ensure_ascii=False) + ";")
-        ctx.eval("globalThis.IS_MANUAL = " + ("true" if is_manual else "false") + ";")
-        payload = {"result": {"areas": [{"datas": areas}]}}
-        ctx.eval("globalThis.PAYLOAD = " + json.dumps(json.dumps(payload)) + ";")
-
-    def _run(ctx):
-        ctx.eval("var __alerts = (function(){\n" + js + "\n})();")
-        return json.loads(ctx.eval("JSON.stringify(__alerts)"))[0]["json"]["alerts"]
-
     holding_wl = [
         {"code": "005930", "name": "삼성전자", "buy1": 198000, "holding": True, "tpPrice": 203000, "slPrice": 192000}
     ]
+    legacy_wl = [{"code": "005930", "name": "삼성전자", "buy1": 198000}]
     areas = [{"cd": "005930", "nv": "203500", "cr": "2.50", "rf": "1"}]
 
-    ctx = quickjs.Context()
-    ctx.eval(prelude)
-    _set(ctx, holding_wl, areas, is_manual=True)
-    first = _run(ctx)
+    try:
+        import quickjs  # type: ignore
+
+        def _set(ctx, watchlist, areas_data, is_manual):
+            ctx.eval("globalThis.WL = " + json.dumps(watchlist, ensure_ascii=False) + ";")
+            ctx.eval("globalThis.IS_MANUAL = " + ("true" if is_manual else "false") + ";")
+            payload = {"result": {"areas": [{"datas": areas_data}]}}
+            ctx.eval("globalThis.PAYLOAD = " + json.dumps(json.dumps(payload)) + ";")
+
+        def _run(ctx):
+            ctx.eval("var __alerts = (function(){\n" + js + "\n})();")
+            return json.loads(ctx.eval("JSON.stringify(__alerts)"))[0]["json"]["alerts"]
+
+        ctx = quickjs.Context()
+        ctx.eval(prelude)
+        _set(ctx, holding_wl, areas, is_manual=True)
+        first = _run(ctx)
+
+        _set(ctx, holding_wl, areas, is_manual=False)
+        second = _run(ctx)
+
+        legacy_ctx = quickjs.Context()
+        legacy_ctx.eval(prelude)
+        _set(legacy_ctx, legacy_wl, areas, is_manual=True)
+        legacy = _run(legacy_ctx)
+    except ImportError:
+        runner_js = "\n".join([
+            "const runScenario = (calls) => {",
+            prelude,
+            "  const results = [];",
+            "  for (const c of calls) {",
+            "    globalThis.WL = c.wl;",
+            "    globalThis.IS_MANUAL = c.isManual;",
+            "    globalThis.PAYLOAD = JSON.stringify({result:{areas:[{datas:c.areas}]}});",
+            "    const out = (function(){\n" + js + "\n    })();",
+            "    results.push(out[0].json.alerts);",
+            "  }",
+            "  return results;",
+            "};",
+            f"const holdingWl = {json.dumps(holding_wl, ensure_ascii=False)};",
+            f"const legacyWl = {json.dumps(legacy_wl, ensure_ascii=False)};",
+            f"const areas = {json.dumps(areas, ensure_ascii=False)};",
+            "const [first, second] = runScenario([",
+            "  {wl: holdingWl, areas, isManual: true},",
+            "  {wl: holdingWl, areas, isManual: false},",
+            "]);",
+            "const [legacy] = runScenario([{wl: legacyWl, areas, isManual: true}]);",
+            "process.stdout.write(JSON.stringify({first, second, legacy}));",
+        ])
+        try:
+            proc = subprocess.run(
+                ["node", "-e", runner_js],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=False,
+            )
+        except FileNotFoundError:
+            pytest.skip("quickjs 또는 node 런타임이 필요합니다.")
+        assert proc.returncode == 0, f"node 실행 실패: {proc.stderr}"
+        parsed = json.loads(proc.stdout)
+        first, second, legacy = parsed["first"], parsed["second"], parsed["legacy"]
+
     assert len(first) == 1, first
     assert "익절" in first[0]["text"]
-
-    _set(ctx, holding_wl, areas, is_manual=False)
-    second = _run(ctx)
     assert second == [], "같은 날 재실행 시 익절 알림이 중복 발송되면 안 됩니다."
-
-    legacy_ctx = quickjs.Context()
-    legacy_ctx.eval(prelude)
-    _set(legacy_ctx, [{"code": "005930", "name": "삼성전자", "buy1": 198000}], areas, is_manual=True)
-    assert _run(legacy_ctx) == [], "holding 필드가 없으면 매도 알림이 나가면 안 됩니다." 
+    assert legacy == [], "holding 필드가 없으면 매도 알림이 나가면 안 됩니다." 

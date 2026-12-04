@@ -2,9 +2,9 @@ name: Snapshot for Pages
 
 on:
   schedule:
-    - cron: "30 22 * * *"   # 07:30 KST
-    - cron: "5 0 * * *"     # 09:05 KST
-    - cron: "45 6 * * *"    # 15:45 KST
+    - cron: "37 22 * * *"   # 07:37 KST (UTC :30 피크 회피)
+    - cron: "11 0 * * *"    # 09:11 KST (UTC :05 피크 회피)
+    - cron: "47 6 * * *"    # 15:47 KST (비피크 분산)
   workflow_dispatch:
 
 permissions:
@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip

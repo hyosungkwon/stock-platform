@@ -16,7 +16,7 @@
         <span class="brand-icon">📈</span>
         <div>
           <h1 class="brand-title">Stock Platform</h1>
-          <p class="brand-sub" id="updated-at">스냅샷 불러오는 중…</p>
+          <button type="button" class="brand-sub brand-refresh" id="updated-at" title="탭하여 최신 스냅샷 다시 불러오기">스냅샷 불러오는 중…</button>
         </div>
       </div>
 
@@ -78,6 +78,18 @@
         <div id="indices-grid" class="indices-grid"></div>
       </section>
 
+      <section class="section" id="breadth-section">
+        <div class="section-head">
+          <h2>신호 분포 요약</h2>
+          <span class="hint" id="breadth-total">전체 스캔 종목 기준 · 탭하여 필터 이동</span>
+        </div>
+        <div class="card breadth-card">
+          <div id="breadth-bar" class="breadth-bar" aria-label="매수·관망·매도 분포"></div>
+          <div id="breadth-legend" class="breadth-legend"></div>
+          <div id="breadth-pills" class="breadth-pills"></div>
+        </div>
+      </section>
+
       <section class="section">
         <div class="section-head">
           <h2>시장 흐름 필터</h2>
@@ -88,18 +100,41 @@
 
       <section class="section">
         <div class="section-head">
-          <h2>🎯 감시 종목 (n8n 연동)</h2>
-          <span class="hint">watchlist.json 기준 · 탭하여 상세</span>
+          <h2>🎯 감시 종목 <span class="badge badge-muted" id="wl-count-badge">0</span></h2>
+          <div class="wl-controls">
+            <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
+              <option value="near_buy1">매수선 근접순</option>
+              <option value="score">점수순</option>
+              <option value="pct_desc">등락률순</option>
+              <option value="rsi_asc">RSI 낮은순</option>
+            </select>
+          </div>
+        </div>
+        <div class="chip-row wl-chip-row" id="wl-filter-chips">
+          <button class="chip active" data-wl-filter="all">전체</button>
+          <button class="chip" data-wl-filter="near">🎯 매수선 근접</button>
+          <button class="chip" data-wl-filter="value">📉 저평가·과매도</button>
+          <button class="chip" data-wl-filter="overbought">🔥 과매수</button>
         </div>
         <div id="watchlist-grid" class="watchlist-grid"></div>
+        <div id="wl-more-wrap" class="wl-more-wrap hidden">
+          <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
+        </div>
       </section>
 
       <section class="section">
         <div class="section-head">
           <h2>섹터 히트맵</h2>
-          <div class="seg-group" role="group" aria-label="섹터 시장 선택">
-            <button class="seg-btn active" data-sector-mkt="us">미국 11섹터</button>
-            <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
+          <div class="heatmap-controls">
+            <div class="seg-group" role="group" aria-label="섹터 기간 선택">
+              <button class="seg-btn active" data-sector-tf="d1">1D</button>
+              <button class="seg-btn" data-sector-tf="w1">1W</button>
+              <button class="seg-btn" data-sector-tf="m1">1M</button>
+            </div>
+            <div class="seg-group" role="group" aria-label="섹터 시장 선택">
+              <button class="seg-btn active" data-sector-mkt="us">미국 11섹터</button>
+              <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
+            </div>
           </div>
         </div>
         <div id="sector-heatmap" class="heatmap-grid"></div>
@@ -122,7 +157,7 @@
             <input
               type="search"
               id="stock-search"
-              placeholder="종목명 · 티커 · 코드 검색 (예: 삼성전자, NVDA)"
+              placeholder="종목명 · 티커 · 코드 검색 (단축키 /)"
               autocomplete="off"
             />
           </div>
@@ -133,12 +168,23 @@
               <button class="chip" data-filter="fav">⭐ 즐겨찾기</button>
               <button class="chip" data-filter="KR">🇰🇷 국내</button>
               <button class="chip" data-filter="US">🇺🇸 미국</button>
+              <button class="chip" data-filter="buy">📈 매수신호</button>
+              <button class="chip" data-filter="aligned">🧭 정배열</button>
+              <button class="chip" data-filter="oversold">💧 과매도</button>
+              <button class="chip" data-filter="breakout">🚀 신고가</button>
+              <button class="chip" data-filter="vol_surge">⚡ 거래량급등</button>
+              <button class="chip" data-filter="overbought">🔥 과매수</button>
             </div>
-            <select id="stock-sort" class="sort-select" aria-label="정렬 기준">
-              <option value="score">점수순</option>
-              <option value="rsi_asc">RSI 낮은순</option>
-              <option value="pct_desc">등락률순</option>
-            </select>
+            <div class="sort-row">
+              <span class="hint" id="stock-count">—</span>
+              <select id="stock-sort" class="sort-select" aria-label="정렬 기준">
+                <option value="score">점수순</option>
+                <option value="rsi_asc">RSI 낮은순</option>
+                <option value="pct_desc">등락률순</option>
+                <option value="near_buy1">매수선 근접순</option>
+                <option value="atr_desc">변동성 높은순</option>
+              </select>
+            </div>
           </div>
           <div id="stock-list" class="stock-list"></div>
         </aside>
@@ -157,9 +203,15 @@
                   <span class="detail-pct" id="detail-pct">—</span>
                 </div>
               </div>
-              <button id="fav-toggle-btn" class="fav-btn" title="내 즐겨찾기 (브라우저 저장)">☆</button>
+              <div class="detail-actions">
+                <button type="button" id="prev-stock-btn" class="icon-btn" title="이전 종목 (↑)" aria-label="이전 종목">◀</button>
+                <button type="button" id="next-stock-btn" class="icon-btn" title="다음 종목 (↓)" aria-label="다음 종목">▶</button>
+                <button type="button" id="fav-toggle-btn" class="fav-btn" title="내 즐겨찾기 (브라우저 저장)" aria-label="즐겨찾기 토글">☆</button>
+              </div>
             </div>
 
+            <div id="detail-returns" class="returns-strip"></div>
+            <div id="detail-range-52w" class="range52-box hidden"></div>
             <div id="detail-watchlist-bar" class="wl-strip hidden"></div>
 
             <div class="signal-summary">
@@ -188,6 +240,7 @@
               <div class="toggle-group">
                 <label class="toggle-chk"><input type="checkbox" id="chk-bb" checked /> 볼린저</label>
                 <label class="toggle-chk"><input type="checkbox" id="chk-ma" checked /> 이평선</label>
+                <label class="toggle-chk"><input type="checkbox" id="chk-levels" checked /> 기준선</label>
               </div>
             </div>
             <div class="chart-wrap main-chart-wrap">
@@ -197,7 +250,8 @@
             <div class="subchart-head">
               <div class="seg-group" id="subchart-group">
                 <button class="seg-btn active" data-sub="rsi">RSI (14)</button>
-                <button class="seg-btn" data-sub="macd">MACD (12,26,9)</button>
+                <button class="seg-btn" data-sub="macd">MACD</button>
+                <button class="seg-btn" data-sub="dd">낙폭 (MDD)</button>
               </div>
               <span class="hint" id="subchart-caption">과매도 30 / 과매수 70</span>
             </div>
@@ -263,7 +317,7 @@
       <section class="section">
         <div class="section-head">
           <h2>모의 보유 종목</h2>
-          <span class="hint">탭하면 종목 차트로 이동</span>
+          <span class="hint">현재 기술 점수 포함 · 탭하여 차트 이동</span>
         </div>
         <div id="sim-positions" class="sim-list"></div>
       </section>
@@ -271,7 +325,14 @@
       <section class="section">
         <div class="section-head">
           <h2>최근 모의 거래 내역</h2>
-          <span class="hint" id="sim-usdkrw-note"></span>
+          <div class="sim-trade-controls">
+            <span class="hint" id="sim-usdkrw-note"></span>
+            <div class="seg-group" id="sim-trade-filter" role="group" aria-label="거래 유형 필터">
+              <button class="seg-btn active" data-trade-filter="ALL">전체</button>
+              <button class="seg-btn" data-trade-filter="BUY">매수</button>
+              <button class="seg-btn" data-trade-filter="SELL">매도</button>
+            </div>
+          </div>
         </div>
         <div id="sim-trades" class="trade-list"></div>
       </section>
@@ -279,7 +340,7 @@
   </main>
 
   <footer class="footer">
-    <p>Stock Platform Public Snapshot (L1) · 하루 3회 GitHub Actions 자동 갱신 (07:30 · 09:05 · 15:45 KST)</p>
+    <p>Stock Platform Public Snapshot (L1) · 하루 3회 GitHub Actions 자동 갱신 (07:37 · 09:11 · 15:47 KST)</p>
     <nav class="footer-app-links" aria-label="관련 앱">
       <a href="https://hyosungkwon.github.io/sweethome/" target="_blank" rel="noopener">🏠 SweetHome</a>
       <span class="dot" aria-hidden="true">·</span>
