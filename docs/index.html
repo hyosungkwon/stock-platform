@@ -237,6 +237,21 @@
             </details>
           </div>
 
+          <!-- 종목별 AI 코멘트 + 실시간 Gemini 정밀 분석 (Phase 6.5) -->
+          <div class="card detail-ai-card" id="detail-ai-card">
+            <div class="section-head compact">
+              <h3 class="card-title" style="margin-bottom:0">🤖 AI 분석</h3>
+              <div class="ai-head-right">
+                <span id="detail-ai-stance" class="badge badge-muted">관망</span>
+                <span id="detail-ai-time" class="hint"></span>
+              </div>
+            </div>
+            <div id="detail-ai-live" class="ai-live-box hidden"></div>
+            <div id="detail-ai-brief" class="ai-brief-body">AI 코멘트 준비 중 — 실시간 분석을 눌러보세요</div>
+            <div id="detail-ai-actions" class="ai-actions-row"></div>
+            <div class="ai-cost-note">Gemini 무료 티어 · 호출 1회당 약 1~3초</div>
+          </div>
+
           <div class="card chart-card">
             <div class="chart-toolbar">
               <div class="chart-toolbar-left">
@@ -555,6 +570,29 @@
           </div>
           <div id="wl-manage-list" class="wl-manage-list"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Modal (Phase 6.5-b) -->
+  <div id="gemini-key-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gemini-key-title">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="gemini-key-title">🔑 Gemini API 키 설정</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="gemini-key-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="wl-modal-body">
+        <div class="wl-warn-box">이 키는 이 브라우저(localStorage)에만 저장되며 우리 서버로 전송되지 않습니다. 공용 PC에서는 쓰지 마세요.</div>
+        <div id="gemini-key-status" class="hint">키 미설정</div>
+        <div class="wl-pat-row">
+          <input type="password" id="gemini-key-input" placeholder="Gemini API 키 (AIza…)" autocomplete="off" />
+          <button type="button" id="gemini-key-save-btn" class="btn-primary">저장</button>
+          <button type="button" id="gemini-key-clear-btn" class="btn-secondary hidden">키 삭제</button>
+        </div>
+        <div class="hint">
+          발급: <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (무료 티어 가능) ↗</a>
+        </div>
+        <div id="gemini-key-feedback" class="wl-feedback hidden" role="status"></div>
       </div>
     </div>
   </div>

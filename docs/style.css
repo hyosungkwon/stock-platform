@@ -742,13 +742,13 @@ button, input, select, textarea {
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), var(--surface) 60%);
   border: 1px solid rgba(56, 189, 248, 0.3);
   border-radius: var(--radius-sm);
-  padding: 6px 11px;
+  padding: 5px 11px;
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.15s ease;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  line-height: 1.25;
+  gap: 1px;
+  line-height: 1.2;
 }
 
 .wl-card .badge {
@@ -868,7 +868,7 @@ button, input, select, textarea {
 }
 
 .wl-gauge {
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .wl-gauge-track {
@@ -1422,6 +1422,102 @@ button, input, select, textarea {
 
 .tag-row:empty { display: none; }
 
+/* ── Detail Per-Stock AI Card (Phase 6.5) ───────────────────── */
+.detail-ai-card {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.09), var(--surface) 65%);
+  border-color: rgba(167, 139, 250, 0.28);
+  padding: 10px 12px;
+}
+
+.ai-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-brief-body {
+  font-size: var(--fs-12);
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.ai-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ai-key-prompt {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.ai-cost-note {
+  margin-top: 4px;
+  font-size: var(--fs-10);
+  color: var(--text-dim);
+}
+
+.ai-live-box {
+  margin-bottom: 8px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ai-live-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-live-block {
+  font-size: var(--fs-12);
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.ai-live-block strong {
+  color: var(--accent);
+  font-size: var(--fs-11);
+  display: block;
+}
+
+.ai-live-raw {
+  font-size: var(--fs-12);
+  color: #e2e8f0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.ai-live-err {
+  font-size: var(--fs-12);
+  color: var(--up);
+}
+
+.inline-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.inline-link:hover {
+  text-decoration: underline;
+}
+
 /* ── Charts ─────────────────────────────────────────────────── */
 .chart-toolbar, .subchart-head {
   display: flex;
@@ -1461,8 +1557,8 @@ button, input, select, textarea {
 }
 
 .chart-wrap { position: relative; width: 100%; }
-.main-chart-wrap { height: 210px; }
-.sub-chart-wrap { height: 120px; }
+.main-chart-wrap { height: 170px; }
+.sub-chart-wrap { height: 108px; }
 .sim-chart-wrap { height: 200px; }
 
 /* ── Multi-Factor Scoreboard (Phase 5.6) ────────────────────── */
