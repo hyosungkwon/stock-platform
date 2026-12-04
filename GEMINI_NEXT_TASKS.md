@@ -2,661 +2,631 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-04 12:40 KST · 코드 `0b57b02` 기준 전수 분석 · 라이브 <https://hyosungkwon.github.io/stock-platform/>
-> **작업 순서**: **Phase 5(맨 아래 §5.0~5.8)를 먼저** 한다. 작업마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. §1~4의 남은 항목은 Phase 5 뒤에.
+> **작성 기준**: 2026-12-04 15:35 KST · 코드 `9f52ffd`(main) · 라이브 <https://hyosungkwon.github.io/stock-platform/> 를 **390px·1920px 두 뷰포트에서 직접 측정**한 결과 기준(§6.0).
+> **작업 순서**: **Phase 6(§6.1~6.8)만** 한다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. Phase 1~5는 **완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
 
 ---
 
-## 🚀 Phase 5 — 대규모 UI/UX · 모의투자 · 텔레그램 · 다중 팩터 엔진 (2026-12-04 신규)
+## 🚀 Phase 6 — 웹 UI 전면 정돈 · 웹 종목관리 · 종목별 실시간 AI 분석 (2026-12-04 신규)
 
-> **사용자가 직접 짚은 말(원문)**: “지금 ui가 너무 아래로 스크롤많이 하는구조 종목누르면 저렇게 되고 모의투자도 언제사고파는지 안나오는데.. 저거 사고 팔면 텔레그램으로오게하고 지금 시작을하거나 세팅하는것도없고” · “전문가들이 보통 분석할때 위에 있는정도로 분석해서 점수내는가? 아니라면 좀더 세밀하게 점수낼수있는 방향도 검토필요. 너가 사고팔때도 어느정도판단할거자나”
+> **사용자 요청 요지**: "지금 페이지 구성이 너무 난잡하다. 전체를 분석해서 PC Gemini가 바로 구현할 수 있게 지시서로 정리해줘." → 이 문서는 그 요청의 결과물이다.
 >
-> **이 라운드의 완료 정의(한 줄)**: 폰 390px에서 **종목 탭이 화면 전환**으로 동작하고, 모의투자 첫 화면에 **매수·매도 규칙과 체결 사유**가 보이며, **설정·백테스트·초기화**가 되고, 체결이 **텔레그램**으로 오고, 점수가 **6요인 전문가형(mf_v1)** 으로 산출·설명되며, 웹·모의투자·n8n 챗봇이 **같은 가중치표(`docs/data/score_model.json`)** 를 읽는다.
+> **이 라운드의 완료 정의(한 줄)**: 폰 390px에서 ① 첫 화면(요약)이 **1.2화면 이내**로 끝나고, ② 관심종목이 **별도 탭**에서 카드 1장당 **숫자 6개 이하**로 정리되며, ③ **웹에서 종목을 추가·수정·삭제**해 `watchlist.json`이 실제로 커밋되고, ④ 종목마다 **사전 생성 AI 코멘트**와 **버튼 한 번의 실시간 AI 정밀 분석**이 뜨고, ⑤ `watchlist.json`·`signals.json`·`sim.json` 스키마가 **한 글자도 깨지지 않아** NAS n8n 3개 워크플로가 그대로 돈다.
 >
 > **이번 라운드 제약**
-> - `.github/workflows/*` 는 Pickle 쪽 GitHub App 권한으로 **푸시 불가(403)** → 워크플로 수정이 필요한 항목은 **PC에서만** 한다(이 문서는 PC 작업자용이므로 그대로 진행 가능).
-> - `docs/data/*.json` **수동 편집 금지** — 반드시 `scripts/` 로 생성한다.
-> - 실제 수량·평단·계좌(L2) 금지. 아래 §5.2의 **금지 키 이름**을 반드시 지킨다.
-> - 커밋은 §5.8의 **7개 단위(A~G)** 로 나눠서. 한 번에 다 밀지 않는다(되돌리기 쉬움).
-
-### 5.0 수정 전 진단 — “왜 지금 이렇게 보이는가” (실측 근거)
-
-| 증상 | 실제 원인 | 위치 |
-|---|---|---|
-| 종목을 누르면 상세·차트가 화면 밖 아래 | 모바일(<768px)에서 `.stocks-layout` 이 **1열 그리드**라 좌측 목록(`.stock-list`, 높이 **310px 고정 스크롤**) **아래에** 상세 패널이 이어 붙는다 | `docs/style.css:697`(1열) · `:866`(`max-height:310px`) · `:1182`(≥768px 2열) |
-| 목록을 열기도 전에 상세가 이미 떠 있음 | `renderStockList()` 가 선택 종목이 없으면 **첫 종목을 자동 선택** → 상세 항상 렌더 | `docs/app.js:772~774` |
-| 스크롤이 어중간하게 멈춤 | 선택 시 `scrollIntoView({block:"start"})` 인데 상단 `position:sticky` 탑바(약 68px)가 상세 헤더를 **가린 채** 시작 | `docs/app.js:807~809` · `docs/style.css:49~56` |
-| 매수·매도 기준이 안 보임 | 규칙이 **코드 상수·조건문에만** 존재 — 초기 1,000만·최대 5종목·1종목 180만(`core/snapshot.py:42~44`), 매도는 점수 ≤ -5 / -7% / +15% (`:289~296`) | `core/snapshot.py` |
-| 왜 샀는지 모름 | `trades[].reason` 이 `"신호 편입 (점수 6, 매수 검토)"` **한 줄뿐** — 그때의 RSI·상태·수수료·보유일이 없고 UI도 12px 회색 부제 | `core/snapshot.py:373` · `docs/app.js:1319~1330` |
-| 설정·시작·초기화가 없음 | 엔진 설정 파일 자체가 없다(전부 하드코딩). 리셋은 `sim.json` 삭제 외 방법 없음 | — |
-| 체결 알림이 없음 | n8n v5는 **실시간 가격(매수선·익절·손절) 알림**만 있고 `sim.json` 체결은 감시하지 않는다 | `docs/n8n/n8n-stock-alert-v5.json` |
-| 점수가 거칠고 왜 그런지 모름 | RSI·MACD·볼린저·OBV·이평·거래량급등·52주돌파를 **합산·감산만** 함. 거래량 **동반 여부**, **정배열 눌림목 vs 역배열 낙폭**, **손익비(지지/저항)**, **지수 대비 상대강도**가 점수에 구조적으로 들어가지 않는다 | `utils/indicators.py:227~320`(가점·감점), `:487~500`(합산·임계값) |
-| (덤) 수수료 미반영 | 가상 엔진은 수수료·세금 0 → 피클 모의투자(토스 0.015%+0.20%)와 숫자가 어긋난다 | `core/snapshot.py:330~350` |
+> - `.github/workflows/*.yml` 은 Pickle 쪽 GitHub App 권한으로 **푸시 불가(403)** → 워크플로 수정은 **PC에서만**. (기존 워크플로 **실행**은 `gh workflow run` 으로 가능)
+> - `docs/data/*.json` **수동 편집 금지** — 반드시 `scripts/` 로 생성한다. 단 `docs/data/stock_ai_briefs.json` 은 §6.5의 새 스크립트가 만든다.
+> - 실제 수량·평단·계좌(L2) 금지. `scripts/validate_snapshot.py` 의 `FORBIDDEN_L2_KEYS` / `WATCHLIST_FORBIDDEN_KEYS` 를 통과해야 한다.
+> - 커밋은 §6.8의 **8개 단위(A~H)** 로 나눈다. 한 번에 다 밀지 않는다(되돌리기 쉬움).
+> - **이번 라운드에서 `watchlist.json` 쓰기가 처음 허용된다** — 단 §6.4의 경로(GitHub Contents API + 사용자 본인 PAT)로만. 서버·Actions·Pickle이 대신 쓰지 않는다.
 
 ---
 
-### 5.1 [P0] 모바일 종목 탭 — 마스터-디테일(목록 ↔ 상세) 전환
+### 6.0 실측 진단 — "왜 난잡한가" (라이브 DOM 측정값)
 
-**목표**: 폰에서 종목 탭을 열면 **목록 화면**이 뜨고, 종목을 누르면 **상세 화면으로 교체**되어 스크롤 0에서 바로 종목명·가격·차트가 보인다. `← 목록`(또는 안드로이드 뒤로가기)으로 목록에 돌아오면 **보던 스크롤 위치**가 복원된다. 데스크톱(≥768px)은 지금 2단 그대로.
+측정 환경: 라이브 `https://hyosungkwon.github.io/stock-platform/` · 스냅샷 `2026-12-04T15:26:02+09:00` · 모바일은 **뷰포트 390×844**(iframe 390px 실측, `matchMedia('(max-width:767px)')` = true), 데스크톱은 1920×993.
 
-#### (A) `docs/index.html` — 상세 패널 맨 앞에 모바일 전용 바 추가 (`#stock-detail` 의 첫 자식, 192행 앞)
+| # | 증상 | 실측값 | 근거 위치 |
+|---|---|---|---|
+| 1 | 모바일 시장 탭이 너무 길다 | 문서 높이 **2,950px = 3.5화면**(콘텐츠 영역 708px) | 390px 실측 |
+| 2 | **감시 종목이 페이지 절반** | 감시 섹션 **1,391px**(전체의 47%) · 카드 1장 **201px** × 6장 | `#watchlist-grid` |
+| 3 | 카드 하나에 숫자가 폭발 | 카드 1장당 숫자 **24개**(1차·2차 매수선 + 볼린저 하단 + 익절/손절 + 게이지 라벨 `하단·1차·상단` = 같은 값을 6번 반복) | `docs/app.js:494~630` · `docs/style.css:407~605` |
+| 4 | **모바일 종목 탭이 옆으로 넘친다(버그)** | 388px 뷰포트에서 문서 `scrollWidth` **890px**. `.stocks-sidebar` 폭 **876px** → **가격·등락·점수 열이 화면 밖**에 있고 하단에 가로 스크롤바가 생긴다 | `docs/style.css:697` (`.stocks-layout{grid-template-columns:1fr}`) + `:725`(`.chip-row` nowrap 11칩) → grid 열의 `min-width:auto` |
+| 5 | 종목 상세가 3.5화면 | **2,966px**, 숫자 **108개**, 카드 5장(헤더 425 · 차트 582 · MF 453 · 지표 309 · 근거 615) | `docs/app.js:957~1078` |
+| 6 | 점수가 두 개의 다른 척도로 동시에 보인다 | 헤더 "종합 점수 **+6**" vs MF 카드 "**78.0** / 100" — 같은 화면에서 단위·의미가 다름 | `docs/app.js:1007~1010` vs `:1103~1110` |
+| 7 | 같은 정보 반복 | RSI가 **4곳**(목록행·지표 스냅샷·신호 근거·MF 노트) · USD/KRW **2곳**(섹션 헤더 pill + 지수 카드) · TOP10 10종목 중 **3종목**이 감시 카드와 중복 | `docs/index.html:76`(`#usdkrw-pill`) · `docs/app.js:1040~1050` |
+| 8 | 데스크톱은 반대로 비어 있다 | 컨테이너 `max-width:1200px` → 1920에서 **좌우 360px씩(37%) 공백**인데 세로는 여전히 **2,763px(2.78화면)** | `docs/style.css:189` |
+| 9 | 배지·폰트 파편화 | 배지 **48개**, 폰트 크기 **19단계**(10~26px) | 전 페이지 |
+| 10 | 모의투자 요약의 빈 카드 | "누적 자산 추이"가 1점 구간(`equity_curve` 길이 1)이라 **빈 카드**가 자리만 차지(캔버스만 숨김) | `docs/app.js:1808~1830` |
+
+**원인 요약**
+- 시장 탭 하나에 **8개 섹션**(AI 브리핑·지수·신호분포·시장흐름·감시·히트맵·TOP10)이 세로로 쌓여 있다: `docs/index.html:47~170`.
+- 감시 카드가 "기준선 3개 + 익절/손절 + 게이지 + 배지 + 점수"를 한 카드에 다 넣었다: `docs/app.js:540~630` (카드 템플릿 `:579~`) · `docs/style.css:589~605`(`.wl-levels`).
+- 종목 상세가 "지표 스냅샷 8개 + 근거 10줄 + MF 6바"를 접기 없이 전부 펼쳐 놓았다: `docs/index.html:289~309`.
+- 모바일 칩 행(11개)이 `nowrap` 인데 grid 열이 `minmax(0,1fr)` 이 아니라 가로로 밀린다: `docs/style.css:697·725`.
+
+---
+
+### 6.1 [P0] 정보 구조 재편 — 3탭 → 4탭 (요약 / 관심 / 종목 / 모의투자)
+
+**목표**: "한 화면에 다 섞인" 시장 탭을 **`요약`(오늘 볼 것 5개) 과 `관심`(감시·신호)** 으로 쪼갠다. 하단 탭은 4개.
+
+| 탭 id | 라벨·아이콘 | hash | 들어가는 것 | 390px 목표 높이 |
+|---|---|---|---|---|
+| `#tab-market` | 📋 **요약** | `#market` | ① AI 브리핑(2줄 접힘) ② 핵심 4지표 ③ 시장 흐름 3칩 ④ 신호 분포 1줄 ⑤ 매수 후보 3행 | **≤ 1,000px (1.2화면)** |
+| `#tab-watch` **(신규)** | 🎯 **관심** | `#watch` | 감시 종목 목록 + 종목 추가 버튼 + 접힌 `섹터 히트맵`·`신호 TOP 10` | ≤ 1,400px(카드 4장 노출) |
+| `#tab-stocks` | 📊 **종목** | `#stocks`, `#stocks/<ticker>` | 검색·필터(기본 4칩 + 더보기) + 35종목 목록 + 상세 | 목록 ≤ 1,200px(접기/더보기) |
+| `#tab-sim` | 🎮 **모의투자** | `#sim` | 기존 3서브패널 유지(요약만 다이어트, §6.6) | ≤ 1,300px |
+
+**중요**: 기존 hash `#market`·`#stocks/<ticker>`·`#sim` 은 **그대로 유지**한다(북마크·뒤로가기 호환). 새 hash `#watch` 만 추가.
+
+#### (A) `docs/index.html` — 시장 섹션 이동/축약 (47~170행)
+
 ```html
-<div class="detail-mobile-bar" id="detail-mobile-bar">
-  <button type="button" id="stock-back-btn" class="btn-back" aria-label="목록으로 돌아가기">← 목록</button>
-  <span class="detail-mobile-name" id="detail-mobile-name">종목</span>
-  <button type="button" id="m-prev-btn" class="icon-btn" aria-label="이전 종목">◀</button>
-  <button type="button" id="m-next-btn" class="icon-btn" aria-label="다음 종목">▶</button>
-</div>
+<!-- ══ TAB 1: 요약 ══ -->
+<section id="tab-market" class="tab-panel active" aria-labelledby="tab-btn-market">
+
+  <!-- ① AI 브리핑: 기본 2줄 -->
+  <section id="ai-brief-section" class="section hidden">
+    <div class="card ai-brief-card">
+      <div class="section-head compact">
+        <h2>✨ 오늘의 시장</h2>
+        <span class="badge badge-muted" id="ai-brief-meta">—</span>
+      </div>
+      <p id="ai-brief-text" class="ai-brief-text clamp-2"></p>
+      <button type="button" id="ai-brief-more" class="btn-link">전문 보기 ▾</button>
+    </div>
+  </section>
+
+  <!-- ② 핵심 4지표 (7개 → 4개 노출, 나머지는 시트) -->
+  <section class="section">
+    <div class="section-head compact">
+      <h2>지금 시장</h2>
+      <button type="button" class="btn-link" id="indices-open-sheet">지수 전체 7 ▾</button>
+    </div>
+    <div id="indices-grid" class="indices-grid"></div>
+  </section>
+
+  <!-- ③ 시장 흐름: 카드 3장 → 칩 3개 인라인 -->
+  <section class="section" id="sec-regimes">
+    <div id="regimes-chips" class="regime-chips"></div>
+  </section>
+
+  <!-- ④ 신호 분포: 1줄 바 + 3카운트 (6칩 삭제) -->
+  <section class="section" id="breadth-section">
+    <div class="card breadth-card compact">
+      <div id="breadth-bar" class="breadth-bar" aria-label="매수·관망·매도 분포"></div>
+      <div id="breadth-legend" class="breadth-legend"></div>
+      <button type="button" class="btn-link" data-jump-filter="buy" id="breadth-jump">매수신호 2종목 보기 →</button>
+    </div>
+  </section>
+
+  <!-- ⑤ 매수 후보 3행 -->
+  <section class="section" id="sec-picks">
+    <div class="section-head compact"><h2>지금 살 만한 후보</h2></div>
+    <div id="top-candidates" class="candidate-list"></div>
+  </section>
+</section>
+
+<!-- ══ TAB 2(신규): 관심 ══ -->
+<section id="tab-watch" class="tab-panel" aria-labelledby="tab-btn-watch">
+  <div class="section-head">
+    <h2>🎯 관심 종목 <span class="badge badge-muted" id="wl-count-badge">0</span></h2>
+    <button type="button" id="wl-manage-btn" class="btn-primary">＋ 종목 관리</button>
+  </div>
+  <div class="wl-controls-row">
+    <div class="chip-row" id="wl-filter-chips">
+      <button class="chip active" data-wl-filter="all">전체</button>
+      <button class="chip" data-wl-filter="near">🎯 근접</button>
+      <button class="chip" data-wl-filter="value">📉 저평가</button>
+      <button class="chip" data-wl-filter="holding">💼 보유</button>
+    </div>
+    <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
+      <option value="near_buy1">매수선 근접순</option>
+      <option value="score">점수순</option>
+      <option value="pct_desc">등락률순</option>
+      <option value="rsi_asc">RSI 낮은순</option>
+    </select>
+  </div>
+  <div id="watchlist-grid" class="watchlist-grid"></div>
+  <div id="wl-more-wrap" class="wl-more-wrap hidden">
+    <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
+  </div>
+
+  <section class="section" id="sec-heatmap">
+    <details class="fold"><summary>섹터 히트맵 <span class="badge badge-muted">11</span></summary>
+      <div class="heatmap-controls">…(기존 마크업 그대로)…</div>
+      <div id="sector-heatmap" class="heatmap-grid"></div>
+    </details>
+  </section>
+
+  <section class="section" id="sec-top10">
+    <details class="fold"><summary>신호 상위 TOP 10</summary>
+      <div id="top-signals" class="candidate-list"></div>
+    </details>
+  </section>
+</section>
 ```
-- `#tab-stocks` 에 초기 클래스 `view-list` 를 준다: `<section id="tab-stocks" class="tab-panel view-list">`
-- 기존 데스크톱용 `#prev-stock-btn` / `#next-stock-btn`(179~180행)은 그대로 둔다.
+- 하단 탭바(`.bottom-nav`)·상단 `desktop-nav`에 `관심` 버튼을 **2번째**로 추가(총 4개). 아이콘은 `🎯`.
+- `#top-candidates`(요약, 3행) 와 `#top-signals`(관심, 10행)는 **같은 데이터·다른 개수**. `renderTopCandidates()` 에 `limit` 인자를 줘서 한 함수로 처리.
+- `#home-readiness-section`(준비도)은 **비공개 확정**(§완료된 것)이므로 마크업을 지우고 코드도 함께 정리한다(`renderOptionalCards` 의 readiness 분기 삭제, `networth_public.json` 은 계속 받지 않는다).
 
-#### (B) `docs/style.css` — `@media (max-width: 767px)` 블록 신설(파일 끝, 기존 `@media (min-width: 768px)` 앞)
-```css
-@media (max-width: 767px) {
-  /* 1) 화면 전환: 한 번에 하나만 */
-  #tab-stocks.view-list  .stock-detail  { display: none; }
-  #tab-stocks.view-detail .stocks-sidebar { display: none; }
+#### (B) `docs/app.js` — 탭·렌더러 분해
 
-  /* 2) 목록은 페이지 스크롤(내부 310px 스크롤 제거) */
-  #tab-stocks .stock-list { max-height: none; overflow: visible; padding-right: 0; }
+| 지금 | 바꿀 것 |
+|---|---|
+| `state.activeTab` = `market`/`stocks`/`sim` | `market`/`watch`/`stocks`/`sim` **4개** (`docs/app.js:24~29`) |
+| `renderMarketTab()` (`:632`) | `renderBriefTab()`(요약) + `renderWatchTab()`(관심) 로 분리. 공통 데이터 계산은 `computeMarketSummary()` 로 뺀다 |
+| `renderWatchlistSection()` (`:494`) | 카드 밀도 규격(§6.2)으로 재작성 + `wlFilter` 에 `holding` 추가. 카드 템플릿은 `:579~630` |
+| `switchTab()` (`:367`) | `tab === "watch"` 이면 `renderWatchTab()`. `syncHash()` (`:326`) 에 `#watch` 추가 |
+| 키보드 단축키 (`:2651~2676`) | `1`=요약 `2`=관심 `3`=종목 `4`=모의투자 |
+| `loadAllData()` (`:2716`) | `renderMarketTab` → `renderBriefTab(); renderWatchTab();` 로 교체 |
+| `renderBreadthSummary()` (`:415`) | `#breadth-pills`(6칩) 가 사라지므로 **null-guard**. 요약 탭은 1줄 바 + 3카운트 + `매수신호 N종목 보기` 링크 하나만 |
+| `bindEvents()` (`:2451`) | `#indices-more-btn` → `#indices-open-sheet`(바텀시트), `#ai-brief-more`(전문 보기 토글), `#wl-manage-btn`(§6.4), `#breadth-jump` 바인딩 추가 |
+| `renderOptionalCards()` (`:2693`) | `networth` 분기 **삭제**(비공개 확정). `aiBrief.summary` 는 첫 2문장만 `clamp-2`, 전문은 토글 |
 
-  /* 3) 검색·필터는 상단 고정 — 목록을 내려도 검색 가능 */
-  #tab-stocks .stocks-sidebar .search-box {
-    position: sticky; top: var(--topbar-h, 68px); z-index: 6;
-    background: var(--bg); padding: 6px 0 8px;
-  }
-  /* 4) 상세 화면 상단 바(뒤로·종목명·이전/다음) */
-  .detail-mobile-bar {
-    position: sticky; top: 0; z-index: 20;
-    display: flex; align-items: center; gap: 8px; height: 48px;
-    margin: -4px 0 8px; padding: 0 2px;
-    background: rgba(11,17,32,0.94); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .detail-mobile-bar .detail-mobile-name {
-    flex: 1; min-width: 0; font-weight: 700; font-size: 14px;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .btn-back {
-    min-height: 40px; padding: 0 12px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
-  }
-  .detail-mobile-bar .icon-btn { width: 40px; height: 40px; }
+> **null-guard 규칙**: 마크업에서 뺀 id(`#breadth-pills`·`#indices-more-btn`·`#readiness-*`·`#sec-*`의 `fold-toggle-btn`)를 참조하는 코드를 남기면 `Cannot read properties of null` 로 **페이지 전체가 죽는다**. `docs/app.js` 전체에서 `getElementById("<삭제한 id>")` 를 grep 해 0건인지 확인한다.
 
-  /* 5) 목록 행 터치 영역 */
-  #tab-stocks .stock-row { min-height: 56px; padding: 10px 8px; }
-  #tab-stocks .stocks-sidebar .filter-bar { margin: 6px 0 10px; }
-}
-@media (min-width: 768px) { .detail-mobile-bar { display: none; } }
-```
-- 탑바 높이 변수: `app.js` `init()` 에서 1회 + `resize` 시
-  `document.documentElement.style.setProperty('--topbar-h', document.querySelector('.topbar').offsetHeight + 'px')`
-
-#### (C) `docs/app.js` — 상태·전환·해시·뒤로가기
-1. `state` 에 추가: `stockView: "list"`, `listScrollTop: 0`
-2. 신규 `setStockView(view)`
-   ```js
-   function setStockView(view) {
-     state.stockView = view;
-     const tab = document.getElementById("tab-stocks");
-     tab.classList.toggle("view-list", view === "list");
-     tab.classList.toggle("view-detail", view === "detail");
-     const nameEl = document.getElementById("detail-mobile-name");
-     if (nameEl) nameEl.textContent = findSignal(state.selectedTicker)?.name || "종목";
-   }
-   ```
-3. `openTicker(ticker, opts = {})` 를 아래로 교체 — **상세 화면으로 전환 + 스크롤 맨 위**
-   ```js
-   function openTicker(ticker, opts = {}) {
-     state.selectedTicker = ticker;
-     switchTab("stocks", { scroll: false });
-     renderStockList();
-     renderStockDetail();
-     setStockView("detail");
-     window.scrollTo({ top: 0, behavior: "auto" });
-     if (opts.push !== false) history.pushState(null, "", `#stocks/${encodeURIComponent(ticker)}`);
-     else syncHash();
-   }
-   ```
-4. 목록 행 클릭 핸들러(`renderStockList` 내부, 790~809행)를 교체 — **`scrollIntoView` 삭제**
-   ```js
-   el.addEventListener("click", () => {
-     state.listScrollTop = window.scrollY;      // 목록 위치 기억
-     openTicker(el.dataset.ticker);
-   });
-   ```
-5. 뒤로가기 — `← 목록` 버튼 + 하드웨어/브라우저 뒤로가기 모두 목록으로
-   ```js
-   function backToStockList() {
-     setStockView("list");
-     renderStockList();
-     syncHash();                                  // #stocks
-     requestAnimationFrame(() => window.scrollTo({ top: state.listScrollTop || 0, behavior: "auto" }));
-   }
-   document.getElementById("stock-back-btn")?.addEventListener("click", backToStockList);
-   window.addEventListener("popstate", () => {
-     const raw = (location.hash || "").replace(/^#/, "");
-     const [tab, param] = raw.split("/");
-     if (tab === "stocks" && !param) backToStockList();
-     else if (tab === "stocks" && param) openTicker(decodeURIComponent(param), { push: false });
-   });
-   ```
-6. `applyHashFromLocation()`: `#stocks/<ticker>` 로 들어오면 `setStockView("detail")`, `#stocks` 면 `setStockView("list")`.
-7. `switchTab("stocks")`: 모바일에서 마지막 화면 유지. 단 `state.selectedTicker` 가 없으면 `list`.
-8. 상세 바 이전/다음(`#m-prev-btn`/`#m-next-btn`) → `stepSelectedStock(-1/+1)` 후 `window.scrollTo(0,0)`.
-9. `renderStockDetail()` 끝에서 `#detail-mobile-name` 을 현재 종목명으로 갱신.
-
-#### (D) 합격 기준 (그대로 측정해서 커밋 메시지에 수치를 남긴다)
-- [ ] 390×844·360×740 에서 종목 탭 진입 → 첫 화면에 **검색 + 필터칩 + 목록 8행 이상**, 상세는 **DOM에 보이지 않음**
-- [ ] 종목 터치 → **스크롤 0** 상태에서 `← 목록`·종목명·현재가·차트 상단이 **y ≤ 240px** (탑바 68 + 바 48 + 헤더 ≈ 200)
-- [ ] `← 목록` 복귀 → 목록 스크롤 위치 **±20px** 이내, 필터·검색어 유지
-- [ ] 안드로이드 하드웨어 뒤로가기 1회 → 목록(앱이 닫히지 않음)
-- [ ] `#stocks/005930.KS` 직접 진입 → 상세 화면 바로 / `#stocks` → 목록 화면
-- [ ] 1280px 데스크톱: 340px + 1fr 2단 **그대로**, `← 목록` 숨김, 목록 내부 스크롤 760px 유지
-- [ ] 모의투자 → 종목 이동(`openTicker`) 후 뒤로가기 → **모의투자 탭**으로 복귀
+**DoD**: 390px에서 `#tab-market` 높이 ≤ 1,000px, 하단 탭 4개가 390px에 들어가고(각 ≥ 88px), `#market`/`#watch`/`#stocks/AAPL`/`#sim` 네 hash 로 새로고침해도 각각 맞는 탭·상세가 뜬다.
 
 ---
 
-### 5.2 [P0] 모의투자 규칙·사유를 데이터로 — `sim.json` v2 (+수수료 반영)
+### 6.2 [P0] 카드 밀도·타이포·반응형 규격 (난잡함의 본체)
 
-**목표**: “언제 사고파는지”를 **화면이 코드 없이도 설명**할 수 있게, 규칙·엔진·체결 사유·통계를 `sim.json` 에 싣는다. `docs/data/*.json` 은 손으로 고치지 않고 `core/snapshot.py` 가 만든다.
+**원칙 3줄**
+1. **카드 하나에 "지금 판단에 필요한 것" 3~4개만.** 나머지는 `<details>`·드로어·"더 보기"로.
+2. **같은 숫자를 두 번 쓰지 않는다** — 라벨이 붙은 값과 게이지 아래 라벨이 같은 숫자면 하나만.
+3. **한 화면에 배지 1개.** 배지로 상태를 말하고, 숫자는 본문에 둔다.
 
-#### (A) 스키마 (`docs/data/sim.json` — `schema:1` 유지, `sim_version:2` 추가)
+#### (A) 규격표 (수치로 고정 — 측정해서 커밋 메시지에 남긴다)
+
+| 요소 | 지금 | 목표 |
+|---|---|---|
+| 감시 카드 1장 높이 | 201px | **88px** (모바일) / 96px (데스크톱) |
+| 감시 카드 1장 숫자 | 24개 | **6개** (현재가·등락률·1차선·거리%·점수·RSI) |
+| 감시 카드 노출 수 | 6장(1,391px) | **4장** 기본 + "N개 더 보기" |
+| 종목 상세 높이(390px) | 2,966px | **≤ 1,700px** |
+| 종목 상세 숫자 | 108개 | **≤ 40개** |
+| 종목 상세 헤더 카드 | 425px | **≤ 230px** |
+| 지표 스냅샷 | 8개 2×4 그리드 | **RSI·MACD·거래량배수·ATR 4개**만, 나머지는 `<details>지표 전체</details>` |
+| 신호 근거 | 10줄 전부 | MF 6요인 요약 3줄 + `<details>근거 전체</details>` |
+| AI 브리핑 카드 | 362px(3문단) | **≤ 160px**(2줄 클램프 + "전문 보기") |
+| 배지 | 48개 | 첫 화면(요약) **≤ 6개** |
+| 폰트 단계 | 19단계(10~26px) | **7단계**: 10 / 11 / 12 / 13 / 15 / 18 / 24 |
+| 컨테이너 | `max-width:1200px` | **1440px** (`@media(min-width:1440px)`) — 1920에서 좌우 공백 37% → 12% |
+| 섹션 간격 | 24px | 16px (모바일 14px) |
+| 카드 패딩 | 14px | 12px |
+
+#### (B) `docs/style.css` — 토큰 추가 (`:root`, 1~30행 아래)
+
+```css
+:root {
+  /* 폰트 7단계만 쓴다 */
+  --fs-10: 10px; --fs-11: 11px; --fs-12: 12px; --fs-13: 13px;
+  --fs-15: 15px; --fs-18: 18px; --fs-24: 24px;
+  /* 간격 */
+  --gap-1: 4px; --gap-2: 8px; --gap-3: 12px; --gap-4: 16px;
+  --section-gap: 16px;
+  --marker-size: 8px;      /* 상승/하락 삼각형 크기 통일 */
+}
+```
+- 새로 쓰는 font-size 는 위 변수만. **기존 규칙을 한 번에 다 바꾸지 말고**, Phase 6에서 손대는 컴포넌트(감시 카드·상세 헤더·지표·브리핑)부터 변수로 치환한다. 최종 확인은 §6.8의 측정 스니펫으로 `fontSize` 종류 ≤ 7.
+
+#### (C) 감시 카드 재설계 (`docs/app.js:560~620` 렌더링 교체)
+
+```
+┌───────────────────────────────────────────────┐
+│ SK하이닉스  000660          [🟢 2차 도달]      │  ← 15px / 배지 1개
+│ 1,258,000원  -5.91%         +2점 · RSI 59.9   │  ← 18px / 12px
+│ 1차 1,337,000 (▼5.9%)   2차 1,305,000         │  ← 11px 라벨 + 13px 값
+│ ▁▁▁▁▁▁▁▁▁▁▁●▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁  ← 게이지(라벨 없음)│
+└───────────────────────────────────────────────┘
+```
+- **삭제**: 3열 `wl-levels` 박스, 게이지 아래 `하단/1차/상단` 라벨, `익절·손절` 텍스트(상세로 이동), 별도 `RSI` 줄.
+- **유지**: 상태 배지(1개), 점수 pill, 게이지(라벨 없는 트랙만 — 현재가 위치 + 1차선 tick).
+- 카드 탭 → 종목 상세로 이동(기존 `data-open-ticker` 유지). 카드 안 `<details>기준선</details>` 는 **넣지 않는다**(상세로 보낸다).
+
+#### (D) 종목 상세 재설계 (`docs/index.html:210~330`)
+
+순서를 **"판단 → 차트 → 근거"** 로 바꾸고, 3개 카드를 접는다.
+
+1. `detail-header-card` (≤230px): 종목명·가격·등락 / **갱신 시각 1줄**(현재 `#detail-freshness` 유지) / `종합 점수 +6  매수 검토` **한 덩어리**(일봉·주봉·타임프레임은 `<details>`로) / 태그는 **최대 2개**만.
+2. **🆕 `#detail-ai-card`** — §6.5 AI 코멘트 + `🤖 실시간 AI 정밀 분석` 버튼. 차트 **위**에 둔다(사용자가 가장 먼저 보고 싶은 것).
+3. `chart-card`: 유지. 단 범례를 `1Y` 옆 **"범례" 토글**로 접고 기본 숨김(모바일에서 범례 3줄 → 0줄). 서브차트(RIS/MACD/MDD) 유지.
+4. MF 스코어보드: **78.0 / 100 을 헤더 점수와 합친다** — 헤더에는 `+6`(final_score)만 두고, MF 카드 첫 줄에 `종합 78.0/100 (mf_v1)` 를 두되 **"왜 두 개인지"** 를 한 줄로 표기: `점수(−10~+10) = 신호 판정 · 종합(0~100) = 6요인 품질`. 6요인 바는 유지(정보량이 높음).
+5. 지표 스냅샷: 4개만 노출 + `<details>`.
+6. 신호 근거: 상위 3줄 + `<details>`.
+7. Monte Carlo `<details>`: 유지.
+
+#### (E) 모바일 시장 탭 정리 효과 목표
+
+| 섹션 | 지금 | 목표 |
+|---|---|---|
+| AI 브리핑 | 362 | 160 |
+| 지수 | 271 | 150 (4개 2×2) |
+| 신호 분포 | 237 | 96 |
+| 시장 흐름 | 51(접힘) | 44(칩 3개) |
+| 감시 종목 | **1,391** | **0 (관심 탭으로 이동)** |
+| 히트맵·TOP10 | 135(접힘) | 0 (관심 탭) |
+| **합계** | **2,950** | **≤ 1,000** |
+
+---
+
+### 6.3 [P0] 390px 가로 넘침 버그 — 종목 탭이 옆으로 밀린다
+
+**증상(실측)**: 388px 뷰포트에서 `document.scrollWidth = 890px`. `.stocks-sidebar` 가 **876px** 로 늘어나 **목록 행의 가격·등락·점수 열이 화면 오른쪽 밖**에 있다. 하단에 가로 스크롤바가 생긴다.
+
+**원인**
+- `docs/style.css:697` `.stocks-layout { grid-template-columns: 1fr; }` → grid 트랙의 `min-width:auto` 때문에 자식의 **min-content 폭(876px)** 이 그대로 열 폭이 된다.
+- `docs/style.css:725` `.chip-row { display:flex; overflow-x:auto; }` 인데 자식 `.chip` 이 `white-space:nowrap` → min-content = 칩 11개 합계(876px).
+
+**수정(둘 다)**
+```css
+/* 1) grid 열이 콘텐츠 때문에 늘어나지 않게 */
+.stocks-layout { grid-template-columns: minmax(0, 1fr); }
+.stocks-sidebar { min-width: 0; }
+
+/* 2) 칩 행은 자기 안에서 스크롤 (부모로 넘치지 않게) */
+.chip-row { min-width: 0; scrollbar-width: none; }
+.chip-row::-webkit-scrollbar { display: none; }
+@media (max-width: 767px) {
+  /* 칩은 한 줄 가로 스크롤 + 끝에 페이드 힌트 */
+  .chip-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+```
+**검증(필수)**: 390px·360px·320px 각각에서 `document.documentElement.scrollWidth === document.documentElement.clientWidth` 이고, 목록 행의 `.row-right`(가격·점수) `getBoundingClientRect().right ≤ innerWidth`.
+
+> 참고: 2026-12-04 Phase 5 문서는 "390/360/320 가로 넘침 0"을 주장했지만 **측정해 보니 890px**이다. 이 항목이 끝나면 그 문장을 실제 수치로 갱신한다.
+
+---
+
+### 6.4 [P0] 웹에서 관심종목 추가·수정·삭제 (`watchlist.json` 직결)
+
+**왜 웹인가**: 지금 종목 추가는 텔레그램/PC에서 파일을 고쳐야 한다. GitHub Pages는 정적이지만, **사용자 본인의 PAT로 GitHub Contents API를 브라우저에서 직접 호출**하면 된다(브라우저 → api.github.com CORS 허용 확인: `access-control-allow-origin: *`, `PUT` 허용, `Authorization` 허용 — 2026-12-04 실측).
+
+#### (A) 저장 위치·키
+
+| 항목 | localStorage 키 | 설명 |
+|---|---|---|
+| GitHub PAT | `stock_platform_gh_pat_v1` | **이 브라우저에만** 저장. 서버·로그·커밋에 절대 남기지 않는다 |
+| Gemini API Key | `stock_platform_gemini_key_v1` | §6.5(b) |
+| 현재 파일 sha | 저장하지 않음 | 매 저장 직전 GET으로 새로 받는다 |
+
+#### (B) PAT 발급 안내(모달 안에 그대로 넣는다)
+
+```
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+ · Repository access: Only select repositories → hyosungkwon/stock-platform
+ · Permissions
+   - Contents: Read and write   (필수 — watchlist.json GET/PUT)
+   - Actions:  Read and write   (선택 — "스냅샷 지금 실행" 버튼)
+ · Expiration: 90 days 권장
+```
+- 이미 텔레그램 봇용으로 만든 토큰이 있으면 **재사용 가능**(권한이 위와 같을 때). 클래식 토큰도 `repo` 스코프면 동작하지만 **과권한**이므로 fine-grained 를 권장한다.
+- **토큰을 채팅·커밋·이슈에 붙여넣지 않는다.** 이 모달 입력창에만 넣는다.
+
+#### (C) API 계약 (그대로 구현)
+
+```js
+const REPO = "hyosungkwon/stock-platform";
+const PATH = "watchlist.json";
+const API  = `https://api.github.com/repos/${REPO}/contents/${PATH}`;
+
+// 1) 읽기 (연결 확인 + sha)
+const r = await fetch(`${API}?ref=main&t=${Date.now()}`, {
+  headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
+});
+// 200 → { content: base64, sha, encoding:"base64" }
+// 401 → 토큰 오류 / 404 → 토큰에 repo 접근 권한 없음 / 403 → rate limit(X-RateLimit-Remaining 확인)
+const json = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.content.replace(/\n/g,"")), c=>c.charCodeAt(0))));
+
+// 2) 쓰기 (base64 UTF-8 — btoa(JSON.stringify(...)) 금지: 한글 깨짐)
+function b64utf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+await fetch(API, {
+  method: "PUT",
+  headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+  body: JSON.stringify({
+    message: "feat(watchlist): 웹에서 종목 편집 (SK하이닉스 추가)",
+    content: b64utf8(JSON.stringify(doc, null, 2) + "\n"),
+    sha,                 // GET에서 받은 값. 필수(덮어쓰기 사고 방지)
+    branch: "main",
+  }),
+});
+// 200/201 → ok, 409 → 그 사이 다른 커밋 발생 → 다시 GET 후 재시도 안내
+```
+
+#### (D) 편집 UI (`#wl-manage-btn` → 모달)
+
+**모달 1: 연결**
+- 상태 표시: `🔗 연결됨 (hyosungkwon)` / `⚠ 연결 안 됨`
+- 입력: `PAT (ghp_… / github_pat_…)` · `[연결 확인]` · `[연결 해제]`
+- 안내문: "이 토큰은 이 브라우저(localStorage)에만 저장됩니다. 공용 PC에서는 쓰지 마세요."
+- 연결 확인 = GET 1회. 성공 시 감시 종목 수 `16/35` 와 `updated_at` 표시.
+
+**모달 2: 종목 편집 (목록 + 폼)**
+- 목록: 코드 · 이름 · 1차/2차 · 보유 여부 · `[수정] [삭제]`
+- 폼 필드(모두 `watchlist.json` 기존 키 그대로):
+
+| 필드 | 키 | 타입 | 검증 |
+|---|---|---|---|
+| 종목코드 | `code` | string | 국내 `^\d{6}$`, 미국 `^[A-Z][A-Z.\-]{0,9}$` · **중복 금지** |
+| 종목명 | `name` | string | 1~20자 |
+| 1차 매수선 | `buy1` | number | > 0, `buy2 ≤ buy1` |
+| 2차 매수선 | `buy2` | number | > 0 |
+| 익절 | `tp_pct` | number | 0 < x ≤ 50 |
+| 손절 | `sl_pct` | number | −50 ≤ x < 0 |
+| 급등 알림 | `surgePct` | number | 기본 3 |
+| 급락 알림 | `dropPct` | number | 기본 −2.5 |
+| 보유 여부 | `holding` | boolean | true일 때만 매도 알림 |
+| 목표(익절)가 | `tpPrice` | number \| 생략 | `holding=true`면 권장 |
+| 손절가 | `slPrice` | number \| 생략 | `holding=true`면 권장 |
+
+- 저장 전 **확인 단계**: 바뀐 줄만 보여준다(`+ SK하이닉스 000660 · 1차 1,337,000 / 2차 1,305,000`, `− 카카오 035720`).
+- `updated_at` 을 현재 KST ISO로 갱신(`2026-12-04T15:40:00+09:00`)해서 함께 저장.
+- **개수 경고**: 감시 종목이 **35개를 넘으면** 스냅샷 유니버스(`DEFAULT_UNIVERSE`)에서 밀려나는 종목이 생기고 `signals.json` 이 200KB 검증에 걸릴 수 있다 → 20개 이상이면 노란 경고, 35개면 저장 차단.
+
+#### (E) 저장 후 스냅샷 즉시 반영
+
+- `watchlist.json` 은 `snapshot.yml` 의 `on.push.paths` 에 이미 들어 있다 → **PUT 성공 = 30~60초 뒤 자동 스냅샷 실행**. 화면에 `⏳ 스냅샷 반영 중… (약 1분)` 표시 후 60초 간격으로 `data/meta.json` 을 2회 조회해 `generated_at` 이 바뀌면 "반영 완료" 로 바꾼다(폴링 2회만).
+- **`[스냅샷 지금 실행]` 버튼**(선택): `POST https://api.github.com/repos/{REPO}/actions/workflows/snapshot.yml/dispatches` `{ref:"main"}` — **Actions: Read and write 권한이 없으면 403** 이므로, 실패하면 "토큰에 Actions 권한이 없습니다. 자동 반영(1분)을 기다리세요" 로 안내하고 **오류로 취급하지 않는다**.
+
+#### (F) PAT가 없을 때 fallback (필수)
+
+- 모달 상단에 `PAT 없이도 텔레그램으로 요청할 수 있어요` 안내 + 아래 문장을 만들어 **`[텔레그램용 문장 복사]`** 버튼 제공:
+```
+관심종목 추가해줘 — 035720 카카오 / 1차 30,400 / 2차 29,800 / 익절 +2.5% / 손절 -2% / 보유 아님
+```
+```
+관심종목 삭제해줘 — 042660 한화오션
+```
+- **주의**: 지금 NAS 챗봇(`docs/n8n/n8n-stock-chatbot-v5.json`)은 **조회 전용**이라 `/add`·`/del` 명령을 이해하지 못한다. 이 문장은 **피클(텔레그램 대화)에게 보내는 요청**으로 쓴다. n8n 챗봇에 `/add`·`/del` 을 추가하는 것은 **별도 작업**(이번 라운드 아님, §사용자 결정 참고).
+
+#### (G) 보안·안전 규칙
+
+- 토큰은 `Authorization` 헤더로만. URL 쿼리에 넣지 않는다(Referer·로그 노출).
+- 화면에 토큰을 다시 보여주지 않는다(`ghp_••••1a2b` 마스킹).
+- `[연결 해제]` = localStorage 삭제 + 상태 초기화.
+- 저장 실패 시 **로컬 편집 내용을 잃지 않게** 모달을 닫지 않고 오류만 표시.
+- 409 충돌 시: `다른 곳에서 watchlist.json이 바뀌었습니다. [새로 불러오기] [내 변경 유지하고 다시 저장]`.
+- 이 기능은 **사용자 본인 PC/폰에서만** 쓰는 도구다. 공용 기기 경고 문구를 모달에 고정 표기.
+
+---
+
+### 6.5 [P0] 종목별 AI 분석 — (a) 사전 생성 + (b) 브라우저 실시간
+
+#### (a) GitHub Actions 사전 생성 → `docs/data/stock_ai_briefs.json`
+
+**목적**: 페이지를 열자마자 종목마다 2문장 코멘트가 떠 있게 한다(Gemini 호출 0회).
+
+**새 스크립트 `scripts/build_stock_ai_briefs.py`**
+- 입력: `watchlist.json` + `docs/data/signals.json`(종목별 `price`·`final_score`·`rsi`·`factors`·`risk_reward`·`flags`·`entry_plan`)
+- 출력 스키마(고정):
 ```json
 {
-  "schema": 1, "sim_version": 2, "virtual": true,
-  "generated_at": "2026-12-04T12:12:00+09:00",
-  "engine": {"id": "github_actions", "label": "GitHub Actions 자동 정산",
-             "schedule": "평일 30분", "source": "core/snapshot.py::_update_virtual_sim"},
-  "strategy": {
-    "name": "신호 편입 기본 전략", "universe": "signals.json 35종목",
-    "initial_capital_krw": 10000000, "max_positions": 5,
-    "position_weight_pct": 18.0, "min_cash_krw": 400000, "min_rr": 0.0,
-    "buy":  [{"code":"ENTRY_SCORE","label":"종합 점수 ≥ 5","value":5}],
-    "sell": [{"code":"EXIT_SCORE","label":"종합 점수 ≤ -5","value":-5},
-             {"code":"EXIT_STOP","label":"손절 -7%","value":-7.0},
-             {"code":"EXIT_TAKE","label":"익절 +15%","value":15.0},
-             {"code":"EXIT_TRAILING","label":"트레일링 스톱 미사용","value":0.0}],
-    "fee_policy": {"buy_bps":1.5,"sell_bps":1.5,"tax_bps_kr":20,"tax_bps_us":0,
-                   "note":"토스증권 KRX 정규장 기준(원 미만 절사)"}
-  },
-  "stats": {"closed_trades":0,"win_rate_pct":null,"avg_hold_days":null,
-            "realized_pnl_krw":0,"best_pct":null,"worst_pct":null,"mdd_pct":0.0},
-  "positions": [{"ticker":"055550.KS","peak_price":88500,"entry_fee_krw":262,"hold_days":0, "...":"기존 필드 유지"}],
-  "trades": [{
-    "date":"2026-12-04", "at":"2026-12-04T12:12:00+09:00", "action":"BUY",
-    "reason_code":"ENTRY_SCORE", "reason":"종합 점수 6점 ≥ 5 (매수 검토)",
-    "signal":{"final_score":6,"composite":78.2,"rsi":41.2,"status":"매수 검토"},
-    "fee_krw":262, "tax_krw":0, "net_pnl_krw":null, "hold_days":null, "...":"기존 필드 유지"
-  }]
+  "schema": 1,
+  "generated_at": "2026-12-04T15:47:00+09:00",
+  "provider": "gemini",
+  "model": "gemini-3.6-flash",
+  "briefs": {
+    "000660": {
+      "code": "000660",
+      "ticker": "000660.KS",
+      "name": "SK하이닉스",
+      "summary": "2차 매수선 아래에서 거래량이 줄어든 조정입니다. 반도체 섹터 대비 상대강도는 여전히 +14%p로 높아, 1,305,000원 부근 분할 접근이 무리하지 않습니다.",
+      "stance": "watch",
+      "key_points": ["2차 매수선 -3.6% 이탈", "섹터 대비 +14.0%p", "RSI 59.9 중립"],
+      "risk_note": "MA60이 -9.3% 하락 중이라 반등 지속성은 확인이 필요합니다.",
+      "generated_at": "2026-12-04T15:47:02+09:00"
+    }
+  }
 }
 ```
-- `reason_code` 허용값: `ENTRY_SCORE` · `ENTRY_COLDSTART` · `ENTRY_RR` · `EXIT_SCORE` · `EXIT_STOP` · `EXIT_TAKE` · `EXIT_TRAILING`
-- ⚠️ **금지 키 이름**: 검증기(`scripts/validate_snapshot.py`)가 모든 공개 JSON에서 `cash` · `total_krw` · `quantity` · `value_krw` · `cost_krw` 를 차단한다. 반드시 `sim_cash_krw` · `sim_total_krw` · `shares` 처럼 **sim 접두사**를 쓴다.
-
-#### (B) `core/snapshot.py`
-1. 상수 3개(`VIRTUAL_INITIAL_CAPITAL`·`MAX_SIM_POSITIONS`·`PER_SIM_POSITION_BUDGET`) → 기본값 dict 로 승격(기존 이름은 별칭으로 남겨 테스트 호환)
-   ```python
-   SIM_DEFAULTS = {
-       "initial_capital_krw": 10_000_000, "max_positions": 5, "position_weight_pct": 18.0,
-       "min_cash_krw": 400_000, "buy_score": 5, "cold_start_buy_score": 1,
-       "take_profit_pct": 15.0, "stop_loss_pct": -7.0, "trailing_stop_pct": 0.0,
-       "min_rr": 0.0, "reset_token": "",
-       "fee_policy": {"buy_bps": 1.5, "sell_bps": 1.5, "tax_bps_kr": 20, "tax_bps_us": 0},
-   }
-   ```
-2. `load_sim_config(path="sim_config.json")` — 파일 없으면 `SIM_DEFAULTS`, 잘못된 값은 기본값+warn. `reset_token` 이 직전 `prev_sim["reset_token"]` 과 다르면 **콜드 스타트**(포지션·거래·커브 초기화).
-3. `_update_virtual_sim(..., sim_config=None)`
-   - 매수: `budget = min(initial_capital_krw * position_weight_pct/100, sim_cash_krw)` → `shares = int(budget // unit_krw)`, `spent = shares*unit_krw`, `fee = int(spent * buy_bps/10000)` → `sim_cash_krw -= spent + fee`, 포지션에 `entry_fee_krw`, `peak_price` 저장
-   - 매도: `수수료 = int(proceeds*sell_bps/10000)`, `세금 = int(proceeds*tax_bps/10000)`(KR만), `net_pnl_krw = proceeds - avg_price*shares - entry_fee_krw - 수수료 - 세금`
-   - 트레일링: 매 실행마다 `peak_price = max(peak_price, cur_p)` → `trailing_stop_pct > 0` 이고 `(cur_p/peak_price-1)*100 <= -trailing` 이면 `EXIT_TRAILING`
-   - `min_rr > 0` 이면 `signals[].risk_reward.rr < min_rr` 종목은 신규 편입 제외(§5.6 `entry_plan`)
-   - `hold_days = (today - entry_date).days`, 각 trade 에 `at`(generated_at)·`signal` 스냅샷·`fee_krw`·`tax_krw`·`net_pnl_krw`
-   - `stats` 계산: 청산 건수·승률·평균 보유일·실현손익 합(세후)·최고/최저 수익률·`mdd_pct`(equity_curve 기준)
-   - `trades[:60]`(기존 30) · `equity_curve[-180:]`(기존 90)
-4. `scripts/build_snapshot.py`: `--sim-config`(기본 `sim_config.json`, 없으면 무시) → `build_all_snapshots(..., sim_config_path=...)`
-5. `scripts/reset_sim.py` 신규: `--token now` → `sim_config.json` 의 `reset_token` 을 ISO 시각으로 갱신(+`--commit` 옵션 시 커밋). **다음 정산에서 콜드 스타트**되므로 웹이 404를 보는 구간이 없다.
-6. `scripts/validate_snapshot.py`: `_validate_sim` — `sim_version ∈ {1,2}`, v2면 `engine`·`strategy`(buy/sell list, fee_policy)·`stats` 필수, `trades[].reason_code` 문자열 검사. v1(구 파일)도 계속 통과해야 한다.
-
-#### (C) 테스트 `tests/test_phase5_sim.py`
-- [ ] 수수료 절사: 1,750,000원 매수 → `fee_krw == 262` (262.5 → int)
-- [ ] 매도 세후: 1,780,000원 매도·평단 1,750,000·매수수수료 262 → `tax_krw == 3560`, `fee_krw == 267`, `net_pnl_krw == 1780000-1750000-262-267-3560`
-- [ ] `reason_code` 4종(스코어·손절·익절·트레일링) 각각 발생 케이스
-- [ ] `sim_config` 오버라이드: `max_positions=3` → 4번째 후보 미편입, `position_weight_pct=25` → 250만 예산
-- [ ] `reset_token` 변경 → 포지션 0·거래 0·`equity_curve` 1점
-- [ ] `stats.win_rate_pct` 계산(2승 1패 → 66.7)
-- [ ] 기존 `pytest` 31건 + 신규 전부 통과
-
----
-
-### 5.3 [P0] 모의투자 화면 개편 — 첫 화면이 “규칙과 사유”
-
-#### (A) `docs/index.html` — 모의투자 탭을 3개 서브패널로
-```html
-<div class="sim-subnav" id="sim-subnav" role="tablist" aria-label="모의투자 화면">
-  <button class="seg-btn active" data-sim-sub="summary">요약</button>
-  <button class="seg-btn" data-sim-sub="trades">보유·거래</button>
-  <button class="seg-btn" data-sim-sub="strategy">전략·설정</button>
-</div>
+  - `stance` ∈ `buy` | `watch` | `reduce` (판단 단정 금지, 셋 중 하나)
+  - **L2 금지 키를 쓰지 않는다**: `quantity`·`avg_price`·`value_krw`·`cost_krw`·`cash`·`total_krw` 금지(검증기가 막는다).
+- **호출 절약(필수)**: 스냅샷은 평일 15회/일 돈다. 종목 16 × 15 = 240회를 매번 부르면 안 된다.
+  - 캐시 키 = `sha256(code + kst_date + final_score + round(price, -2) + rsi1)` → 같으면 **기존 brief 재사용**.
+  - `--max-calls 20` 기본(하루 최대 20회). 초과분은 룰 기반 폴백.
+  - `llm.available()` 이 False거나 실패하면 **룰 기반 2문장 폴백**(예: "점수 +2(관망). 1차선까지 -5.9%, RSI 59.9. 2차선 1,305,000원이 지지 후보입니다.")로 채우고 `provider: "rule"`.
+- **파일 크기**: 16종목 × 약 400자 ≈ 12KB (상한 200KB 여유).
+- **워크플로 수정(PC에서만)**: `.github/workflows/snapshot.yml` 의 AI 브리핑 스텝 **다음**에 추가
+```yaml
+      - name: Build per-stock AI briefs (cached, graceful fallback)
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+        run: python scripts/build_stock_ai_briefs.py --dir docs/data --max-calls 20
 ```
-- `#sim-panel-summary`: **전략 카드(`#sim-strategy-card`) + KPI + 차트 2개**
-- `#sim-panel-trades`: 모의 보유 종목 + 거래 내역 + 통계 스트립
-- `#sim-panel-strategy`: 전략 상세 · 설정/백테스트(§5.5)
-- 데스크톱에서는 서브내비 숨기고 3패널 모두 표시:
-  `@media (min-width:768px){ .sim-subnav{display:none} .sim-panel{display:block !important} }`
+  - **이 스크립트는 어떤 경우에도 exit 0** (스냅샷 전체를 실패시키지 않는다).
+  - 같은 스텝의 `GEMINI_MODEL` 기본값도 `gemini-3.6-flash` 로 상향(아래).
+- **`utils/llm.py` 기본값 상향**: `GEMINI_MODEL` 기본값 `gemini-2.5-flash` → **`gemini-3.6-flash`** (`utils/llm.py:30`, 주석 `:6` 도 함께). 근거: 리포지토리 변수 `GEMINI_MODEL=gemini-3.6-flash` 로 실제 생성이 성공한 로그가 있다(run `47281219329`, `source=llm`). 사용자 보고로는 구 기본값 `gemini-2.5-flash` 가 404 였다 → **변수 없이도 동작**하도록 코드 기본값을 올린다. (`snapshot.yml` 의 `|| 'gemini-2.5-flash'` 도 같이)
+- **검증기 확장**(`scripts/validate_snapshot.py`): `stock_ai_briefs.json` 이 있으면
+  - `schema==1`, `briefs` 가 dict, 각 항목 `code`/`name`/`summary`(문자열, 400자 이하)/`stance`(enum) 존재
+  - L2 금지 키 없음(기존 재귀 검사가 자동 적용), 파일 ≤ 200KB
+  - **필수 파일 목록(`REQUIRED_FILES`)에는 넣지 않는다** (없어도 스냅샷은 정상).
+- **웹 표시**: `docs/app.js` 에서 `fetchOptionalJson("data/stock_ai_briefs.json")` → `state.stockAiBriefs`.
+  - 감시 카드: `summary` 첫 문장만 12px 1줄(말줄임) — 카드 높이 88px 유지.
+  - 종목 상세 `#detail-ai-card`: `summary` + `stance` 배지(`buy`=🔴 매수 우위 / `watch`=⚪ 관망 / `reduce`=🔵 매도 우위) + `generated_at`.
+  - 파일이 없거나(404) 해당 종목이 없으면 **카드를 숨기지 말고** "AI 코멘트 준비 중 — 실시간 분석을 눌러보세요" 로 대체.
+- **테스트**(`tests/test_phase6_ai.py`):
+  1. 폴백 모드(`LLM_PROVIDER=none`)에서 `watchlist.json` 의 모든 종목이 `briefs` 에 들어온다
+  2. 캐시: 같은 입력으로 두 번 돌리면 두 번째는 `llm.generate` 호출 0회(monkeypatch 로 카운트)
+  3. L2 키가 결과에 없다 / 검증기 통과
 
-#### (B) 전략 카드 (모바일 첫 화면 — 스크롤 없이 보여야 함)
-```
-🧭 이 모의투자는 이렇게 돌아갑니다        [🔄 GitHub Actions · 평일 30분]
-매수  종합 점수 ≥ 5
-매도  점수 ≤ -5 · 손절 -7% · 익절 +15%
-자금  1,000만 원 · 최대 5종목 · 1종목 18% (180만)
-비용  수수료 0.015% · 거래세 0.20%(국내)
-[규칙 자세히] [전략·설정에서 직접 바꿔 백테스트 →]
-```
-- 구현: `renderSimStrategy()` — `sim.strategy` 를 그대로 칩으로 렌더. **구 스냅샷(전략 블록 없음)** 이면 `core/snapshot.py` 기본값과 같은 문구를 하드코딩해 보여주고 우측에 `구 스냅샷 · 다음 갱신 후 표시` 배지.
-- 엔진 배지: `github_actions` → `🔄 GitHub Actions · 평일 30분`, `pickle_live` → `⚡ 피클 실시간 · 5분`, 없음 → `⚙ 엔진 미상`
+#### (b) 브라우저 온디맨드 실시간 AI 정밀 분석
 
-#### (C) 거래 내역 — 사유를 “배지 + 근거 숫자 + 펼치기”로
-```
-[매수] 셀트리온        +1,780,000원
-  종합 점수 편입 · 12-04 12:12 · 점수 6 · RSI 42.1
-  수수료 267원
-  ▸ 사유 전문: 종합 점수 6점 ≥ 5 (매수 검토) · 거래량 1.9배 동반 · 손익비 2.1
-```
-- `reason_code` → 배지 색: 편입(초록) · 점수이탈/손절(파랑) · 익절(빨강) · 트레일링(주황) · 콜드스타트(회색)
-- `at` 을 `MM-DD HH:mm` 로, `signal.final_score`·`signal.rsi` 를 함께. 청산이면 `세후 손익`·`보유 N일`
-- 20건 제한 → **60건 + 「20건 더 보기」**, 필터(전체/매수/매도) 유지
-- 거래 0건일 때: `오늘(KST) 정산에서 체결 없음 · 다음 갱신 {meta.generated_at+30분}` 문구
+**동작**: 종목 상세 `#detail-ai-card` 의 `🤖 실시간 AI 정밀 분석` 버튼 → 사용자가 저장한 Gemini 키로 브라우저에서 직접 Google API 호출 → 리포트 표시.
 
-#### (D) 통계 스트립: `승률` · `평균 보유일` · `세후 실현손익` · `최대낙폭(MDD)` · `엔진` — `sim.stats` 없으면 `—`
-- **누적 자산 추이 차트 주의**: 콜드 스타트 직후에는 `equity_curve` 점이 1개뿐이라 선이 안 보인다(2026-12-04 현재 1점). 점이 2개 미만이면 차트 대신 `스냅샷 누적 1일 — 내일부터 추이가 그려집니다` 안내를 넣는다(빈 차트 방치 금지).
-
-#### (E) 피클 실시간 엔진 표기 (혼동 제거)
-- 웹의 `sim.json` 은 **GitHub Actions 엔진**이다. 피클이 5분마다 도는 모의투자(토스 수수료·익절 +2.5%·손절 -2.0%·장중 다회전)는 **별도 엔진**이며 상태가 공개 저장소에 없다.
-- `docs/data/sim_pickle.json` 이 **있으면** 요약 패널 상단에 두 번째 카드: `⚡ 피클 실시간 모의투자(5분 · 토스 수수료) — 공개 스냅샷` + 동일 KPI/거래 목록(최근 10건).
-- 파일이 **없으면** 카드 자리에 한 줄: `⚡ 피클 실시간 모의투자는 비공개로 운용 중입니다(웹 미게시 · 필요하면 공개로 전환).`
-- `sim_pickle.json` 스키마는 `sim.json` v2와 동일하되 `engine.id="pickle_live"`. 게시 여부는 **사용자 결정**(아래 결정 표).
-
----
-
-### 5.4 [P0] 모의투자 체결 → 텔레그램 (`@Stock_Kwonbot`)
-
-**경로**: n8n(주 경로, 저장소 파일만 추가하면 됨) → 텔레그램. `.github/workflows` 수정 없이 동작한다.
-
-#### (A) `docs/n8n/n8n-sim-trade-alert.json` 신규
-| 노드 | 타입 / typeVersion | 역할 |
-|---|---|---|
-| `Schedule (30m after snapshot)` | `scheduleTrigger` 1.2 · cron `10,40 0-6 * * 1-5` | KST 09:10~15:40 — Actions 커밋(07/37분) 뒤 3분 여유 |
-| `Manual Test Trigger` | `manualTrigger` 1 | 수동 확인 |
-| `Build Run Context (Manual)` | `code` 2 | `return [{json:{isManual:true}}]` |
-| `HTTP: Fetch sim.json` | `httpRequest` 4.2 | `=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/sim.json?t={{Date.now()}}` (캐시버스터) |
-| `Code: Diff New Trades` | `code` 2 | 아래 JS — 신규 체결만 메시지로 |
-| `IF: Has New Trade?` | `if` 1 | 0건이면 종료(조용히) |
-| `Telegram (@Stock_Kwonbot)` | `telegram` 1.2 | `chatId: ={{ $env.TELEGRAM_CHAT_ID || 'REPLACE_WITH_CHAT_ID' }}`, `text: ={{ $json.message }}`, `disable_web_page_preview: true` |
-
-`Code: Diff New Trades` 핵심 로직(그대로 붙여도 동작):
+- **키 입력**: 키가 없으면 버튼 대신 `Gemini API 키를 넣으면 실시간 분석이 켜집니다 [키 입력]` → 모달(비밀번호 입력, `stock_platform_gemini_key_v1`, `[키 삭제]` 버튼).
+  - 발급: <https://aistudio.google.com/apikey> (무료 티어 가능). **키는 브라우저에만 저장되고 우리 서버로 가지 않는다**는 문구를 모달에 넣는다.
+- **호출(CORS 확인됨 — 2026-12-04 실측 `access-control-allow-origin: https://hyosungkwon.github.io`)**
 ```js
-const ctx = $('Build Run Context (Manual)').first().json;
-const isManual = !!ctx.isManual;
-const raw = $input.first().json;
-const sim = typeof raw === 'string' ? JSON.parse(raw) : raw;
-const trades = Array.isArray(sim.trades) ? sim.trades : [];
-const fmt = (n) => Number(n || 0).toLocaleString('ko-KR');
-const keyOf = (t) => [t.date, t.action, t.ticker, t.shares, t.price].join('|');
-
-const sd = $getWorkflowStaticData('global');
-const sent = sd.simSent || (sd.simSent = {});
-const firstRun = Object.keys(sent).length === 0;
-
-const sorted = [...trades].reverse();               // 오래된 체결부터
-const fresh = sorted.filter((t) => !sent[keyOf(t)]);
-for (const t of sorted) sent[keyOf(t)] = t.at || t.date;   // 전부 기록
-
-let targets = fresh;
-if (firstRun && !isManual) targets = [];            // 첫 정기 실행: 과거 폭탄 방지(기록만)
-if (isManual) targets = fresh.length ? [fresh[fresh.length - 1]] : sorted.slice(-1);
-
-const CODE = {ENTRY_SCORE:'종합 점수 편입', ENTRY_COLDSTART:'최초 시드 편입', ENTRY_RR:'손익비 통과 편입',
-              EXIT_SCORE:'매도 신호', EXIT_STOP:'손절', EXIT_TAKE:'익절', EXIT_TRAILING:'트레일링 스톱'};
-const out = targets.map((t) => {
-  const buy = t.action === 'BUY';
-  const at = String(t.at || t.date).slice(5, 16).replace('T', ' ');
-  const lines = [
-    `${buy ? '🔵' : '🔴'} 모의투자 ${buy ? '매수' : '매도'} · ${t.name}(${t.ticker})`,
-    `체결가 ${fmt(t.price)} · ${fmt(t.shares)}주 · ${fmt(t.amount_krw)}원`,
-    `사유: ${CODE[t.reason_code] || ''} ${t.reason || ''}`.trim(),
-    t.signal ? `근거: 점수 ${t.signal.final_score}${t.signal.composite ? ` (종합 ${t.signal.composite})` : ''} · RSI ${Number(t.signal.rsi || 0).toFixed(1)}` : '',
-    buy ? `수수료 ${fmt(t.fee_krw)}원`
-        : `수수료 ${fmt(t.fee_krw)}원 · 세금 ${fmt(t.tax_krw)}원 · 세후손익 ${t.net_pnl_krw > 0 ? '+' : ''}${fmt(t.net_pnl_krw)}원`,
-    `현금 ${fmt(sim.sim_cash_krw)}원 · 총자산 ${fmt(sim.sim_total_krw)}원 (${sim.return_pct > 0 ? '+' : ''}${sim.return_pct}%)`,
-    `${at} KST · 엔진 GitHub Actions`,
-  ].filter(Boolean);
-  return { json: { message: (isManual && firstRun ? '✅ [모의투자 알림 연결됨]\n' : '') + lines.join('\n') } };
+const MODEL = "gemini-3.6-flash";
+const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
+const res = await fetch(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "x-goog-api-key": key },   // ← URL에 key를 넣지 않는다
+  body: JSON.stringify({
+    systemInstruction: { parts: [{ text: "당신은 한국 주식 단기 트레이딩 분석가입니다. 제공된 수치만 근거로 쓰고, 없는 사실은 만들지 않습니다. 투자 권유가 아니라 점검 항목으로 서술합니다." }] },
+    contents: [{ role: "user", parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0.35, topP: 0.9, maxOutputTokens: 1024 },
+  }),
+  signal: AbortSignal.timeout(30000),
 });
-
-const cutoff = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);  // 7일 지난 키 정리
-for (const [k, v] of Object.entries(sent)) if (String(v).slice(0, 10) < cutoff) delete sent[k];
-return out;
+// 400/403 → 키 오류 · 404 → 모델명 오류 · 429 → 한도 초과(잠시 후) · 5xx → 재시도 안내
 ```
+- **프롬프트(고정 템플릿 — 값을 채워 넣는다)**
+```
+아래는 '지금 이 순간'의 스냅샷이다. 4~6문장으로 한국어 분석을 써라.
+형식:
+1) 결론 한 줄 (매수 우위 / 관망 / 매도 우위 중 하나 + 이유 1개)
+2) 근거 2~3개 (반드시 아래 수치를 인용: 점수, RSI, 거래량 배수, 지지/저항, 상대강도)
+3) 리스크 1개 (이 판단이 틀릴 조건)
+4) 오늘 할 일 1줄 (예: '1,305,000원 분할 대기' / '관찰만')
+금지: 목표가 단정, 수익 보장 표현, 없는 뉴스·공시 언급
 
-#### (B) `docs/n8n/README.md` 에 절 추가
-- 표: 노드·주기·판정·중복 방지 키(`date|action|ticker|shares|price`)
-- 절차: Import → `Telegram` 노드 chatId 확인 → **Manual test 1회(`✅ [모의투자 알림 연결됨]`)** → Active
-- 첫 정기 실행은 **조용히 기록만** 한다는 설명(과거 5건 도배 방지)
-- L2: 메시지에 **계좌·실제 보유 수량 금지**, 가상 모의투자 수치만
-
-#### (C) (선택) Actions 직발송 경로 — **PC에서만**
-워크플로 스텝 제안(레포에 커밋은 PC가): 빌드 **전에** `git show HEAD:docs/data/sim.json > /tmp/prev_sim.json`, 빌드·검증 후 `python scripts/notify_sim_trades.py --prev /tmp/prev_sim.json --cur docs/data/sim.json` 로 diff → `TELEGRAM_TOKEN`/`TELEGRAM_CHAT_ID` Secret 으로 발송. n8n이 이미 돌면 **중복**이므로 둘 중 하나만 켠다.
-
-#### (D) 합격 기준
-- [ ] Manual test 1회 → 텔레그램 1건 수신, 같은 조건 재실행 → **0건**
-- [ ] 다음 정산(30분)에서 신규 체결만 수신(기존 5건 재발송 없음)
-- [ ] 체결 0건인 정산 → **메시지 없음**(n8n 실행 로그만)
-- [ ] 메시지에 `사유`·`수수료`·`세후손익`·`점수/RSI`·`시각` 포함
+[종목] {name} ({code}, {market})
+[가격] {price} ({pct1d}%) · 52주 위치 {pos52}%
+[점수] final_score {score} · composite {composite}/100 · 판정 {status}
+[MF] 추세 {trend} 거래량 {volume} 상대강도 {rs} 손익비 {rr} 모멘텀 {momentum} 리스크 {risk}
+[지표] RSI {rsi} · MACD {macd}/{macd_signal} · 볼린저 {bb_lower}~{bb_upper} · 거래량배수 {vol_ratio}x · ATR {atr}%
+[지지/저항] {support} / {resistance} · RR {rr_ratio}
+[감시 기준선] 1차 {buy1} · 2차 {buy2} · 익절 {tp} · 손절 {sl}
+[스냅샷 시각] {generated_at}
+```
+- **표시**: 결과를 4블록(결론/근거/리스크/오늘 할 일)으로 나눠 렌더. 문단 파싱이 실패하면 **원문을 그대로** `<pre-wrap>` 으로 보여준다(깨진 마크다운 렌더 금지).
+- **캐시**: `sessionStorage["live_ai_${ticker}_${signals.generated_at}"]` — 같은 스냅샷 안에서는 재호출하지 않고 `[다시 분석]` 으로만 갱신. 탭 닫으면 사라진다.
+- **상태 표시**: `분석 중… (최대 30초)`, 실패 시 사유별 한국어 문구 + `[다시 시도]`.
+- **비용 고지**: 카드 하단 10px `Gemini 무료 티어 · 호출 1회당 약 1~3초`.
+- **기존 사전 생성 브리핑과의 관계**: 카드 상단에 사전 생성(무료·항상 있음), 하단에 실시간(버튼·키 필요). 실시간 결과가 있으면 그 위에 `🔴 방금 분석` 배지로 우선 표시.
 
 ---
 
-### 5.5 [P1] 전략 설정 · 시작/초기화 · 백테스트 (모의투자 “세팅” 요구)
+### 6.6 [P1] 기타 사용성 ("등등")
 
-#### (A) 설정 UI (`#sim-panel-strategy`)
-| 항목 | 컨트롤 | 기본값 | 저장 키 |
+1. **스냅샷 신선도 명확화**
+   - 탑바 갱신 버튼: `🕒 기준 15:26 · 다음 15:56` 형태로 **두 시각을 한 줄에**. 40분 초과면 `.stale`(앰버) + 문구 `· 오래됨, 새로고침 권장`.
+   - `handler`: 지금처럼 탭하면 `loadAllData(true)` (유지), 로딩 중엔 `↻ 불러오는 중…`.
+2. **검색·필터 정돈**
+   - 종목 탭 칩 11개 → **기본 4개**(전체·감시·즐겨찾기·매수신호) + `[필터 더 ▾]` 시트(국내·미국·정배열·과매도·신고가·거래량급등·과매수). 선택된 필터가 기본 4개 밖이면 칩 행 끝에 활성 칩으로 **자동 추가 표시**.
+   - 검색창은 `type=search` 유지, 입력 시 결과 수를 `35 → 2` 로 즉시 표기.
+3. **즐겨찾기·보유 상단 고정**
+   - 정렬 옵션에 `fav_first`(기본 ON) 추가: `⭐ 즐겨찾기 → 🎯 보유(holding) → 나머지` 순. 목록·감시 카드 양쪽에 적용.
+4. **모의투자 요약 다이어트**
+   - `#sim-strategy-card` 의 버튼 2개(`규칙 자세히`·`전략·설정에서 직접 바꿔 백테스트 →`)가 **같은 목적지** → `[규칙·설정]` 1개로 합친다.
+   - `누적 자산 추이` 카드: `equity_curve.length < 2` 이면 **카드 자체를 숨기고** KPI 아래 1줄 안내(`추이는 내일부터`). 빈 캔버스 카드 금지.
+   - 보유 종목 행: `평단 / 현재 / 수익률 / 보유일` 4개 + **진입 사유 1줄**(`trades` 에서 같은 ticker 최근 BUY 의 `reason`). 카드 높이 ≤ 96px.
+   - 매매 사유: `reason_code` 배지를 **색으로 구분**(익절=빨강·손절=파랑·점수이탈=회색·편입=초록) + `사유 전문` 접기 유지.
+5. **접근성·터치**
+   - 칩·탭·행 최소 높이 **44px**, `aria-pressed`(칩) / `aria-selected`(탭).
+   - 드로어/모달: `Esc` 닫기, 열릴 때 첫 입력 포커스, 닫히면 원래 버튼으로 포커스 복귀.
+   - 색만으로 상태를 말하지 않는다(상승/하락에 ▲▼ 기호 유지 — 이미 `pctClass` 사용).
+6. **성능 예산**
+   - 첫 페인트 이후 필수 fetch 5개(`meta`·`market`·`signals`·`charts`·`sim`) 유지, 나머지(`ai_brief`·`stock_ai_briefs`·`sim_pickle`·`backtest`)는 optional. **지연 로딩으로 바꾸지 않는다**(현재 1.3s 로드, 바꿀 이유 없음).
+   - `charts.json`(138KB)·`signals.json`(129KB)이 200KB 상한에 가깝다 → **새 필드를 추가하지 않는다**. 종목을 25개 이상 늘리면 `signals.json` 이 상한을 넘을 수 있으니 §6.4(D) 경고를 지킨다.
+
+---
+
+### 6.7 호환성 계약 — 깨면 안 되는 것 (n8n 3개 워크플로가 그대로 돈다)
+
+facts as of `9f52ffd` — 이 표의 **키 이름·타입·의미**는 이번 라운드에서 바꾸지 않는다.
+
+| 파일 | 소비자 | 반드시 유지 |
+|---|---|---|
+| `watchlist.json` | `docs/n8n/n8n-stock-alert-v5.json`(raw fetch), `core/snapshot.py`, `scripts/validate_snapshot.py` | 루트 `{updated_at, watchlist[]}` · 항목 키 `code`(문자열 6자리/티커)·`name`·`buy1`·`buy2`·`tp_pct`·`sl_pct`·`surgePct`·`dropPct`(숫자) + 선택 `holding`(bool)·`tpPrice`·`slPrice`(숫자). **`quantity`·`shares`·`avg_price`·`account*` 금지** |
+| `docs/data/signals.json` | 웹, `n8n-stock-alert-v5`(raw), `n8n-stock-chatbot-v5`(raw) | `schema:1` · `generated_at` · `market.{usdkrw,KOSPI,KOSDAQ,SPY}` · `signals[]` 필수키(`ticker,code,name,market,currency,price,status,color,final_score,tf_agreement,rsi,macd,bb_upper,bb_lower,daily,weekly,signals`) · `watchlist[]`. **키 추가만 허용** |
+| `docs/data/sim.json` | 웹, `n8n-sim-trade-alert.json`(raw) | `schema:1` · `virtual:true` · `sim_version:2` · `initial_capital_krw`·`sim_total_krw`·`sim_cash_krw`·`sim_stock_krw`·`return_pct` · `positions[]`·`trades[]`·`equity_curve[]` · `trades[].reason_code`(string)·`net_pnl_krw` |
+| `docs/data/score_model.json` | 웹, `n8n-stock-chatbot-v5` | `model`·`weights{6}`·`thresholds`·`caps` |
+| `docs/data/meta.json` | 웹, `validate_snapshot` | `schema`·`generated_at`·`counts` (git_sha 금지) |
+| **신규** `docs/data/stock_ai_briefs.json` | 웹(optional) | 위 §6.5(a) 스키마. **없어도 나머지가 정상 동작** |
+
+- 웹이 `watchlist.json` 을 쓰는 유일한 경로는 §6.4의 **브라우저 PUT** 이다. Actions·`core/snapshot.py`·n8n은 **읽기 전용**을 유지한다(`load_watchlist()` 는 계속 읽기만).
+- `watchlist.json` PUT 직후 `snapshot.yml` 이 돌면 `scripts/validate_snapshot.py` 가 **`watchlist.json` 의 모든 code가 `signals[]` 에 있는지** 검사한다 → 새 종목은 반드시 다음 스냅샷에서 수집돼야 한다(§6.4-D의 35개 상한이 그 이유).
+- n8n 알림은 `raw.githubusercontent.com/.../main/watchlist.json` 을 직접 읽는다 → 웹 저장 후 **2분 내** 감시 대상이 자동으로 바뀐다(별도 n8n 수정 불필요).
+
+---
+
+### 6.8 커밋 분할 · 검증 · 완료 조건
+
+| # | 커밋 메시지 | 파일 | 함께 통과해야 하는 것 |
 |---|---|---|---|
-| 초기 자금 | 1,000만/5,000만/1억/직접 | 10,000,000 | `initial_capital_krw` |
-| 1회 투자 비중 | 10~35% 슬라이더 | 18 | `position_weight_pct` |
-| 최대 보유 | 3/5/8 | 5 | `max_positions` |
-| 매수 기준 점수 | -10~10 슬라이더 | 5 | `buy_score` |
-| 익절 | 3~30% | 15 | `take_profit_pct` |
-| 손절 | -2~-15% | -7 | `stop_loss_pct` |
-| 트레일링 | 0(끔)/3/5/8% | 0 | `trailing_stop_pct` |
-| 수수료·세금 반영 | 토글 | 켬 | `fee_policy` |
-| 유니버스 | 전체/국내/미국/감시 | 전체 | `universe` |
-- 저장: `localStorage['stock_platform_sim_settings_v1']` (즐겨찾기와 같은 방식)
-- 버튼: `▶ 이 설정으로 백테스트` · `↺ 기본값 초기화` · `📋 설정 JSON 복사`(`sim_config.json` 형식) · `🔗 설정 링크 복사`
-
-#### (B) 브라우저 백테스트(즉시)
-- 데이터: `charts.json.tickers[*].c` (252거래일 종가). 환율은 `market.json.usdkrw` **고정** 가정(화면에 명시)
-- 신호는 점수 대신 **근사 점수**임을 반드시 표기: `MA5/MA20 정배열 ±1`, `MA20 상회 ±1`, `MACD hist ±2`, `RSI<30 +2 / <45 +1 / >70 -2`, `20일 고점 99% 근접 +1` → 합을 **−10~+10으로 정규화**(`round(sum*10/7)`)
-- 루프: 60일째부터 매일 → 청산(익절·손절·트레일링·점수 ≤ -`buy_score`) → 진입(점수 ≥ `buy_score`, `max_positions`·현금 한도)
-- 결과: 총수익률·승률·거래수·MDD·평균보유·**매매 일지 표(날짜·종목·매수/매도·가격·사유)** · 동일가중 바이앤홀드 대비
-- 성능: 35종목×252일 **< 300ms**, 결정적(같은 입력 → 같은 출력)
-
-#### (C) 정확 백테스트(서버)
-`scripts/backtest_multifactor.py` 신규: §5.6 `mf_v1` 요인을 2년 일봉에 그대로 재생, 설정 JSON(`--config`)을 받아 요약을 `docs/backtest/latest.json`(검증기 대상 아님) 으로 출력. 웹은 이 요약을 “최근 정확 백테스트”로 표시하고, 버튼은 **설정 JSON 복사 + 실행 명령**을 보여준다(브라우저에서 레포에 쓸 수 없으므로).
-
-#### (D) 엔진 초기화
-- 화면의 `모의투자 다시 시작` 은 **로컬 백테스트 상태만** 초기화(즉시).
-- GitHub Actions 엔진은 `python scripts/reset_sim.py --token now --commit` → 다음 정산에서 콜드 스타트(§5.2-B). 버튼 옆에 이 명령을 복사할 수 있게 둔다.
-
-#### (E) 용어 고정
-- “시작” = **백테스트 실행**(로컬) / “초기화” = **설정 기본값**(로컬) 또는 **엔진 콜드 스타트**(레포). 화면에서 두 개를 섞어 쓰지 않는다.
-
----
-
-### 5.6 [P0] 전문가급 다중 팩터 채점 엔진 `mf_v1` (사용자 추가 요청)
-
-**왜**: 지금 점수는 “오늘의 지표 몇 개를 더하고 빼는” 구조라 ①거래량이 동반된 반등인지 ②정배열 눌림목인지 역배열 낙폭인지 ③손익비가 맞는지 ④시장 대비 강한지가 점수에 **구조적으로** 반영되지 않는다. 전문가가 보는 순서(추세 → 거래량/수급 → 상대강도 → 손익비 → 리스크)를 **0~100 종합점수 + 6개 요인 점수**로 만든다.
-
-#### (A) 파일 구조
-| 파일 | 역할 |
-|---|---|
-| `core/factors.py` 신규 | 6요인 계산 함수(순수 pandas, Streamlit 미사용) + `compose_mf_score()` |
-| `utils/indicators.py` | `get_trading_signals()` 가 `core.factors` 를 호출해 `signals[]`/`factors`/`composite` 를 채우고, 기존 `final_score` 는 **호환 매핑**으로 유지 |
-| `docs/data/score_model.json` 신규 | 가중치·임계값·캡 — **웹·n8n·챗봇이 같이 읽는 단일 기준(SSOT)** |
-| `scripts/backtest_multifactor.py` 신규 | `mf_v1` 정확 재생 |
-| `docs/n8n/n8n-stock-chatbot-v5.json` | 챗봇이 `score_model.json` 가중치를 읽어 실시간 계산 |
-
-#### (B) 요인 정의 (0~100, 높을수록 매수 우위)
-| 요인 | 키 | 가중치 | 산식 요지 | 데이터 |
-|---|---|---|---|---|
-| **추세 구조 · 눌림목** | `trend` | 0.25 | `MA5>MA20>MA60` 정배열(+), `MA60` 기울기 20일(+), MA60 대비 위치, 20일 고점 근접도. **정배열 + RSI 35~50 + MA60 위 = 눌림목(가점)**, **역배열 + MA60 하락 + 20일 −10% 이하 = 낙폭과대(감점·캡)** | 종가 2년 |
-| **거래량 · 거래대금** | `volume` | 0.20 | `V/VMA20`, `(C×V)/(20일 평균 거래대금)`, 5/20일 비율. **돌파·MACD 크로스와 동반(≥1.5배) = 진짜(+15~25p)**, **반등인데 <0.8배 = 가짜 반등(−8p)** | Close·Volume |
-| **시장·섹터 상대강도** | `rs` | 0.20 | 20·60일 수익률 − 지수 수익률(국내 KOSPI/KOSDAQ, 미국 SPY), 섹터 지수 대비(있을 때). `rel_20>0`(+), `rel_20>+5%p`(++) | 종가·지수·`market.sectors` |
-| **손익비 · 지지/저항** | `rr` | 0.15 | 지지 = max(최근 20일 저점, MA20, BB하단 중 가격 아래 최근접), 저항 = min(52주 고가, 60일 고점, 전고점). `stop%=(C−지지)/C`, `target%=(저항−C)/C`, `RR=target/stop`. RR≥2(+), <1(−) | High·Low·Close |
-| **모멘텀 · 수급** | `momentum` | 0.10 | OBV 기울기(20일), MACD hist 방향, 52주 신고가 | Close·Volume |
-| **변동성 · 리스크** | `risk` | 0.10 | ATR/가격, BB 폭 → 안정(+), 과변동(−). 단 손절폭 ≥ ATR×1.5면 감점 완화 | High·Low·Close |
-
-#### (C) 합성 · 임계값 · 캡
-```
-composite = Σ (weight_i × factor_i)                 # 0~100
-조정: 타임프레임 일치 ±3 · 지수 과매수(RSI>75) −5 · 고변동성 −5
-캡 : 낙폭과대(falling_knife) → composite = min(composite, 45)
-     손익비 RR < 1.0 → composite = min(composite, 60)      # ‘떨어지는 칼날’ 매수 차단
-final_score = clamp(round((composite - 50) / 5), -10, 10)   # 기존 계약 유지
-상태: composite ≥ 90 적극매수 / ≥ 75 매수검토 / ≤ 25 매도검토 / ≤ 10 적극매도
-```
-- **호환**: `final_score` 스케일을 그대로 두므로 웹 배지·모의투자 임계값(±5)·n8n v5 판정이 **한 줄도 안 바뀌고** 동작한다.
-- **전환 검증**: 1주일간 `signals.json` 에 `final_score`(mf) + `final_score_legacy`(기존) **병기** → 같은 종목·같은 날 두 점수와 이후 5일 수익률을 비교표로 낸다(사용자는 숫자 비교를 선호).
-
-#### (D) `signals.json` 추가 필드(종목마다)
-```json
-"score_model": "mf_v1", "composite": 78.2, "final_score_legacy": 3,
-"factors": {
-  "trend":   {"score": 82, "weight": 0.25, "notes": ["5>20>60 정배열", "MA60 상승 +1.8%"]},
-  "volume":  {"score": 74, "weight": 0.20, "notes": ["거래량 1.9배 동반"]},
-  "rs":      {"score": 66, "weight": 0.20, "notes": ["코스피 대비 20일 +2.0%p"]},
-  "rr":      {"score": 70, "weight": 0.15, "notes": ["RR 2.1"]},
-  "momentum":{"score": 61, "weight": 0.10, "notes": ["OBV 상승"]},
-  "risk":    {"score": 55, "weight": 0.10, "notes": ["ATR 4.0%"]}
-},
-"risk_reward": {"support":1318000,"resistance":1502000,"stop_pct":6.7,"target_pct":6.4,"rr":0.96},
-"relative_strength": {"index":"KOSPI","ret_20":4.2,"index_ret_20":1.1,"rel_20":3.1,"rel_60":-0.4},
-"entry_plan": {"buy_zone":[1340000,1360000],"stop":1280000,"target":1480000,"rr":1.8,"size_pct":18},
-"flags": ["volume_confirmed","pullback_in_uptrend"]
-```
-- `flags` 허용값: `volume_confirmed` · `volume_divergence` · `fake_rebound` · `pullback_in_uptrend` · `falling_knife` · `overheated` · `near_52w_high`
-- `scripts/validate_snapshot.py`: `score_model` 있으면 `factors` 6키·`risk_reward`·`entry_plan` 필수 검사(없는 구버전 파일은 통과)
-
-#### (E) `docs/data/score_model.json` (웹·n8n 공용, 2KB 이하)
-```json
-{"model":"mf_v1","version":1,
- "weights":{"trend":0.25,"volume":0.20,"rs":0.20,"rr":0.15,"momentum":0.10,"risk":0.10},
- "thresholds":{"strong_buy":90,"buy":75,"sell":25,"strong_sell":10,"rr_min_entry":1.0},
- "caps":{"falling_knife":45,"low_rr":60},
- "adjust":{"tf_agree":3,"index_overbought":-5,"high_volatility":-5},
- "notes":"웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다"}
-```
-
-#### (F) 웹 UI — “다중 팩터 스코어보드” (종목 상세, 기존 `#detail-metrics` 위)
-- 6개 가로 막대(요인명·점수·가중치) + 종합 `78.2` 큰 숫자 + 상태 배지
-- 아래 3줄: `손익비 2.1 (지지 131.8만 / 저항 150.2만)` · `코스피 대비 20일 +2.0%p` · `거래량 1.9배 동반`
-- `flags` 를 경고 칩으로: `⚠ 낙폭과대(역배열)` · `⚠ 거래량 미동반` · `✅ 정배열 눌림목`
-- 신호 판단 근거(`#detail-reasons`)는 요인별 notes 를 그대로 인용(문장 새로 짓지 않는다)
-
-#### (G) 모의투자·텔레그램과 같은 기준 공유
-- 모의투자 편입: `composite ≥ thresholds.buy` (= `final_score ≥ 5`) **AND** `entry_plan.rr ≥ 1.0`
-- 청산: `composite ≤ thresholds.sell` 또는 기존 손절·익절·트레일링
-- 체결 `reason` 에 상위 2요인을 붙인다: `종합 78.2(추세 82·거래량 74) · RR 1.8`
-- 텔레그램 메시지 `근거:` 줄도 같은 문구 사용(§5.4-A)
-
-#### (H) n8n 챗봇 v5
-- `HTTP: Fetch score_model.json`(10분 캐시) → 실시간 계산 가능한 요인(`trend`·`volume`·`momentum`·`risk`·`rs`)을 JS 로 계산, `rr` 은 최근 60일 고저로 계산 → **같은 가중치**로 `composite`
-- 응답에 `종합 78 / 100 (추세 82 · 거래량 74)` 처럼 **요인 분해**를 반드시 포함(지금처럼 “관망인데 매수 우위” 같은 이중 표기 금지)
-- 스냅샷 기반 값과 실시간 값이 다르면 `(실시간)` 표기
-
-#### (I) 테스트 · 합격 기준
-- [ ] `tests/test_phase5_factors.py` — 6요인 각각 손계산 케이스 1건(정배열 눌림목 / 역배열 낙폭 / 거래량 동반 돌파 / 거래량 미동반 반등 / RR 2.0 / RR 0.8)
-- [ ] `final_score = clamp(round((composite-50)/5), -10, 10)` 매핑 표 11개 값 일치
-- [ ] 낙폭과대 종목이 RSI 25여도 `composite ≤ 45`(가짜 매수 신호 0건)
-- [ ] `score_model.json` 변경 없이 코드 가중치가 하드코딩돼 있지 않음(리뷰 체크)
-- [ ] 35종목 빌드 시간 **+20% 이내**, `signals.json` 200KB 미만 유지
-- [ ] 웹 상세·모의투자 거래 사유·챗봇 응답의 요인 점수가 **같은 종목에서 ±2 이내**(스냅샷 vs 실시간 차이)
-
----
-
-### 5.7 [P2] 마무리 고도화 — ✅ DONE (2026-12-04)
-- [x] 점수 **신선도 표시**: 상세 헤더에 `🕒 지표 기준 MM-DD HH:mm KST · 다음 갱신 +30분` 표시 추가
-- [x] 시장 탭 모바일 우선순위: `<768px`에서 주요 지수 4개 + 신호 분포 우선 노출, 나머지 지수/시장 흐름/섹터 히트맵/TOP 10 접기·펼치기 지원
-- [x] 섹터별 상대강도용 종목↔섹터 매핑 확대(`core/market.py::TICKER_SECTOR_MAP` 35종목+) 및 `core/factors.py::score_relative_strength` 섹터 대비 수익률 반영
-- [x] `.github/workflows/snapshot.yml` `push(watchlist.json, sim_config.json)` 트리거 + `concurrency` 큐잉 추가, `docs/backtest/latest.json` 첫 실행 완료
-
----
-
-### 5.8 커밋 분할 · 검증 · 완료 조건
-
-| # | 커밋 | 커밋 메시지 | 파일 |
-|---|---|---|---|
-| A | ✅ `e5b866e` | `feat(web): 모바일 종목 마스터-디테일 전환` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
-| B | ✅ `7478853` | `feat(sim): 전략·사유 메타데이터(sim v2)와 수수료 반영` | `core/snapshot.py` · `scripts/build_snapshot.py` · `scripts/reset_sim.py` · `scripts/validate_snapshot.py` · `tests/test_phase5_sim.py` |
-| C | ✅ `68d47aa` | `feat(web): 모의투자 규칙·사유·통계 화면 개편` | `docs/index.html` · `docs/style.css` · `docs/app.js` |
-| D | ✅ `bc5a7fe` | `feat(sim): 전략 설정·로컬 백테스트·초기화` | `docs/app.js` · `docs/style.css` · `docs/index.html` |
-| E | ✅ `38d5c37` | `feat(n8n): 모의투자 체결 텔레그램 알림 워크플로` | `docs/n8n/n8n-sim-trade-alert.json` · `docs/n8n/README.md` |
-| F | ✅ `6f6aeb1` | `feat(score): 전문가형 다중 팩터 엔진 mf_v1` | `core/factors.py` · `utils/indicators.py` · `core/snapshot.py` · `scripts/validate_snapshot.py` · `docs/data/score_model.json`(빌더 산출) · `scripts/backtest_multifactor.py` · `docs/n8n/n8n-stock-chatbot-v5.json` · `tests/test_phase5_factors.py` · `docs/` |
-| G | ✅ (현재 커밋) | `docs: Phase 5 반영 README·지시서 갱신` | `README.md` · `GEMINI_NEXT_TASKS.md` |
+| A | `feat(web): 요약/관심 2탭 분리 + 시장 탭 다이어트` | `docs/index.html`·`docs/style.css`·`docs/app.js` | 390px `#tab-market` ≤ 1,000px · hash 4종 동작 |
+| B | `feat(web): 카드 밀도 규격(감시 88px·지표 4개·접기) 적용` | `docs/style.css`·`docs/app.js`·`docs/index.html` | 감시 카드 88px·숫자 6개 · 상세 ≤ 1,700px |
+| C | `fix(web): 390px 종목 탭 가로 넘침 제거(minmax(0,1fr)·chip-row)` | `docs/style.css` | 320/360/390 `scrollWidth==clientWidth` |
+| D | `feat(web): 관심종목 웹 편집(PAT+Contents API) + 반영 대기` | `docs/app.js`·`docs/style.css`·`docs/index.html` | 실제 추가→커밋→스냅샷→`signals.json` 반영 확인 |
+| E | `feat(ai): 종목별 AI 코멘트 사전 생성(stock_ai_briefs.json)` | `scripts/build_stock_ai_briefs.py`·`utils/llm.py`·`scripts/validate_snapshot.py`·`.github/workflows/snapshot.yml`·`tests/test_phase6_ai.py` | `pytest` · 검증 PASS · Actions 1회 success |
+| F | `feat(web): 종목 상세 실시간 Gemini 분석(온디맨드)` | `docs/app.js`·`docs/style.css`·`docs/index.html` | 키 없음/있음 두 상태 · 30초 타임아웃 · 캐시 |
+| G | `feat(web): 모의투자 요약 다이어트·보유 사유·고정 정렬` | `docs/app.js`·`docs/index.html`·`docs/style.css` | 보유 행 96px · 빈 추이 카드 제거 |
+| H | `docs: Phase 6 반영 README·지시서 갱신` | `README.md`·`GEMINI_NEXT_TASKS.md` | — |
 
 **각 커밋 전 공통 검증**
 ```bash
 git pull --rebase
-python -m pytest -q                                   # 기존 31 + 신규 전부
+python -m pytest -q                                     # 기존 43 passed + 신규
 python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache
-python scripts/validate_snapshot.py --dir docs/data    # VALIDATION PASSED
-python -m http.server -d docs 8000                     # 390px / 1280px 눈 확인
+python scripts/build_stock_ai_briefs.py --dir docs/data --max-calls 20   # (E 이후)
+python scripts/validate_snapshot.py --dir docs/data      # VALIDATION PASSED
+node --check docs/app.js                                 # 문법
+python -m http.server -d docs 8000                       # 390px / 1440px 눈 확인
 ```
 
-**Phase 5 완료 조건(DoD)**
-- [x] §5.1 모바일 마스터-디테일 전환·뒤로가기·스크롤 복원 구현 완료 (`e5b866e`)
-- [x] `sim.json` 에 `engine`·`strategy`·`stats`·`reason_code`·`fee_krw` 실데이터 생성 확인 (`6f6aeb1`)
-- [x] 모의투자 탭 첫 화면에 매수·매도 규칙 4줄 + 엔진 배지 + 1점 추이 안내 구현 (`68d47aa`)
-- [x] 거래 내역 펼치기(`사유 전문 보기`) + `점수·RSI·수수료·세후손익` 표시 (`68d47aa`)
-- [x] 설정 변경 → 브라우저 로컬 백테스트(<300ms) + 매매 일지 표 + `↺` 기본값 복귀 (`bc5a7fe`)
-- [x] `docs/n8n/n8n-sim-trade-alert.json` 런타임 검증(Manual 1건 / 재실행 0건 / 첫 정기 0건 / 신규만 1건) 통과 (`38d5c37`) — NAS n8n 임포트·Publish는 사용자 적용
-- [x] `signals.json` 에 `composite`·`factors` 6키·`entry_plan` 존재, `final_score` −10~+10 정수 유지 (`6f6aeb1`)
-- [x] `docs/data/score_model.json` 빌더 산출 및 웹·`n8n-stock-chatbot-v5.json` 공용 로드 (`6f6aeb1`)
-- [x] `pytest` **43 passed, 0 skipped**, `VALIDATION PASSED`, L2 금지 키 0건 (`signals.json` 129.0KB < 200KB)
+**390px 측정 스니펫** (DevTools 콘솔에 붙여넣고 결과를 커밋 메시지에 기록)
+```js
+(() => {
+  const d = document.documentElement, q = s => document.querySelectorAll(s).length;
+  console.table({
+    뷰포트: innerWidth, 문서높이: d.scrollHeight, 화면수: +(d.scrollHeight / innerHeight).toFixed(2),
+    가로넘침: d.scrollWidth - d.clientWidth,
+    배지: q('.badge'), 폰트단계: [...new Set([...document.querySelectorAll('main *')].map(e => getComputedStyle(e).fontSize))].length,
+    감시카드높이: Math.round((document.querySelector('.wl-card')?.getBoundingClientRect().height) || 0),
+    상세높이: Math.round((document.querySelector('#stock-detail')?.getBoundingClientRect().height) || 0),
+  });
+})()
+```
+
+**Phase 6 완료 조건(DoD)**
+- [ ] 390px 요약 탭 ≤ 1,000px · 문서 전체 ≤ 2,200px (지금 2,950px)
+- [ ] 320/360/390px **가로 넘침 0** (`scrollWidth == clientWidth`), 목록 행의 가격·점수가 화면 안
+- [ ] 감시 카드 1장 **≤ 96px** · 숫자 **≤ 6개** · 감시 탭 카드 4장 + 더보기
+- [ ] 종목 상세 390px **≤ 1,700px** · 숫자 **≤ 40개** · 두 점수(+6 / 78.0)의 차이를 화면 문구로 설명
+- [ ] 첫 화면 배지 ≤ 6개 · 폰트 단계 **7단계**
+- [ ] 웹에서 종목 **추가 → 커밋 → 스냅샷 → `signals.json watchlist[]` 반영**을 실제로 1회 수행(커밋 해시 기록)
+- [ ] 웹에서 종목 **수정·삭제** 각 1회 수행 · 409 충돌 문구 확인 · PAT 미설정 fallback 문구 복사 확인
+- [ ] `watchlist.json` PUT 후 **n8n v5 실시간 알림 대상**이 바뀌는 것을 `raw.githubusercontent.com` 응답으로 확인
+- [ ] `stock_ai_briefs.json` 생성 · 감시 16종목 전부 `summary` 존재(`provider`=gemini 또는 rule) · 검증기 통과
+- [ ] 실시간 AI 분석: 키 없음 안내 → 키 입력 → 리포트 4블록 표시 → `[다시 분석]` → 세션 캐시 동작
+- [ ] `pytest` 전부 통과 · `VALIDATION PASSED` · L2 금지 키 0건 · `signals.json` < 200KB
+- [ ] `watchlist.json`·`signals.json`·`sim.json` 스키마 **diff 0**(키 이름·타입 변화 없음)
 
 ---
 
-## 0. 완료된 것 — 다시 구현하지 말 것
+## ✅ 완료된 것 — 다시 구현하지 말 것
 
-| Phase | 커밋 | 내용 |
+| Phase | 커밋 | 내용(현재 동작 확인됨) |
 |---|---|---|
-| Phase 1 | `6ca739e` | GitHub Pages 정적 웹앱(`docs/`) + Actions L1 스냅샷 파이프라인(`.github/workflows/snapshot.yml`) |
-| Phase 2 | `b7d1cb0` | n8n v5 워크플로(`docs/n8n/n8n-stock-alert-v5.json`) + `scripts/check_tickers.py` 이관 |
-| Phase 3 | `2795b58` | NAS FastAPI 허브(`hub/`), SweetHome 연동 총자산·준비도(`hub/calc/networth.py`), `DATA_DIR`·배치 평가 |
-| Phase 4 | `10e152a` | Gemini LLM 어댑터(`utils/llm.py`), 지연 import, 요구사항 3분할, `docs/data/ai_brief.json` |
-| **Phase 3.5** | **`26e65ef`** | **작업 2·3·4 구현 + 작업 1-4(검증기 L2 키 확장)** — 아래 §0-1 참고 |
+| 1 | `6ca739e` | GitHub Pages 정적 웹(`docs/`) + Actions L1 스냅샷(`.github/workflows/snapshot.yml`, 평일 30분 주기 15회/일) |
+| 2 | `b7d1cb0` | n8n v5 실시간 알림 + Python 신호 SSOT(`utils/indicators.py`) |
+| 3 | `2795b58` | NAS FastAPI 허브(`hub/`), SweetHome tx 연동 준비도 계산 |
+| 4 | `10e152a` | Gemini 어댑터(`utils/llm.py`), `docs/data/ai_brief.json`(일 1회) |
+| 3.5 | `26e65ef` | watchlist 익절·손절 스키마(`holding`·`tpPrice`·`slPrice`) + 검증기 L2 키 확장 + 상단 앱 링크 |
+| 5.1 | `e5b866e` | 모바일 종목 **마스터-디테일**(목록↔상세, 뒤로가기·스크롤 복원, 해시 `#stocks/<ticker>`) |
+| 5.2 | `7478853` | `sim.json` **v2**(`engine`·`strategy`·`stats`·`reason_code`·수수료·거래세) |
+| 5.3 | `68d47aa` | 모의투자 3서브패널(요약·보유거래·전략설정), 규칙 카드·사유 배지·통계 스트립 |
+| 5.4 | `38d5c37` | `n8n-sim-trade-alert.json` 체결 텔레그램(신규 체결만, 7일 키 정리) |
+| 5.5 | `bc5a7fe` | 전략 설정 UI + 브라우저 로컬 백테스트 + 설정 JSON/링크 복사 + 초기화 명령 복사 |
+| 5.6 | `6f6aeb1` | 다중 팩터 `mf_v1`(6요인·가중치·캡) + `score_model.json` 웹/n8n 공용 |
+| 5.7 | `dce00c0` | 신선도 표시·모바일 접기·섹터 RS·`push` 트리거·`backtest/latest.json` |
 
 **지금 실제로 존재하는 산출물**
-- 웹 3탭(시장 · 종목 · 모의투자) + AI 브리핑 카드, 모바일 하단 탭바. `docs/index.html`, `docs/app.js`, `docs/style.css`
-- **상단 앱 링크 바**: `🏠 SweetHome` · `🧩 앱 모음(포털)` — 새 탭(`target="_blank" rel="noopener"`), 600px 이하에서는 아이콘만(터치 44px). 푸터에도 같은 링크.
-- `docs/data/`: `meta.json` · `market.json` · `signals.json`(35종목) · `charts.json` · `sim.json` · `ai_brief.json` — **2026-12-04 03:11 KST 생성분**(Actions 첫 실행)
-- `hub/calc/networth.py`의 `fetch_sweethome_tx()` — SweetHome `tx_41463.json` 3년 실거래 시세
-- `watchlist.json` 선택 필드 `holding` · `tpPrice` · `slPrice` + n8n v5 익절/손절 판정
-
-### 0-1. 2026-12-04 03:11~03:15 KST 실행 결과 (Pickle)
-
-| 항목 | 결과 | 증거 |
-|---|---|---|
-| `snapshot.yml` 첫 실행 | ✅ **success 40초** (workflow_dispatch) | run `47170944888`, 18:11:24Z~18:12:04Z |
-| 빌드 | ✅ 종목 35개 · 감시 2 · 지수 7 · 모의보유 5, 실패 0 | 로그 `빌드 성공 — 종목 35개…`, `--no-cache` 기준 8.2초 |
-| 검증 | ✅ `VALIDATION PASSED: docs/data (5개 핵심 스냅샷 정상, L2 누출 없음)` | 같은 run `Validate snapshots` 스텝 |
-| 커밋 | ✅ `b9b899b chore(snapshot): 2026-12-03T18:11:57Z`, `docs/data` 5파일만(509+/509-) | `git push 26e65ef..b9b899b` |
-| 라이브 반영 | ✅ `meta.json.generated_at = 2026-12-04T03:11:48+09:00`, Pages deploy success | run `47171053106` |
-| L2 누출 | ✅ `quantity`·`value_krw`·`cost_krw`·`pnl_krw`·계좌번호 0건 | 스냅샷 diff grep |
-| Gemini 브리핑 | ⬜ **키 미등록** — 로그 `GEMINI_API_KEY:` 빈 값, `ai_brief.json`은 `provider: rule / source: fallback` 유지 | `Build daily AI market brief` 로그 |
-| 정기 스케줄 3회 | ⬜ 미확인 — 정기 cron은 **2026-12-04부터 평일 장중 30분마다**(`37 22 * * 0-4` · `7,37 0-5 * * 1-5` · `7,47 6 * * 1-5`) | 워크플로 `snapshot.yml` |
-
----
-
-## 작업 1. `snapshot.yml` 검증 (P0) — 대부분 완료, Secret만 남음
-
-**상태: ✅ 첫 실행·빌드·검증·커밋·L2 차단 확인 / ⬜ `GEMINI_API_KEY` 등록·정기 3회 확인**
-
-- [x] 1. 첫 실행 결과 확인 — run `47170944888` success, 3개 스텝 모두 success
-- [x] 2. 성공 판정 3개
-  - Build: `[SNAPSHOT]` 35종목, 실패 0 → `빌드 성공 — 종목 35개, 감시 2개, 지수 7개, 모의보유 5개`
-  - Validate: `VALIDATION PASSED`
-  - Commit: `chore(snapshot): 2026-12-03T18:11:57Z` → `docs/data`만 변경
-- [ ] 3. **Gemini 브리핑 켜기 (사용자 작업)** — GitHub 웹 `Settings → Secrets and variables → Actions → New repository secret`
-  - `GEMINI_API_KEY` 등록, Variables에 `GEMINI_MODEL`(예: `gemini-2.5-flash`) — 워크플로는 `vars.GEMINI_MODEL`을 읽음
-  - 키가 없어도 워크플로는 실패하지 않음(폴백 유지). 등록 후 **다음 날** 첫 실행에서 `provider: gemini`가 되는지 확인하면 됨(`build_ai_brief.py`는 날짜당 1회만 호출)
-- [x] 4. **L2 누출 0건** — `scripts/validate_snapshot.py`에 `WATCHLIST_FORBIDDEN_KEYS` 추가
-  - `watchlist.json`·`signals.json watchlist[]`에 대해 `quantity`·`shares`·`avg_price`·`buy_price`·`value_krw`·`cost_krw`·`pnl_krw`·`account*` 차단 + `holding`(bool)·`tpPrice`/`slPrice`(숫자) 타입 검사
-  - ⚠️ **`sim.json`에는 적용하지 않음**: 가상 모의투자 `positions[]`가 `shares`·`avg_price`를 정당하게 쓰기 때문. `avg_price`를 전역 금지 키로 올리면 가상 모의투자 스냅샷이 매번 실패한다.
-- [x] 5. **실행 시간 여유** — 전체 40~49초(빌드 8~18초), `timeout-minutes: 15` 대비 충분. `--max-tickers 35` 유지.
-- [ ] 6. 정기 스케줄 3회 success 확인 — 2026-12-04 오전(07:30·09:05 KST) 미실행 확인 → **비피크 cron(`37 22` · `7,37 0-5` · `7,47 6` UTC = `07:37` · `09:07~14:37` · `15:07`·`15:47` KST) 분산 + `actions/checkout@v7` · `actions/setup-python@v7`(Node 24) 적용 완료**, 이후 정기 실행 확인 필요
-  - **2026-12-04 변경: 스냅샷 주기를 `하루 3회` → `평일 장중 30분마다`로 확대.** 평일 장전 `07:37` · 장중 `09:07~14:37`(매시 :07·:37) · 마감 `15:07`·`15:47` KST = 평일 15회/일. UTC `:00`·`:30` 피크를 피해 `:07`/`:37`/`:47`로 분산. 주말은 실행하지 않는다(`* * 0-4`·`* * 1-5`). Actions 무료 한도: 공개 저장소라 실행 시간 과금 없음.
-
----
-
-## 작업 2. `watchlist.json` 매도(익절·손절) 알림 — ✅ DONE
-
-**상태: ✅ 스키마·n8n 판정·웹 배지·검증기·테스트 완료 / ⬜ n8n 화면 임포트·Publish(사용자)**
-
-**스키마(하위 호환 — 기존 필드 그대로, 선택 필드만 추가)**
-```json
-{"code":"005930","name":"삼성전자","buy1":198000,"buy2":195000,
- "tp_pct":2.5,"sl_pct":-2.0,"surgePct":3.0,"dropPct":-2.5,
- "holding":true,"tpPrice":203000,"slPrice":192000}
-```
-| 필드 | 타입 | 의미 |
-|---|---|---|
-| `holding` | boolean | 실제 보유 중인 감시 종목. **`true`일 때만** 매도 알림 |
-| `tpPrice` | number(원) | 절대 익절선. `price >= tpPrice` → `🟥 [익절]` |
-| `slPrice` | number(원) | 절대 손절선. `price <= slPrice` → `🟥 [손절]` |
-
-- [x] 1. 스키마 정의 — 수량·평단·평가액은 여전히 **금지**(공개 저장소, L2). `docs/n8n/README.md`에 표 추가
-- [x] 2. `docs/n8n/n8n-stock-alert-v5.json`의 `Code: Evaluate Price Alerts`에 매도 판정 추가
-  - `holding === true && tpPrice > 0 && price >= tpPrice` → `🟥 [익절]`, `holding === true && slPrice > 0 && price <= slPrice` → `🟥 [손절]`
-  - 중복 방지 키 `code_tp` / `code_sl` (KST 날짜 변경 시 리셋, 기존 패턴 동일)
-  - **`holding`이 없으면 매수선·급등·급락만 동작** (기존 watchlist.json 그대로 사용 가능)
-- [x] 3. `core/snapshot.py` — `enrich_watchlist()`로 분리해 새 필드가 `signals.json watchlist[]`에 그대로 통과됨을 테스트로 고정. `docs/app.js`는 `holding:true`에 `보유` 배지 + `tpPrice`/`slPrice`가 있으면 금액으로 표시
-- [x] 4. 테스트 — `tests/test_phase2.py`(JSON 규칙 + `quickjs`/`node` 런타임 실행: 익절 1회 → 같은 날 재실행 0건 → holding 없음 0건), `tests/test_snapshot_phase1.py`(스키마·pass-through·L2 차단·타입) — 전체 `31 passed`
-- [x] 5. **n8n 반영(사용자)** — v5 적용 완료 확인 (2026-12-04)
-- [ ] 6. 실제 보유 종목에 `holding`/`tpPrice`/`slPrice` 값을 넣는 것은 **사용자 결정** (임의로 보유 사실을 쓰지 않음)
-
----
-
-## 작업 3. SweetHome `tx_41463.json` 연동 — ✅ DONE
-
-**상태: ✅ 구현·테스트 완료 / ⬜ NAS 배포 후 실데이터 확인(사용자)**
-
-**구현 (`hub/calc/networth.py`)**
-- `fetch_sweethome_tx(lawd="41463", complex_id=1040, area=84.92, tol=0.5, …)`
-  - URL `{sweethome_base_url}/tx_41463.json`, 행 규격 `[id, unit_type_id, 계약일, 가격(만원), 층, 전용면적, 거래유형, 해제여부]`
-  - **해제(1) 제외 · 직거래(거래유형 1) 제외 · 전용면적 84.92㎡ ±0.5 밖 제외**
-  - 캐시 `HUB_DATA_DIR/cache/tx_41463.json` (NAS `/volume1/docker/hub/data/cache`), **24시간 TTL**
-  - 실패 시 직전 캐시(`origin: stale_cache`) → 캐시도 없으면 `None`(기존 `latest.json` 경로 유지)
-- `home.market` 추가 필드: `median_3m_krw` · `median_prev3m_krw` · `chg_pct` · `median_3y_krw` · `median_by_year` · `min_52w_krw` · `max_52w_krw` · `recent3[]` · `anchor_date` · `source` · `cache` · `counts`
-- `home.target_vs_median_pct` = 목표가 / 3개월 중위 − 1 (%)
-- `home.source.latest_tx`·`latest_tx_krw`도 tx 최신 거래로 갱신(급매 여부는 `latest.json` 유지)
-- 아침 브리핑(07:31 텔레그램)에 `• 시세: 3개월 중위 9억 7,000만 원 (전분기 +2.1%) · 목표가 대비 +0.0%` 한 줄 추가(1건 유지)
-- `hub/main.py` `/refresh`가 tx를 함께 조회, `hub/config/home.json`에 `lawd_code`·`area_tol_m2` 추가
-- **§5.2 계산식(LTV 40% · 최대 대출 3.88억 · 필요자본 6.16억)은 그대로** — tx는 필드 추가만
-
-**실측값 (2026-12-04 03:05, 라이브 `tx_41463.json` 789KB)**
-
-| 항목 | 값 |
-|---|---|
-| 유효 거래(1040, 84.92㎡±0.5) | 94건 (2024-01 ~ 2026-11) |
-| 3개월 중위 | **9억 7,000만 원** (5건, 2026-08-22~11-20) |
-| 전분기 중위 | 9억 5,000만 원 (9건) → `chg_pct` **+2.11%** |
-| 연도별 중위 | 2024 **7억 7,950만** → 2025 **8억 500만** → 2026 **9억 3,000만** |
-| 52주 최저/최고 | 8억 3,000만 / 10억 2,800만 |
-| 최근 3건 | 2026-11-20 9억 7,000만(23층) · 2026-10-06 10억 2,800만(23층) · 2026-09-08 10억 2,700만(8층) |
-| 목표가(9.7억) 대비 | **0.0%** (목표가 = 3개월 중위) |
-
-- [x] `median_by_year`가 2024 7.79억 → 2025 8.0억 → 2026 9.3억 흐름으로 산출
-- [x] `recent3`가 tx 최신 3건과 일치(해제·직거래 제외)
-- [x] tx 실패 시 캐시 → `latest.json` 순 폴백(테스트 `test_tx_fetch_cache_fallback`)
-- [ ] NAS RAM 70% 미만 유지 확인 — 컨테이너 메모리 상한 256MB 유지 권장(`tx` 789KB 파싱은 1회성, 상시 보관 없음)
-- [x] 테스트 3건 + 연동 1건: `tests/test_phase3.py` (`pytest` 31 passed)
-- [x] **웹 준비도 게이지(`networth_public.json`) 비공개 유지 확정** — 사용자 결정(③ 비공개 유지, 공개 페이지 게이지 숨김 유지)
-
----
-
-## 작업 4. 상단 앱 이동 링크 — ✅ DONE
-
-**상태: ✅ 완료 (포털이 라이브가 되어 두 링크 모두 활성)**
-
-- [x] `docs/index.html` topbar `brand` 오른쪽 `.app-links` — `🏠 SweetHome` → <https://hyosungkwon.github.io/sweethome/>, `🧩 앱 모음(포털)` → <https://hyosungkwon.github.io/>
-  - 포털 루트가 **HTTP 200**으로 라이브라 `aria-disabled`·`title="준비 중"`은 쓰지 않음(404 방지 조건 해소)
-- [x] 모바일 하단 탭바는 **3개(시장·종목·모의투자) 그대로**
-- [x] `docs/style.css` `.app-links` / `.app-link`(min 44×44, gap 8px) + `.footer-app-links`, **600px 이하에서 라벨 숨김**
-- [x] 390px·360px 가로 넘침 0 (라이브 DOM 측정: 390/360/320 모두 `scrollWidth == clientWidth`, brand 171 + links 96 + padding 32 + gap 12 = 311px ≤ 320px)
-- [x] 새 탭(`target="_blank" rel="noopener"`) 확인, `README.md` "관련 앱" 표 추가
+- 웹 3탭(시장·종목·모의투자) + AI 브리핑 카드 + 모바일 하단 탭바 — `docs/index.html`(430줄)·`docs/app.js`(2,781줄)·`docs/style.css`(1,679줄)
+- `docs/data/`: `meta.json`·`market.json`·`signals.json`(35종목, 129KB)·`charts.json`(138KB)·`sim.json`·`ai_brief.json`·`score_model.json` — 2026-12-04 15:26 KST 생성분
+- `watchlist.json` 16종목(SK하이닉스·삼성전자·HD현대일렉트릭·효성중공업·LS ELECTRIC·두산에너빌리티·한화에어로스페이스·현대로템·HD현대중공업·한화오션·셀트리온·NAVER·현대모비스·한미반도체·삼성SDI·카카오)
+- n8n: `n8n-stock-alert-v5.json`(가격·신호·익절/손절) · `n8n-sim-trade-alert.json`(체결) · `n8n-stock-chatbot-v5.json`(**조회 전용**, `/add`·`/del` 없음) · `n8n-hub-daily-networth.json`
+- **`GEMINI_API_KEY` Secret 등록됨 · `GEMINI_MODEL` 변수 = `gemini-3.6-flash`(실행 로그 확인, `ai_brief.json` `source: llm`)** → 이전 문서의 "키 미등록" 표기는 **해소됨**
 
 ---
 
@@ -664,31 +634,33 @@ python -m http.server -d docs 8000                     # 390px / 1280px 눈 확�
 
 | 항목 | 현재 | 결정할 사람 |
 |---|---|---|
-| `GEMINI_API_KEY` Secret | **미등록 확정**(워크플로 로그 `GEMINI_API_KEY:` 빈 값) | 사용자 — GitHub 웹에서 등록 |
-| `docs/data/networth_public.json` 게시 경로 | **③ 비공개 유지 확정** (준비도 게이지 숨김) | 결정 완료 (2026-12-04) |
-| n8n 워크플로 반영 | **v5 적용 완료** | 완료 (2026-12-04) |
-| `watchlist.json`의 `holding`/`tpPrice`/`slPrice` 실제 값 | 없음(15종목 매수선 중심) | 사용자 — 실제 보유 종목·평단 기준으로 입력 시 반영 |
-| **피클 실시간 모의투자(5분·토스 수수료)를 웹에 공개할지** | 현재 **비공개**(상태는 워크스페이스 `state/portfolio.json`, 공개 저장소에 없음) → 웹에는 “비공개 운용 중” 한 줄만 | 사용자 — 공개로 정하면 `docs/data/sim_pickle.json` 게시(§5.3-E) |
-| **모의투자 기본 설정**(초기 1,000만 · 1종목 18% · 최대 5 · 손절 -7% · 익절 +15% · 트레일링 0) | 지금 하드코딩된 값 그대로 `sim_config.json` 기본값 | 사용자 — 바꾸면 `sim_config.json` 에 반영 |
-| **체결 알림 주기·대상** | 30분 · `@Stock_Kwonbot` · 신규 체결만 | 사용자 |
-| **점수 모델 전환** | `mf_v1` 을 `final_score` 로 쓰되 1주일간 `final_score_legacy` 병기 비교 | 사용자 — 비교표 본 뒤 확정 |
+| **웹에서 `watchlist.json` 쓰기 허용** | 이번 라운드에서 **허용**(본인 PAT, 브라우저에서만) | 사용자 — PAT 발급·입력은 사용자가 직접 |
+| PAT 종류·만료 | 미정(봇용 토큰 재사용 가능) | 사용자 |
+| `holding`/`tpPrice`/`slPrice` 실제 값 | 없음 | 사용자 — 실제 보유 종목 기준 |
+| 감시 종목 수 상한 | 16/35 | 사용자 — 늘리면 유니버스 조정 필요 |
+| 피클 실시간 모의투자 공개 여부 | 비공개(웹엔 한 줄 안내) | 사용자 |
+| 모의투자 기본 설정(1,000만·18%·5종목·−7%·+15%) | `core/snapshot.py` 기본값 | 사용자 |
+| 점수 모델 전환(`mf_v1` 확정) | `final_score` + `final_score_legacy` 병기 | 사용자 — 비교표 확인 후 |
+| n8n 챗봇에 `/add`·`/del` 명령 추가 | 없음(조회 전용) | 사용자 — 원하면 별도 Phase 7 |
+| 브라우저 실시간 분석 모델 | `gemini-3.6-flash` | 사용자 — 느리면 `gemini-2.5-pro` 교체 가능 |
 
 ---
 
 ## 하지 말 것
 
-- **`.github/workflows/*.yml` 푸시는 PC에서만.** Pickle 쪽 GitHub App에는 `workflows` 권한이 없어 거부된다(403). 워크플로 수정은 PC 커밋으로.
-  (`gh workflow run`으로 기존 워크플로를 **실행**하는 것은 가능 — 2026-12-04 확인)
-- `watchlist.json`에 실제 수량·평단·평가액·계좌 정보를 넣지 않는다(공개 저장소, L2 금지).
-- `docs/data/*.json`을 손으로 편집하지 않는다. 반드시 `scripts/`로 생성한다.
-- `core/`·`scripts/`에서 `streamlit`을 import하지 않는다(NAS·Actions에서 깨진다).
-- 웹 빌드가 `watchlist.json`을 **쓰지** 않는다(알림 자동화 소유).
-- `git push --force` 금지. 공개 문서에 전화번호·집주소·서버 주소를 남기지 않는다.
-- **`docs/data/*.json` 새 키에 `cash` · `total_krw` · `quantity` · `value_krw` · `cost_krw` 를 쓰지 않는다** — `scripts/validate_snapshot.py` 가 공개 JSON 전체에서 차단한다(`sim_cash_krw` · `sim_total_krw` · `shares` 처럼 `sim` 접두사 사용).
-- 모의투자 규칙을 **화면 문구로만** 두지 않는다 — SSOT는 `sim.json.strategy` · `sim_config.json` 이고 화면은 그것을 읽어 표시만 한다.
-- 점수 가중치를 `docs/app.js`·n8n JS·`core/factors.py` 에 **각각 하드코딩하지 않는다** — `docs/data/score_model.json` 만 고친다.
-- 모의투자 체결 알림을 n8n과 Actions **양쪽에서 동시에** 켜지 않는다(중복 발송).
-- 모바일 개편에서 `scrollIntoView` 로 상세로 이동하는 방식을 **되살리지 않는다**(sticky 탑바에 가린다).
+- **`.github/workflows/*.yml` 푸시는 PC에서만.** Pickle 쪽 GitHub App 에 `workflows` 권한이 없어 403 이다. (`gh workflow run` 으로 **실행**은 가능)
+- `watchlist.json` 에 실제 수량·평단·평가액·계좌 정보를 넣지 않는다(공개 저장소, L2).
+- `watchlist.json` 을 **웹 말고 다른 곳에서 쓰지 않는다.** `core/snapshot.py`·Actions·n8n 은 읽기 전용 유지.
+- **PAT·Gemini 키를 코드·커밋·문서·채팅·localStorage 키 이름 밖에 남기지 않는다.** `docs/` 안에 토큰 문자열을 절대 두지 않는다.
+- `docs/data/*.json` 을 손으로 편집하지 않는다(신규 `stock_ai_briefs.json` 포함 — 반드시 스크립트로).
+- `docs/data/*.json` 새 키에 `cash`·`total_krw`·`quantity`·`value_krw`·`cost_krw`·`avg_price` 를 쓰지 않는다(`sim_` 접두사 규칙 유지).
+- `signals.json` 에 **새 필드를 더하지 않는다**(129KB, 상한 200KB). 필요한 정보는 `stock_ai_briefs.json` 쪽에.
+- 점수 가중치를 `docs/app.js`·n8n JS·`core/factors.py` 에 각각 하드코딩하지 않는다 — `docs/data/score_model.json` 만 고친다.
+- 모바일 개편에서 `scrollIntoView` 로 상세로 이동하는 방식을 되살리지 않는다(Phase 5에서 폐기).
+- 감시 카드에 `wl-levels` 3열 박스와 게이지 라벨을 **동시에** 되살리지 않는다(§6.2 중복 금지).
+- 빈 차트 카드를 남기지 않는다(`equity_curve < 2` 면 카드 숨김).
+- 모의투자 체결 알림을 n8n과 Actions 양쪽에서 동시에 켜지 않는다.
+- `git push --force` 금지. 공개 문서에 전화번호·집주소·서버 주소·토큰을 남기지 않는다.
 
 ---
 
@@ -698,36 +670,41 @@ python -m http.server -d docs 8000                     # 390px / 1280px 눈 확�
 # 0) 최신화
 git pull --rebase
 
-# 1) 로컬 스냅샷 생성·검증 (Streamlit 없이)
+# 1) 스냅샷 생성·검증
 pip install -r requirements-snapshot.txt
 python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache
+python scripts/build_stock_ai_briefs.py --dir docs/data --max-calls 20
 python scripts/validate_snapshot.py --dir docs/data
 
-# 1-1) 전체 테스트 (31 passed 기준)
-pip install fastapi uvicorn httpx pytest pandas numpy yfinance streamlit plotly quickjs
+# 1-1) 전체 테스트 (기존 43 passed 기준)
+pip install fastapi uvicorn httpx pytest pandas numpy yfinance plotly quickjs
 python -m pytest -q
 
-# 2) 로컬 화면 확인
+# 1-2) 웹 JS 문법
+node --check docs/app.js
+
+# 2) 로컬 화면 (DevTools 기기 툴바 390px / 데스크톱 1440px)
 python -m http.server -d docs 8000
 
-# 3) Actions 상태
+# 3) Actions
 gh run list -R hyosungkwon/stock-platform --limit 5
-gh workflow run snapshot.yml -R hyosungkwon/stock-platform --ref main   # 수동 실행(허용됨)
-gh run view <run_id> -R hyosungkwon/stock-platform --log-failed
+gh workflow run snapshot.yml -R hyosungkwon/stock-platform --ref main
+gh run view <run_id> -R hyosungkwon/stock-platform --log
 
 # 4) 라이브 확인
 curl -s https://hyosungkwon.github.io/stock-platform/data/meta.json | head -20
 curl -s -o /dev/null -w "%{http_code}\n" https://hyosungkwon.github.io/stock-platform/
+curl -s https://hyosungkwon.github.io/stock-platform/data/stock_ai_briefs.json | head -30
 
-# 5) L2 누출 0건
-grep -o '"\(quantity\|value_krw\|cost_krw\|pnl_krw\|avg_price\)"' docs/data/*.json | sort -u
-#   ※ sim.json(가상 모의투자)의 avg_price는 정상 — 실제 보유 L2가 아니다.
+# 5) 웹 저장이 실제로 반영됐는지 (n8n이 읽는 원본)
+curl -s "https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/watchlist.json?t=$(date +%s)" | head -20
 
-# 6) NAS 허브 tx 연동 단위 테스트
-python -m pytest tests/test_phase3.py -q
+# 6) L2 누출 0건
+grep -o '"\\(quantity\\|value_krw\\|cost_krw\\|pnl_krw\\|avg_price\\)"' docs/data/*.json | sort -u
+#   ※ sim.json(가상)의 avg_price 는 정상 — 실제 보유 L2가 아니다.
 
 # 7) 커밋
-git add -A && git commit -m "feat(v1.x.x): ..." && git push origin main
+git add -A && git commit -m "feat(web): …" && git push origin main
 ```
 
-*기준 코드 `0b57b02`(2026-12-04 12:40 KST Phase 5 작성) · 직전 스냅샷 `b9b899b` · 스냅샷 주기 `평일 장중 30분마다`(장전 07:37 · 마감 15:47 KST) · 다음 확인: Phase 5 커밋 A→G, 그 뒤 `GEMINI_API_KEY` 등록 후 첫 정기 실행 확인*
+*기준 코드 `9f52ffd`(2026-12-04 15:26 KST 스냅샷) · 라이브 실측 15:30~15:35 KST(390px·1920px) · 다음 확인: Phase 6 커밋 A→H, 그 뒤 웹 종목 추가 1회 실사용 검증*
