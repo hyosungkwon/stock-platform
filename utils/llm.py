@@ -2,8 +2,8 @@
 utils/llm.py — LLM Provider 추상화 계층 (Gemini REST API / Ollama 로컬).
 
 환경변수:
-  - LLM_PROVIDER   : "gemini" | "ollama" (기본: "ollama")
-  - GEMINI_MODEL   : Gemini 모델명 (기본: "gemini-2.5-flash")
+  - LLM_PROVIDER   : "gemini" | "ollama" | "none" (기본: "ollama")
+  - GEMINI_MODEL   : Gemini 모델명 (기본: "gemini-3.6-flash")
   - GEMINI_API_KEY : Gemini API 키 (NAS .env 또는 GitHub Secrets 전용)
 """
 
@@ -27,7 +27,7 @@ def get_provider() -> str:
 
 
 def get_gemini_model() -> str:
-    return os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    return os.getenv("GEMINI_MODEL", "gemini-3.6-flash").strip() or "gemini-3.6-flash"
 
 
 def get_gemini_key() -> str:
@@ -41,6 +41,8 @@ def clear_cache() -> None:
 def available(model: str = "") -> bool:
     """현재 선택된 LLM provider가 호출 가능한지 확인 (5분 TTL 캐시)."""
     provider = get_provider()
+    if provider in ("none", "off", "disabled"):
+        return False
     if provider == "gemini":
         return bool(get_gemini_key())
 
@@ -67,6 +69,8 @@ def generate(prompt: str, model: str = "", temperature: float = 0.1) -> str:
     상위 호출부(알림·대시보드)가 폴백 문구로 안전하게 이어가도록 합니다.
     """
     provider = get_provider()
+    if provider in ("none", "off", "disabled"):
+        return ""
     if provider == "gemini":
         api_key = get_gemini_key()
         if not api_key:

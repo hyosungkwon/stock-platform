@@ -37,8 +37,14 @@ jobs:
         env:
           LLM_PROVIDER: gemini
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
         run: python scripts/build_ai_brief.py --dir docs/data
+      - name: Build per-stock AI briefs (cached, graceful fallback)
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+        run: python scripts/build_stock_ai_briefs.py --dir docs/data --max-calls 20
       - name: Validate snapshots (schema, NaN, size, L2 guard)
         run: python scripts/validate_snapshot.py --dir docs/data
       - name: Commit if changed

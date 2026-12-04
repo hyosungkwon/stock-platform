@@ -247,6 +247,32 @@ def _validate_sim(doc: dict, errors: list[str]) -> None:
                 errors.append(f"[sim.json] trades[{i}].reason_code는 문자열이어야 합니다.")
 
 
+def _validate_stock_ai_briefs(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[stock_ai_briefs.json] schema는 1이어야 합니다.")
+    briefs = doc.get("briefs")
+    if not isinstance(briefs, dict):
+        errors.append("[stock_ai_briefs.json] briefs는 dict여야 합니다.")
+        return
+    valid_stances = {"buy", "watch", "reduce"}
+    for key, item in briefs.items():
+        label = f"[stock_ai_briefs.json] briefs.{key}"
+        if not isinstance(item, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        if not isinstance(item.get("code"), str) or not item["code"].strip():
+            errors.append(f"{label}.code 누락")
+        if not isinstance(item.get("name"), str) or not item["name"].strip():
+            errors.append(f"{label}.name 누락")
+        summary = item.get("summary")
+        if not isinstance(summary, str) or not summary.strip():
+            errors.append(f"{label}.summary 누락")
+        elif len(summary) > 400:
+            errors.append(f"{label}.summary 길이 초과 ({len(summary)} > 400)")
+        if item.get("stance") not in valid_stances:
+            errors.append(f"{label}.stance는 buy|watch|reduce 중 하나여야 합니다.")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -293,6 +319,8 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             errors.append("[networth_public.json] show_amounts는 반드시 false여야 합니다.")
         if not isinstance(nw.get("readiness_pct"), (int, float)):
             errors.append("[networth_public.json] readiness_pct는 숫자여야 합니다.")
+    if "stock_ai_briefs.json" in loaded:
+        _validate_stock_ai_briefs(loaded["stock_ai_briefs.json"], errors)
 
     return errors
 
