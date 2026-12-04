@@ -1270,6 +1270,136 @@ html, body {
 .badge-reason-trailing { background: var(--amber-bg); color: var(--amber); }
 .badge-reason-cold { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
 
+/* ── Sim Settings & Local Backtest (Phase 5.5) ──────────────── */
+.sim-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.sim-field {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.sim-field-head span { color: var(--text-muted); font-weight: 600; }
+.sim-field-head strong { color: var(--accent); font-size: 13px; }
+
+.sim-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sim-field input[type="number"] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 13px;
+  width: 100%;
+}
+
+.sim-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sim-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #061322;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover { filter: brightness(1.08); }
+
+.sim-reset-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px dashed var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.code-cmd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  background: var(--bg);
+  color: #bae6fd;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.bt-table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.bt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  min-width: 480px;
+}
+
+.bt-table th, .bt-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.bt-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+
+.toast-msg {
+  font-size: 11.5px;
+  color: var(--emerald);
+  margin-left: 4px;
+}
+
+@media (min-width: 768px) {
+  .sim-form-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ── Footer & Bottom Nav ────────────────────────────────────── */
 .footer {
   max-width: 1200px;
