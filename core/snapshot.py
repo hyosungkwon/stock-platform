@@ -39,9 +39,32 @@ logger = logging.getLogger(__name__)
 
 KST = timezone(timedelta(hours=9))
 SCHEMA_VERSION = 1
+SIM_VERSION = 2
 VIRTUAL_INITIAL_CAPITAL = 10_000_000
 MAX_SIM_POSITIONS = 5
 PER_SIM_POSITION_BUDGET = 1_800_000
+
+SIM_DEFAULTS: dict[str, Any] = {
+    "initial_capital_krw": VIRTUAL_INITIAL_CAPITAL,
+    "max_positions": MAX_SIM_POSITIONS,
+    "position_weight_pct": 18.0,
+    "min_cash_krw": 400_000,
+    "buy_score": 5,
+    "cold_start_buy_score": 1,
+    "sell_score": -5,
+    "take_profit_pct": 15.0,
+    "stop_loss_pct": -7.0,
+    "trailing_stop_pct": 0.0,
+    "min_rr": 0.0,
+    "reset_token": "",
+    "fee_policy": {
+        "buy_bps": 1.5,
+        "sell_bps": 1.5,
+        "tax_bps_kr": 20.0,
+        "tax_bps_us": 0.0,
+        "note": "토스증권 KRX 정규장 기준(원 미만 절사)",
+    },
+}
 
 # 기본 공개 유니버스 (watchlist 우선 포함 후 아래 순서로 최대 max_tickers 까지 채움)
 DEFAULT_UNIVERSE: list[str] = [
@@ -247,66 +270,336 @@ def _market_regime_dict(index_series: dict[str, pd.Series], usdkrw: float) -> di
     return out
 
 
+def load_sim_config(path: str | Path = "sim_config.json") -> dict[str, Any]:
+    """모의투자 전략 설정 파일(sim_config.json)을 읽고 기본값과 안전하게 병합합니다."""
+    cfg: dict[str, Any] = {
+        **SIM_DEFAULTS,
+        "fee_policy": dict(SIM_DEFAULTS["fee_policy"]),
+    }
+    p = Path(path)
+    if not p.exists():
+        return cfg
+    try:
+        raw = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            logger.warning("sim_config.json 최상위가 dict가 아니므로 기본값을 사용합니다.")
+            return cfg
+    except Exception as e:
+        logger.warning("sim_config.json 읽기 실패 (%s) — 기본값 사용", e)
+        return cfg
+
+    numeric_bounds: dict[str, tuple[type, float, float]] = {
+        "initial_capital_krw": (int, 100_000, 10_000_000_000),
+        "max_positions": (int, 1, 20),
+        "position_weight_pct": (float, 1.0, 100.0),
+        "min_cash_krw": (int, 0, 1_000_000_000),
+        "buy_score": (int, -10, 10),
+        "cold_start_buy_score": (int, -10, 10),
+        "sell_score": (int, -10, 10),
+        "take_profit_pct": (float, 0.5, 500.0),
+        "stop_loss_pct": (float, -95.0, -0.5),
+        "trailing_stop_pct": (float, 0.0, 50.0),
+        "min_rr": (float, 0.0, 10.0),
+    }
+    for key, (caster, lo, hi) in numeric_bounds.items():
+        if key not in raw or raw[key] is None:
+            continue
+        try:
+            val = raw[key]
+            if isinstance(val, bool):
+                raise ValueError("bool not allowed")
+            num = float(val)
+            if not math.isfinite(num) or num < lo or num > hi:
+                raise ValueError(f"out of range [{lo}, {hi}]")
+            cfg[key] = caster(round(num)) if caster is int else float(num)
+        except Exception as e:
+            logger.warning("sim_config.%s 잘못된 값(%r): %s — 기본값 유지", key, raw[key], e)
+
+    if "reset_token" in raw and raw["reset_token"] is not None:
+        cfg["reset_token"] = str(raw["reset_token"]).strip()
+
+    raw_fee = raw.get("fee_policy")
+    if isinstance(raw_fee, dict):
+        fee_out = dict(cfg["fee_policy"])
+        for fk in ("buy_bps", "sell_bps", "tax_bps_kr", "tax_bps_us"):
+            if fk in raw_fee and raw_fee[fk] is not None and not isinstance(raw_fee[fk], bool):
+                try:
+                    fv = float(raw_fee[fk])
+                    if math.isfinite(fv) and 0.0 <= fv <= 500.0:
+                        fee_out[fk] = fv
+                    else:
+                        logger.warning("sim_config.fee_policy.%s 범위 초과: %r", fk, raw_fee[fk])
+                except (TypeError, ValueError):
+                    logger.warning("sim_config.fee_policy.%s 숫자 아님: %r", fk, raw_fee[fk])
+        if isinstance(raw_fee.get("note"), str) and raw_fee["note"].strip():
+            fee_out["note"] = raw_fee["note"].strip()
+        cfg["fee_policy"] = fee_out
+
+    return cfg
+
+
+def _merge_sim_config(sim_config: Optional[dict[str, Any]]) -> dict[str, Any]:
+    cfg: dict[str, Any] = {
+        **SIM_DEFAULTS,
+        "fee_policy": dict(SIM_DEFAULTS["fee_policy"]),
+    }
+    if not isinstance(sim_config, dict):
+        return cfg
+    for k, v in sim_config.items():
+        if k == "fee_policy" and isinstance(v, dict):
+            cfg["fee_policy"] = {**cfg["fee_policy"], **v}
+        elif k in cfg and v is not None:
+            cfg[k] = v
+    return cfg
+
+
+def _calc_hold_days(entry_date: str, today: str) -> int:
+    try:
+        d0 = datetime.strptime(str(entry_date)[:10], "%Y-%m-%d").date()
+        d1 = datetime.strptime(str(today)[:10], "%Y-%m-%d").date()
+        return max(0, (d1 - d0).days)
+    except Exception:
+        return 0
+
+
+def _build_strategy_meta(cfg: dict[str, Any], universe_count: int) -> dict[str, Any]:
+    buy_score = int(cfg["buy_score"])
+    sell_score = int(cfg["sell_score"])
+    stop_loss = float(cfg["stop_loss_pct"])
+    take_profit = float(cfg["take_profit_pct"])
+    trailing = float(cfg["trailing_stop_pct"])
+    min_rr = float(cfg["min_rr"])
+
+    buy_rules = [{"code": "ENTRY_SCORE", "label": f"종합 점수 ≥ {buy_score}", "value": buy_score}]
+    if min_rr > 0:
+        buy_rules.append({"code": "ENTRY_RR", "label": f"손익비 RR ≥ {min_rr:.1f}", "value": round(min_rr, 2)})
+
+    sell_rules = [
+        {"code": "EXIT_SCORE", "label": f"종합 점수 ≤ {sell_score}", "value": sell_score},
+        {"code": "EXIT_STOP", "label": f"손절 {stop_loss:+.1f}%", "value": round(stop_loss, 2)},
+        {"code": "EXIT_TAKE", "label": f"익절 {take_profit:+.1f}%", "value": round(take_profit, 2)},
+        {
+            "code": "EXIT_TRAILING",
+            "label": f"트레일링 스톱 -{trailing:.1f}%" if trailing > 0 else "트레일링 스톱 미사용",
+            "value": round(trailing, 2),
+        },
+    ]
+
+    return {
+        "name": "신호 편입 기본 전략",
+        "universe": f"signals.json {universe_count}종목",
+        "initial_capital_krw": int(cfg["initial_capital_krw"]),
+        "max_positions": int(cfg["max_positions"]),
+        "position_weight_pct": round(float(cfg["position_weight_pct"]), 1),
+        "min_cash_krw": int(cfg["min_cash_krw"]),
+        "min_rr": round(min_rr, 2),
+        "buy": buy_rules,
+        "sell": sell_rules,
+        "fee_policy": dict(cfg["fee_policy"]),
+    }
+
+
+def _compute_sim_stats(trades: list[dict], equity_curve: list[dict]) -> dict[str, Any]:
+    sells = [t for t in trades if t.get("action") == "SELL"]
+    closed_trades = len(sells)
+
+    if closed_trades > 0:
+        wins = sum(
+            1 for t in sells
+            if (t.get("net_pnl_krw") is not None and float(t["net_pnl_krw"]) > 0)
+            or (t.get("net_pnl_krw") is None and float(t.get("return_pct", 0)) > 0)
+        )
+        win_rate_pct: Optional[float] = round((wins / closed_trades) * 100.0, 1)
+        hold_vals = [int(t["hold_days"]) for t in sells if isinstance(t.get("hold_days"), (int, float))]
+        avg_hold_days: Optional[float] = round(sum(hold_vals) / len(hold_vals), 1) if hold_vals else None
+        realized_pnl_krw = round(sum(safe_number(t.get("net_pnl_krw"), 0.0) for t in sells))
+        rets = [safe_number(t.get("return_pct"), 0.0) for t in sells]
+        best_pct: Optional[float] = round(max(rets), 2) if rets else None
+        worst_pct: Optional[float] = round(min(rets), 2) if rets else None
+    else:
+        win_rate_pct = None
+        avg_hold_days = None
+        realized_pnl_krw = 0
+        best_pct = None
+        worst_pct = None
+
+    mdd_pct = 0.0
+    peak = 0.0
+    for pt in equity_curve:
+        tot = safe_number(pt.get("sim_total_krw"), 0.0)
+        if tot > peak:
+            peak = tot
+        if peak > 0:
+            dd = ((tot / peak) - 1.0) * 100.0
+            if dd < mdd_pct:
+                mdd_pct = dd
+
+    return {
+        "closed_trades": closed_trades,
+        "win_rate_pct": win_rate_pct,
+        "avg_hold_days": avg_hold_days,
+        "realized_pnl_krw": realized_pnl_krw,
+        "best_pct": best_pct,
+        "worst_pct": worst_pct,
+        "mdd_pct": round(mdd_pct, 2),
+    }
+
+
+def _trade_signal_snapshot(sig: Optional[dict]) -> Optional[dict]:
+    if not isinstance(sig, dict):
+        return None
+    snap = {
+        "final_score": int(sig.get("final_score", 0)),
+        "rsi": round(safe_number(sig.get("rsi")), 2) if sig.get("rsi") is not None else None,
+        "status": str(sig.get("status", "")),
+    }
+    if sig.get("composite") is not None:
+        snap["composite"] = round(safe_number(sig.get("composite")), 1)
+    return snap
+
+
+def _format_top_factors_suffix(sig: Optional[dict]) -> str:
+    if not isinstance(sig, dict):
+        return ""
+    factors = sig.get("factors")
+    if not isinstance(factors, dict) or not factors:
+        return ""
+    label_map = {
+        "trend": "추세",
+        "volume": "거래량",
+        "rs": "상대강도",
+        "rr": "손익비",
+        "momentum": "모멘텀",
+        "risk": "리스크",
+    }
+    ranked = sorted(
+        [(k, safe_number(v.get("score"), 0.0)) for k, v in factors.items() if isinstance(v, dict)],
+        key=lambda x: x[1],
+        reverse=True,
+    )[:2]
+    if not ranked:
+        return ""
+    parts = "·".join(f"{label_map.get(k, k)} {round(sc)}" for k, sc in ranked)
+    comp = sig.get("composite")
+    rr = (sig.get("entry_plan") or {}).get("rr") or (sig.get("risk_reward") or {}).get("rr")
+    prefix = f"종합 {safe_number(comp):.1f}({parts})" if comp is not None else f"({parts})"
+    return f"{prefix} · RR {safe_number(rr):.1f}" if rr is not None else prefix
+
+
 def _update_virtual_sim(
     signals_list: list[dict],
     prev_sim: Optional[dict],
     usdkrw: float,
     generated_at: str,
+    sim_config: Optional[dict[str, Any]] = None,
 ) -> dict:
     """
-    가상 1,000만 원 공개 모의투자 스냅샷 정산 (L1 전용).
-    - 직전 sim.json이 있으면 보유 포지션을 최신가로 평가하고 신호 기반 가상 매매 수행.
-    - 최초 실행 시 상위 매수 신호 종목으로 초기 가상 포트폴리오 구성.
+    가상 모의투자 스냅샷 정산 (v2, L1 전용).
+    - 전략 규칙(strategy), 엔진 메타(engine), 세후 수수료·거래세, 체결 사유(reason_code/signal),
+      통계(stats), reset_token 콜드 스타트 초기화를 지원합니다.
     """
-    today = today_kst_str()
+    today = str(generated_at)[:10] if generated_at and len(str(generated_at)) >= 10 else today_kst_str()
+    cfg = _merge_sim_config(sim_config)
+    fee_policy = cfg["fee_policy"]
+    buy_bps = float(fee_policy.get("buy_bps", 1.5))
+    sell_bps = float(fee_policy.get("sell_bps", 1.5))
+    tax_bps_kr = float(fee_policy.get("tax_bps_kr", 20.0))
+    tax_bps_us = float(fee_policy.get("tax_bps_us", 0.0))
+
+    initial_cap = float(cfg["initial_capital_krw"])
+    max_positions = int(cfg["max_positions"])
+    position_weight_pct = float(cfg["position_weight_pct"])
+    min_cash_krw = float(cfg["min_cash_krw"])
+    buy_score = int(cfg["buy_score"])
+    cold_start_buy_score = int(cfg["cold_start_buy_score"])
+    sell_score = int(cfg["sell_score"])
+    take_profit_pct = float(cfg["take_profit_pct"])
+    stop_loss_pct = float(cfg["stop_loss_pct"])
+    trailing_stop_pct = float(cfg["trailing_stop_pct"])
+    min_rr = float(cfg["min_rr"])
+    reset_token = str(cfg.get("reset_token") or "")
+
     sig_by_ticker = {s["ticker"]: s for s in signals_list}
     price_map = {s["ticker"]: safe_number(s.get("price")) for s in signals_list if s.get("price")}
 
-    if prev_sim and prev_sim.get("virtual") is True:
-        sim_cash = safe_number(prev_sim.get("sim_cash_krw"), VIRTUAL_INITIAL_CAPITAL)
+    prev_token = str((prev_sim or {}).get("reset_token") or "")
+    reset_triggered = bool(reset_token and reset_token != prev_token)
+
+    if prev_sim and prev_sim.get("virtual") is True and not reset_triggered:
+        sim_cash = safe_number(prev_sim.get("sim_cash_krw"), initial_cap)
         positions = [dict(p) for p in prev_sim.get("positions", [])]
         trades = list(prev_sim.get("trades", []))
         equity_curve = list(prev_sim.get("equity_curve", []))
-        initial_cap = safe_number(prev_sim.get("initial_capital_krw"), VIRTUAL_INITIAL_CAPITAL)
+        initial_cap = safe_number(prev_sim.get("initial_capital_krw"), initial_cap)
     else:
-        sim_cash = float(VIRTUAL_INITIAL_CAPITAL)
+        sim_cash = float(initial_cap)
         positions = []
         trades = []
         equity_curve = []
-        initial_cap = float(VIRTUAL_INITIAL_CAPITAL)
 
-    # 1) 기존 보유 포지션 매도 조건 점검 (신호 <= -5 또는 손절 <= -7% 또는 익절 >= +15%)
+    # 1) 기존 보유 포지션 매도 조건 점검 (손절 / 익절 / 트레일링 / 매도 신호)
     kept_positions: list[dict] = []
     for pos in positions:
         t = pos["ticker"]
         cur_p = price_map.get(t, safe_number(pos.get("current_price"), pos.get("avg_price", 0)))
         avg_p = safe_number(pos.get("avg_price"), cur_p)
+        peak_p = max(safe_number(pos.get("peak_price"), avg_p), cur_p)
+        pos["peak_price"] = round(peak_p, 0 if pos.get("currency") == "KRW" else 2)
         ret_pct = ((cur_p / avg_p) - 1.0) * 100.0 if avg_p > 0 else 0.0
+        trail_drop_pct = ((cur_p / peak_p) - 1.0) * 100.0 if peak_p > 0 else 0.0
         sig = sig_by_ticker.get(t)
-        score = sig.get("final_score", 0) if sig else 0
+        score = int(sig.get("final_score", 0)) if sig else 0
 
+        reason_code = ""
         sell_reason = ""
-        if score <= -5:
-            sell_reason = f"매도 신호 (점수 {score})"
-        elif ret_pct <= -7.0:
-            sell_reason = f"손절 라인 ({ret_pct:+.1f}%)"
-        elif ret_pct >= 15.0:
-            sell_reason = f"목표 익절 ({ret_pct:+.1f}%)"
+        if ret_pct <= stop_loss_pct:
+            reason_code = "EXIT_STOP"
+            sell_reason = f"손절 라인 ({ret_pct:+.1f}% ≤ {stop_loss_pct:+.1f}%)"
+        elif ret_pct >= take_profit_pct:
+            reason_code = "EXIT_TAKE"
+            sell_reason = f"목표 익절 ({ret_pct:+.1f}% ≥ {take_profit_pct:+.1f}%)"
+        elif trailing_stop_pct > 0 and trail_drop_pct <= -trailing_stop_pct:
+            reason_code = "EXIT_TRAILING"
+            sell_reason = f"트레일링 스톱 (고점 대비 {trail_drop_pct:+.1f}% ≤ -{trailing_stop_pct:.1f}%)"
+        elif score <= sell_score:
+            reason_code = "EXIT_SCORE"
+            sell_reason = f"매도 신호 (점수 {score} ≤ {sell_score})"
 
-        if sell_reason and cur_p > 0:
-            proceeds_krw = to_krw(safe_number(pos.get("shares")) * cur_p, pos.get("currency", "KRW"), usdkrw)
-            sim_cash += proceeds_krw
+        if reason_code and cur_p > 0:
+            currency = pos.get("currency", "KRW")
+            shares = safe_number(pos.get("shares"), 0.0)
+            proceeds_krw = to_krw(shares * cur_p, currency, usdkrw)
+            basis_krw = to_krw(shares * avg_p, currency, usdkrw)
+            sell_fee_krw = int(proceeds_krw * sell_bps / 10000.0)
+            is_kr_pos = (pos.get("market") == "KR") or (currency.upper() == "KRW")
+            tax_bps = tax_bps_kr if is_kr_pos else tax_bps_us
+            tax_krw = int(proceeds_krw * tax_bps / 10000.0)
+            entry_fee_krw = int(safe_number(pos.get("entry_fee_krw"), 0.0))
+            net_pnl_krw = round(proceeds_krw) - round(basis_krw) - entry_fee_krw - sell_fee_krw - tax_krw
+            hold_days = _calc_hold_days(pos.get("entry_date", today), today)
+
+            sim_cash += max(0.0, proceeds_krw - sell_fee_krw - tax_krw)
+            factor_suffix = _format_top_factors_suffix(sig)
+            full_reason = f"{sell_reason} · {factor_suffix}" if factor_suffix else sell_reason
+
             trades.insert(0, {
                 "date": today,
+                "at": generated_at,
                 "action": "SELL",
                 "ticker": t,
                 "name": pos.get("name", t),
-                "currency": pos.get("currency", "KRW"),
+                "currency": currency,
                 "shares": pos.get("shares", 0),
-                "price": round(cur_p, 0 if pos.get("currency") == "KRW" else 2),
+                "price": round(cur_p, 0 if currency == "KRW" else 2),
                 "amount_krw": round(proceeds_krw),
                 "return_pct": round(ret_pct, 2),
-                "reason": sell_reason,
+                "reason_code": reason_code,
+                "reason": full_reason,
+                "signal": _trade_signal_snapshot(sig),
+                "fee_krw": sell_fee_krw,
+                "tax_krw": tax_krw,
+                "net_pnl_krw": net_pnl_krw,
+                "hold_days": hold_days,
             })
         else:
             kept_positions.append(pos)
@@ -314,66 +607,117 @@ def _update_virtual_sim(
     positions = kept_positions
     held_tickers = {p["ticker"] for p in positions}
 
-    # 2) 신규 가상 매수 (초기 시드 또는 여력 있을 때 상위 점수 종목 편입)
-    is_cold_start = len(positions) == 0 and len(trades) == 0
-    min_score_entry = 1 if is_cold_start else 5
-    candidates = [
-        s for s in signals_list
-        if s["ticker"] not in held_tickers
-        and s.get("price") and s["price"] > 0
-        and s.get("final_score", 0) >= min_score_entry
-    ]
-    candidates.sort(key=lambda s: (s.get("final_score", 0), -(s.get("rsi") or 50)), reverse=True)
+    # 2) 신규 가상 매수 (reset_token 직후 틱은 깨끗한 초기화 상태 유지)
+    if not reset_triggered:
+        is_cold_start = len(positions) == 0 and len(trades) == 0
+        min_score_entry = cold_start_buy_score if is_cold_start else buy_score
 
-    # 콜드 스타트인데 전부 0 이하인 하락장이라면 상위 3개 종목으로 최소 시드
-    if is_cold_start and not candidates:
-        candidates = sorted(
-            [s for s in signals_list if s.get("price") and s["price"] > 0],
-            key=lambda s: s.get("final_score", 0),
+        def _passes_rr(cand: dict) -> bool:
+            if min_rr <= 0:
+                return True
+            rr_val = (cand.get("entry_plan") or {}).get("rr")
+            if rr_val is None:
+                rr_val = (cand.get("risk_reward") or {}).get("rr")
+            if rr_val is None:
+                return True  # 구 스키마(mf_v1 이전) 호환
+            return safe_number(rr_val, 0.0) >= min_rr
+
+        candidates = [
+            s for s in signals_list
+            if s["ticker"] not in held_tickers
+            and s.get("price") and s["price"] > 0
+            and int(s.get("final_score", 0)) >= min_score_entry
+            and _passes_rr(s)
+        ]
+        candidates.sort(
+            key=lambda s: (s.get("composite", s.get("final_score", 0)), s.get("final_score", 0), -(s.get("rsi") or 50)),
             reverse=True,
-        )[:3]
+        )
 
-    for cand in candidates:
-        if len(positions) >= MAX_SIM_POSITIONS or sim_cash < 400_000:
-            break
-        t = cand["ticker"]
-        cur_p = safe_number(cand["price"])
-        currency = cand.get("currency", "KRW")
-        unit_krw = to_krw(cur_p, currency, usdkrw)
-        if unit_krw <= 0:
-            continue
-        budget = min(PER_SIM_POSITION_BUDGET, sim_cash)
-        shares = int(budget // unit_krw)
-        if shares <= 0:
-            continue
-        spent_krw = shares * unit_krw
-        sim_cash -= spent_krw
-        positions.append({
-            "ticker": t,
-            "code": cand.get("code", ticker_code(t)),
-            "name": cand.get("name", t),
-            "market": cand.get("market", "KR"),
-            "currency": currency,
-            "shares": shares,
-            "avg_price": round(cur_p, 0 if currency == "KRW" else 2),
-            "current_price": round(cur_p, 0 if currency == "KRW" else 2),
-            "entry_date": today,
-        })
-        held_tickers.add(t)
-        trades.insert(0, {
-            "date": today,
-            "action": "BUY",
-            "ticker": t,
-            "name": cand.get("name", t),
-            "currency": currency,
-            "shares": shares,
-            "price": round(cur_p, 0 if currency == "KRW" else 2),
-            "amount_krw": round(spent_krw),
-            "return_pct": 0.0,
-            "reason": f"신호 편입 (점수 {cand.get('final_score', 0)}, {cand.get('status', '')})",
-        })
+        # 콜드 스타트인데 전부 0 이하인 하락장이라면 상위 3개 종목으로 최소 시드
+        if is_cold_start and not candidates:
+            candidates = sorted(
+                [s for s in signals_list if s.get("price") and s["price"] > 0 and _passes_rr(s)],
+                key=lambda s: s.get("final_score", 0),
+                reverse=True,
+            )[:3]
 
-    # 3) 최종 평가 및 에쿼티 커브 갱신
+        per_position_budget = initial_cap * (position_weight_pct / 100.0)
+        for cand in candidates:
+            if len(positions) >= max_positions or sim_cash < min_cash_krw:
+                break
+            t = cand["ticker"]
+            cur_p = safe_number(cand["price"])
+            currency = cand.get("currency", "KRW")
+            unit_krw = to_krw(cur_p, currency, usdkrw)
+            if unit_krw <= 0:
+                continue
+            budget = min(per_position_budget, sim_cash)
+            shares = int(budget // unit_krw)
+            while shares > 0:
+                spent_try = shares * unit_krw
+                fee_try = int(spent_try * buy_bps / 10000.0)
+                if spent_try + fee_try <= sim_cash:
+                    break
+                shares -= 1
+            if shares <= 0:
+                continue
+
+            spent_krw = shares * unit_krw
+            buy_fee_krw = int(spent_krw * buy_bps / 10000.0)
+            sim_cash -= (spent_krw + buy_fee_krw)
+            rounded_price = round(cur_p, 0 if currency == "KRW" else 2)
+
+            positions.append({
+                "ticker": t,
+                "code": cand.get("code", ticker_code(t)),
+                "name": cand.get("name", t),
+                "market": cand.get("market", "KR"),
+                "currency": currency,
+                "shares": shares,
+                "avg_price": rounded_price,
+                "current_price": rounded_price,
+                "peak_price": rounded_price,
+                "entry_fee_krw": buy_fee_krw,
+                "entry_date": today,
+            })
+            held_tickers.add(t)
+
+            if is_cold_start and int(cand.get("final_score", 0)) < buy_score:
+                entry_code = "ENTRY_COLDSTART"
+                base_reason = f"최초 시드 편입 (점수 {cand.get('final_score', 0)}, {cand.get('status', '')})"
+            elif min_rr > 0:
+                entry_code = "ENTRY_RR"
+                base_reason = f"종합 점수 {cand.get('final_score', 0)}점 ≥ {buy_score} · RR 통과 ({cand.get('status', '')})"
+            else:
+                entry_code = "ENTRY_SCORE"
+                base_reason = f"종합 점수 {cand.get('final_score', 0)}점 ≥ {buy_score} ({cand.get('status', '')})"
+
+            factor_suffix = _format_top_factors_suffix(cand)
+            full_reason = f"{base_reason} · {factor_suffix}" if factor_suffix else base_reason
+
+            trades.insert(0, {
+                "date": today,
+                "at": generated_at,
+                "action": "BUY",
+                "ticker": t,
+                "name": cand.get("name", t),
+                "currency": currency,
+                "shares": shares,
+                "price": rounded_price,
+                "amount_krw": round(spent_krw),
+                "return_pct": 0.0,
+                "reason_code": entry_code,
+                "reason": full_reason,
+                "signal": _trade_signal_snapshot(cand),
+                "fee_krw": buy_fee_krw,
+                "tax_krw": 0,
+                "net_pnl_krw": None,
+                "hold_days": None,
+            })
+
+    # 3) 최종 평가 및 포지션 메타(peak_price, entry_fee_krw, hold_days) 병합
+    pos_meta_by_ticker = {p["ticker"]: p for p in positions}
     evaluated = evaluate_virtual_portfolio(
         positions=positions,
         sim_cash_krw=sim_cash,
@@ -381,6 +725,13 @@ def _update_virtual_sim(
         price_map=price_map,
         usdkrw=usdkrw,
     )
+    for ep in evaluated["positions"]:
+        meta = pos_meta_by_ticker.get(ep["ticker"], {})
+        cur_p = safe_number(ep.get("current_price"), safe_number(ep.get("avg_price"), 0.0))
+        peak_p = max(safe_number(meta.get("peak_price"), cur_p), cur_p)
+        ep["peak_price"] = round(peak_p, 0 if ep.get("currency") == "KRW" else 2)
+        ep["entry_fee_krw"] = int(safe_number(meta.get("entry_fee_krw"), 0.0))
+        ep["hold_days"] = _calc_hold_days(ep.get("entry_date", today), today)
 
     curve_point = {
         "date": today,
@@ -391,16 +742,30 @@ def _update_virtual_sim(
         equity_curve[-1] = curve_point
     else:
         equity_curve.append(curve_point)
-    equity_curve = equity_curve[-90:]
+    equity_curve = equity_curve[-180:]
+
+    trades_trimmed = trades[:60]
+    stats = _compute_sim_stats(trades_trimmed, equity_curve)
+    strategy = _build_strategy_meta(cfg, universe_count=len(signals_list))
 
     return sanitize_json({
         "schema": SCHEMA_VERSION,
+        "sim_version": SIM_VERSION,
         "generated_at": generated_at,
         "virtual": True,
-        "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
+        "reset_token": reset_token,
+        "note": f"가상 {int(initial_cap // 10_000):,}만 원 공개 모의투자 스냅샷 (실계좌 아님)",
         "usdkrw": round(safe_number(usdkrw, 1400.0), 2),
+        "engine": {
+            "id": "github_actions",
+            "label": "GitHub Actions 자동 정산",
+            "schedule": "평일 30분",
+            "source": "core/snapshot.py::_update_virtual_sim",
+        },
+        "strategy": strategy,
+        "stats": stats,
         **evaluated,
-        "trades": trades[:30],
+        "trades": trades_trimmed,
         "equity_curve": equity_curve,
     })
 
@@ -412,6 +777,7 @@ def build_all_snapshots(
     custom_codes: Optional[list[str]] = None,
     cache_dir: Optional[str] = "cache",
     ttl_sec: int = 600,
+    sim_config_path: str | Path = "sim_config.json",
 ) -> dict[str, dict]:
     """
     모든 공개 스냅샷 페이로드(signals, charts, market, sim, meta)를 생성해 반환합니다.
@@ -567,11 +933,13 @@ def build_all_snapshots(
         "top_candidates": top_compact,
     })
 
+    sim_cfg = load_sim_config(sim_config_path)
     sim_payload = _update_virtual_sim(
         signals_list=signals_list,
         prev_sim=prev_sim_doc,
         usdkrw=usdkrw,
         generated_at=generated_at,
+        sim_config=sim_cfg,
     )
 
     meta_payload = sanitize_json({

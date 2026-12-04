@@ -209,6 +209,28 @@ def _validate_sim(doc: dict, errors: list[str]) -> None:
         if not isinstance(doc.get(k), list):
             errors.append(f"[sim.json] {k}는 list여야 합니다.")
 
+    sim_ver = doc.get("sim_version", 1)
+    if sim_ver not in (1, 2):
+        errors.append(f"[sim.json] sim_version은 1 또는 2여야 합니다 (현재: {sim_ver!r}).")
+    if sim_ver == 2:
+        if not isinstance(doc.get("engine"), dict):
+            errors.append("[sim.json] v2에는 engine(dict)가 필수입니다.")
+        strat = doc.get("strategy")
+        if not isinstance(strat, dict):
+            errors.append("[sim.json] v2에는 strategy(dict)가 필수입니다.")
+        else:
+            if not isinstance(strat.get("buy"), list):
+                errors.append("[sim.json] strategy.buy는 list여야 합니다.")
+            if not isinstance(strat.get("sell"), list):
+                errors.append("[sim.json] strategy.sell은 list여야 합니다.")
+            if not isinstance(strat.get("fee_policy"), dict):
+                errors.append("[sim.json] strategy.fee_policy는 dict여야 합니다.")
+        if not isinstance(doc.get("stats"), dict):
+            errors.append("[sim.json] v2에는 stats(dict)가 필수입니다.")
+        for i, tr in enumerate(doc.get("trades", [])):
+            if isinstance(tr, dict) and "reason_code" in tr and not isinstance(tr.get("reason_code"), str):
+                errors.append(f"[sim.json] trades[{i}].reason_code는 문자열이어야 합니다.")
+
 
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []

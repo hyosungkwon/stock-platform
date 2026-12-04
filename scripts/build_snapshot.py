@@ -48,6 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--max-tickers", type=int, default=35, help="최대 분석 종목 수 (기본: 35)")
     parser.add_argument("--codes", default="", help="쉼표로 구분된 분석 종목 코드 (예: 005930,267260,NVDA)")
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로 (읽기 전용)")
+    parser.add_argument("--sim-config", default="sim_config.json", help="모의투자 전략 설정 JSON 경로 (없으면 기본값)")
     parser.add_argument("--no-cache", action="store_true", help="로컬 시세 파일 캐시 비활성화")
     return parser.parse_args(argv)
 
@@ -73,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
             max_tickers=max(1, args.max_tickers),
             custom_codes=custom_codes,
             cache_dir=cache_dir,
+            sim_config_path=Path(args.sim_config),
         )
     except RuntimeError as e:
         logger.error("스냅샷 빌드 중단 (직전 파일 유지): %s", e)
