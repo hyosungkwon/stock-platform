@@ -123,9 +123,14 @@ def test_relative_strength_and_ssot_weights():
     """상대강도 양수 가점 + score_model 가중치 변경이 composite에 그대로 반영(하드코딩 없음)."""
     stock = _make_series(list(np.linspace(100, 115, 70)))
     index = _make_series(list(np.linspace(100, 102, 70)))
-    rs_sc, _, rs_meta = score_relative_strength(stock, index_prices=index, index_name="KOSPI")
+    rs_sc, notes_rs, rs_meta = score_relative_strength(
+        stock, index_prices=index, index_name="KOSPI", sector_ret_20=0.5, sector_name="반도체"
+    )
     assert rs_meta["rel_20"] > 0
-    assert rs_sc > 60.0
+    assert rs_meta["sector"] == "반도체"
+    assert rs_meta["sector_rel_20"] > 0
+    assert any("반도체 섹터 대비" in n for n in notes_rs)
+    assert rs_sc > 65.0
 
     # 가중치를 trend 100%로 바꾼 커스텀 모델이 그대로 적용되는지 검증
     custom_model = {

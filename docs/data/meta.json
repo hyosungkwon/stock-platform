@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T13:21:16+09:00",
+  "generated_at": "2026-12-04T14:01:21+09:00",
   "watchlist_updated_at": "2026-12-04T10:25:00+09:00",
   "counts": {
     "signals": 35,
-    "watchlist": 15,
+    "watchlist": 16,
     "charts": 35,
     "indices": 7,
     "us_sectors": 11,

@@ -248,12 +248,15 @@ def score_relative_strength(
     prices: pd.Series,
     index_prices: Optional[pd.Series] = None,
     index_name: str = "KOSPI",
+    sector_ret_20: Optional[float] = None,
+    sector_name: Optional[str] = None,
 ) -> tuple[float, list[str], dict[str, Any]]:
-    """요인 3: 시장 지수 대비 20·60일 상대강도 (0~100)."""
+    """요인 3: 시장 지수 및 섹터 대비 20·60일 상대강도 (0~100)."""
     notes: list[str] = []
     if prices is None or len(prices) < 21:
         return 50.0, ["상대강도 데이터 부족"], {
-            "index": index_name, "ret_20": 0.0, "index_ret_20": None, "rel_20": None, "rel_60": None
+            "index": index_name, "ret_20": 0.0, "index_ret_20": None, "rel_20": None, "rel_60": None,
+            "sector": sector_name, "sector_rel_20": None,
         }
 
     c = _sf(prices.iloc[-1])
@@ -306,12 +309,24 @@ def score_relative_strength(
             score -= 12.0
         notes.append(f"20일 절대수익 {ret_20:+.1f}% (지수 미비교)")
 
+    sector_rel_20: Optional[float] = None
+    if sector_ret_20 is not None and math.isfinite(float(sector_ret_20)):
+        sector_rel_20 = ret_20 - float(sector_ret_20)
+        if sector_rel_20 >= 3.0:
+            score += 6.0
+        elif sector_rel_20 <= -3.0:
+            score -= 6.0
+        if sector_name:
+            notes.append(f"{sector_name} 섹터 대비 {sector_rel_20:+.1f}%p")
+
     rs_meta = {
         "index": index_name,
         "ret_20": round(ret_20, 2),
         "index_ret_20": round(idx_ret_20, 2) if idx_ret_20 is not None else None,
         "rel_20": round(rel_20, 2) if rel_20 is not None else None,
         "rel_60": round(rel_60, 2) if rel_60 is not None else None,
+        "sector": sector_name,
+        "sector_rel_20": round(sector_rel_20, 2) if sector_rel_20 is not None else None,
     }
     return round(_clamp(score), 1), notes, rs_meta
 
@@ -541,6 +556,8 @@ def evaluate_multifactor(
     market_trend: str = "neutral",
     is_kr: bool = True,
     model: Optional[dict[str, Any]] = None,
+    sector_ret_20: Optional[float] = None,
+    sector_name: Optional[str] = None,
 ) -> dict[str, Any]:
     """단일 종목에 대해 mf_v1 6요인·손익비·상대강도·진입계획·플래그를 모두 산출합니다."""
     snap = daily_snapshot or {}
@@ -558,7 +575,13 @@ def evaluate_multifactor(
 
     t_sc, t_notes, t_flags = score_trend(prices, rsi=rsi)
     v_sc, v_notes, v_flags = score_volume(prices, volumes, macd_golden=macd_golden, breakout_20d=breakout_20d)
-    rs_sc, rs_notes, rs_meta = score_relative_strength(prices, index_prices=index_prices, index_name=index_name)
+    rs_sc, rs_notes, rs_meta = score_relative_strength(
+        prices,
+        index_prices=index_prices,
+        index_name=index_name,
+        sector_ret_20=sector_ret_20,
+        sector_name=sector_name,
+    )
     rr_sc, rr_notes, rr_meta, entry_plan = score_risk_reward(
         prices, highs=highs, lows=lows, bb_lower=bb_lower, ma20=bb_sma, is_kr=is_kr
     )

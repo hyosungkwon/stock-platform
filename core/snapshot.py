@@ -22,10 +22,12 @@ import numpy as np
 import pandas as pd
 
 from core.market import (
+    US_SECTOR_ETFS,
     fetch_indices,
     fetch_ohlcv,
     fetch_sectors,
     get_stock_name,
+    get_ticker_sector,
     is_korean_ticker,
     resolve_ticker,
     ticker_code,
@@ -815,8 +817,38 @@ def build_all_snapshots(
     if not sectors["us"] and not sectors["kr"] and prev_market_doc.get("sectors"):
         sectors = prev_market_doc["sectors"]
 
-    # 2) 종목 유니버스 분석 (utils/indicators.py 단일 기준)
+    # 2) 종목 유니버스 OHLCV 사전 조회 + 섹터별 20일 기준 수익률 집계
     universe = select_universe(wl_items, max_tickers=max_tickers, custom_codes=custom_codes)
+
+    sector_ret_map: dict[str, tuple[str, float]] = {}
+    for row in sectors.get("us", []):
+        if row.get("symbol") and row.get("m1") is not None:
+            sector_ret_map[row["symbol"]] = (f"{row.get('name', row['symbol'])}({row['symbol']})", float(row["m1"]))
+    kr_sec_buckets: dict[str, list[float]] = {}
+    for row in sectors.get("kr", []):
+        if row.get("sector") and row.get("m1") is not None:
+            kr_sec_buckets.setdefault(row["sector"], []).append(float(row["m1"]))
+
+    fetched_dfs: dict[str, pd.DataFrame] = {}
+    for item in universe:
+        t = item["ticker"]
+        try:
+            df = fetch_ohlcv(t, period="2y", cache_dir=cache_dir, ttl_sec=ttl_sec)
+            if not df.empty and len(df) >= 60:
+                fetched_dfs[t] = df
+                sec_key = get_ticker_sector(t)
+                if sec_key and is_korean_ticker(t) and len(df) >= 21:
+                    c_now = float(df["Close"].iloc[-1])
+                    c_20 = float(df["Close"].iloc[-21])
+                    if c_20 > 0:
+                        kr_sec_buckets.setdefault(sec_key, []).append((c_now / c_20 - 1.0) * 100.0)
+        except Exception as e:
+            logger.warning("OHLCV prefetch failed (%s): %s", t, e)
+
+    for sec_name, vals in kr_sec_buckets.items():
+        if vals:
+            sector_ret_map[sec_name] = (sec_name, round(sum(vals) / len(vals), 2))
+
     signals_list: list[dict] = []
     charts_map: dict[str, dict] = {}
     fresh_count = 0
@@ -825,9 +857,9 @@ def build_all_snapshots(
         t = item["ticker"]
         is_kr = is_korean_ticker(t)
         try:
-            df = fetch_ohlcv(t, period="2y", cache_dir=cache_dir, ttl_sec=ttl_sec)
-            if df.empty or len(df) < 60:
-                raise ValueError(f"insufficient rows ({len(df)})")
+            df = fetched_dfs.get(t)
+            if df is None or df.empty or len(df) < 60:
+                raise ValueError(f"insufficient rows ({0 if df is None else len(df)})")
 
             prices = df["Close"]
             volumes = df["Volume"] if "Volume" in df.columns else None
@@ -838,6 +870,8 @@ def build_all_snapshots(
                 if t.upper().endswith(".KQ")
                 else (index_series.get("KOSPI") if is_kr else spy_series)
             )
+            sec_key = get_ticker_sector(t)
+            sec_label, sec_ret_20 = sector_ret_map.get(sec_key, (US_SECTOR_ETFS.get(sec_key) if sec_key else None, None))
             sig = get_trading_signals(
                 prices,
                 volumes,
@@ -846,6 +880,8 @@ def build_all_snapshots(
                 highs=highs,
                 lows=lows,
                 index_prices=idx_series,
+                sector_ret_20=sec_ret_20,
+                sector_name=sec_label,
             )
 
             daily = sig.get("daily", {})

@@ -441,7 +441,9 @@ def get_trading_signals(prices: pd.Series,
                          ticker: str = "",
                          highs: Optional[pd.Series] = None,
                          lows: Optional[pd.Series] = None,
-                         index_prices: Optional[pd.Series] = None) -> dict:
+                         index_prices: Optional[pd.Series] = None,
+                         sector_ret_20: Optional[float] = None,
+                         sector_name: Optional[str] = None) -> dict:
     """
     일봉 + 주봉 교차검증 + 시장 필터 + 다중 팩터(mf_v1) 통합 매매 신호.
 
@@ -527,6 +529,8 @@ def get_trading_signals(prices: pd.Series,
         tf_agreement=tf_agreement,
         market_trend=market.get("trend", "neutral"),
         is_kr=is_korean or (ticker == ""),
+        sector_ret_20=sector_ret_20,
+        sector_name=sector_name,
     )
 
     final_score = mf["final_score"]

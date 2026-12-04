@@ -12,7 +12,9 @@ venv/
 # 런타임 데이터 및 개인 금융 정보 (로컬 상태 파일)
 *.json
 !watchlist.json
+!sim_config.json
 !docs/data/*.json
+!docs/backtest/*.json
 !docs/n8n/*.json
 !hub/config/*.json
 *.xlsx

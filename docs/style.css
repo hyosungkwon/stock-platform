@@ -779,6 +779,50 @@ html, body {
 
 .icon-btn:hover { color: var(--text); border-color: var(--accent); }
 
+.freshness-line {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.mobile-only-more { margin-top: 8px; }
+
+.fold-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fold-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  #indices-grid:not(.indices-expanded) .index-card:nth-child(n+5) { display: none; }
+  .mobile-foldable.is-collapsed .fold-body { display: none; }
+  .mobile-foldable.is-collapsed {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    margin-bottom: 10px;
+  }
+  .mobile-foldable.is-collapsed .section-head { margin-bottom: 0; }
+}
+
 .returns-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1601,6 +1645,9 @@ html, body {
 /* ── Desktop Responsive ─────────────────────────────────────── */
 @media (min-width: 768px) {
   .detail-mobile-bar { display: none; }
+  .mobile-only-more { display: none; }
+  .fold-toggle-btn { display: none; }
+  .mobile-foldable .fold-body { display: block !important; }
   .sim-subnav { display: none; }
   .sim-panel { display: block !important; }
   .stats-strip { grid-template-columns: repeat(5, 1fr); }

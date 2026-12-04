@@ -1,0 +1,14 @@
+{
+  "model": "mf_v1",
+  "generated_at": "2026-12-04T14:02:40+09:00",
+  "universe_count": 15,
+  "lookback_days": 180,
+  "step_days": 5,
+  "initial_capital_krw": 10000000,
+  "final_equity_krw": 10065774,
+  "return_pct": 0.66,
+  "mdd_pct": -6.21,
+  "closed_trades": 5,
+  "win_rate_pct": 40.0,
+  "realized_pnl_krw": 65774
+}

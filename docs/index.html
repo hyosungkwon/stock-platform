@@ -76,6 +76,9 @@
           <span class="badge badge-muted" id="usdkrw-pill">USD/KRW —</span>
         </div>
         <div id="indices-grid" class="indices-grid"></div>
+        <div class="mobile-only-more">
+          <button type="button" id="indices-more-btn" class="btn-secondary wl-more-btn">환율 · VIX · 미국 10Y 더 보기</button>
+        </div>
       </section>
 
       <section class="section" id="breadth-section">
@@ -90,12 +93,17 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section mobile-foldable is-collapsed" id="sec-regimes">
         <div class="section-head">
           <h2>시장 흐름 필터</h2>
-          <span class="hint">utils/indicators.py 기준</span>
+          <div class="fold-head-right">
+            <span class="hint">utils/indicators.py 기준</span>
+            <button type="button" class="fold-toggle-btn" data-fold-target="sec-regimes" aria-expanded="false">펼치기 ▾</button>
+          </div>
         </div>
-        <div id="regimes-grid" class="regimes-grid"></div>
+        <div class="fold-body">
+          <div id="regimes-grid" class="regimes-grid"></div>
+        </div>
       </section>
 
       <section class="section">
@@ -122,10 +130,15 @@
         </div>
       </section>
 
-      <section class="section">
+      <section class="section mobile-foldable is-collapsed" id="sec-heatmap">
         <div class="section-head">
           <h2>섹터 히트맵</h2>
-          <div class="heatmap-controls">
+          <div class="fold-head-right">
+            <button type="button" class="fold-toggle-btn" data-fold-target="sec-heatmap" aria-expanded="false">펼치기 ▾</button>
+          </div>
+        </div>
+        <div class="fold-body">
+          <div class="heatmap-controls" style="margin-bottom:10px">
             <div class="seg-group" role="group" aria-label="섹터 기간 선택">
               <button class="seg-btn active" data-sector-tf="d1">1D</button>
               <button class="seg-btn" data-sector-tf="w1">1W</button>
@@ -136,16 +149,21 @@
               <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
             </div>
           </div>
+          <div id="sector-heatmap" class="heatmap-grid"></div>
         </div>
-        <div id="sector-heatmap" class="heatmap-grid"></div>
       </section>
 
-      <section class="section">
+      <section class="section mobile-foldable is-collapsed" id="sec-top10">
         <div class="section-head">
           <h2>신호 상위 TOP 10</h2>
-          <span class="hint">종합 점수순 · 탭하여 차트 보기</span>
+          <div class="fold-head-right">
+            <span class="hint">종합 점수순 · 탭하여 차트 보기</span>
+            <button type="button" class="fold-toggle-btn" data-fold-target="sec-top10" aria-expanded="false">펼치기 ▾</button>
+          </div>
         </div>
-        <div id="top-candidates" class="candidate-list"></div>
+        <div class="fold-body">
+          <div id="top-candidates" class="candidate-list"></div>
+        </div>
       </section>
     </section>
 
@@ -217,6 +235,7 @@
               </div>
             </div>
 
+            <div id="detail-freshness" class="freshness-line"></div>
             <div id="detail-returns" class="returns-strip"></div>
             <div id="detail-range-52w" class="range52-box hidden"></div>
             <div id="detail-watchlist-bar" class="wl-strip hidden"></div>

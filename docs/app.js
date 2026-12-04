@@ -972,6 +972,14 @@
     favBtn.textContent = isFav ? "★" : "☆";
     favBtn.classList.toggle("active", isFav);
 
+    // Phase 5.7: 점수 신선도 표시
+    const freshEl = document.getElementById("detail-freshness");
+    if (freshEl) {
+      const genIso = state.signalsDoc?.generated_at || state.meta?.generated_at;
+      const baseTxt = genIso ? fmtKstDateTime(genIso).replace(/^업데이트\s*/, "") : "—";
+      freshEl.innerHTML = `<span>🕒 지표 기준 <strong>${esc(baseTxt)}</strong></span><span>· 다음 갱신 ${esc(fmtNextRefreshKst())}</span>`;
+    }
+
     renderPeriodReturnsAnd52W(sig);
 
     // Watchlist bar
@@ -1145,8 +1153,12 @@
     }
     const rs = sig.relative_strength;
     if (rs && rs.rel_20 != null) {
+      const secBit =
+        rs.sector && rs.sector_rel_20 != null
+          ? ` · ${esc(rs.sector)} 대비 <strong class="${pctClass(rs.sector_rel_20)}">${fmtPct(rs.sector_rel_20, 1)}p</strong>`
+          : "";
       hiLines.push(
-        `📈 ${esc(rs.index || "지수")} 대비 20일 <strong class="${pctClass(rs.rel_20)}">${fmtPct(rs.rel_20, 1)}p</strong>${rs.rel_60 != null ? ` · 60일 ${fmtPct(rs.rel_60, 1)}p` : ""}`
+        `📈 ${esc(rs.index || "지수")} 대비 20일 <strong class="${pctClass(rs.rel_20)}">${fmtPct(rs.rel_20, 1)}p</strong>${rs.rel_60 != null ? ` · 60일 ${fmtPct(rs.rel_60, 1)}p` : ""}${secBit}`
       );
     }
     const volNote = (sig.factors.volume?.notes || [])[0];
@@ -2457,6 +2469,24 @@
     if (refreshEl) {
       refreshEl.addEventListener("click", () => loadAllData(true));
     }
+
+    // Phase 5.7: 모바일 시장 탭 지수 더보기 & 섹션 접기/펼치기
+    document.getElementById("indices-more-btn")?.addEventListener("click", (e) => {
+      const grid = document.getElementById("indices-grid");
+      if (!grid) return;
+      const expanded = grid.classList.toggle("indices-expanded");
+      e.currentTarget.textContent = expanded ? "주요 지수 4개만 보기" : "환율 · VIX · 미국 10Y 더 보기";
+    });
+
+    document.querySelectorAll("[data-fold-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = document.getElementById(btn.dataset.foldTarget);
+        if (!sec) return;
+        const collapsed = sec.classList.toggle("is-collapsed");
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        btn.textContent = collapsed ? "펼치기 ▾" : "접기 ▴";
+      });
+    });
 
     // Watchlist filter/sort/expand
     document.querySelectorAll("#wl-filter-chips .chip").forEach((chip) => {

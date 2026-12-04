@@ -486,10 +486,11 @@ final_score = clamp(round((composite - 50) / 5), -10, 10)   # 기존 계약 유�
 
 ---
 
-### 5.7 [P2] 이번 라운드 뒤로 미루는 것
-- 점수 **신선도 표시**: 상세에 `지표 기준 {generated_at} · 다음 갱신 {+30분}` (사용자가 “가격 바뀌는데 점수가 그대로”라고 지적한 건 — 30분 스냅샷 한계. 실시간 재계산은 챗봇/§5.6-H 담당)
-- 시장 탭 모바일 우선순위(지수 4개 + 신호분포만 첫 화면, 나머지 접기)
-- 섹터별 상대강도용 종목↔섹터 매핑 확대(현재 35종목 일부만)
+### 5.7 [P2] 마무리 고도화 — ✅ DONE (2026-12-04)
+- [x] 점수 **신선도 표시**: 상세 헤더에 `🕒 지표 기준 MM-DD HH:mm KST · 다음 갱신 +30분` 표시 추가
+- [x] 시장 탭 모바일 우선순위: `<768px`에서 주요 지수 4개 + 신호 분포 우선 노출, 나머지 지수/시장 흐름/섹터 히트맵/TOP 10 접기·펼치기 지원
+- [x] 섹터별 상대강도용 종목↔섹터 매핑 확대(`core/market.py::TICKER_SECTOR_MAP` 35종목+) 및 `core/factors.py::score_relative_strength` 섹터 대비 수익률 반영
+- [x] `.github/workflows/snapshot.yml` `push(watchlist.json, sim_config.json)` 트리거 + `concurrency` 큐잉 추가, `docs/backtest/latest.json` 첫 실행 완료
 
 ---
 

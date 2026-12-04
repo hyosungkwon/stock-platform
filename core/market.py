@@ -170,6 +170,43 @@ KR_SECTOR_STOCKS: dict[str, tuple[str, str]] = {
     "003550.KS": ("LG",             "지주사"),
 }
 
+# Phase 5.7: 종목 ↔ 섹터 매핑 확대 (미국은 섹터 ETF 키, 국내는 섹터명)
+TICKER_SECTOR_MAP: dict[str, str] = {
+    # 국내 (KR)
+    "005930.KS": "반도체", "005935.KS": "반도체", "000660.KS": "반도체",
+    "042700.KS": "반도체", "058470.KQ": "반도체",
+    "267260.KS": "전력·중공업", "298040.KS": "전력·중공업", "010120.KS": "전력·중공업",
+    "034020.KS": "전력·중공업", "015760.KS": "전력·중공업",
+    "012450.KS": "방산·조선", "064350.KS": "방산·조선", "329180.KS": "방산·조선",
+    "042660.KS": "방산·조선", "010140.KS": "방산·조선",
+    "005380.KS": "자동차", "000270.KS": "자동차", "012330.KS": "자동차",
+    "373220.KS": "2차전지", "006400.KS": "2차전지", "247540.KQ": "2차전지",
+    "086520.KQ": "2차전지", "066970.KQ": "2차전지",
+    "207940.KS": "바이오", "068270.KS": "바이오", "196170.KQ": "바이오",
+    "000100.KS": "바이오", "028300.KQ": "바이오",
+    "035420.KS": "IT", "035720.KS": "IT", "259960.KS": "IT",
+    "105560.KS": "금융", "055550.KS": "금융", "086790.KS": "금융",
+    "316140.KS": "금융", "323410.KS": "금융", "000810.KS": "보험",
+    "005490.KS": "철강", "051910.KS": "화학", "003550.KS": "지주사",
+    "028260.KS": "지주사", "066570.KS": "IT",
+    # 미국 (US -> Sector ETF symbol)
+    "AAPL": "XLK", "MSFT": "XLK", "NVDA": "XLK", "AVGO": "XLK",
+    "TSM": "XLK", "ASML": "XLK", "AMD": "XLK", "QCOM": "XLK",
+    "MU": "XLK", "ORCL": "XLK", "PLTR": "XLK", "ARM": "XLK",
+    "GOOGL": "XLC", "META": "XLC", "NFLX": "XLC",
+    "AMZN": "XLY", "TSLA": "XLY",
+    "COST": "XLP", "WMT": "XLP", "PG": "XLP",
+    "LLY": "XLV", "UNH": "XLV", "JNJ": "XLV",
+    "JPM": "XLF", "V": "XLF", "MA": "XLF", "BRK-B": "XLF", "COIN": "XLF",
+    "XOM": "XLE",
+    "LMT": "XLI", "RTX": "XLI", "GEV": "XLI",
+    "VST": "XLU", "CEG": "XLU",
+}
+
+
+def get_ticker_sector(ticker: str) -> Optional[str]:
+    return TICKER_SECTOR_MAP.get(ticker.upper().strip())
+
 
 # ─── 티커 유틸리티 ────────────────────────────────────────────────────
 
@@ -444,6 +481,7 @@ def fetch_sectors() -> dict:
             curr = float(s.iloc[-1])
             d1 = _safe_pct(curr, float(s.iloc[-2]))
             w1 = _safe_pct(curr, float(s.iloc[-6])) if len(s) >= 6 else None
+            m1 = _safe_pct(curr, float(s.iloc[0])) if len(s) >= 15 else None
             kr_rows.append({
                 "ticker": sym,
                 "code": ticker_code(sym),
@@ -452,6 +490,7 @@ def fetch_sectors() -> dict:
                 "price": round(curr, 0),
                 "d1": d1,
                 "w1": w1,
+                "m1": m1,
             })
         kr_rows.sort(key=lambda r: r["d1"] if r["d1"] is not None else -999, reverse=True)
     except Exception as e:
