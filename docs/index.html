@@ -418,6 +418,147 @@
     </div>
   </div>
 
+  <!-- Watchlist Manager Modal (Phase 6.4) -->
+  <div id="wl-manage-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wl-manage-title">
+    <div class="sheet-panel sheet-panel-lg">
+      <div class="sheet-head">
+        <h3 id="wl-manage-title">🎯 관심종목 관리 (watchlist.json)</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="wl-manage-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="wl-modal-body" id="wl-modal-body">
+        <div class="wl-warn-box">⚠ 이 토큰은 이 브라우저(localStorage)에만 저장됩니다. 공용 PC에서는 쓰지 마세요.</div>
+
+        <!-- PAT 미설정 fallback: 텔레그램 요청 문장 -->
+        <details class="inline-fold wl-tg-fallback" id="wl-tg-fallback">
+          <summary>PAT 없이도 텔레그램으로 요청할 수 있어요 (문장 복사)</summary>
+          <div class="inline-fold-body">
+            <p class="hint">아래 폼에 종목을 입력하거나 목록에서 선택해 피클(텔레그램)에게 보낼 문장을 복사하세요.</p>
+            <div class="wl-btn-row" style="margin-top:6px">
+              <button type="button" id="wl-copy-tg-add" class="btn-secondary">📋 텔레그램용 추가 문장 복사</button>
+              <button type="button" id="wl-copy-tg-del" class="btn-secondary">📋 텔레그램용 삭제 문장 복사</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- 모달 1: GitHub 연결 -->
+        <div class="wl-modal-section" id="wl-gh-connect-box">
+          <div class="wl-modal-sec-head">
+            <strong>GitHub 저장소 연결</strong>
+            <span id="wl-gh-status" class="badge badge-muted">⚠ 연결 안 됨</span>
+          </div>
+          <div id="wl-gh-meta" class="hint"></div>
+          <div class="wl-pat-row">
+            <input type="password" id="wl-pat-input" placeholder="PAT (ghp_… / github_pat_…)" autocomplete="off" />
+            <button type="button" id="wl-pat-check-btn" class="btn-primary">연결 확인</button>
+            <button type="button" id="wl-pat-clear-btn" class="btn-secondary hidden">연결 해제</button>
+          </div>
+          <details class="inline-fold">
+            <summary>PAT 발급 안내 (Fine-grained 권장)</summary>
+            <pre class="wl-pat-guide">GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+ · Repository access: Only select repositories → hyosungkwon/stock-platform
+ · Permissions
+   - Contents: Read and write   (필수 — watchlist.json GET/PUT)
+   - Actions:  Read and write   (선택 — "스냅샷 지금 실행" 버튼)
+ · Expiration: 90 days 권장</pre>
+          </details>
+        </div>
+
+        <div id="wl-modal-feedback" class="wl-feedback hidden" role="status"></div>
+        <div id="wl-conflict-box" class="wl-conflict-box hidden">
+          <div>다른 곳에서 <code>watchlist.json</code>이 바뀌었습니다.</div>
+          <div class="wl-btn-row">
+            <button type="button" id="wl-conflict-reload" class="btn-secondary">새로 불러오기</button>
+            <button type="button" id="wl-conflict-retry" class="btn-primary">내 변경 유지하고 다시 저장</button>
+          </div>
+        </div>
+        <div id="wl-sync-box" class="wl-sync-box hidden">
+          <span id="wl-sync-msg">⏳ 스냅샷 반영 중… (약 1분)</span>
+          <button type="button" id="wl-dispatch-btn" class="btn-secondary btn-compact">스냅샷 지금 실행</button>
+        </div>
+
+        <!-- 모달 2: 종목 추가/수정 폼 -->
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head">
+            <strong id="wl-form-title">새 감시 종목 추가</strong>
+            <span id="wl-cap-badge" class="badge badge-muted">0 / 35</span>
+          </div>
+          <div id="wl-cap-warn" class="wl-warn-box hidden"></div>
+          <form id="wl-edit-form" class="wl-form-grid" novalidate>
+            <label class="wl-field">
+              <span>종목코드 *</span>
+              <input type="text" id="wlf-code" placeholder="000660 또는 NVDA" required />
+            </label>
+            <label class="wl-field">
+              <span>종목명 *</span>
+              <input type="text" id="wlf-name" placeholder="SK하이닉스" maxlength="20" required />
+            </label>
+            <label class="wl-field">
+              <span>1차 매수선 *</span>
+              <input type="number" id="wlf-buy1" step="any" min="0.01" required />
+            </label>
+            <label class="wl-field">
+              <span>2차 매수선 *</span>
+              <input type="number" id="wlf-buy2" step="any" min="0.01" required />
+            </label>
+            <label class="wl-field">
+              <span>익절 (%)</span>
+              <input type="number" id="wlf-tp-pct" step="0.1" value="2.5" />
+            </label>
+            <label class="wl-field">
+              <span>손절 (%)</span>
+              <input type="number" id="wlf-sl-pct" step="0.1" value="-2" />
+            </label>
+            <label class="wl-field">
+              <span>급등 알림 (%)</span>
+              <input type="number" id="wlf-surge" step="0.1" value="3" />
+            </label>
+            <label class="wl-field">
+              <span>급락 알림 (%)</span>
+              <input type="number" id="wlf-drop" step="0.1" value="-2.5" />
+            </label>
+            <label class="wl-field wl-field-full">
+              <span class="toggle-chk"><input type="checkbox" id="wlf-holding" /> 보유 중 (true일 때만 익절·손절 매도 알림)</span>
+            </label>
+            <label class="wl-field">
+              <span>목표(익절)가 (선택)</span>
+              <input type="number" id="wlf-tp-price" step="any" min="0" placeholder="보유 시 권장" />
+            </label>
+            <label class="wl-field">
+              <span>손절가 (선택)</span>
+              <input type="number" id="wlf-sl-price" step="any" min="0" placeholder="보유 시 권장" />
+            </label>
+            <div class="wl-field-full wl-btn-row">
+              <button type="submit" id="wlf-submit-btn" class="btn-primary">목록에 추가</button>
+              <button type="button" id="wlf-cancel-edit" class="btn-secondary hidden">수정 취소</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 변경 사항 확인 & GitHub 커밋 -->
+        <div id="wl-diff-section" class="wl-modal-section hidden">
+          <div class="wl-modal-sec-head">
+            <strong>변경 내용 확인</strong>
+            <span id="wl-diff-count" class="badge badge-amber">0건</span>
+          </div>
+          <ul id="wl-diff-list" class="wl-diff-list"></ul>
+          <div class="wl-btn-row" style="margin-top:8px">
+            <button type="button" id="wl-save-gh-btn" class="btn-primary">💾 GitHub에 커밋·저장</button>
+            <button type="button" id="wl-discard-btn" class="btn-secondary">변경 되돌리기</button>
+          </div>
+        </div>
+
+        <!-- 현재 감시 종목 목록 -->
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head">
+            <strong>등록된 감시 종목</strong>
+            <span class="hint">수정·삭제 후 위 [GitHub에 커밋·저장]</span>
+          </div>
+          <div id="wl-manage-list" class="wl-manage-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" aria-label="모바일 하단 메뉴" role="tablist">
     <button id="tab-btn-market" class="bottom-btn active" data-tab="market" role="tab" aria-selected="true">

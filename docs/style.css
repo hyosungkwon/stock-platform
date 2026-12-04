@@ -510,6 +510,222 @@ button, input, select, textarea {
   height: 34px;
 }
 
+.sheet-panel-lg {
+  max-width: 640px;
+}
+
+.wl-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wl-warn-box {
+  background: var(--amber-bg);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: var(--fs-11);
+}
+
+.wl-warn-box.is-danger {
+  background: var(--up-bg);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: var(--up);
+}
+
+.wl-modal-section {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wl-modal-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-13);
+}
+
+.wl-pat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wl-pat-row input {
+  flex: 1 1 180px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: var(--fs-12);
+}
+
+.wl-pat-guide {
+  margin-top: 6px;
+  padding: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-10);
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.wl-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.wl-field-full {
+  grid-column: 1 / -1;
+}
+
+.wl-field input[type="text"],
+.wl-field input[type="number"] {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: var(--fs-12);
+}
+
+.wl-field input:focus,
+.wl-pat-row input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.wl-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wl-feedback {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-12);
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.wl-feedback.is-error {
+  background: var(--up-bg);
+  color: var(--up);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.wl-feedback.is-info {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.wl-conflict-box,
+.wl-sync-box {
+  background: var(--surface-2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: var(--fs-12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wl-sync-box {
+  border-color: rgba(56, 189, 248, 0.4);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.wl-diff-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--fs-12);
+}
+
+.wl-diff-list li {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.wl-diff-add { color: var(--emerald); }
+.wl-diff-mod { color: var(--amber); }
+.wl-diff-del { color: var(--up); }
+
+.wl-manage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.wl-manage-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-12);
+}
+
+.wl-manage-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wl-manage-sub {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.wl-manage-btns {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.wl-tg-fallback {
+  margin-top: 0;
+  border-top: none;
+  padding-top: 0;
+}
+
 @media (min-width: 768px) {
   .sheet-backdrop { align-items: center; padding: 20px; }
   .sheet-panel { border-radius: var(--radius); padding: 18px; }
