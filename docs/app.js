@@ -29,6 +29,7 @@
     simTradesLimit: 20,
     simSettings: loadSimSettings(),
     exactBacktest: null,
+    scoreModel: null,
     sectorMarket: "us",
     sectorTf: "d1",
     wlFilter: "all",
@@ -1020,6 +1021,9 @@
     if (sig.rsi > 70) tags.push(`<span class="badge badge-down">RSI 과매수</span>`);
     document.getElementById("detail-tags").innerHTML = tags.join("");
 
+    // Multi-Factor Scoreboard (§5.6-F)
+    renderMultiFactorCard(sig);
+
     // Metrics grid
     const metrics = [
       ["RSI (14)", fmtNum(snap.rsi, 1)],
@@ -1035,8 +1039,21 @@
       .map(([k, v]) => `<div class="metric-item"><span>${k}</span><strong>${v}</strong></div>`)
       .join("");
 
-    // Signal reasons
-    document.getElementById("detail-reasons").innerHTML = (sig.signals || [])
+    // Signal reasons (mf_v1 요인 notes 직접 인용 + 기존 신호)
+    const reasonItems = [];
+    if (sig.factors && typeof sig.factors === "object") {
+      const fLabels = { trend: "추세", volume: "거래량", rs: "상대강도", rr: "손익비", momentum: "모멘텀", risk: "리스크" };
+      for (const fk of Object.keys(sig.factors)) {
+        const fNotes = sig.factors[fk]?.notes || [];
+        if (fNotes.length) {
+          reasonItems.push(`[${fLabels[fk] || fk} ${Math.round(sig.factors[fk].score ?? 50)}] ${fNotes.join(" · ")}`);
+        }
+      }
+    }
+    for (const line of sig.signals || []) {
+      if (!String(line).startsWith("[mf_v1]")) reasonItems.push(line);
+    }
+    document.getElementById("detail-reasons").innerHTML = reasonItems
       .map((line) => `<li>${esc(line)}</li>`)
       .join("");
 
@@ -1050,6 +1067,114 @@
 
     const mobileName = document.getElementById("detail-mobile-name");
     if (mobileName) mobileName.textContent = sig.name;
+  }
+
+  function renderMultiFactorCard(sig) {
+    const card = document.getElementById("detail-mf-card");
+    if (!card) return;
+    if (!sig.factors || typeof sig.factors !== "object") {
+      card.classList.add("hidden");
+      return;
+    }
+    card.classList.remove("hidden");
+
+    const model = state.scoreModel;
+    const weights = model?.weights || {};
+    const comp = Number(sig.composite ?? 50);
+    const badge = document.getElementById("mf-model-badge");
+    if (badge) badge.textContent = sig.score_model || model?.model || "mf_v1";
+
+    const legEl = document.getElementById("mf-legacy-note");
+    if (legEl) {
+      legEl.textContent =
+        sig.final_score_legacy != null
+          ? `기존 점수 ${sig.final_score_legacy > 0 ? "+" : ""}${sig.final_score_legacy}점과 비교`
+          : "";
+    }
+
+    const headEl = document.getElementById("mf-header-summary");
+    if (headEl) {
+      const scoreCls = comp >= 75 ? "text-up" : comp <= 25 ? "text-down" : "";
+      headEl.innerHTML = `
+        <div>
+          <span class="mf-comp-score ${scoreCls}">${comp.toFixed(1)}</span>
+          <span class="mf-comp-max">/ 100</span>
+        </div>
+        <span class="status-pill" style="${scoreBadgeStyle(sig.final_score)}">${esc(sig.status)} (${sig.final_score > 0 ? "+" : ""}${sig.final_score})</span>`;
+    }
+
+    const factorDefs = [
+      ["trend", "추세·눌림목"],
+      ["volume", "거래량·수급"],
+      ["rs", "상대강도"],
+      ["rr", "손익비(RR)"],
+      ["momentum", "모멘텀"],
+      ["risk", "변동성안정"],
+    ];
+
+    const barsEl = document.getElementById("mf-bars");
+    if (barsEl) {
+      barsEl.innerHTML = factorDefs
+        .map(([k, label]) => {
+          const f = sig.factors[k] || {};
+          const sc = clampPct(Number(f.score ?? 50));
+          const w = weights[k] != null ? Number(weights[k]) : Number(f.weight ?? 0);
+          const wPct = w > 0 ? `${Math.round(w * 100)}%` : "";
+          const fillColor =
+            sc >= 70
+              ? "linear-gradient(90deg,#f87171,#ef4444)"
+              : sc <= 35
+              ? "linear-gradient(90deg,#60a5fa,#3b82f6)"
+              : "linear-gradient(90deg,#38bdf8,#818cf8)";
+          return `
+            <div class="mf-bar-row">
+              <span class="mf-bar-label">${label}<small>${wPct}</small></span>
+              <div class="mf-bar-track"><div class="mf-bar-fill" style="width:${sc.toFixed(1)}%;background:${fillColor}"></div></div>
+              <span class="mf-bar-val">${Math.round(sc)}</span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    const hiLines = [];
+    const rr = sig.risk_reward;
+    if (rr && rr.rr != null) {
+      hiLines.push(
+        `⚖️ 손익비 <strong>${Number(rr.rr).toFixed(2)}</strong> (지지 ${fmtPrice(rr.support, sig.currency)} / 저항 ${fmtPrice(rr.resistance, sig.currency)})`
+      );
+    }
+    const rs = sig.relative_strength;
+    if (rs && rs.rel_20 != null) {
+      hiLines.push(
+        `📈 ${esc(rs.index || "지수")} 대비 20일 <strong class="${pctClass(rs.rel_20)}">${fmtPct(rs.rel_20, 1)}p</strong>${rs.rel_60 != null ? ` · 60일 ${fmtPct(rs.rel_60, 1)}p` : ""}`
+      );
+    }
+    const volNote = (sig.factors.volume?.notes || [])[0];
+    if (volNote) hiLines.push(`📊 ${esc(volNote)}`);
+
+    const hiEl = document.getElementById("mf-highlights");
+    if (hiEl) {
+      hiEl.innerHTML = hiLines.map((l) => `<div>${l}</div>`).join("");
+    }
+
+    const flagMeta = {
+      pullback_in_uptrend: ["badge-emerald", "✅ 정배열 눌림목"],
+      volume_confirmed: ["badge-emerald", "✅ 거래량 동반"],
+      near_52w_high: ["badge-up", "🚀 52주 고점 근접"],
+      falling_knife: ["badge-down", "⚠ 낙폭과대(역배열)"],
+      fake_rebound: ["badge-amber", "⚠ 거래량 미동반"],
+      volume_divergence: ["badge-down", "⚠ 하락 거래량 급증"],
+      overheated: ["badge-amber", "🔥 단기 과열 주의"],
+    };
+    const flagsEl = document.getElementById("mf-flags");
+    if (flagsEl) {
+      flagsEl.innerHTML = (sig.flags || [])
+        .map((fl) => {
+          const [cls, txt] = flagMeta[fl] || ["badge-muted", fl];
+          return `<span class="badge ${cls}">${txt}</span>`;
+        })
+        .join("");
+    }
   }
 
   function destroyChart(key) {
@@ -2567,7 +2692,7 @@
     }
 
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief, simPickle, exactBt] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief, simPickle, exactBt, scoreModel] = await Promise.all([
         fetchJson("data/meta.json", forceBust),
         fetchJson("data/market.json", forceBust),
         fetchJson("data/signals.json", forceBust),
@@ -2577,6 +2702,7 @@
         fetchOptionalJson("data/ai_brief.json", forceBust),
         fetchOptionalJson("data/sim_pickle.json", forceBust),
         fetchOptionalJson("backtest/latest.json", forceBust),
+        fetchOptionalJson("data/score_model.json", forceBust),
       ]);
 
       state.meta = meta;
@@ -2586,6 +2712,7 @@
       state.sim = sim;
       state.simPickle = simPickle;
       state.exactBacktest = exactBt;
+      state.scoreModel = scoreModel;
 
       if (errBox) errBox.classList.add("hidden");
       if (updatedEl) updatedEl.textContent = fmtKstDateTime(meta.generated_at, true);

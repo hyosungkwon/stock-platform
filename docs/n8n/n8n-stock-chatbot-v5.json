@@ -1,0 +1,137 @@
+{
+  "name": "Stock Chatbot v5 (mf_v1 SSOT score_model.json)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stock-chat-v5",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-chat-webhook",
+      "name": "Webhook: Stock Query",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json || {};\nconst query = String(body.query || body.text || '005930').trim();\nconst sd = $getWorkflowStaticData('global');\nconst now = Date.now();\nconst expired = !sd.scoreModel || !sd.scoreModelAt || (now - sd.scoreModelAt) > 600000;\nreturn [{ json: { query, cacheExpired: expired, cacheBust: now } }];"
+      },
+      "id": "node-chat-gate",
+      "name": "Code: Score Model 10m Cache Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [380, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.cacheExpired }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-chat-if-cache",
+      "name": "IF: Model Cache Expired?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [600, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/score_model.json?t={{ $json.cacheBust }}",
+        "options": {
+          "response": { "response": { "responseFormat": "json" } },
+          "timeout": 8000
+        }
+      },
+      "id": "node-chat-fetch-model",
+      "name": "HTTP: Fetch score_model.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [840, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst model = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst sd = $getWorkflowStaticData('global');\nsd.scoreModel = model;\nsd.scoreModelAt = Date.now();\nconst ctx = $('Code: Score Model 10m Cache Gate').first().json;\nreturn [{ json: { query: ctx.query, cacheBust: ctx.cacheBust } }];"
+      },
+      "id": "node-chat-save-model",
+      "name": "Code: Cache score_model",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1060, 200]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/signals.json?t={{ $json.cacheBust }}",
+        "options": {
+          "response": { "response": { "responseFormat": "json" } },
+          "timeout": 10000
+        }
+      },
+      "id": "node-chat-fetch-signals",
+      "name": "HTTP: Fetch signals.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1280, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const sd = $getWorkflowStaticData('global');\nconst model = sd.scoreModel;\nif (!model || !model.weights) {\n  return [{ json: { reply: 'score_model.json을 불러오지 못했습니다.' } }];\n}\nconst ctx = $('Code: Score Model 10m Cache Gate').first().json;\nconst q = String(ctx.query || '').toLowerCase();\nconst raw = $input.first().json;\nconst doc = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst sig = (doc.signals || []).find((s) =>\n  String(s.code).toLowerCase() === q ||\n  String(s.ticker).toLowerCase() === q ||\n  String(s.name).toLowerCase().includes(q)\n);\nif (!sig) {\n  return [{ json: { reply: `종목 '${ctx.query}'을(를) 스냅샷에서 찾지 못했습니다.` } }];\n}\n\nconst w = model.weights;\nconst th = model.thresholds || {};\nconst caps = model.caps || {};\nconst f = sig.factors || {};\nconst keys = Object.keys(w);\nlet composite = 0;\nconst parts = [];\nconst LABELS = { trend: '추세', volume: '거래량', rs: '상대강도', rr: '손익비', momentum: '모멘텀', risk: '리스크' };\nfor (const k of keys) {\n  const sc = Number(f[k]?.score ?? 50);\n  composite += Number(w[k]) * sc;\n  parts.push({ k, label: LABELS[k] || k, score: sc, weight: Number(w[k]) });\n}\nconst flags = Array.isArray(sig.flags) ? sig.flags : [];\nconst rr = Number(sig.risk_reward?.rr ?? sig.entry_plan?.rr ?? 1.0);\nif (flags.includes('falling_knife') && caps.falling_knife != null) {\n  composite = Math.min(composite, Number(caps.falling_knife));\n}\nif (th.rr_min_entry != null && rr < Number(th.rr_min_entry) && caps.low_rr != null) {\n  composite = Math.min(composite, Number(caps.low_rr));\n}\nconst finalComp = sig.composite != null ? Number(sig.composite) : Math.round(composite * 10) / 10;\nlet status = '관망 (중립)';\nif (finalComp >= Number(th.strong_buy)) status = '적극 매수';\nelse if (finalComp >= Number(th.buy)) status = '매수 검토';\nelse if (finalComp <= Number(th.strong_sell)) status = '적극 매도';\nelse if (finalComp <= Number(th.sell)) status = '매도 검토';\n\nconst top2 = [...parts].sort((a, b) => b.score - a.score).slice(0, 2);\nconst breakdown = parts.map((p) => `${p.label} ${Math.round(p.score)}`).join(' · ');\nconst reply = [\n  `📊 ${sig.name}(${sig.ticker}) — ${status}`,\n  `종합 ${finalComp.toFixed(1)} / 100 (${top2.map((p) => `${p.label} ${Math.round(p.score)}`).join(' · ')})`,\n  `요인 분해: ${breakdown}`,\n  sig.risk_reward ? `손익비 RR ${sig.risk_reward.rr} (지지 ${sig.risk_reward.support} / 저항 ${sig.risk_reward.resistance})` : '',\n  flags.length ? `플래그: ${flags.join(', ')}` : '',\n  `기준: ${model.model} · 스냅샷 ${doc.generated_at}`,\n].filter(Boolean).join('\\n');\n\nreturn [{ json: { reply, ticker: sig.ticker, composite: finalComp, status, model: model.model } }];"
+      },
+      "id": "node-chat-score",
+      "name": "Code: Format mf_v1 Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1520, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "node-chat-respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1760, 300]
+    }
+  ],
+  "connections": {
+    "Webhook: Stock Query": {
+      "main": [[{ "node": "Code: Score Model 10m Cache Gate", "type": "main", "index": 0 }]]
+    },
+    "Code: Score Model 10m Cache Gate": {
+      "main": [[{ "node": "IF: Model Cache Expired?", "type": "main", "index": 0 }]]
+    },
+    "IF: Model Cache Expired?": {
+      "main": [
+        [{ "node": "HTTP: Fetch score_model.json", "type": "main", "index": 0 }],
+        [{ "node": "HTTP: Fetch signals.json", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Fetch score_model.json": {
+      "main": [[{ "node": "Code: Cache score_model", "type": "main", "index": 0 }]]
+    },
+    "Code: Cache score_model": {
+      "main": [[{ "node": "HTTP: Fetch signals.json", "type": "main", "index": 0 }]]
+    },
+    "HTTP: Fetch signals.json": {
+      "main": [[{ "node": "Code: Format mf_v1 Response", "type": "main", "index": 0 }]]
+    },
+    "Code: Format mf_v1 Response": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Seoul",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

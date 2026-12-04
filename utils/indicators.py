@@ -438,17 +438,21 @@ def get_market_filter(spy_prices: Optional[pd.Series] = None,
 def get_trading_signals(prices: pd.Series,
                          volumes: Optional[pd.Series] = None,
                          spy_prices: Optional[pd.Series] = None,
-                         ticker: str = "") -> dict:
+                         ticker: str = "",
+                         highs: Optional[pd.Series] = None,
+                         lows: Optional[pd.Series] = None,
+                         index_prices: Optional[pd.Series] = None) -> dict:
     """
-    일봉 + 주봉 교차검증 + 시장 필터 통합 매매 신호.
+    일봉 + 주봉 교차검증 + 시장 필터 + 다중 팩터(mf_v1) 통합 매매 신호.
 
-    v3 변경:
-    - ticker 파라미터 추가 → 국내/해외 시장 필터 자동 분기
-    - 매수 임계값 강화: >= 5 → >= 8 (신호 변별력 향상)
+    기존 반환 키(final_score, status, color, daily, weekly, market_filter 등)를
+    그대로 유지하면서 mf_v1 6요인(factors, composite, risk_reward, entry_plan, flags)과
+    전환 비교용 final_score_legacy를 함께 반환합니다.
     """
     if len(prices) < 60:
         return {
             "status": "데이터 부족", "color": "gray", "final_score": 0,
+            "final_score_legacy": 0, "score_model": "mf_v1", "composite": 50.0,
             "signals": ["최소 60일 이상의 데이터가 필요합니다."],
             "daily": {}, "weekly": {}, "market_filter": {}, "tf_agreement": "N/A",
             "score": 0, "rsi": 0.0, "macd": 0.0, "bb_upper": 0.0, "bb_lower": 0.0,
@@ -465,10 +469,20 @@ def get_trading_signals(prices: pd.Series,
         except Exception:
             pass
 
-    market = get_market_filter(spy_prices, ticker=ticker)
+    t_upper = (ticker or "").upper()
+    is_kosdaq = t_upper.endswith(".KQ")
+    is_kospi = t_upper.endswith(".KS")
+    is_korean = is_kospi or is_kosdaq
+    idx_name = "KOSDAQ" if is_kosdaq else ("KOSPI" if is_kospi else "SPY")
+
+    if index_prices is not None:
+        market = _analyze_index(index_prices, idx_name)
+        rs_index_series = index_prices
+    else:
+        market = get_market_filter(spy_prices, ticker=ticker)
+        rs_index_series = None if is_korean else spy_prices
 
     d_score = daily["score"]
-    # 개선 6: 주봉 가중치 1.0으로 상향 (기존 0.7)
     w_score = weekly["score"] if weekly["valid"] else 0
 
     if weekly["valid"]:
@@ -485,24 +499,49 @@ def get_trading_signals(prices: pd.Series,
     else:
         tf_agreement, tf_bonus = "주봉 데이터 부족 (일봉만 사용)", 0
 
-    # 개선 6: 주봉 가중치 0.7 → 1.0
-    raw_score   = (d_score + w_score * 1.0) + tf_bonus + market["score_adj"]
-    raw_score   = _safe_float(raw_score, 0.0)
-    final_score = int(round(raw_score))
+    raw_score = _safe_float((d_score + w_score * 1.0) + tf_bonus + market["score_adj"], 0.0)
+    legacy_final_score = int(round(raw_score))
 
-    # v3: 임계값 강화 (5 → 8) — 신호 변별력 향상
-    if final_score >= 8:
-        status, color = "적극 매수", "red"
-    elif final_score >= 5:
-        status, color = "매수 검토", "#ff4b4b"
-    elif final_score <= -8:
-        status, color = "적극 매도", "blue"
-    elif final_score <= -5:
-        status, color = "매도 검토", "#1f77b4"
-    else:
-        status, color = "관망 (중립)", "gray"
+    snap = daily.get("snapshot", {})
+    # MACD 골든크로스 및 직전 히스토그램
+    macd_s, macd_sig_s, macd_hist_s = calculate_macd(prices)
+    prev_macd = _safe_series_at(macd_s, -2)
+    curr_macd = _safe_series_last(macd_s)
+    prev_sig = _safe_series_at(macd_sig_s, -2)
+    curr_sig = _safe_series_last(macd_sig_s)
+    prev_hist = _safe_series_at(macd_hist_s, -2)
+    macd_golden = bool(prev_macd < prev_sig and curr_macd > curr_sig)
+
+    from core.factors import evaluate_multifactor
+
+    mf = evaluate_multifactor(
+        prices=prices,
+        volumes=volumes,
+        highs=highs,
+        lows=lows,
+        index_prices=rs_index_series,
+        index_name=idx_name,
+        daily_snapshot=snap,
+        macd_golden=macd_golden,
+        prev_macd_hist=prev_hist,
+        tf_agreement=tf_agreement,
+        market_trend=market.get("trend", "neutral"),
+        is_kr=is_korean or (ticker == ""),
+    )
+
+    final_score = mf["final_score"]
+    status = mf["status"]
+    color = mf["color"]
 
     all_signals = []
+    # 요인별 근거를 최상단에 요약
+    factor_notes = []
+    for fk in ("trend", "volume", "rs", "rr", "momentum", "risk"):
+        notes = mf["factors"].get(fk, {}).get("notes") or []
+        if notes:
+            factor_notes.append(notes[0])
+    if factor_notes:
+        all_signals.append("[mf_v1] " + " | ".join(factor_notes))
     if daily["signals"]:
         all_signals.append("[일봉] " + " | ".join(daily["signals"]))
     if weekly["valid"] and weekly["signals"]:
@@ -510,22 +549,28 @@ def get_trading_signals(prices: pd.Series,
     all_signals.append(f"[시장] {market['description']}")
     all_signals.append(f"[타임프레임] {tf_agreement}")
 
-    snap = daily.get("snapshot", {})
-
     return {
-        "status":        status,
-        "color":         color,
-        "final_score":   final_score,
-        "signals":       all_signals,
-        "daily":         daily,
-        "weekly":        weekly,
-        "market_filter": market,
-        "tf_agreement":  tf_agreement,
-        "score":         final_score,
-        "rsi":           snap.get("rsi",      0.0),
-        "macd":          snap.get("macd",     0.0),
-        "bb_upper":      snap.get("bb_upper", 0.0),
-        "bb_lower":      snap.get("bb_lower", 0.0),
+        "status":             status,
+        "color":              color,
+        "final_score":        final_score,
+        "final_score_legacy": legacy_final_score,
+        "score_model":        mf["score_model"],
+        "composite":          mf["composite"],
+        "factors":            mf["factors"],
+        "risk_reward":        mf["risk_reward"],
+        "relative_strength":  mf["relative_strength"],
+        "entry_plan":         mf["entry_plan"],
+        "flags":              mf["flags"],
+        "signals":            all_signals,
+        "daily":              daily,
+        "weekly":             weekly,
+        "market_filter":      market,
+        "tf_agreement":       tf_agreement,
+        "score":              final_score,
+        "rsi":                snap.get("rsi",      0.0),
+        "macd":               snap.get("macd",     0.0),
+        "bb_upper":           snap.get("bb_upper", 0.0),
+        "bb_lower":           snap.get("bb_lower", 0.0),
     }
 
 

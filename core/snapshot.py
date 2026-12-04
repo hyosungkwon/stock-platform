@@ -32,6 +32,7 @@ from core.market import (
     ticker_currency,
     ticker_market,
 )
+from core.factors import load_score_model
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
 
@@ -830,7 +831,22 @@ def build_all_snapshots(
 
             prices = df["Close"]
             volumes = df["Volume"] if "Volume" in df.columns else None
-            sig = get_trading_signals(prices, volumes, spy_series, ticker=t)
+            highs = df["High"] if "High" in df.columns else None
+            lows = df["Low"] if "Low" in df.columns else None
+            idx_series = (
+                index_series.get("KOSDAQ")
+                if t.upper().endswith(".KQ")
+                else (index_series.get("KOSPI") if is_kr else spy_series)
+            )
+            sig = get_trading_signals(
+                prices,
+                volumes,
+                spy_series,
+                ticker=t,
+                highs=highs,
+                lows=lows,
+                index_prices=idx_series,
+            )
 
             daily = sig.get("daily", {})
             weekly = sig.get("weekly", {})
@@ -852,7 +868,15 @@ def build_all_snapshots(
                 "price_pct_1d": snap.get("price_pct_1d", 0.0),
                 "status": sig.get("status", "관망 (중립)"),
                 "color": sig.get("color", "gray"),
+                "score_model": sig.get("score_model", "mf_v1"),
+                "composite": sig.get("composite", 50.0),
                 "final_score": int(sig.get("final_score", 0)),
+                "final_score_legacy": int(sig.get("final_score_legacy", sig.get("final_score", 0))),
+                "factors": sig.get("factors", {}),
+                "risk_reward": sig.get("risk_reward", {}),
+                "relative_strength": sig.get("relative_strength", {}),
+                "entry_plan": sig.get("entry_plan", {}),
+                "flags": list(sig.get("flags", [])),
                 "tf_agreement": sig.get("tf_agreement", "N/A"),
                 "rsi": round(safe_number(sig.get("rsi")), 2),
                 "macd": round(safe_number(sig.get("macd")), 2),
@@ -942,6 +966,8 @@ def build_all_snapshots(
         sim_config=sim_cfg,
     )
 
+    score_model_payload = sanitize_json(load_score_model())
+
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -955,7 +981,7 @@ def build_all_snapshots(
             "kr_sectors": len(sectors.get("kr", [])),
             "sim_positions": len(sim_payload.get("positions", [])),
         },
-        "files": ["meta.json", "market.json", "signals.json", "charts.json", "sim.json"],
+        "files": ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "score_model.json"],
     })
 
     return {
@@ -963,5 +989,6 @@ def build_all_snapshots(
         "charts.json": charts_payload,
         "market.json": market_payload,
         "sim.json": sim_payload,
+        "score_model.json": score_model_payload,
         "meta.json": meta_payload,
     }

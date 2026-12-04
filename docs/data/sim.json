@@ -1,16 +1,78 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T11:12:16+09:00",
+  "sim_version": 2,
+  "generated_at": "2026-12-04T13:21:16+09:00",
   "virtual": true,
+  "reset_token": "",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1317.14,
+  "usdkrw": 1316.95,
+  "engine": {
+    "id": "github_actions",
+    "label": "GitHub Actions 자동 정산",
+    "schedule": "평일 30분",
+    "source": "core/snapshot.py::_update_virtual_sim"
+  },
+  "strategy": {
+    "name": "신호 편입 기본 전략",
+    "universe": "signals.json 35종목",
+    "initial_capital_krw": 10000000,
+    "max_positions": 5,
+    "position_weight_pct": 18.0,
+    "min_cash_krw": 400000,
+    "min_rr": 0.0,
+    "buy": [
+      {
+        "code": "ENTRY_SCORE",
+        "label": "종합 점수 ≥ 5",
+        "value": 5
+      }
+    ],
+    "sell": [
+      {
+        "code": "EXIT_SCORE",
+        "label": "종합 점수 ≤ -5",
+        "value": -5
+      },
+      {
+        "code": "EXIT_STOP",
+        "label": "손절 -7.0%",
+        "value": -7.0
+      },
+      {
+        "code": "EXIT_TAKE",
+        "label": "익절 +15.0%",
+        "value": 15.0
+      },
+      {
+        "code": "EXIT_TRAILING",
+        "label": "트레일링 스톱 미사용",
+        "value": 0.0
+      }
+    ],
+    "fee_policy": {
+      "buy_bps": 1.5,
+      "sell_bps": 1.5,
+      "tax_bps_kr": 20.0,
+      "tax_bps_us": 0.0,
+      "note": "토스증권 KRX 정규장 기준(원 미만 절사)"
+    }
+  },
+  "stats": {
+    "closed_trades": 0,
+    "win_rate_pct": null,
+    "avg_hold_days": null,
+    "realized_pnl_krw": 0,
+    "best_pct": null,
+    "worst_pct": null,
+    "mdd_pct": 0.0
+  },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10015710,
+  "sim_total_krw": 9944446,
   "sim_cash_krw": 1868761,
-  "sim_stock_krw": 8146949,
-  "sim_pnl_krw": 15710,
-  "return_pct": 0.16,
-  "cash_weight_pct": 18.7,
+  "sim_stock_krw": 8075685,
+  "sim_pnl_krw": -55554,
+  "return_pct": -0.56,
+  "cash_weight_pct": 18.8,
   "positions": [
     {
       "ticker": "055550.KS",
@@ -20,12 +82,15 @@
       "currency": "KRW",
       "shares": 20,
       "avg_price": 87500.0,
-      "current_price": 88500.0,
-      "eval_krw": 1770000,
-      "sim_pnl_krw": 20000,
-      "return_pct": 1.14,
+      "current_price": 87800.0,
+      "eval_krw": 1756000,
+      "sim_pnl_krw": 6000,
+      "return_pct": 0.34,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.7
+      "weight_pct": 17.7,
+      "peak_price": 87800.0,
+      "entry_fee_krw": 0,
+      "hold_days": 0
     },
     {
       "ticker": "068270.KS",
@@ -40,7 +105,10 @@
       "sim_pnl_krw": -36000,
       "return_pct": -2.02,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.4
+      "weight_pct": 17.5,
+      "peak_price": 222500.0,
+      "entry_fee_krw": 0,
+      "hold_days": 0
     },
     {
       "ticker": "V",
@@ -51,11 +119,14 @@
       "shares": 3,
       "avg_price": 430.28,
       "current_price": 429.62,
-      "eval_krw": 1697609,
+      "eval_krw": 1697364,
       "sim_pnl_krw": -2608,
       "return_pct": -0.15,
       "entry_date": "2026-12-04",
-      "weight_pct": 16.9
+      "weight_pct": 17.1,
+      "peak_price": 430.28,
+      "entry_fee_krw": 0,
+      "hold_days": 0
     },
     {
       "ticker": "035420.KS",
@@ -65,12 +136,15 @@
       "currency": "KRW",
       "shares": 10,
       "avg_price": 166200.0,
-      "current_price": 168000.0,
-      "eval_krw": 1680000,
-      "sim_pnl_krw": 18000,
-      "return_pct": 1.08,
+      "current_price": 164800.0,
+      "eval_krw": 1648000,
+      "sim_pnl_krw": -14000,
+      "return_pct": -0.84,
       "entry_date": "2026-12-04",
-      "weight_pct": 16.8
+      "weight_pct": 16.6,
+      "peak_price": 166200.0,
+      "entry_fee_krw": 0,
+      "hold_days": 0
     },
     {
       "ticker": "MSFT",
@@ -80,12 +154,15 @@
       "currency": "USD",
       "shares": 2,
       "avg_price": 467.65,
-      "current_price": 476.54,
-      "eval_krw": 1255340,
-      "sim_pnl_krw": 23419,
-      "return_pct": 1.9,
+      "current_price": 467.11,
+      "eval_krw": 1230321,
+      "sim_pnl_krw": -1422,
+      "return_pct": -0.12,
       "entry_date": "2026-12-04",
-      "weight_pct": 12.5
+      "weight_pct": 12.4,
+      "peak_price": 467.65,
+      "entry_fee_krw": 0,
+      "hold_days": 0
     }
   ],
   "trades": [
@@ -153,8 +230,8 @@
   "equity_curve": [
     {
       "date": "2026-12-04",
-      "sim_total_krw": 10015710,
-      "return_pct": 0.16
+      "sim_total_krw": 9944446,
+      "return_pct": -0.56
     }
   ]
 }

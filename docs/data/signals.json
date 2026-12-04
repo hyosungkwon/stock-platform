@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T11:12:16+09:00",
+  "generated_at": "2026-12-04T13:21:16+09:00",
   "market": {
-    "usdkrw": 1317.14,
+    "usdkrw": 1316.95,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 57.3,
+      "index_rsi": 55.8,
       "index_ma_above": false,
-      "description": "KOSPI 중립 (RSI 57, 주간 20.0%)"
+      "description": "KOSPI 중립 (RSI 56, 주간 9.2%)"
     },
     "KOSDAQ": {
-      "trend": "neutral",
-      "index_rsi": 59.2,
+      "trend": "bullish",
+      "index_rsi": 60.3,
       "index_ma_above": false,
-      "description": "KOSDAQ 중립 (RSI 59, 주간 14.9%)"
+      "description": "KOSDAQ 강세 (RSI 60, 주간 2.3%)"
     },
     "SPY": {
       "trend": "bearish",
-      "index_rsi": 42.0,
+      "index_rsi": 43.0,
       "index_ma_above": true,
-      "description": "SPY 약세 (RSI 42, 주간 2.8%)"
+      "description": "SPY 약세 (RSI 43, 주간 3.1%)"
     }
   },
   "signals": [
@@ -29,40 +29,113 @@
       "name": "SK하이닉스",
       "market": "KR",
       "currency": "KRW",
-      "price": 1412000,
-      "price_pct_1d": 5.61,
+      "price": 1295000,
+      "price_pct_1d": -3.14,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -1,
+      "score_model": "mf_v1",
+      "composite": 54.0,
+      "final_score": 1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -9.3%"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.96배)"
+          ]
+        },
+        "rs": {
+          "score": 65.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +10.5%p"
+          ]
+        },
+        "rr": {
+          "score": 55.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.05 (손절 -10.0% / 목표 +10.5%)"
+          ]
+        },
+        "momentum": {
+          "score": 73.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승"
+          ]
+        },
+        "risk": {
+          "score": 55.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.2%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 1165180,
+        "resistance": 1431000,
+        "stop_pct": 10.02,
+        "target_pct": 10.5,
+        "rr": 1.05
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 16.61,
+        "index_ret_20": 6.07,
+        "rel_20": 10.55,
+        "rel_60": -2.68
+      },
+      "entry_plan": {
+        "buy_zone": [
+          1256150,
+          1295000
+        ],
+        "stop": 1165180,
+        "target": 1431000,
+        "rr": 1.05,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 69.58,
-      "macd": -6923.52,
-      "bb_upper": 1381502,
-      "bb_lower": 960558,
+      "rsi": 62.8,
+      "macd": -16256.86,
+      "bb_upper": 1352704,
+      "bb_lower": 977656,
       "daily": {
-        "score": 0,
+        "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 69.58,
-          "stoch_k": 100.0,
-          "stoch_d": 100.0,
-          "macd": -6923.52,
-          "macd_signal": -52743.51,
-          "macd_hist": 45819.99,
-          "bb_upper": 1381502,
-          "bb_lower": 960558,
-          "bb_sma": 1171030,
-          "bb_width": 0.3595,
-          "price": 1412000,
-          "price_pct_1d": 5.61,
+          "rsi": 62.8,
+          "stoch_k": 87.14,
+          "stoch_d": 95.71,
+          "macd": -16256.86,
+          "macd_signal": -54610.18,
+          "macd_hist": 38353.32,
+          "bb_upper": 1352704,
+          "bb_lower": 977656,
+          "bb_sma": 1165180,
+          "bb_width": 0.3219,
+          "price": 1295000,
+          "price_pct_1d": -3.14,
           "bullish_align": false,
-          "obv": 211520883,
-          "obv_ma20": 194198474,
+          "obv": 206289674,
+          "obv_ma20": 193936914,
           "vol_surge": false,
-          "vol_ratio": 0.4,
+          "vol_ratio": 0.96,
           "breakout_52w": false,
-          "atr": 57132,
-          "atr_ratio": 0.0405,
+          "atr": 54775,
+          "atr_ratio": 0.0423,
           "high_volatility": false
         }
       },
@@ -71,9 +144,10 @@
         "score": 0
       },
       "signals": [
-        "[일봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.7%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.96배) | KOSPI 대비 20일 +10.5%p | RR 1.05 (손절 -10.0% / 목표 +10.5%) | OBV 20일 상승 | ATR 4.2%",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.9%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 중립"
       ]
     },
@@ -83,40 +157,114 @@
       "name": "삼성전자",
       "market": "KR",
       "currency": "KRW",
-      "price": 209000,
-      "price_pct_1d": 3.98,
+      "price": 194400,
+      "price_pct_1d": -3.28,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
+      "score_model": "mf_v1",
+      "composite": 55.3,
+      "final_score": 1,
+      "final_score_legacy": -2,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -8.5%"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.89배)"
+          ]
+        },
+        "rs": {
+          "score": 33.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -3.0%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 8.06 (손절 -1.4% / 목표 +11.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.7%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 191720,
+        "resistance": 216000,
+        "stop_pct": 1.38,
+        "target_pct": 11.11,
+        "rr": 8.06
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 3.02,
+        "index_ret_20": 6.07,
+        "rel_20": -3.05,
+        "rel_60": -3.47
+      },
+      "entry_plan": {
+        "buy_zone": [
+          193637,
+          194400
+        ],
+        "stop": 191720,
+        "target": 216000,
+        "rr": 8.06,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 56.02,
-      "macd": -5760.32,
-      "bb_upper": 215308,
-      "bb_lower": 169592,
+      "rsi": 48.8,
+      "macd": -6924.99,
+      "bb_upper": 213246,
+      "bb_lower": 170194,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 56.02,
-          "stoch_k": 100.0,
-          "stoch_d": 90.08,
-          "macd": -5760.32,
-          "macd_signal": -9790.11,
-          "macd_hist": 4029.79,
-          "bb_upper": 215308,
-          "bb_lower": 169592,
-          "bb_sma": 192450,
-          "bb_width": 0.2375,
-          "price": 209000,
-          "price_pct_1d": 3.98,
+          "rsi": 48.8,
+          "stoch_k": 78.22,
+          "stoch_d": 82.82,
+          "macd": -6924.99,
+          "macd_signal": -10023.04,
+          "macd_hist": 3098.05,
+          "bb_upper": 213246,
+          "bb_lower": 170194,
+          "bb_sma": 191720,
+          "bb_width": 0.2246,
+          "price": 194400,
+          "price_pct_1d": -3.28,
           "bullish_align": false,
-          "obv": 1341228184,
-          "obv_ma20": 1272320879,
+          "obv": 1319115923,
+          "obv_ma20": 1271215266,
           "vol_surge": false,
-          "vol_ratio": 0.42,
+          "vol_ratio": 0.89,
           "breakout_52w": false,
-          "atr": 7243,
-          "atr_ratio": 0.0347,
+          "atr": 7143,
+          "atr_ratio": 0.0367,
           "high_volatility": false
         }
       },
@@ -125,9 +273,10 @@
         "score": -1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.89배) | KOSPI 대비 20일 -3.0%p | RR 8.06 (손절 -1.4% / 목표 +11.1%) | OBV 20일 상승 | ATR 3.7%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=7.4%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 불일치 (신호 상충)"
       ]
     },
@@ -137,40 +286,114 @@
       "name": "HD현대일렉트릭",
       "market": "KR",
       "currency": "KRW",
-      "price": 588000,
-      "price_pct_1d": -0.68,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "tf_agreement": "일치 (매도)",
-      "rsi": 76.71,
-      "macd": 14813.83,
-      "bb_upper": 557320,
-      "bb_lower": 295400,
+      "price": 552000,
+      "price_pct_1d": -6.76,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 54.9,
+      "final_score": 1,
+      "final_score_legacy": -4,
+      "factors": {
+        "trend": {
+          "score": 52.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -17.1%"
+          ]
+        },
+        "volume": {
+          "score": 58.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 양호 (1.4배)"
+          ]
+        },
+        "rs": {
+          "score": 65.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +45.1%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.53 (손절 -23.1% / 목표 +12.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 55.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 5.0%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 424560,
+        "resistance": 619000,
+        "stop_pct": 23.09,
+        "target_pct": 12.14,
+        "rr": 0.53
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 51.17,
+        "index_ret_20": 6.07,
+        "rel_20": 45.1,
+        "rel_60": -4.11
+      },
+      "entry_plan": {
+        "buy_zone": [
+          535440,
+          552000
+        ],
+        "stop": 424560,
+        "target": 619000,
+        "rr": 0.53,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 69.56,
+      "macd": 11942.04,
+      "bb_upper": 546869,
+      "bb_lower": 302251,
       "daily": {
-        "score": -3,
+        "score": 0,
         "valid": true,
         "snapshot": {
-          "rsi": 76.71,
-          "stoch_k": 98.14,
-          "stoch_d": 99.38,
-          "macd": 14813.83,
-          "macd_signal": -14070.36,
-          "macd_hist": 28884.19,
-          "bb_upper": 557320,
-          "bb_lower": 295400,
-          "bb_sma": 426360,
-          "bb_width": 0.6143,
-          "price": 588000,
-          "price_pct_1d": -0.68,
+          "rsi": 69.56,
+          "stoch_k": 81.35,
+          "stoch_d": 93.78,
+          "macd": 11942.04,
+          "macd_signal": -14644.72,
+          "macd_hist": 26586.76,
+          "bb_upper": 546869,
+          "bb_lower": 302251,
+          "bb_sma": 424560,
+          "bb_width": 0.5762,
+          "price": 552000,
+          "price_pct_1d": -6.76,
           "bullish_align": false,
-          "obv": 3946427,
-          "obv_ma20": 2819591,
+          "obv": 3828719,
+          "obv_ma20": 2813705,
           "vol_surge": false,
-          "vol_ratio": 0.81,
+          "vol_ratio": 1.39,
           "breakout_52w": false,
-          "atr": 25000,
-          "atr_ratio": 0.0425,
+          "atr": 27571,
+          "atr_ratio": 0.0499,
           "high_volatility": false
         }
       },
@@ -179,10 +402,11 @@
         "score": -3
       },
       "signals": [
-        "[일봉] RSI 강한 과매수 (76.7) + 스토캐스틱 확인 | 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 거래량 급등 (2.0배) — 매도 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.6%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 일치 (매도)"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 양호 (1.4배) | KOSPI 대비 20일 +45.1%p | RR 0.53 (손절 -23.1% / 목표 +12.1%) | OBV 20일 상승 | ATR 5.0%",
+        "[일봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 거래량 급등 (2.2배) — 매도 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.8%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
       ]
     },
     {
@@ -191,41 +415,115 @@
       "name": "효성중공업",
       "market": "KR",
       "currency": "KRW",
-      "price": 2393000,
-      "price_pct_1d": -0.46,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "tf_agreement": "일치 (매도)",
-      "rsi": 71.81,
-      "macd": 51080.62,
-      "bb_upper": 2297460,
-      "bb_lower": 1344140,
+      "price": 2257000,
+      "price_pct_1d": -6.11,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 49.2,
+      "final_score": 0,
+      "final_score_legacy": -5,
+      "factors": {
+        "trend": {
+          "score": 52.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -14.1%"
+          ]
+        },
+        "volume": {
+          "score": 58.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 양호 (1.2배)"
+          ]
+        },
+        "rs": {
+          "score": 65.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +37.1%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.54 (손절 -19.6% / 목표 +10.6%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 48.0,
+          "weight": 0.1,
+          "notes": [
+            "고변동성·손절여유 확보 (ATR 5.1%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 1814000,
+        "resistance": 2496000,
+        "stop_pct": 19.63,
+        "target_pct": 10.59,
+        "rr": 0.54
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 43.12,
+        "index_ret_20": 6.07,
+        "rel_20": 37.05,
+        "rel_60": -0.6
+      },
+      "entry_plan": {
+        "buy_zone": [
+          2189290,
+          2257000
+        ],
+        "stop": 1814000,
+        "target": 2496000,
+        "rr": 0.54,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 65.81,
+      "macd": 40231.61,
+      "bb_upper": 2259127,
+      "bb_lower": 1368873,
       "daily": {
-        "score": -3,
+        "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 71.81,
-          "stoch_k": 98.62,
-          "stoch_d": 99.54,
-          "macd": 51080.62,
-          "macd_signal": -51119.62,
-          "macd_hist": 102200.24,
-          "bb_upper": 2297460,
-          "bb_lower": 1344140,
-          "bb_sma": 1820800,
-          "bb_width": 0.5236,
-          "price": 2393000,
-          "price_pct_1d": -0.46,
+          "rsi": 65.81,
+          "stoch_k": 81.53,
+          "stoch_d": 93.84,
+          "macd": 40231.61,
+          "macd_signal": -53289.42,
+          "macd_hist": 93521.04,
+          "bb_upper": 2259127,
+          "bb_lower": 1368873,
+          "bb_sma": 1814000,
+          "bb_width": 0.4908,
+          "price": 2257000,
+          "price_pct_1d": -6.11,
           "bullish_align": false,
-          "obv": 2060718,
-          "obv_ma20": 1747865,
+          "obv": 2026624,
+          "obv_ma20": 1746160,
           "vol_surge": false,
-          "vol_ratio": 0.61,
+          "vol_ratio": 1.24,
           "breakout_52w": false,
-          "atr": 106429,
-          "atr_ratio": 0.0445,
-          "high_volatility": false
+          "atr": 116143,
+          "atr_ratio": 0.0515,
+          "high_volatility": true
         }
       },
       "weekly": {
@@ -233,10 +531,11 @@
         "score": -3
       },
       "signals": [
-        "[일봉] RSI 강한 과매수 (71.8) + 스토캐스틱 확인 | 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 거래량 급등 (1.6배) — 매도 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.0%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 일치 (매도)"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 양호 (1.2배) | KOSPI 대비 20일 +37.1%p | RR 0.54 (손절 -19.6% / 목표 +10.6%) | OBV 20일 상승 | 고변동성·손절여유 확보 (ATR 5.1%)",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 고변동성 구간 (ATR/가격=5.1%) — 점수 하향 조정",
+        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 거래량 급등 (1.7배) — 매도 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.1%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -245,52 +544,127 @@
       "name": "LS ELECTRIC",
       "market": "KR",
       "currency": "KRW",
-      "price": 170600,
-      "price_pct_1d": -0.81,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "tf_agreement": "일치 (매도)",
-      "rsi": 74.95,
-      "macd": 1497.36,
-      "bb_upper": 163382,
-      "bb_lower": 89608,
+      "price": 161700,
+      "price_pct_1d": -5.99,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 54.7,
+      "final_score": 1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -13.6%"
+          ]
+        },
+        "volume": {
+          "score": 58.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 양호 (1.2배)"
+          ]
+        },
+        "rs": {
+          "score": 79.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +32.7%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.37 (손절 -22.0% / 목표 +8.2%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 55.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 5.0%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 126050,
+        "resistance": 174900,
+        "stop_pct": 22.05,
+        "target_pct": 8.16,
+        "rr": 0.37
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 38.8,
+        "index_ret_20": 6.07,
+        "rel_20": 32.73,
+        "rel_60": 1.4
+      },
+      "entry_plan": {
+        "buy_zone": [
+          156849,
+          161700
+        ],
+        "stop": 126050,
+        "target": 174900,
+        "rr": 0.37,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 69.05,
+      "macd": 787.39,
+      "bb_upper": 160852,
+      "bb_lower": 91248,
       "daily": {
-        "score": -3,
+        "score": 0,
         "valid": true,
         "snapshot": {
-          "rsi": 74.95,
-          "stoch_k": 97.75,
-          "stoch_d": 99.25,
-          "macd": 1497.36,
-          "macd_signal": -6993.89,
-          "macd_hist": 8491.25,
-          "bb_upper": 163382,
-          "bb_lower": 89608,
-          "bb_sma": 126495,
-          "bb_width": 0.5832,
-          "price": 170600,
-          "price_pct_1d": -0.81,
+          "rsi": 69.05,
+          "stoch_k": 83.47,
+          "stoch_d": 94.49,
+          "macd": 787.39,
+          "macd_signal": -7135.89,
+          "macd_hist": 7923.27,
+          "bb_upper": 160852,
+          "bb_lower": 91248,
+          "bb_sma": 126050,
+          "bb_width": 0.5522,
+          "price": 161700,
+          "price_pct_1d": -5.99,
           "bullish_align": false,
-          "obv": 99465672,
-          "obv_ma20": 95313811,
+          "obv": 99037530,
+          "obv_ma20": 95292404,
           "vol_surge": false,
-          "vol_ratio": 0.66,
+          "vol_ratio": 1.22,
           "breakout_52w": false,
-          "atr": 7443,
-          "atr_ratio": 0.0436,
+          "atr": 8079,
+          "atr_ratio": 0.05,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": -3
+        "score": 2
       },
       "signals": [
-        "[일봉] RSI 강한 과매수 (75.0) + 스토캐스틱 확인 | 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 거래량 급등 (1.8배) — 매도 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.2%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 일치 (매도)"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 양호 (1.2배) | KOSPI 대비 20일 +32.7%p | RR 0.37 (손절 -22.0% / 목표 +8.2%) | OBV 20일 상승 | ATR 5.0%",
+        "[일봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 거래량 급등 (1.9배) — 매수 신호 신뢰도 상승 | 고변동성 구간 (ATR/가격=9.3%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
       ]
     },
     {
@@ -299,52 +673,126 @@
       "name": "두산에너빌리티",
       "market": "KR",
       "currency": "KRW",
-      "price": 53300,
-      "price_pct_1d": -2.56,
+      "price": 50500,
+      "price_pct_1d": -7.68,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
-      "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 64.14,
-      "macd": -1848.23,
-      "bb_upper": 53483,
-      "bb_lower": 37092,
+      "score_model": "mf_v1",
+      "composite": 52.7,
+      "final_score": 1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -15.6%"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (1.20배)"
+          ]
+        },
+        "rs": {
+          "score": 58.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +6.9%p"
+          ]
+        },
+        "rr": {
+          "score": 55.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.01 (손절 -10.6% / 목표 +10.7%)"
+          ]
+        },
+        "momentum": {
+          "score": 73.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승"
+          ]
+        },
+        "risk": {
+          "score": 55.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.6%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 45148,
+        "resistance": 55900,
+        "stop_pct": 10.6,
+        "target_pct": 10.69,
+        "rr": 1.01
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 12.98,
+        "index_ret_20": 6.07,
+        "rel_20": 6.91,
+        "rel_60": -19.27
+      },
+      "entry_plan": {
+        "buy_zone": [
+          48985,
+          50500
+        ],
+        "stop": 45148,
+        "target": 55900,
+        "rr": 1.01,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 58.62,
+      "macd": -2071.6,
+      "bb_upper": 52848,
+      "bb_lower": 37447,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 64.14,
-          "stoch_k": 90.67,
-          "stoch_d": 96.89,
-          "macd": -1848.23,
-          "macd_signal": -4146.95,
-          "macd_hist": 2298.72,
-          "bb_upper": 53483,
-          "bb_lower": 37092,
-          "bb_sma": 45288,
-          "bb_width": 0.3619,
-          "price": 53300,
-          "price_pct_1d": -2.56,
+          "rsi": 58.62,
+          "stoch_k": 72.0,
+          "stoch_d": 90.67,
+          "macd": -2071.6,
+          "macd_signal": -4191.63,
+          "macd_hist": 2120.03,
+          "bb_upper": 52848,
+          "bb_lower": 37447,
+          "bb_sma": 45148,
+          "bb_width": 0.3411,
+          "price": 50500,
+          "price_pct_1d": -7.68,
           "bullish_align": false,
-          "obv": 489172498,
-          "obv_ma20": 479049781,
+          "obv": 487868154,
+          "obv_ma20": 478984563,
           "vol_surge": false,
-          "vol_ratio": 0.72,
+          "vol_ratio": 1.2,
           "breakout_52w": false,
-          "atr": 2121,
-          "atr_ratio": 0.0398,
+          "atr": 2321,
+          "atr_ratio": 0.046,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": -1
+        "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (1.20배) | KOSPI 대비 20일 +6.9%p | RR 1.01 (손절 -10.6% / 목표 +10.7%) | OBV 20일 상승 | ATR 4.6%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=11.7%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 불일치 (신호 상충)"
+        "[주봉] RSI 강한 과매도 (27.7) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=12.0%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
       ]
     },
     {
@@ -353,147 +801,114 @@
       "name": "한화에어로스페이스",
       "market": "KR",
       "currency": "KRW",
-      "price": 748000,
-      "price_pct_1d": -0.4,
+      "price": 732000,
+      "price_pct_1d": -2.53,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -1,
-      "tf_agreement": "중립",
-      "rsi": 67.49,
-      "macd": -13853.48,
-      "bb_upper": 739579,
-      "bb_lower": 568421,
-      "daily": {
-        "score": 0,
-        "valid": true,
-        "snapshot": {
-          "rsi": 67.49,
-          "stoch_k": 98.3,
-          "stoch_d": 99.43,
-          "macd": -13853.48,
-          "macd_signal": -37881.87,
-          "macd_hist": 24028.39,
-          "bb_upper": 739579,
-          "bb_lower": 568421,
-          "bb_sma": 654000,
-          "bb_width": 0.2617,
-          "price": 748000,
-          "price_pct_1d": -0.4,
-          "bullish_align": false,
-          "obv": 5589196,
-          "obv_ma20": 5228776,
-          "vol_surge": false,
-          "vol_ratio": 0.51,
-          "breakout_52w": false,
-          "atr": 20214,
-          "atr_ratio": 0.027,
-          "high_volatility": false
+      "score_model": "mf_v1",
+      "composite": 52.2,
+      "final_score": 0,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 48.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -15.6%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.86배)"
+          ]
+        },
+        "rs": {
+          "score": 55.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +4.8%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.60 (손절 -10.8% / 목표 +6.4%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 2.9%"
+          ]
         }
       },
-      "weekly": {
-        "valid": true,
-        "score": 0
+      "risk_reward": {
+        "support": 653200,
+        "resistance": 779000,
+        "stop_pct": 10.77,
+        "target_pct": 6.42,
+        "rr": 0.6
       },
-      "signals": [
-        "[일봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 과매도 (25.9) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.1%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 중립"
-      ]
-    },
-    {
-      "ticker": "064350.KS",
-      "code": "064350",
-      "name": "현대로템",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 73800,
-      "price_pct_1d": -2.25,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "final_score": 1,
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 10.91,
+        "index_ret_20": 6.07,
+        "rel_20": 4.84,
+        "rel_60": -6.26
+      },
+      "entry_plan": {
+        "buy_zone": [
+          710040,
+          732000
+        ],
+        "stop": 653200,
+        "target": 779000,
+        "rr": 0.6,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 55.08,
-      "macd": -3833.6,
-      "bb_upper": 78665,
-      "bb_lower": 55625,
+      "rsi": 63.88,
+      "macd": -15129.83,
+      "bb_upper": 735308,
+      "bb_lower": 571092,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 55.08,
-          "stoch_k": 90.76,
-          "stoch_d": 89.88,
-          "macd": -3833.6,
-          "macd_signal": -6438.33,
-          "macd_hist": 2604.73,
-          "bb_upper": 78665,
-          "bb_lower": 55625,
-          "bb_sma": 67145,
-          "bb_width": 0.3431,
-          "price": 73800,
-          "price_pct_1d": -2.25,
+          "rsi": 63.88,
+          "stoch_k": 89.2,
+          "stoch_d": 96.4,
+          "macd": -15129.83,
+          "macd_signal": -38137.14,
+          "macd_hist": 23007.31,
+          "bb_upper": 735308,
+          "bb_lower": 571092,
+          "bb_sma": 653200,
+          "bb_width": 0.2514,
+          "price": 732000,
+          "price_pct_1d": -2.53,
           "bullish_align": false,
-          "obv": 63113351,
-          "obv_ma20": 62121669,
+          "obv": 5534671,
+          "obv_ma20": 5226050,
           "vol_surge": false,
-          "vol_ratio": 0.36,
+          "vol_ratio": 0.86,
           "breakout_52w": false,
-          "atr": 2671,
-          "atr_ratio": 0.0362,
-          "high_volatility": false
-        }
-      },
-      "weekly": {
-        "valid": true,
-        "score": 0
-      },
-      "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 강한 과매도 (14.1) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.8%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 중립"
-      ]
-    },
-    {
-      "ticker": "329180.KS",
-      "code": "329180",
-      "name": "HD현대중공업",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 265500,
-      "price_pct_1d": -2.57,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "final_score": 1,
-      "tf_agreement": "중립",
-      "rsi": 47.93,
-      "macd": -12934.66,
-      "bb_upper": 278298,
-      "bb_lower": 237052,
-      "daily": {
-        "score": 2,
-        "valid": true,
-        "snapshot": {
-          "rsi": 47.93,
-          "stoch_k": 79.41,
-          "stoch_d": 83.39,
-          "macd": -12934.66,
-          "macd_signal": -19422.38,
-          "macd_hist": 6487.72,
-          "bb_upper": 278298,
-          "bb_lower": 237052,
-          "bb_sma": 257675,
-          "bb_width": 0.1601,
-          "price": 265500,
-          "price_pct_1d": -2.57,
-          "bullish_align": false,
-          "obv": 2774543,
-          "obv_ma20": 2215170,
-          "vol_surge": false,
-          "vol_ratio": 0.39,
-          "breakout_52w": false,
-          "atr": 7750,
+          "atr": 21357,
           "atr_ratio": 0.0292,
           "high_volatility": false
         }
@@ -503,9 +918,267 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.86배) | KOSPI 대비 20일 +4.8%p | RR 0.60 (손절 -10.8% / 목표 +6.4%) | OBV 20일 상승 | ATR 2.9%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 강한 과매도 (21.0) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.9%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] RSI 과매도 (24.5) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.1%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
+      ]
+    },
+    {
+      "ticker": "064350.KS",
+      "code": "064350",
+      "name": "현대로템",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 71300,
+      "price_pct_1d": -5.56,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 42.0,
+      "final_score": -2,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -20.5%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.59배)"
+          ]
+        },
+        "rs": {
+          "score": 16.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -6.3%p"
+          ]
+        },
+        "rr": {
+          "score": 55.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.21 (손절 -6.0% / 목표 +7.3%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 65.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.0%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 67020,
+        "resistance": 76500,
+        "stop_pct": 6.0,
+        "target_pct": 7.29,
+        "rr": 1.21
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -0.28,
+        "index_ret_20": 6.07,
+        "rel_20": -6.35,
+        "rel_60": -20.66
+      },
+      "entry_plan": {
+        "buy_zone": [
+          69161,
+          71300
+        ],
+        "stop": 67020,
+        "target": 76500,
+        "rr": 1.21,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 51.63,
+      "macd": -4033.03,
+      "bb_upper": 78288,
+      "bb_lower": 55752,
+      "daily": {
+        "score": 2,
+        "valid": true,
+        "snapshot": {
+          "rsi": 51.63,
+          "stoch_k": 77.17,
+          "stoch_d": 85.35,
+          "macd": -4033.03,
+          "macd_signal": -6478.22,
+          "macd_hist": 2445.18,
+          "bb_upper": 78288,
+          "bb_lower": 55752,
+          "bb_sma": 67020,
+          "bb_width": 0.3363,
+          "price": 71300,
+          "price_pct_1d": -5.56,
+          "bullish_align": false,
+          "obv": 63017110,
+          "obv_ma20": 62116857,
+          "vol_surge": false,
+          "vol_ratio": 0.59,
+          "breakout_52w": false,
+          "atr": 2850,
+          "atr_ratio": 0.04,
+          "high_volatility": false
+        }
+      },
+      "weekly": {
+        "valid": true,
+        "score": 0
+      },
+      "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.59배) | KOSPI 대비 20일 -6.3%p | RR 1.21 (손절 -6.0% / 목표 +7.3%) | OBV 20일 하락 | ATR 4.0%",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] RSI 강한 과매도 (11.7) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.9%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
+      ]
+    },
+    {
+      "ticker": "329180.KS",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 260000,
+      "price_pct_1d": -4.59,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 50.0,
+      "final_score": 0,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -17.3%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.65배)"
+          ]
+        },
+        "rs": {
+          "score": 16.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -7.0%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 7.88 (손절 -1.0% / 목표 +7.9%)"
+          ]
+        },
+        "momentum": {
+          "score": 73.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.1%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 257400,
+        "resistance": 280500,
+        "stop_pct": 1.0,
+        "target_pct": 7.88,
+        "rr": 7.88
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -0.95,
+        "index_ret_20": 6.07,
+        "rel_20": -7.02,
+        "rel_60": -18.81
+      },
+      "entry_plan": {
+        "buy_zone": [
+          259974,
+          260000
+        ],
+        "stop": 257400,
+        "target": 280500,
+        "rr": 7.88,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 45.61,
+      "macd": -13373.4,
+      "bb_upper": 277728,
+      "bb_lower": 237072,
+      "daily": {
+        "score": 2,
+        "valid": true,
+        "snapshot": {
+          "rsi": 45.61,
+          "stoch_k": 63.24,
+          "stoch_d": 78.0,
+          "macd": -13373.4,
+          "macd_signal": -19510.13,
+          "macd_hist": 6136.72,
+          "bb_upper": 277728,
+          "bb_lower": 237072,
+          "bb_sma": 257400,
+          "bb_width": 0.1579,
+          "price": 260000,
+          "price_pct_1d": -4.59,
+          "bullish_align": false,
+          "obv": 2713228,
+          "obv_ma20": 2212105,
+          "vol_surge": false,
+          "vol_ratio": 0.65,
+          "breakout_52w": false,
+          "atr": 8143,
+          "atr_ratio": 0.0313,
+          "high_volatility": false
+        }
+      },
+      "weekly": {
+        "valid": true,
+        "score": 0
+      },
+      "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.65배) | KOSPI 대비 20일 -7.0%p | RR 7.88 (손절 -1.0% / 목표 +7.9%) | OBV 20일 상승 | ATR 3.1%",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] RSI 강한 과매도 (19.7) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.9%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 중립"
       ]
     },
@@ -515,40 +1188,114 @@
       "name": "한화오션",
       "market": "KR",
       "currency": "KRW",
-      "price": 52000,
-      "price_pct_1d": -0.38,
+      "price": 50100,
+      "price_pct_1d": -4.02,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 1,
+      "score_model": "mf_v1",
+      "composite": 45.2,
+      "final_score": -1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -18.7%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.60배)"
+          ]
+        },
+        "rs": {
+          "score": 26.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -0.3%p"
+          ]
+        },
+        "rr": {
+          "score": 38.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.82 (손절 -8.2% / 목표 +6.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.6%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 45975,
+        "resistance": 53500,
+        "stop_pct": 8.23,
+        "target_pct": 6.79,
+        "rr": 0.82
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 5.81,
+        "index_ret_20": 6.07,
+        "rel_20": -0.26,
+        "rel_60": -19.33
+      },
+      "entry_plan": {
+        "buy_zone": [
+          48597,
+          50100
+        ],
+        "stop": 45975,
+        "target": 53500,
+        "rr": 0.82,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 61.02,
-      "macd": -1839.55,
-      "bb_upper": 52713,
-      "bb_lower": 39427,
+      "rsi": 56.47,
+      "macd": -1991.11,
+      "bb_upper": 52308,
+      "bb_lower": 39642,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 61.02,
-          "stoch_k": 98.37,
-          "stoch_d": 99.46,
-          "macd": -1839.55,
-          "macd_signal": -3706.84,
-          "macd_hist": 1867.3,
-          "bb_upper": 52713,
-          "bb_lower": 39427,
-          "bb_sma": 46070,
-          "bb_width": 0.2884,
-          "price": 52000,
-          "price_pct_1d": -0.38,
+          "rsi": 56.47,
+          "stoch_k": 82.93,
+          "stoch_d": 94.31,
+          "macd": -1991.11,
+          "macd_signal": -3737.16,
+          "macd_hist": 1746.05,
+          "bb_upper": 52308,
+          "bb_lower": 39642,
+          "bb_sma": 45975,
+          "bb_width": 0.2755,
+          "price": 50100,
+          "price_pct_1d": -4.02,
           "bullish_align": false,
-          "obv": 203893671,
-          "obv_ma20": 202082081,
+          "obv": 203665164,
+          "obv_ma20": 202070656,
           "vol_surge": false,
-          "vol_ratio": 0.35,
+          "vol_ratio": 0.6,
           "breakout_52w": false,
-          "atr": 1686,
-          "atr_ratio": 0.0324,
+          "atr": 1821,
+          "atr_ratio": 0.0364,
           "high_volatility": false
         }
       },
@@ -557,9 +1304,10 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.60배) | KOSPI 대비 20일 -0.3%p | RR 0.82 (손절 -8.2% / 목표 +6.8%) | OBV 20일 상승 | ATR 3.6%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 과매도 (18.7) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.0%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] RSI 강한 과매도 (16.0) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.0%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 중립"
       ]
     },
@@ -571,9 +1319,87 @@
       "currency": "KRW",
       "price": 218000,
       "price_pct_1d": -0.46,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "final_score": 6,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 72.8,
+      "final_score": 5,
+      "final_score_legacy": 6,
+      "factors": {
+        "trend": {
+          "score": 100.0,
+          "weight": 0.25,
+          "notes": [
+            "5>20>60 정배열",
+            "MA60 상승 +3.5%",
+            "20일 고점 근접",
+            "정배열 눌림목 (RSI 53.2)"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.61배)"
+          ]
+        },
+        "rs": {
+          "score": 54.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -2.7%p"
+          ]
+        },
+        "rr": {
+          "score": 78.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.22 (손절 -2.0% / 목표 +4.4%)"
+          ]
+        },
+        "momentum": {
+          "score": 50.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 하락 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 1.8%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 213725,
+        "resistance": 227500,
+        "stop_pct": 1.96,
+        "target_pct": 4.36,
+        "rr": 2.22
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 3.32,
+        "index_ret_20": 6.07,
+        "rel_20": -2.75,
+        "rel_60": 40.3
+      },
+      "entry_plan": {
+        "buy_zone": [
+          215862,
+          218000
+        ],
+        "stop": 213725,
+        "target": 227500,
+        "rr": 2.22,
+        "size_pct": 18
+      },
+      "flags": [
+        "pullback_in_uptrend"
+      ],
       "tf_agreement": "일치 (매수)",
       "rsi": 53.15,
       "macd": 6036.73,
@@ -596,10 +1422,10 @@
           "price": 218000,
           "price_pct_1d": -0.46,
           "bullish_align": true,
-          "obv": 28180195,
-          "obv_ma20": 27339561,
+          "obv": 28023640,
+          "obv_ma20": 27331733,
           "vol_surge": false,
-          "vol_ratio": 0.32,
+          "vol_ratio": 0.61,
           "breakout_52w": false,
           "atr": 3964,
           "atr_ratio": 0.0182,
@@ -611,9 +1437,10 @@
         "score": 4
       },
       "signals": [
+        "[mf_v1] 5>20>60 정배열 | 거래량 부진 (0.61배) | KOSPI 대비 20일 -2.7%p | RR 2.22 (손절 -2.0% / 목표 +4.4%) | OBV 20일 상승 | 저변동성 안정 (ATR 1.8%)",
         "[일봉] MACD 데드크로스 + 히스토그램 전환 확인 | OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -623,40 +1450,117 @@
       "name": "NAVER",
       "market": "KR",
       "currency": "KRW",
-      "price": 168000,
-      "price_pct_1d": -0.94,
+      "price": 164800,
+      "price_pct_1d": -2.83,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 3,
+      "score_model": "mf_v1",
+      "composite": 43.4,
+      "final_score": -1,
+      "final_score_legacy": 3,
+      "factors": {
+        "trend": {
+          "score": 1.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -8.0%",
+            "역배열 낙폭과대 (20일 -13.4%)"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.53배)"
+          ]
+        },
+        "rs": {
+          "score": 23.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -19.4%p"
+          ]
+        },
+        "rr": {
+          "score": 68.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.77 (손절 -11.3% / 목표 +20.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.1%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 146133,
+        "resistance": 197900,
+        "stop_pct": 11.33,
+        "target_pct": 20.08,
+        "rr": 1.77
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -13.35,
+        "index_ret_20": 6.07,
+        "rel_20": -19.42,
+        "rel_60": -1.12
+      },
+      "entry_plan": {
+        "buy_zone": [
+          159856,
+          164800
+        ],
+        "stop": 146133,
+        "target": 197900,
+        "rr": 1.77,
+        "size_pct": 18
+      },
+      "flags": [
+        "falling_knife"
+      ],
       "tf_agreement": "일치 (매수)",
-      "rsi": 44.52,
-      "macd": -4034.93,
-      "bb_upper": 192925,
-      "bb_lower": 146385,
+      "rsi": 41.54,
+      "macd": -4290.2,
+      "bb_upper": 192857,
+      "bb_lower": 146133,
       "daily": {
         "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 44.52,
-          "stoch_k": 88.67,
-          "stoch_d": 81.67,
-          "macd": -4034.93,
-          "macd_signal": -5128.74,
-          "macd_hist": 1093.81,
-          "bb_upper": 192925,
-          "bb_lower": 146385,
-          "bb_sma": 169655,
-          "bb_width": 0.2743,
-          "price": 168000,
-          "price_pct_1d": -0.94,
+          "rsi": 41.54,
+          "stoch_k": 72.91,
+          "stoch_d": 76.41,
+          "macd": -4290.2,
+          "macd_signal": -5179.79,
+          "macd_hist": 889.6,
+          "bb_upper": 192857,
+          "bb_lower": 146133,
+          "bb_sma": 169495,
+          "bb_width": 0.2757,
+          "price": 164800,
+          "price_pct_1d": -2.83,
           "bullish_align": false,
-          "obv": 54727246,
-          "obv_ma20": 52787438,
+          "obv": 54521036,
+          "obv_ma20": 52777127,
           "vol_surge": false,
-          "vol_ratio": 0.29,
+          "vol_ratio": 0.53,
           "breakout_52w": false,
-          "atr": 3193,
-          "atr_ratio": 0.019,
+          "atr": 3421,
+          "atr_ratio": 0.0208,
           "high_volatility": false
         }
       },
@@ -665,9 +1569,10 @@
         "score": 1
       },
       "signals": [
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.53배) | KOSPI 대비 20일 -19.4%p | RR 1.77 (손절 -11.3% / 목표 +20.1%) | OBV 20일 상승 | 저변동성 안정 (ATR 2.1%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
-        "[주봉] RSI 강한 과매도 (24.0) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] RSI 강한 과매도 (21.6) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -677,52 +1582,128 @@
       "name": "현대모비스",
       "market": "KR",
       "currency": "KRW",
-      "price": 362000,
-      "price_pct_1d": 1.83,
+      "price": 351000,
+      "price_pct_1d": -1.27,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 4,
-      "tf_agreement": "일치 (매수)",
-      "rsi": 51.42,
-      "macd": -1356.33,
-      "bb_upper": 371981,
-      "bb_lower": 319219,
+      "score_model": "mf_v1",
+      "composite": 54.4,
+      "final_score": 1,
+      "final_score_legacy": -1,
+      "factors": {
+        "trend": {
+          "score": 48.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -10.9%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.77배)"
+          ]
+        },
+        "rs": {
+          "score": 37.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -5.5%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 3.36 (손절 -1.7% / 목표 +5.7%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 65.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.3%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 345050,
+        "resistance": 371000,
+        "stop_pct": 1.7,
+        "target_pct": 5.7,
+        "rr": 3.36
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 0.57,
+        "index_ret_20": 6.07,
+        "rel_20": -5.49,
+        "rel_60": 4.53
+      },
+      "entry_plan": {
+        "buy_zone": [
+          348500,
+          351000
+        ],
+        "stop": 345050,
+        "target": 371000,
+        "rr": 3.36,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 48.81,
+      "macd": -2233.82,
+      "bb_upper": 370431,
+      "bb_lower": 319669,
       "daily": {
-        "score": 2,
+        "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 51.42,
-          "stoch_k": 100.0,
-          "stoch_d": 80.59,
-          "macd": -1356.33,
-          "macd_signal": -4061.59,
-          "macd_hist": 2705.27,
-          "bb_upper": 371981,
-          "bb_lower": 319219,
-          "bb_sma": 345600,
-          "bb_width": 0.1527,
-          "price": 362000,
-          "price_pct_1d": 1.83,
+          "rsi": 48.81,
+          "stoch_k": 82.42,
+          "stoch_d": 74.73,
+          "macd": -2233.82,
+          "macd_signal": -4237.09,
+          "macd_hist": 2003.27,
+          "bb_upper": 370431,
+          "bb_lower": 319669,
+          "bb_sma": 345050,
+          "bb_width": 0.1471,
+          "price": 351000,
+          "price_pct_1d": -1.27,
           "bullish_align": false,
-          "obv": 2786791,
-          "obv_ma20": 2727525,
+          "obv": 2496091,
+          "obv_ma20": 2712990,
           "vol_surge": false,
-          "vol_ratio": 0.45,
+          "vol_ratio": 0.77,
           "breakout_52w": false,
-          "atr": 15143,
-          "atr_ratio": 0.0418,
+          "atr": 15000,
+          "atr_ratio": 0.0427,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 1
+        "score": 3
       },
       "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 일치 (매수)"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.77배) | KOSPI 대비 20일 -5.5%p | RR 3.36 (손절 -1.7% / 목표 +5.7%) | OBV 20일 하락 | ATR 4.3%",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호)",
+        "[주봉] RSI 과매도 (29.4) | OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -731,40 +1712,114 @@
       "name": "한미반도체",
       "market": "KR",
       "currency": "KRW",
-      "price": 187400,
-      "price_pct_1d": 2.29,
+      "price": 176900,
+      "price_pct_1d": -3.44,
       "status": "관망 (중립)",
       "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 53.8,
       "final_score": 1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -7.8%"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.72배)"
+          ]
+        },
+        "rs": {
+          "score": 55.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 +3.5%p"
+          ]
+        },
+        "rr": {
+          "score": 55.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.36 (손절 -5.1% / 목표 +6.9%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 65.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.2%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 167955,
+        "resistance": 189100,
+        "stop_pct": 5.06,
+        "target_pct": 6.9,
+        "rr": 1.36
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 9.6,
+        "index_ret_20": 6.07,
+        "rel_20": 3.54,
+        "rel_60": -3.16
+      },
+      "entry_plan": {
+        "buy_zone": [
+          171593,
+          176900
+        ],
+        "stop": 167955,
+        "target": 189100,
+        "rr": 1.36,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 58.65,
-      "macd": -4326.37,
-      "bb_upper": 193004,
-      "bb_lower": 143956,
+      "rsi": 53.45,
+      "macd": -5163.98,
+      "bb_upper": 191190,
+      "bb_lower": 144720,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 58.65,
-          "stoch_k": 100.0,
-          "stoch_d": 94.96,
-          "macd": -4326.37,
-          "macd_signal": -9206.53,
-          "macd_hist": 4880.15,
-          "bb_upper": 193004,
-          "bb_lower": 143956,
-          "bb_sma": 168480,
-          "bb_width": 0.2911,
-          "price": 187400,
-          "price_pct_1d": 2.29,
+          "rsi": 53.45,
+          "stoch_k": 82.45,
+          "stoch_d": 89.11,
+          "macd": -5163.98,
+          "macd_signal": -9374.05,
+          "macd_hist": 4210.07,
+          "bb_upper": 191190,
+          "bb_lower": 144720,
+          "bb_sma": 167955,
+          "bb_width": 0.2767,
+          "price": 176900,
+          "price_pct_1d": -3.44,
           "bullish_align": false,
-          "obv": 94760955,
-          "obv_ma20": 92271770,
+          "obv": 94086605,
+          "obv_ma20": 92238052,
           "vol_surge": false,
-          "vol_ratio": 0.35,
+          "vol_ratio": 0.72,
           "breakout_52w": false,
-          "atr": 7307,
-          "atr_ratio": 0.039,
+          "atr": 7457,
+          "atr_ratio": 0.0422,
           "high_volatility": false
         }
       },
@@ -773,9 +1828,10 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.72배) | KOSPI 대비 20일 +3.5%p | RR 1.36 (손절 -5.1% / 목표 +6.9%) | OBV 20일 상승 | ATR 4.2%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=9.3%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=9.5%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 중립"
       ]
     },
@@ -785,40 +1841,113 @@
       "name": "삼성SDI",
       "market": "KR",
       "currency": "KRW",
-      "price": 485000,
-      "price_pct_1d": 1.36,
+      "price": 461000,
+      "price_pct_1d": -3.66,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
+      "score_model": "mf_v1",
+      "composite": 52.9,
+      "final_score": 1,
+      "final_score_legacy": -2,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -4.5%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.60배)"
+          ]
+        },
+        "rs": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -7.6%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 3.88 (손절 -2.9% / 목표 +11.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.9%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 447850,
+        "resistance": 512000,
+        "stop_pct": 2.85,
+        "target_pct": 11.06,
+        "rr": 3.88
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -1.5,
+        "index_ret_20": 6.07,
+        "rel_20": -7.56,
+        "rel_60": 8.5
+      },
+      "entry_plan": {
+        "buy_zone": [
+          452328,
+          461000
+        ],
+        "stop": 447850,
+        "target": 512000,
+        "rr": 3.88,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 54.7,
-      "macd": -7729.34,
-      "bb_upper": 504768,
-      "bb_lower": 393332,
+      "rsi": 49.7,
+      "macd": -9643.87,
+      "bb_upper": 501296,
+      "bb_lower": 394404,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 54.7,
-          "stoch_k": 100.0,
-          "stoch_d": 94.51,
-          "macd": -7729.34,
-          "macd_signal": -16535.91,
-          "macd_hist": 8806.57,
-          "bb_upper": 504768,
-          "bb_lower": 393332,
-          "bb_sma": 449050,
-          "bb_width": 0.2482,
-          "price": 485000,
-          "price_pct_1d": 1.36,
+          "rsi": 49.7,
+          "stoch_k": 78.79,
+          "stoch_d": 87.44,
+          "macd": -9643.87,
+          "macd_signal": -16918.81,
+          "macd_hist": 7274.95,
+          "bb_upper": 501296,
+          "bb_lower": 394404,
+          "bb_sma": 447850,
+          "bb_width": 0.2387,
+          "price": 461000,
+          "price_pct_1d": -3.66,
           "bullish_align": false,
-          "obv": 30291657,
-          "obv_ma20": 29774188,
+          "obv": 29759575,
+          "obv_ma20": 29747584,
           "vol_surge": false,
-          "vol_ratio": 0.29,
+          "vol_ratio": 0.6,
           "breakout_52w": false,
-          "atr": 17107,
-          "atr_ratio": 0.0353,
+          "atr": 17893,
+          "atr_ratio": 0.0388,
           "high_volatility": false
         }
       },
@@ -827,9 +1956,10 @@
         "score": -1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.60배) | KOSPI 대비 20일 -7.6%p | RR 3.88 (손절 -2.9% / 목표 +11.1%) | OBV 20일 하락 | ATR 3.9%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=7.0%) — 점수 하향 조정",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=6.9%) — 점수 하향 조정",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 불일치 (신호 상충)"
       ]
     },
@@ -839,40 +1969,113 @@
       "name": "LG에너지솔루션",
       "market": "KR",
       "currency": "KRW",
-      "price": 326500,
-      "price_pct_1d": 0.0,
+      "price": 318500,
+      "price_pct_1d": -2.45,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -3,
+      "score_model": "mf_v1",
+      "composite": 52.7,
+      "final_score": 1,
+      "final_score_legacy": -3,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -4.1%"
+          ]
+        },
+        "volume": {
+          "score": 38.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.25배)"
+          ]
+        },
+        "rs": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -11.7%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 5.81 (손절 -1.0% / 목표 +5.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.3%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 315475,
+        "resistance": 337000,
+        "stop_pct": 1.0,
+        "target_pct": 5.81,
+        "rr": 5.81
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -5.63,
+        "index_ret_20": 6.07,
+        "rel_20": -11.7,
+        "rel_60": 11.15
+      },
+      "entry_plan": {
+        "buy_zone": [
+          318500,
+          318500
+        ],
+        "stop": 315475,
+        "target": 337000,
+        "rr": 5.81,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 54.3,
-      "macd": -8490.89,
-      "bb_upper": 339758,
-      "bb_lower": 291992,
+      "rsi": 50.0,
+      "macd": -9129.07,
+      "bb_upper": 338872,
+      "bb_lower": 292078,
       "daily": {
         "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 54.3,
-          "stoch_k": 100.0,
-          "stoch_d": 94.95,
-          "macd": -8490.89,
-          "macd_signal": -12859.63,
-          "macd_hist": 4368.74,
-          "bb_upper": 339758,
-          "bb_lower": 291992,
-          "bb_sma": 315875,
-          "bb_width": 0.1512,
-          "price": 326500,
-          "price_pct_1d": 0.0,
+          "rsi": 50.0,
+          "stoch_k": 77.14,
+          "stoch_d": 87.33,
+          "macd": -9129.07,
+          "macd_signal": -12987.27,
+          "macd_hist": 3858.2,
+          "bb_upper": 338872,
+          "bb_lower": 292078,
+          "bb_sma": 315475,
+          "bb_width": 0.1483,
+          "price": 318500,
+          "price_pct_1d": -2.45,
           "bullish_align": false,
-          "obv": 2285005,
-          "obv_ma20": 7122262,
+          "obv": 2120137,
+          "obv_ma20": 7114018,
           "vol_surge": false,
-          "vol_ratio": 0.15,
+          "vol_ratio": 0.25,
           "breakout_52w": false,
-          "atr": 6643,
-          "atr_ratio": 0.0203,
+          "atr": 7214,
+          "atr_ratio": 0.0227,
           "high_volatility": false
         }
       },
@@ -881,9 +2084,10 @@
         "score": 1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.25배) | KOSPI 대비 20일 -11.7%p | RR 5.81 (손절 -1.0% / 목표 +5.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.3%)",
         "[일봉] OBV 하락 추세 (세력 이탈 신호)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 불일치 (신호 상충)"
       ]
     },
@@ -893,40 +2097,116 @@
       "name": "삼성바이오로직스",
       "market": "KR",
       "currency": "KRW",
-      "price": 1306000,
-      "price_pct_1d": -0.15,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
+      "price": 1310000,
+      "price_pct_1d": 0.15,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 39.5,
+      "final_score": -2,
+      "final_score_legacy": -9,
+      "factors": {
+        "trend": {
+          "score": 1.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -4.0%",
+            "역배열 낙폭과대 (20일 -13.6%)"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.51배)"
+          ]
+        },
+        "rs": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -19.7%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 5.00 (손절 -3.8% / 목표 +19.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 30.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 1.8%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 1260000,
+        "resistance": 1560000,
+        "stop_pct": 3.82,
+        "target_pct": 19.08,
+        "rr": 5.0
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -13.59,
+        "index_ret_20": 6.07,
+        "rel_20": -19.66,
+        "rel_60": 12.64
+      },
+      "entry_plan": {
+        "buy_zone": [
+          1272600,
+          1310000
+        ],
+        "stop": 1260000,
+        "target": 1560000,
+        "rr": 5.0,
+        "size_pct": 18
+      },
+      "flags": [
+        "falling_knife"
+      ],
       "tf_agreement": "일치 (매도)",
-      "rsi": 32.22,
-      "macd": -27533.55,
-      "bb_upper": 1497856,
-      "bb_lower": 1241044,
+      "rsi": 32.83,
+      "macd": -27214.46,
+      "bb_upper": 1497652,
+      "bb_lower": 1241648,
       "daily": {
         "score": -2,
         "valid": true,
         "snapshot": {
-          "rsi": 32.22,
-          "stoch_k": 14.29,
-          "stoch_d": 13.9,
-          "macd": -27533.55,
-          "macd_signal": -20157.64,
-          "macd_hist": -7375.91,
-          "bb_upper": 1497856,
-          "bb_lower": 1241044,
-          "bb_sma": 1369450,
-          "bb_width": 0.1875,
-          "price": 1306000,
-          "price_pct_1d": -0.15,
+          "rsi": 32.83,
+          "stoch_k": 17.46,
+          "stoch_d": 14.96,
+          "macd": -27214.46,
+          "macd_signal": -20093.82,
+          "macd_hist": -7120.64,
+          "bb_upper": 1497652,
+          "bb_lower": 1241648,
+          "bb_sma": 1369650,
+          "bb_width": 0.1869,
+          "price": 1310000,
+          "price_pct_1d": 0.15,
           "bullish_align": false,
-          "obv": -124866,
-          "obv_ma20": -72587,
+          "obv": -78542,
+          "obv_ma20": -70270,
           "vol_surge": false,
-          "vol_ratio": 0.28,
+          "vol_ratio": 0.51,
           "breakout_52w": false,
           "atr": 23500,
-          "atr_ratio": 0.018,
+          "atr_ratio": 0.0179,
           "high_volatility": false
         }
       },
@@ -935,9 +2215,10 @@
         "score": -4
       },
       "signals": [
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.51배) | KOSPI 대비 20일 -19.7%p | RR 5.00 (손절 -3.8% / 목표 +19.1%) | OBV 20일 하락 | 저변동성 안정 (ATR 1.8%)",
         "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] MACD 데드크로스 + 히스토그램 전환 확인 | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 일치 (매도)"
       ]
     },
@@ -947,52 +2228,127 @@
       "name": "현대차",
       "market": "KR",
       "currency": "KRW",
-      "price": 285000,
-      "price_pct_1d": 1.79,
+      "price": 274500,
+      "price_pct_1d": -1.96,
       "status": "관망 (중립)",
       "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 53.5,
       "final_score": 1,
-      "tf_agreement": "중립",
-      "rsi": 58.95,
-      "macd": -4020.47,
-      "bb_upper": 287882,
-      "bb_lower": 247477,
+      "final_score_legacy": -3,
+      "factors": {
+        "trend": {
+          "score": 48.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -12.8%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 58.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 양호 (1.2배)"
+          ]
+        },
+        "rs": {
+          "score": 23.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -6.9%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.93 (손절 -2.7% / 목표 +7.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.2%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 267155,
+        "resistance": 296000,
+        "stop_pct": 2.68,
+        "target_pct": 7.83,
+        "rr": 2.93
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -0.83,
+        "index_ret_20": 6.07,
+        "rel_20": -6.9,
+        "rel_60": -6.19
+      },
+      "entry_plan": {
+        "buy_zone": [
+          269826,
+          274500
+        ],
+        "stop": 267155,
+        "target": 296000,
+        "rr": 2.93,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 54.67,
+      "macd": -4858.08,
+      "bb_upper": 285959,
+      "bb_lower": 248350,
       "daily": {
-        "score": 2,
+        "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 58.95,
-          "stoch_k": 100.0,
-          "stoch_d": 90.51,
-          "macd": -4020.47,
-          "macd_signal": -8823.17,
-          "macd_hist": 4802.7,
-          "bb_upper": 287882,
-          "bb_lower": 247477,
-          "bb_sma": 267680,
-          "bb_width": 0.1509,
-          "price": 285000,
-          "price_pct_1d": 1.79,
+          "rsi": 54.67,
+          "stoch_k": 79.67,
+          "stoch_d": 83.73,
+          "macd": -4858.08,
+          "macd_signal": -8990.69,
+          "macd_hist": 4132.61,
+          "bb_upper": 285959,
+          "bb_lower": 248350,
+          "bb_sma": 267155,
+          "bb_width": 0.1408,
+          "price": 274500,
+          "price_pct_1d": -1.96,
           "bullish_align": false,
-          "obv": 43600444,
-          "obv_ma20": 43224657,
+          "obv": 42682257,
+          "obv_ma20": 43178747,
           "vol_surge": false,
-          "vol_ratio": 0.77,
+          "vol_ratio": 1.23,
           "breakout_52w": false,
-          "atr": 8803,
-          "atr_ratio": 0.0309,
+          "atr": 8839,
+          "atr_ratio": 0.0322,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 0
+        "score": 1
       },
       "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 과매도 (18.5) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 중립"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 양호 (1.2배) | KOSPI 대비 20일 -6.9%p | RR 2.93 (손절 -2.7% / 목표 +7.8%) | OBV 20일 하락 | ATR 3.2%",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호)",
+        "[주봉] RSI 강한 과매도 (13.3) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -1001,94 +2357,117 @@
       "name": "기아",
       "market": "KR",
       "currency": "KRW",
-      "price": 100700,
-      "price_pct_1d": 1.72,
+      "price": 100000,
+      "price_pct_1d": 1.01,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -3,
-      "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 59.73,
-      "macd": -1115.8,
-      "bb_upper": 102060,
-      "bb_lower": 87630,
-      "daily": {
-        "score": 2,
-        "valid": true,
-        "snapshot": {
-          "rsi": 59.73,
-          "stoch_k": 100.0,
-          "stoch_d": 97.88,
-          "macd": -1115.8,
-          "macd_signal": -2692.46,
-          "macd_hist": 1576.66,
-          "bb_upper": 102060,
-          "bb_lower": 87630,
-          "bb_sma": 94845,
-          "bb_width": 0.1521,
-          "price": 100700,
-          "price_pct_1d": 1.72,
-          "bullish_align": false,
-          "obv": 34258667,
-          "obv_ma20": 33777264,
-          "vol_surge": false,
-          "vol_ratio": 0.31,
-          "breakout_52w": false,
-          "atr": 2093,
-          "atr_ratio": 0.0208,
-          "high_volatility": false
+      "score_model": "mf_v1",
+      "composite": 44.2,
+      "final_score": -1,
+      "final_score_legacy": 1,
+      "factors": {
+        "trend": {
+          "score": 48.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -10.4%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 36.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 미동반 반등 (0.66배)"
+          ]
+        },
+        "rs": {
+          "score": 37.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -6.4%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.54 (손절 -5.2% / 목표 +2.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.0%)"
+          ]
         }
       },
-      "weekly": {
-        "valid": true,
-        "score": -2
+      "risk_reward": {
+        "support": 94810,
+        "resistance": 102800,
+        "stop_pct": 5.19,
+        "target_pct": 2.8,
+        "rr": 0.54
       },
-      "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 불일치 (신호 상충)"
-      ]
-    },
-    {
-      "ticker": "035720.KS",
-      "code": "035720",
-      "name": "카카오",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 31150,
-      "price_pct_1d": -1.89,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "final_score": 1,
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -0.3,
+        "index_ret_20": 6.07,
+        "rel_20": -6.37,
+        "rel_60": 1.16
+      },
+      "entry_plan": {
+        "buy_zone": [
+          97000,
+          100000
+        ],
+        "stop": 94810,
+        "target": 102800,
+        "rr": 0.54,
+        "size_pct": 18
+      },
+      "flags": [
+        "fake_rebound"
+      ],
       "tf_agreement": "중립",
-      "rsi": 43.43,
-      "macd": -76.5,
-      "bb_upper": 32945,
-      "bb_lower": 29725,
+      "rsi": 58.74,
+      "macd": -1171.64,
+      "bb_upper": 101911,
+      "bb_lower": 87709,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 43.43,
-          "stoch_k": 74.58,
-          "stoch_d": 74.38,
-          "macd": -76.5,
-          "macd_signal": -166.87,
-          "macd_hist": 90.36,
-          "bb_upper": 32945,
-          "bb_lower": 29725,
-          "bb_sma": 31335,
-          "bb_width": 0.1028,
-          "price": 31150,
-          "price_pct_1d": -1.89,
+          "rsi": 58.74,
+          "stoch_k": 100.0,
+          "stoch_d": 97.88,
+          "macd": -1171.64,
+          "macd_signal": -2703.63,
+          "macd_hist": 1531.99,
+          "bb_upper": 101911,
+          "bb_lower": 87709,
+          "bb_sma": 94810,
+          "bb_width": 0.1498,
+          "price": 100000,
+          "price_pct_1d": 1.01,
           "bullish_align": false,
-          "obv": 40455837,
-          "obv_ma20": 37736707,
+          "obv": 34608781,
+          "obv_ma20": 33794770,
           "vol_surge": false,
-          "vol_ratio": 0.35,
+          "vol_ratio": 0.66,
           "breakout_52w": false,
-          "atr": 707,
-          "atr_ratio": 0.0227,
+          "atr": 2043,
+          "atr_ratio": 0.0204,
           "high_volatility": false
         }
       },
@@ -1097,9 +2476,138 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 미동반 반등 (0.66배) | KOSPI 대비 20일 -6.4%p | RR 0.54 (손절 -5.2% / 목표 +2.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.0%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 과매도 (25.6) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] RSI 과매도 (29.4) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 중립"
+      ]
+    },
+    {
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 30950,
+      "price_pct_1d": -2.52,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 43.5,
+      "final_score": -1,
+      "final_score_legacy": 0,
+      "factors": {
+        "trend": {
+          "score": 16.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -5.9%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.55배)"
+          ]
+        },
+        "rs": {
+          "score": 37.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -10.2%p"
+          ]
+        },
+        "rr": {
+          "score": 68.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.89 (손절 -4.0% / 목표 +7.6%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.3%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 29707,
+        "resistance": 33300,
+        "stop_pct": 4.01,
+        "target_pct": 7.59,
+        "rr": 1.89
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": -4.18,
+        "index_ret_20": 6.07,
+        "rel_20": -10.25,
+        "rel_60": 7.96
+      },
+      "entry_plan": {
+        "buy_zone": [
+          30022,
+          30950
+        ],
+        "stop": 29707,
+        "target": 33300,
+        "rr": 1.89,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 42.57,
+      "macd": -92.46,
+      "bb_upper": 32943,
+      "bb_lower": 29707,
+      "daily": {
+        "score": 1,
+        "valid": true,
+        "snapshot": {
+          "rsi": 42.57,
+          "stoch_k": 67.8,
+          "stoch_d": 72.12,
+          "macd": -92.46,
+          "macd_signal": -170.06,
+          "macd_hist": 77.6,
+          "bb_upper": 32943,
+          "bb_lower": 29707,
+          "bb_sma": 31325,
+          "bb_width": 0.1033,
+          "price": 30950,
+          "price_pct_1d": -2.52,
+          "bullish_align": false,
+          "obv": 40159669,
+          "obv_ma20": 37721898,
+          "vol_surge": false,
+          "vol_ratio": 0.55,
+          "breakout_52w": false,
+          "atr": 721,
+          "atr_ratio": 0.0233,
+          "high_volatility": false
+        }
+      },
+      "weekly": {
+        "valid": true,
+        "score": 0
+      },
+      "signals": [
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.55배) | KOSPI 대비 20일 -10.2%p | RR 1.89 (손절 -4.0% / 목표 +7.6%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.3%)",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
+        "[주봉] RSI 과매도 (24.8) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 중립"
       ]
     },
@@ -1109,40 +2617,114 @@
       "name": "KB금융",
       "market": "KR",
       "currency": "KRW",
-      "price": 151700,
-      "price_pct_1d": 0.8,
-      "status": "매도 검토",
-      "color": "#1f77b4",
-      "final_score": -7,
+      "price": 150500,
+      "price_pct_1d": 0.0,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 42.6,
+      "final_score": -1,
+      "final_score_legacy": -7,
+      "factors": {
+        "trend": {
+          "score": 16.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -3.3%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.64배)"
+          ]
+        },
+        "rs": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -5.6%p"
+          ]
+        },
+        "rr": {
+          "score": 68.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.61 (손절 -5.4% / 목표 +8.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.0%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 142300,
+        "resistance": 163700,
+        "stop_pct": 5.45,
+        "target_pct": 8.77,
+        "rr": 1.61
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 0.44,
+        "index_ret_20": 6.07,
+        "rel_20": -5.63,
+        "rel_60": 9.5
+      },
+      "entry_plan": {
+        "buy_zone": [
+          145985,
+          150500
+        ],
+        "stop": 142300,
+        "target": 163700,
+        "rr": 1.61,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "일치 (매도)",
-      "rsi": 38.3,
-      "macd": -1987.36,
-      "bb_upper": 160673,
-      "bb_lower": 141825,
+      "rsi": 36.5,
+      "macd": -2083.08,
+      "bb_upper": 160616,
+      "bb_lower": 141762,
       "daily": {
         "score": -2,
         "valid": true,
         "snapshot": {
-          "rsi": 38.3,
-          "stoch_k": 61.07,
-          "stoch_d": 41.59,
-          "macd": -1987.36,
-          "macd_signal": -2396.04,
-          "macd_hist": 408.68,
-          "bb_upper": 160673,
-          "bb_lower": 141825,
-          "bb_sma": 151249,
-          "bb_width": 0.1246,
-          "price": 151700,
-          "price_pct_1d": 0.8,
+          "rsi": 36.5,
+          "stoch_k": 51.91,
+          "stoch_d": 38.53,
+          "macd": -2083.08,
+          "macd_signal": -2415.18,
+          "macd_hist": 332.1,
+          "bb_upper": 160616,
+          "bb_lower": 141762,
+          "bb_sma": 151189,
+          "bb_width": 0.1247,
+          "price": 150500,
+          "price_pct_1d": 0.0,
           "bullish_align": false,
-          "obv": 14601644,
-          "obv_ma20": 14608579,
+          "obv": 14262116,
+          "obv_ma20": 14591603,
           "vol_surge": false,
-          "vol_ratio": 0.39,
+          "vol_ratio": 0.64,
           "breakout_52w": false,
-          "atr": 3021,
-          "atr_ratio": 0.0199,
+          "atr": 2936,
+          "atr_ratio": 0.0195,
           "high_volatility": false
         }
       },
@@ -1151,9 +2733,10 @@
         "score": -2
       },
       "signals": [
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.64배) | KOSPI 대비 20일 -5.6%p | RR 1.61 (손절 -5.4% / 목표 +8.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.0%)",
         "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 일치 (매도)"
       ]
     },
@@ -1163,40 +2746,114 @@
       "name": "신한지주",
       "market": "KR",
       "currency": "KRW",
-      "price": 88500,
-      "price_pct_1d": 0.68,
+      "price": 87800,
+      "price_pct_1d": -0.11,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 4,
+      "score_model": "mf_v1",
+      "composite": 56.7,
+      "final_score": 1,
+      "final_score_legacy": 4,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -6.6%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.50배)"
+          ]
+        },
+        "rs": {
+          "score": 47.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -4.8%p"
+          ]
+        },
+        "rr": {
+          "score": 78.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.18 (손절 -1.6% / 목표 +3.5%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 1.7%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 86375,
+        "resistance": 90900,
+        "stop_pct": 1.62,
+        "target_pct": 3.53,
+        "rr": 2.18
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 1.27,
+        "index_ret_20": 6.07,
+        "rel_20": -4.8,
+        "rel_60": 1.01
+      },
+      "entry_plan": {
+        "buy_zone": [
+          87239,
+          87800
+        ],
+        "stop": 86375,
+        "target": 90900,
+        "rr": 2.18,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "일치 (매수)",
-      "rsi": 44.81,
-      "macd": -1018.86,
-      "bb_upper": 90348,
-      "bb_lower": 82472,
+      "rsi": 43.0,
+      "macd": -1074.7,
+      "bb_upper": 90247,
+      "bb_lower": 82503,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 44.81,
-          "stoch_k": 100.0,
-          "stoch_d": 76.19,
-          "macd": -1018.86,
-          "macd_signal": -1779.89,
-          "macd_hist": 761.03,
-          "bb_upper": 90348,
-          "bb_lower": 82472,
-          "bb_sma": 86410,
-          "bb_width": 0.0912,
-          "price": 88500,
-          "price_pct_1d": 0.68,
+          "rsi": 43.0,
+          "stoch_k": 98.21,
+          "stoch_d": 75.6,
+          "macd": -1074.7,
+          "macd_signal": -1791.06,
+          "macd_hist": 716.35,
+          "bb_upper": 90247,
+          "bb_lower": 82503,
+          "bb_sma": 86375,
+          "bb_width": 0.0897,
+          "price": 87800,
+          "price_pct_1d": -0.11,
           "bullish_align": false,
-          "obv": 6821057,
-          "obv_ma20": 4700500,
+          "obv": 6121870,
+          "obv_ma20": 4665541,
           "vol_surge": false,
-          "vol_ratio": 0.3,
+          "vol_ratio": 0.5,
           "breakout_52w": false,
-          "atr": 1514,
-          "atr_ratio": 0.0171,
+          "atr": 1479,
+          "atr_ratio": 0.0168,
           "high_volatility": false
         }
       },
@@ -1205,9 +2862,10 @@
         "score": 1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.50배) | KOSPI 대비 20일 -4.8%p | RR 2.18 (손절 -1.6% / 목표 +3.5%) | OBV 20일 하락 | 저변동성 안정 (ATR 1.7%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 강한 과매도 (27.5) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
+        "[주봉] RSI 강한 과매도 (26.3) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -1217,52 +2875,127 @@
       "name": "POSCO홀딩스",
       "market": "KR",
       "currency": "KRW",
-      "price": 272500,
-      "price_pct_1d": 1.3,
+      "price": 266000,
+      "price_pct_1d": -1.12,
       "status": "관망 (중립)",
       "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 56.7,
       "final_score": 1,
-      "tf_agreement": "중립",
-      "rsi": 54.07,
-      "macd": -4251.36,
-      "bb_upper": 279404,
-      "bb_lower": 241352,
+      "final_score_legacy": 4,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -7.2%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.68배)"
+          ]
+        },
+        "rs": {
+          "score": 47.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSPI 대비 20일 -4.9%p"
+          ]
+        },
+        "rr": {
+          "score": 78.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.14 (손절 -2.2% / 목표 +4.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.0%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 260053,
+        "resistance": 278738,
+        "stop_pct": 2.24,
+        "target_pct": 4.79,
+        "rr": 2.14
+      },
+      "relative_strength": {
+        "index": "KOSPI",
+        "ret_20": 1.19,
+        "index_ret_20": 6.07,
+        "rel_20": -4.87,
+        "rel_60": 3.21
+      },
+      "entry_plan": {
+        "buy_zone": [
+          262654,
+          266000
+        ],
+        "stop": 260053,
+        "target": 278738,
+        "rr": 2.14,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "일치 (매수)",
+      "rsi": 49.77,
+      "macd": -4769.88,
+      "bb_upper": 278418,
+      "bb_lower": 241688,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 54.07,
-          "stoch_k": 100.0,
-          "stoch_d": 85.75,
-          "macd": -4251.36,
-          "macd_signal": -7532.45,
-          "macd_hist": 3281.1,
-          "bb_upper": 279404,
-          "bb_lower": 241352,
-          "bb_sma": 260378,
-          "bb_width": 0.1461,
-          "price": 272500,
-          "price_pct_1d": 1.3,
+          "rsi": 49.77,
+          "stoch_k": 89.46,
+          "stoch_d": 82.23,
+          "macd": -4769.88,
+          "macd_signal": -7636.16,
+          "macd_hist": 2866.28,
+          "bb_upper": 278418,
+          "bb_lower": 241688,
+          "bb_sma": 260053,
+          "bb_width": 0.1412,
+          "price": 266000,
+          "price_pct_1d": -1.12,
           "bullish_align": false,
-          "obv": 11410736,
-          "obv_ma20": 11183700,
+          "obv": 11219509,
+          "obv_ma20": 11174138,
           "vol_surge": false,
-          "vol_ratio": 0.28,
+          "vol_ratio": 0.68,
           "breakout_52w": false,
-          "atr": 5402,
-          "atr_ratio": 0.0198,
+          "atr": 5366,
+          "atr_ratio": 0.0202,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 0
+        "score": 1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.68배) | KOSPI 대비 20일 -4.9%p | RR 2.14 (손절 -2.2% / 목표 +4.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.0%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 과매도 (25.5) | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] KOSPI 중립 (RSI 57, 주간 20.0%)",
-        "[타임프레임] 중립"
+        "[주봉] RSI 강한 과매도 (21.5) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] KOSPI 중립 (RSI 56, 주간 9.2%)",
+        "[타임프레임] 일치 (매수)"
       ]
     },
     {
@@ -1271,94 +3004,113 @@
       "name": "에코프로비엠",
       "market": "KR",
       "currency": "KRW",
-      "price": 95600,
-      "price_pct_1d": 0.21,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "final_score": 5,
-      "tf_agreement": "일치 (매수)",
-      "rsi": 59.88,
-      "macd": -512.76,
-      "bb_upper": 98886,
-      "bb_lower": 76354,
-      "daily": {
-        "score": 2,
-        "valid": true,
-        "snapshot": {
-          "rsi": 59.88,
-          "stoch_k": 100.0,
-          "stoch_d": 92.31,
-          "macd": -512.76,
-          "macd_signal": -2456.99,
-          "macd_hist": 1944.23,
-          "bb_upper": 98886,
-          "bb_lower": 76354,
-          "bb_sma": 87620,
-          "bb_width": 0.2572,
-          "price": 95600,
-          "price_pct_1d": 0.21,
-          "bullish_align": false,
-          "obv": 39716982,
-          "obv_ma20": 39506287,
-          "vol_surge": false,
-          "vol_ratio": 0.31,
-          "breakout_52w": false,
-          "atr": 3471,
-          "atr_ratio": 0.0363,
-          "high_volatility": false
-        }
-      },
-      "weekly": {
-        "valid": true,
-        "score": 2
-      },
-      "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] MACD 골든크로스 + 히스토그램 전환 확인 | OBV 상승 (MACD와 동시 — 가중치 제한) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.9%) — 점수 하향 조정",
-        "[시장] KOSDAQ 중립 (RSI 59, 주간 14.9%)",
-        "[타임프레임] 일치 (매수)"
-      ]
-    },
-    {
-      "ticker": "196170.KQ",
-      "code": "196170",
-      "name": "알테오젠",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 189000,
-      "price_pct_1d": -2.38,
+      "price": 90800,
+      "price_pct_1d": -4.82,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 1,
+      "score_model": "mf_v1",
+      "composite": 46.7,
+      "final_score": -1,
+      "final_score_legacy": -1,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -7.6%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.59배)"
+          ]
+        },
+        "rs": {
+          "score": 33.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSDAQ 대비 20일 -3.4%p"
+          ]
+        },
+        "rr": {
+          "score": 68.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.93 (손절 -3.8% / 목표 +7.3%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 65.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.2%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 87380,
+        "resistance": 97400,
+        "stop_pct": 3.77,
+        "target_pct": 7.27,
+        "rr": 1.93
+      },
+      "relative_strength": {
+        "index": "KOSDAQ",
+        "ret_20": 9.27,
+        "index_ret_20": 12.63,
+        "rel_20": -3.36,
+        "rel_60": -3.15
+      },
+      "entry_plan": {
+        "buy_zone": [
+          88254,
+          90800
+        ],
+        "stop": 87380,
+        "target": 97400,
+        "rr": 1.93,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 62.7,
-      "macd": -5788.08,
-      "bb_upper": 197397,
-      "bb_lower": 158193,
+      "rsi": 54.53,
+      "macd": -895.67,
+      "bb_upper": 98123,
+      "bb_lower": 76637,
       "daily": {
-        "score": 2,
+        "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 62.7,
-          "stoch_k": 85.92,
-          "stoch_d": 91.2,
-          "macd": -5788.08,
-          "macd_signal": -10503.09,
-          "macd_hist": 4715.01,
-          "bb_upper": 197397,
-          "bb_lower": 158193,
-          "bb_sma": 177795,
-          "bb_width": 0.2205,
-          "price": 189000,
-          "price_pct_1d": -2.38,
+          "rsi": 54.53,
+          "stoch_k": 71.25,
+          "stoch_d": 82.72,
+          "macd": -895.67,
+          "macd_signal": -2533.57,
+          "macd_hist": 1637.9,
+          "bb_upper": 98123,
+          "bb_lower": 76637,
+          "bb_sma": 87380,
+          "bb_width": 0.2459,
+          "price": 90800,
+          "price_pct_1d": -4.82,
           "bullish_align": false,
-          "obv": -3551723,
-          "obv_ma20": -4264408,
+          "obv": 39342692,
+          "obv_ma20": 39487573,
           "vol_surge": false,
-          "vol_ratio": 0.29,
+          "vol_ratio": 0.59,
           "breakout_52w": false,
-          "atr": 4864,
-          "atr_ratio": 0.0257,
+          "atr": 3786,
+          "atr_ratio": 0.0417,
           "high_volatility": false
         }
       },
@@ -1367,9 +3119,138 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.59배) | KOSDAQ 대비 20일 -3.4%p | RR 1.93 (손절 -3.8% / 목표 +7.3%) | OBV 20일 하락 | ATR 4.2%",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호)",
+        "[주봉] MACD 골든크로스 + 히스토그램 전환 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=9.1%) — 점수 하향 조정",
+        "[시장] KOSDAQ 강세 (RSI 60, 주간 2.3%)",
+        "[타임프레임] 중립"
+      ]
+    },
+    {
+      "ticker": "196170.KQ",
+      "code": "196170",
+      "name": "알테오젠",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 183300,
+      "price_pct_1d": -5.32,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 46.1,
+      "final_score": -1,
+      "final_score_legacy": 2,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -16.9%"
+          ]
+        },
+        "volume": {
+          "score": 38.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.48배)"
+          ]
+        },
+        "rs": {
+          "score": 16.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSDAQ 대비 20일 -21.2%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.87 (손절 -3.2% / 목표 +9.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 2.9%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 177510,
+        "resistance": 199900,
+        "stop_pct": 3.16,
+        "target_pct": 9.06,
+        "rr": 2.87
+      },
+      "relative_strength": {
+        "index": "KOSDAQ",
+        "ret_20": -8.58,
+        "index_ret_20": 12.63,
+        "rel_20": -21.2,
+        "rel_60": -24.16
+      },
+      "entry_plan": {
+        "buy_zone": [
+          179285,
+          183300
+        ],
+        "stop": 177510,
+        "target": 199900,
+        "rr": 2.87,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 57.86,
+      "macd": -6242.78,
+      "bb_upper": 196585,
+      "bb_lower": 158435,
+      "daily": {
+        "score": 2,
+        "valid": true,
+        "snapshot": {
+          "rsi": 57.86,
+          "stoch_k": 69.21,
+          "stoch_d": 85.63,
+          "macd": -6242.78,
+          "macd_signal": -10594.03,
+          "macd_hist": 4351.25,
+          "bb_upper": 196585,
+          "bb_lower": 158435,
+          "bb_sma": 177510,
+          "bb_width": 0.2149,
+          "price": 183300,
+          "price_pct_1d": -5.32,
+          "bullish_align": false,
+          "obv": -3672688,
+          "obv_ma20": -4270456,
+          "vol_surge": false,
+          "vol_ratio": 0.48,
+          "breakout_52w": false,
+          "atr": 5271,
+          "atr_ratio": 0.0288,
+          "high_volatility": false
+        }
+      },
+      "weekly": {
+        "valid": true,
+        "score": 0
+      },
+      "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.48배) | KOSDAQ 대비 20일 -21.2%p | RR 2.87 (손절 -3.2% / 목표 +9.1%) | OBV 20일 하락 | ATR 2.9%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] RSI 강한 과매도 (13.4) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=6.8%) — 점수 하향 조정",
-        "[시장] KOSDAQ 중립 (RSI 59, 주간 14.9%)",
+        "[주봉] RSI 강한 과매도 (11.9) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=7.0%) — 점수 하향 조정",
+        "[시장] KOSDAQ 강세 (RSI 60, 주간 2.3%)",
         "[타임프레임] 중립"
       ]
     },
@@ -1379,52 +3260,126 @@
       "name": "에코프로",
       "market": "KR",
       "currency": "KRW",
-      "price": 75600,
-      "price_pct_1d": 0.8,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "final_score": 5,
-      "tf_agreement": "일치 (매수)",
-      "rsi": 57.32,
-      "macd": -240.38,
-      "bb_upper": 78517,
-      "bb_lower": 61023,
+      "price": 71800,
+      "price_pct_1d": -4.27,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 52.4,
+      "final_score": 0,
+      "final_score_legacy": 2,
+      "factors": {
+        "trend": {
+          "score": 40.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -7.2%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.69배)"
+          ]
+        },
+        "rs": {
+          "score": 33.0,
+          "weight": 0.2,
+          "notes": [
+            "KOSDAQ 대비 20일 -4.2%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.57 (손절 -3.1% / 목표 +7.9%)"
+          ]
+        },
+        "momentum": {
+          "score": 73.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승"
+          ]
+        },
+        "risk": {
+          "score": 65.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 4.2%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 69580,
+        "resistance": 77500,
+        "stop_pct": 3.09,
+        "target_pct": 7.94,
+        "rr": 2.57
+      },
+      "relative_strength": {
+        "index": "KOSDAQ",
+        "ret_20": 8.46,
+        "index_ret_20": 12.63,
+        "rel_20": -4.17,
+        "rel_60": -1.22
+      },
+      "entry_plan": {
+        "buy_zone": [
+          70276,
+          71800
+        ],
+        "stop": 69580,
+        "target": 77500,
+        "rr": 2.57,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "중립",
+      "rsi": 52.37,
+      "macd": -543.52,
+      "bb_upper": 77951,
+      "bb_lower": 61209,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 57.32,
-          "stoch_k": 100.0,
-          "stoch_d": 91.46,
-          "macd": -240.38,
-          "macd_signal": -1590.96,
-          "macd_hist": 1350.58,
-          "bb_upper": 78517,
-          "bb_lower": 61023,
-          "bb_sma": 69770,
-          "bb_width": 0.2508,
-          "price": 75600,
-          "price_pct_1d": 0.8,
+          "rsi": 52.37,
+          "stoch_k": 71.07,
+          "stoch_d": 81.82,
+          "macd": -543.52,
+          "macd_signal": -1651.59,
+          "macd_hist": 1108.07,
+          "bb_upper": 77951,
+          "bb_lower": 61209,
+          "bb_sma": 69580,
+          "bb_width": 0.2406,
+          "price": 71800,
+          "price_pct_1d": -4.27,
           "bullish_align": false,
-          "obv": 136869277,
-          "obv_ma20": 136103606,
+          "obv": 136079881,
+          "obv_ma20": 136064137,
           "vol_surge": false,
-          "vol_ratio": 0.35,
+          "vol_ratio": 0.69,
           "breakout_52w": false,
-          "atr": 2829,
-          "atr_ratio": 0.0374,
+          "atr": 3014,
+          "atr_ratio": 0.042,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 2
+        "score": 0
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.69배) | KOSDAQ 대비 20일 -4.2%p | RR 2.57 (손절 -3.1% / 목표 +7.9%) | OBV 20일 상승 | ATR 4.2%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] MACD 골든크로스 + 히스토그램 전환 확인 | OBV 상승 (MACD와 동시 — 가중치 제한) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=7.2%) — 점수 하향 조정",
-        "[시장] KOSDAQ 중립 (RSI 59, 주간 14.9%)",
-        "[타임프레임] 일치 (매수)"
+        "[주봉] MACD 골든크로스 + 히스토그램 전환 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=7.4%) — 점수 하향 조정",
+        "[시장] KOSDAQ 강세 (RSI 60, 주간 2.3%)",
+        "[타임프레임] 중립"
       ]
     },
     {
@@ -1433,40 +3388,117 @@
       "name": "NVIDIA",
       "market": "US",
       "currency": "USD",
-      "price": 151.72,
-      "price_pct_1d": -3.0,
+      "price": 150.57,
+      "price_pct_1d": -0.76,
       "status": "매도 검토",
       "color": "#1f77b4",
-      "final_score": -6,
+      "score_model": "mf_v1",
+      "composite": 24.9,
+      "final_score": -5,
+      "final_score_legacy": -6,
+      "factors": {
+        "trend": {
+          "score": 1.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -9.3%",
+            "역배열 낙폭과대 (20일 -24.6%)"
+          ]
+        },
+        "volume": {
+          "score": 38.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.70배)"
+          ]
+        },
+        "rs": {
+          "score": 16.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 -21.0%p"
+          ]
+        },
+        "rr": {
+          "score": 78.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.29 (손절 -13.2% / 목표 +30.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 48.0,
+          "weight": 0.1,
+          "notes": [
+            "고변동성·손절여유 확보 (ATR 5.2%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 130.76,
+        "resistance": 195.94,
+        "stop_pct": 13.16,
+        "target_pct": 30.13,
+        "rr": 2.29
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -24.64,
+        "index_ret_20": -3.6,
+        "rel_20": -21.04,
+        "rel_60": -29.69
+      },
+      "entry_plan": {
+        "buy_zone": [
+          146.05,
+          150.57
+        ],
+        "stop": 130.76,
+        "target": 195.94,
+        "rr": 2.29,
+        "size_pct": 18
+      },
+      "flags": [
+        "falling_knife"
+      ],
       "tf_agreement": "일치 (매도)",
-      "rsi": 40.58,
-      "macd": -13.75,
-      "bb_upper": 194.72,
-      "bb_lower": 128.18,
+      "rsi": 42.96,
+      "macd": -13.16,
+      "bb_upper": 187.22,
+      "bb_lower": 130.76,
       "daily": {
         "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 40.58,
-          "stoch_k": 65.01,
-          "stoch_d": 61.89,
-          "macd": -13.75,
-          "macd_signal": -15.36,
-          "macd_hist": 1.61,
-          "bb_upper": 194.72,
-          "bb_lower": 128.18,
-          "bb_sma": 161.45,
-          "bb_width": 0.4122,
-          "price": 151.72,
-          "price_pct_1d": -3.0,
+          "rsi": 42.96,
+          "stoch_k": 63.97,
+          "stoch_d": 64.53,
+          "macd": -13.16,
+          "macd_signal": -14.92,
+          "macd_hist": 1.76,
+          "bb_upper": 187.22,
+          "bb_lower": 130.76,
+          "bb_sma": 158.99,
+          "bb_width": 0.3551,
+          "price": 150.57,
+          "price_pct_1d": -0.76,
           "bullish_align": false,
-          "obv": -1781973600,
-          "obv_ma20": -678693840,
+          "obv": -2046070700,
+          "obv_ma20": -857606435,
           "vol_surge": false,
-          "vol_ratio": 0.55,
+          "vol_ratio": 0.7,
           "breakout_52w": false,
-          "atr": 8.24,
-          "atr_ratio": 0.0543,
+          "atr": 7.78,
+          "atr_ratio": 0.0517,
           "high_volatility": true
         }
       },
@@ -1475,9 +3507,10 @@
         "score": -1
       },
       "signals": [
-        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.4%) — 점수 하향 조정",
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.70배) | SPY 대비 20일 -21.0%p | RR 2.29 (손절 -13.2% / 목표 +30.1%) | OBV 20일 하락 | 고변동성·손절여유 확보 (ATR 5.2%)",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.2%) — 점수 하향 조정",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 일치 (매도)"
       ]
     },
@@ -1487,40 +3520,119 @@
       "name": "Apple",
       "market": "US",
       "currency": "USD",
-      "price": 350.95,
-      "price_pct_1d": -0.07,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "final_score": 2,
+      "price": 346.85,
+      "price_pct_1d": -1.17,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "score_model": "mf_v1",
+      "composite": 76.8,
+      "final_score": 5,
+      "final_score_legacy": 2,
+      "factors": {
+        "trend": {
+          "score": 94.0,
+          "weight": 0.25,
+          "notes": [
+            "5>20>60 정배열",
+            "MA60 상승 +3.8%",
+            "정배열 눌림목 (RSI 40.8)"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.75배)"
+          ]
+        },
+        "rs": {
+          "score": 76.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +2.9%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.81 (손절 -1.4% / 목표 +4.0%)"
+          ]
+        },
+        "momentum": {
+          "score": 29.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 하락 확산",
+            "52주 고점 95% 근접"
+          ]
+        },
+        "risk": {
+          "score": 90.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 0.9%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 341.88,
+        "resistance": 360.83,
+        "stop_pct": 1.43,
+        "target_pct": 4.03,
+        "rr": 2.81
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -0.69,
+        "index_ret_20": -3.6,
+        "rel_20": 2.92,
+        "rel_60": 12.88
+      },
+      "entry_plan": {
+        "buy_zone": [
+          345.3,
+          346.85
+        ],
+        "stop": 341.88,
+        "target": 360.83,
+        "rr": 2.81,
+        "size_pct": 18
+      },
+      "flags": [
+        "pullback_in_uptrend",
+        "near_52w_high"
+      ],
       "tf_agreement": "일치 (매수)",
-      "rsi": 44.52,
-      "macd": 2.71,
-      "bb_upper": 360.11,
-      "bb_lower": 342.17,
+      "rsi": 40.84,
+      "macd": 2.11,
+      "bb_upper": 360.16,
+      "bb_lower": 341.88,
       "daily": {
         "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 44.52,
-          "stoch_k": 52.5,
-          "stoch_d": 59.37,
-          "macd": 2.71,
-          "macd_signal": 3.1,
-          "macd_hist": -0.39,
-          "bb_upper": 360.11,
-          "bb_lower": 342.17,
-          "bb_sma": 351.14,
-          "bb_width": 0.0511,
-          "price": 350.95,
-          "price_pct_1d": -0.07,
+          "rsi": 40.84,
+          "stoch_k": 26.85,
+          "stoch_d": 44.45,
+          "macd": 2.11,
+          "macd_signal": 2.9,
+          "macd_hist": -0.79,
+          "bb_upper": 360.16,
+          "bb_lower": 341.88,
+          "bb_sma": 351.02,
+          "bb_width": 0.0521,
+          "price": 346.85,
+          "price_pct_1d": -1.17,
           "bullish_align": true,
-          "obv": 1432123900,
-          "obv_ma20": 1507655280,
+          "obv": 1398613900,
+          "obv_ma20": 1496553105,
           "vol_surge": false,
-          "vol_ratio": 0.65,
+          "vol_ratio": 0.75,
           "breakout_52w": false,
-          "atr": 2.87,
-          "atr_ratio": 0.0082,
+          "atr": 3.13,
+          "atr_ratio": 0.009,
           "high_volatility": false
         }
       },
@@ -1529,9 +3641,10 @@
         "score": 1
       },
       "signals": [
+        "[mf_v1] 5>20>60 정배열 | 거래량 보통 (0.75배) | SPY 대비 20일 +2.9%p | RR 2.81 (손절 -1.4% / 목표 +4.0%) | OBV 20일 하락 | 저변동성 안정 (ATR 0.9%)",
         "[일봉] OBV 하락 추세 (세력 이탈 신호) | 이동평균 정배열 (5>20>60일 상승세)",
         "[주봉] MACD 데드크로스 + 히스토그램 전환 확인 | OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -1541,40 +3654,113 @@
       "name": "Microsoft",
       "market": "US",
       "currency": "USD",
-      "price": 476.54,
-      "price_pct_1d": 0.23,
+      "price": 467.11,
+      "price_pct_1d": -1.98,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 2,
+      "score_model": "mf_v1",
+      "composite": 49.1,
+      "final_score": 0,
+      "final_score_legacy": 2,
+      "factors": {
+        "trend": {
+          "score": 30.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.72배)"
+          ]
+        },
+        "rs": {
+          "score": 23.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 -12.2%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 13.82 (손절 -1.4% / 목표 +19.1%)"
+          ]
+        },
+        "momentum": {
+          "score": 23.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 하락 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 1.4%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 460.64,
+        "resistance": 556.54,
+        "stop_pct": 1.39,
+        "target_pct": 19.15,
+        "rr": 13.82
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -15.79,
+        "index_ret_20": -3.6,
+        "rel_20": -12.19,
+        "rel_60": -2.0
+      },
+      "entry_plan": {
+        "buy_zone": [
+          465.25,
+          467.11
+        ],
+        "stop": 460.64,
+        "target": 556.54,
+        "rr": 13.82,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "일치 (매수)",
-      "rsi": 24.18,
-      "macd": -11.35,
-      "bb_upper": 554.94,
-      "bb_lower": 463.41,
+      "rsi": 20.16,
+      "macd": -12.61,
+      "bb_upper": 548.94,
+      "bb_lower": 460.64,
       "daily": {
         "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 24.18,
-          "stoch_k": 2.28,
-          "stoch_d": 2.64,
-          "macd": -11.35,
-          "macd_signal": -7.72,
-          "macd_hist": -3.63,
-          "bb_upper": 554.94,
-          "bb_lower": 463.41,
-          "bb_sma": 509.17,
-          "bb_width": 0.1798,
-          "price": 476.54,
-          "price_pct_1d": 0.23,
+          "rsi": 20.16,
+          "stoch_k": 0.0,
+          "stoch_d": 0.76,
+          "macd": -12.61,
+          "macd_signal": -8.7,
+          "macd_hist": -3.91,
+          "bb_upper": 548.94,
+          "bb_lower": 460.64,
+          "bb_sma": 504.79,
+          "bb_width": 0.1749,
+          "price": 467.11,
+          "price_pct_1d": -1.98,
           "bullish_align": false,
-          "obv": 198166700,
-          "obv_ma20": 272578625,
+          "obv": 177793700,
+          "obv_ma20": 262543395,
           "vol_surge": false,
-          "vol_ratio": 0.77,
+          "vol_ratio": 0.72,
           "breakout_52w": false,
-          "atr": 6.03,
-          "atr_ratio": 0.0126,
+          "atr": 6.57,
+          "atr_ratio": 0.0141,
           "high_volatility": false
         }
       },
@@ -1583,9 +3769,10 @@
         "score": 1
       },
       "signals": [
-        "[일봉] RSI 강한 과매도 (24.2) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[mf_v1] 5<20<60 역배열 | 거래량 보통 (0.72배) | SPY 대비 20일 -12.2%p | RR 13.82 (손절 -1.4% / 목표 +19.1%) | OBV 20일 하락 | 저변동성 안정 (ATR 1.4%)",
+        "[일봉] RSI 강한 과매도 (20.2) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -1595,52 +3782,128 @@
       "name": "Alphabet",
       "market": "US",
       "currency": "USD",
-      "price": 291.63,
-      "price_pct_1d": -2.78,
-      "status": "매도 검토",
-      "color": "#1f77b4",
-      "final_score": -7,
-      "tf_agreement": "일치 (매도)",
-      "rsi": 49.13,
-      "macd": -6.52,
-      "bb_upper": 303.59,
-      "bb_lower": 266.41,
+      "price": 291.71,
+      "price_pct_1d": 0.03,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 60.1,
+      "final_score": 2,
+      "final_score_legacy": 3,
+      "factors": {
+        "trend": {
+          "score": 48.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -5.6%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.72배)"
+          ]
+        },
+        "rs": {
+          "score": 48.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +4.6%p"
+          ]
+        },
+        "rr": {
+          "score": 78.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 2.02 (손절 -2.3% / 목표 +4.5%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.4%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 285.14,
+        "resistance": 304.97,
+        "stop_pct": 2.25,
+        "target_pct": 4.55,
+        "rr": 2.02
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": 0.96,
+        "index_ret_20": -3.6,
+        "rel_20": 4.57,
+        "rel_60": -8.97
+      },
+      "entry_plan": {
+        "buy_zone": [
+          287.99,
+          291.71
+        ],
+        "stop": 285.14,
+        "target": 304.97,
+        "rr": 2.02,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "일치 (매수)",
+      "rsi": 46.47,
+      "macd": -5.61,
+      "bb_upper": 303.9,
+      "bb_lower": 266.38,
       "daily": {
-        "score": -1,
+        "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 49.13,
-          "stoch_k": 75.93,
-          "stoch_d": 88.44,
-          "macd": -6.52,
-          "macd_signal": -10.14,
-          "macd_hist": 3.62,
-          "bb_upper": 303.59,
-          "bb_lower": 266.41,
-          "bb_sma": 285.0,
-          "bb_width": 0.1305,
-          "price": 291.63,
-          "price_pct_1d": -2.78,
+          "rsi": 46.47,
+          "stoch_k": 76.16,
+          "stoch_d": 84.03,
+          "macd": -5.61,
+          "macd_signal": -9.24,
+          "macd_hist": 3.63,
+          "bb_upper": 303.9,
+          "bb_lower": 266.38,
+          "bb_sma": 285.14,
+          "bb_width": 0.1316,
+          "price": 291.71,
+          "price_pct_1d": 0.03,
           "bullish_align": false,
-          "obv": 451235900,
-          "obv_ma20": 465258675,
+          "obv": 478919600,
+          "obv_ma20": 463776535,
           "vol_surge": false,
-          "vol_ratio": 0.9,
+          "vol_ratio": 0.72,
           "breakout_52w": false,
-          "atr": 7.44,
-          "atr_ratio": 0.0255,
+          "atr": 7.07,
+          "atr_ratio": 0.0242,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": -2
+        "score": 1
       },
       "signals": [
-        "[일봉] OBV 하락 추세 (세력 이탈 신호)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
-        "[타임프레임] 일치 (매도)"
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.72배) | SPY 대비 20일 +4.6%p | RR 2.02 (손절 -2.3% / 목표 +4.5%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.4%)",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
+        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[타임프레임] 일치 (매수)"
       ]
     },
     {
@@ -1649,40 +3912,113 @@
       "name": "Amazon",
       "market": "US",
       "currency": "USD",
-      "price": 262.47,
-      "price_pct_1d": -0.0,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "final_score": 5,
-      "tf_agreement": "일치 (매수)",
-      "rsi": 47.67,
-      "macd": 0.38,
-      "bb_upper": 274.29,
-      "bb_lower": 245.82,
+      "price": 258.78,
+      "price_pct_1d": -1.41,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 57.3,
+      "final_score": 1,
+      "final_score_legacy": -2,
+      "factors": {
+        "trend": {
+          "score": 46.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 역배열 (5<20)"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.73배)"
+          ]
+        },
+        "rs": {
+          "score": 69.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +0.9%p"
+          ]
+        },
+        "rr": {
+          "score": 55.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.27 (손절 -5.0% / 목표 +6.4%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 85.0,
+          "weight": 0.1,
+          "notes": [
+            "저변동성 안정 (ATR 2.3%)"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 245.73,
+        "resistance": 275.34,
+        "stop_pct": 5.04,
+        "target_pct": 6.4,
+        "rr": 1.27
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -2.73,
+        "index_ret_20": -3.6,
+        "rel_20": 0.88,
+        "rel_60": 5.33
+      },
+      "entry_plan": {
+        "buy_zone": [
+          251.02,
+          258.78
+        ],
+        "stop": 245.73,
+        "target": 275.34,
+        "rr": 1.27,
+        "size_pct": 18
+      },
+      "flags": [],
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 44.71,
+      "macd": 0.44,
+      "bb_upper": 273.65,
+      "bb_lower": 245.73,
       "daily": {
-        "score": 1,
+        "score": -2,
         "valid": true,
         "snapshot": {
-          "rsi": 47.67,
-          "stoch_k": 77.39,
-          "stoch_d": 69.65,
-          "macd": 0.38,
-          "macd_signal": 0.25,
-          "macd_hist": 0.13,
-          "bb_upper": 274.29,
-          "bb_lower": 245.82,
-          "bb_sma": 260.05,
-          "bb_width": 0.1095,
-          "price": 262.47,
-          "price_pct_1d": -0.0,
+          "rsi": 44.71,
+          "stoch_k": 61.56,
+          "stoch_d": 72.13,
+          "macd": 0.44,
+          "macd_signal": 0.29,
+          "macd_hist": 0.16,
+          "bb_upper": 273.65,
+          "bb_lower": 245.73,
+          "bb_sma": 259.69,
+          "bb_width": 0.1075,
+          "price": 258.78,
+          "price_pct_1d": -1.41,
           "bullish_align": false,
-          "obv": 631072200,
-          "obv_ma20": 667358895,
+          "obv": 596376400,
+          "obv_ma20": 658711580,
           "vol_surge": false,
-          "vol_ratio": 1.13,
+          "vol_ratio": 0.73,
           "breakout_52w": false,
-          "atr": 5.68,
-          "atr_ratio": 0.0216,
+          "atr": 5.85,
+          "atr_ratio": 0.0226,
           "high_volatility": false
         }
       },
@@ -1691,10 +4027,11 @@
         "score": 4
       },
       "signals": [
-        "[일봉] MACD 골든크로스 + 히스토그램 전환 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[mf_v1] 단기 역배열 (5<20) | 거래량 보통 (0.73배) | SPY 대비 20일 +0.9%p | RR 1.27 (손절 -5.0% / 목표 +6.4%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.3%)",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
-        "[타임프레임] 일치 (매수)"
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -1703,40 +4040,113 @@
       "name": "Meta Platforms",
       "market": "US",
       "currency": "USD",
-      "price": 646.3,
-      "price_pct_1d": -0.26,
+      "price": 627.51,
+      "price_pct_1d": -2.91,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -3,
+      "score_model": "mf_v1",
+      "composite": 60.1,
+      "final_score": 2,
+      "final_score_legacy": -3,
+      "factors": {
+        "trend": {
+          "score": 60.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 상승 +2.0%"
+          ]
+        },
+        "volume": {
+          "score": 44.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 부진 (0.67배)"
+          ]
+        },
+        "rs": {
+          "score": 55.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +3.2%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 3.58 (손절 -1.3% / 목표 +4.5%)"
+          ]
+        },
+        "momentum": {
+          "score": 46.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 2.5%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 619.61,
+        "resistance": 655.75,
+        "stop_pct": 1.26,
+        "target_pct": 4.5,
+        "rr": 3.58
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -0.4,
+        "index_ret_20": -3.6,
+        "rel_20": 3.21,
+        "rel_60": -1.12
+      },
+      "entry_plan": {
+        "buy_zone": [
+          625.81,
+          627.51
+        ],
+        "stop": 619.61,
+        "target": 655.75,
+        "rr": 3.58,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 54.2,
-      "macd": -6.03,
-      "bb_upper": 663.9,
-      "bb_lower": 575.58,
+      "rsi": 50.88,
+      "macd": -5.3,
+      "bb_upper": 663.67,
+      "bb_lower": 575.56,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 54.2,
-          "stoch_k": 98.08,
-          "stoch_d": 95.97,
-          "macd": -6.03,
-          "macd_signal": -13.13,
-          "macd_hist": 7.1,
-          "bb_upper": 663.9,
-          "bb_lower": 575.58,
-          "bb_sma": 619.74,
-          "bb_width": 0.1425,
-          "price": 646.3,
-          "price_pct_1d": -0.26,
+          "rsi": 50.88,
+          "stoch_k": 76.52,
+          "stoch_d": 91.53,
+          "macd": -5.3,
+          "macd_signal": -11.56,
+          "macd_hist": 6.26,
+          "bb_upper": 663.67,
+          "bb_lower": 575.56,
+          "bb_sma": 619.61,
+          "bb_width": 0.1422,
+          "price": 627.51,
+          "price_pct_1d": -2.91,
           "bullish_align": false,
-          "obv": -23680000,
-          "obv_ma20": -33285400,
+          "obv": -34166500,
+          "obv_ma20": -34243525,
           "vol_surge": false,
-          "vol_ratio": 0.72,
+          "vol_ratio": 0.67,
           "breakout_52w": false,
-          "atr": 14.89,
-          "atr_ratio": 0.023,
+          "atr": 15.86,
+          "atr_ratio": 0.0253,
           "high_volatility": false
         }
       },
@@ -1745,9 +4155,10 @@
         "score": -1
       },
       "signals": [
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.67배) | SPY 대비 20일 +3.2%p | RR 3.58 (손절 -1.3% / 목표 +4.5%) | OBV 20일 하락 | ATR 2.5%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.7%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 불일치 (신호 상충)"
       ]
     },
@@ -1757,40 +4168,115 @@
       "name": "Tesla",
       "market": "US",
       "currency": "USD",
-      "price": 424.59,
-      "price_pct_1d": 0.03,
+      "price": 424.76,
+      "price_pct_1d": 0.04,
       "status": "관망 (중립)",
       "color": "gray",
+      "score_model": "mf_v1",
+      "composite": 60.0,
       "final_score": 2,
+      "final_score_legacy": 2,
+      "factors": {
+        "trend": {
+          "score": 92.0,
+          "weight": 0.25,
+          "notes": [
+            "5>20>60 정배열",
+            "MA60 상승 +3.2%",
+            "20일 고점 근접"
+          ]
+        },
+        "volume": {
+          "score": 50.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 보통 (0.72배)"
+          ]
+        },
+        "rs": {
+          "score": 86.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +13.9%p"
+          ]
+        },
+        "rr": {
+          "score": 25.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 0.15 (손절 -8.9% / 목표 +1.4%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 2.5%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 386.99,
+        "resistance": 430.5,
+        "stop_pct": 8.89,
+        "target_pct": 1.35,
+        "rr": 0.15
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": 10.27,
+        "index_ret_20": -3.6,
+        "rel_20": 13.88,
+        "rel_60": 18.29
+      },
+      "entry_plan": {
+        "buy_zone": [
+          412.02,
+          424.76
+        ],
+        "stop": 386.99,
+        "target": 430.5,
+        "rr": 0.15,
+        "size_pct": 18
+      },
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 60.84,
-      "macd": 8.58,
-      "bb_upper": 427.6,
-      "bb_lower": 342.43,
+      "rsi": 59.15,
+      "macd": 10.1,
+      "bb_upper": 433.14,
+      "bb_lower": 340.84,
       "daily": {
         "score": 4,
         "valid": true,
         "snapshot": {
-          "rsi": 60.84,
+          "rsi": 59.15,
           "stoch_k": 100.0,
           "stoch_d": 100.0,
-          "macd": 8.58,
-          "macd_signal": 3.66,
-          "macd_hist": 4.92,
-          "bb_upper": 427.6,
-          "bb_lower": 342.43,
-          "bb_sma": 385.01,
-          "bb_width": 0.2212,
-          "price": 424.59,
-          "price_pct_1d": 0.03,
+          "macd": 10.1,
+          "macd_signal": 4.95,
+          "macd_hist": 5.15,
+          "bb_upper": 433.14,
+          "bb_lower": 340.84,
+          "bb_sma": 386.99,
+          "bb_width": 0.2385,
+          "price": 424.76,
+          "price_pct_1d": 0.04,
           "bullish_align": true,
-          "obv": 1504921300,
-          "obv_ma20": 1420067690,
+          "obv": 1529822900,
+          "obv_ma20": 1426610195,
           "vol_surge": false,
-          "vol_ratio": 0.73,
+          "vol_ratio": 0.72,
           "breakout_52w": false,
-          "atr": 11.11,
-          "atr_ratio": 0.0262,
+          "atr": 10.65,
+          "atr_ratio": 0.0251,
           "high_volatility": false
         }
       },
@@ -1799,9 +4285,10 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 5>20>60 정배열 | 거래량 보통 (0.72배) | SPY 대비 20일 +13.9%p | RR 0.15 (손절 -8.9% / 목표 +1.4%) | OBV 20일 상승 | ATR 2.5%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
         "[주봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인) | 고변동성 구간 (ATR/가격=5.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 중립"
       ]
     },
@@ -1811,40 +4298,116 @@
       "name": "Broadcom",
       "market": "US",
       "currency": "USD",
-      "price": 340.36,
-      "price_pct_1d": -0.44,
+      "price": 344.08,
+      "price_pct_1d": 1.09,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -1,
+      "score_model": "mf_v1",
+      "composite": 58.9,
+      "final_score": 2,
+      "final_score_legacy": 0,
+      "factors": {
+        "trend": {
+          "score": 52.0,
+          "weight": 0.25,
+          "notes": [
+            "단기 상승 배열 (5>20)",
+            "MA60 하락 -4.2%"
+          ]
+        },
+        "volume": {
+          "score": 36.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 미동반 반등 (0.51배)"
+          ]
+        },
+        "rs": {
+          "score": 65.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 +9.3%p"
+          ]
+        },
+        "rr": {
+          "score": 68.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 1.56 (손절 -4.8% / 목표 +7.5%)"
+          ]
+        },
+        "momentum": {
+          "score": 80.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.5%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 327.59,
+        "resistance": 369.82,
+        "stop_pct": 4.79,
+        "target_pct": 7.48,
+        "rr": 1.56
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": 5.71,
+        "index_ret_20": -3.6,
+        "rel_20": 9.32,
+        "rel_60": -2.59
+      },
+      "entry_plan": {
+        "buy_zone": [
+          333.76,
+          344.08
+        ],
+        "stop": 327.59,
+        "target": 369.82,
+        "rr": 1.56,
+        "size_pct": 18
+      },
+      "flags": [
+        "fake_rebound"
+      ],
       "tf_agreement": "중립",
-      "rsi": 48.68,
-      "macd": -3.05,
-      "bb_upper": 369.25,
-      "bb_lower": 284.07,
+      "rsi": 44.01,
+      "macd": -1.46,
+      "bb_upper": 370.88,
+      "bb_lower": 284.3,
       "daily": {
-        "score": 1,
+        "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 48.68,
-          "stoch_k": 62.2,
-          "stoch_d": 54.56,
-          "macd": -3.05,
-          "macd_signal": -4.73,
-          "macd_hist": 1.69,
-          "bb_upper": 369.25,
-          "bb_lower": 284.07,
-          "bb_sma": 326.66,
-          "bb_width": 0.2608,
-          "price": 340.36,
-          "price_pct_1d": -0.44,
+          "rsi": 44.01,
+          "stoch_k": 81.26,
+          "stoch_d": 69.34,
+          "macd": -1.46,
+          "macd_signal": -4.08,
+          "macd_hist": 2.62,
+          "bb_upper": 370.88,
+          "bb_lower": 284.3,
+          "bb_sma": 327.59,
+          "bb_width": 0.2643,
+          "price": 344.08,
+          "price_pct_1d": 1.09,
           "bullish_align": false,
-          "obv": 824984500,
-          "obv_ma20": 809116065,
+          "obv": 841503400,
+          "obv_ma20": 813220210,
           "vol_surge": false,
-          "vol_ratio": 0.54,
+          "vol_ratio": 0.51,
           "breakout_52w": false,
-          "atr": 13.19,
-          "atr_ratio": 0.0388,
+          "atr": 12.09,
+          "atr_ratio": 0.0351,
           "high_volatility": false
         }
       },
@@ -1853,9 +4416,10 @@
         "score": 0
       },
       "signals": [
-        "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 미동반 반등 (0.51배) | SPY 대비 20일 +9.3%p | RR 1.56 (손절 -4.8% / 목표 +7.5%) | OBV 20일 상승 | ATR 3.5%",
+        "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.1%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 중립"
       ]
     },
@@ -1865,40 +4429,116 @@
       "name": "TSMC",
       "market": "US",
       "currency": "USD",
-      "price": 370.61,
-      "price_pct_1d": -2.04,
+      "price": 376.05,
+      "price_pct_1d": 1.47,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -4,
+      "score_model": "mf_v1",
+      "composite": 41.2,
+      "final_score": -2,
+      "final_score_legacy": -4,
+      "factors": {
+        "trend": {
+          "score": 16.0,
+          "weight": 0.25,
+          "notes": [
+            "5<20<60 역배열",
+            "MA60 하락 -3.9%"
+          ]
+        },
+        "volume": {
+          "score": 30.0,
+          "weight": 0.2,
+          "notes": [
+            "거래량 미동반 반등 (0.51배)"
+          ]
+        },
+        "rs": {
+          "score": 26.0,
+          "weight": 0.2,
+          "notes": [
+            "SPY 대비 20일 -1.4%p"
+          ]
+        },
+        "rr": {
+          "score": 88.0,
+          "weight": 0.15,
+          "notes": [
+            "RR 6.55 (손절 -1.7% / 목표 +10.8%)"
+          ]
+        },
+        "momentum": {
+          "score": 53.0,
+          "weight": 0.1,
+          "notes": [
+            "OBV 20일 하락",
+            "MACD 히스토그램 상승 확산"
+          ]
+        },
+        "risk": {
+          "score": 75.0,
+          "weight": 0.1,
+          "notes": [
+            "ATR 3.9%"
+          ]
+        }
+      },
+      "risk_reward": {
+        "support": 369.83,
+        "resistance": 416.8,
+        "stop_pct": 1.65,
+        "target_pct": 10.84,
+        "rr": 6.55
+      },
+      "relative_strength": {
+        "index": "SPY",
+        "ret_20": -4.98,
+        "index_ret_20": -3.6,
+        "rel_20": -1.37,
+        "rel_60": -10.59
+      },
+      "entry_plan": {
+        "buy_zone": [
+          373.53,
+          376.05
+        ],
+        "stop": 369.83,
+        "target": 416.8,
+        "rr": 6.55,
+        "size_pct": 18
+      },
+      "flags": [
+        "fake_rebound"
+      ],
       "tf_agreement": "중립",
-      "rsi": 39.84,
-      "macd": -13.99,
-      "bb_upper": 418.3,
-      "bb_lower": 323.33,
+      "rsi": 42.92,
+      "macd": -12.14,
+      "bb_upper": 415.93,
+      "bb_lower": 323.73,
       "daily": {
         "score": -2,
         "valid": true,
         "snapshot": {
-          "rsi": 39.84,
-          "stoch_k": 59.81,
-          "stoch_d": 57.37,
-          "macd": -13.99,
-          "macd_signal": -16.87,
-          "macd_hist": 2.87,
-          "bb_upper": 418.3,
-          "bb_lower": 323.33,
-          "bb_sma": 370.82,
-          "bb_width": 0.2561,
-          "price": 370.61,
-          "price_pct_1d": -2.04,
+          "rsi": 42.92,
+          "stoch_k": 71.66,
+          "stoch_d": 64.82,
+          "macd": -12.14,
+          "macd_signal": -15.92,
+          "macd_hist": 3.78,
+          "bb_upper": 415.93,
+          "bb_lower": 323.73,
+          "bb_sma": 369.83,
+          "bb_width": 0.2493,
+          "price": 376.05,
+          "price_pct_1d": 1.47,
           "bullish_align": false,
-          "obv": 126536400,
-          "obv_ma20": 152217905,
+          "obv": 136175300,
+          "obv_ma20": 149634095,
           "vol_surge": false,
-          "vol_ratio": 0.46,
+          "vol_ratio": 0.51,
           "breakout_52w": false,
-          "atr": 15.02,
-          "atr_ratio": 0.0405,
+          "atr": 14.85,
+          "atr_ratio": 0.0395,
           "high_volatility": false
         }
       },
@@ -1907,9 +4547,10 @@
         "score": 0
       },
       "signals": [
+        "[mf_v1] 5<20<60 역배열 | 거래량 미동반 반등 (0.51배) | SPY 대비 20일 -1.4%p | RR 6.55 (손절 -1.7% / 목표 +10.8%) | OBV 20일 하락 | ATR 3.9%",
         "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=6.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 42, 주간 2.8%)",
+        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
         "[타임프레임] 중립"
       ]
     }
@@ -1925,14 +4566,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "000660.KS",
-      "price": 1412000,
-      "price_pct_1d": 5.61,
+      "price": 1295000,
+      "price_pct_1d": -3.14,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -1,
-      "rsi": 69.58,
-      "bb_lower": 960558,
-      "bb_upper": 1381502,
+      "final_score": 1,
+      "rsi": 62.8,
+      "bb_lower": 977656,
+      "bb_upper": 1352704,
       "breakout_52w": false
     },
     {
@@ -1945,14 +4586,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "005930.KS",
-      "price": 209000,
-      "price_pct_1d": 3.98,
+      "price": 194400,
+      "price_pct_1d": -3.28,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
-      "rsi": 56.02,
-      "bb_lower": 169592,
-      "bb_upper": 215308,
+      "final_score": 1,
+      "rsi": 48.8,
+      "bb_lower": 170194,
+      "bb_upper": 213246,
       "breakout_52w": false
     },
     {
@@ -1965,14 +4606,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "267260.KS",
-      "price": 588000,
-      "price_pct_1d": -0.68,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "rsi": 76.71,
-      "bb_lower": 295400,
-      "bb_upper": 557320,
+      "price": 552000,
+      "price_pct_1d": -6.76,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "final_score": 1,
+      "rsi": 69.56,
+      "bb_lower": 302251,
+      "bb_upper": 546869,
       "breakout_52w": false
     },
     {
@@ -1985,14 +4626,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "298040.KS",
-      "price": 2393000,
-      "price_pct_1d": -0.46,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "rsi": 71.81,
-      "bb_lower": 1344140,
-      "bb_upper": 2297460,
+      "price": 2257000,
+      "price_pct_1d": -6.11,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "final_score": 0,
+      "rsi": 65.81,
+      "bb_lower": 1368873,
+      "bb_upper": 2259127,
       "breakout_52w": false
     },
     {
@@ -2005,14 +4646,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "010120.KS",
-      "price": 170600,
-      "price_pct_1d": -0.81,
-      "status": "적극 매도",
-      "color": "blue",
-      "final_score": -9,
-      "rsi": 74.95,
-      "bb_lower": 89608,
-      "bb_upper": 163382,
+      "price": 161700,
+      "price_pct_1d": -5.99,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "final_score": 1,
+      "rsi": 69.05,
+      "bb_lower": 91248,
+      "bb_upper": 160852,
       "breakout_52w": false
     },
     {
@@ -2025,14 +4666,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "034020.KS",
-      "price": 53300,
-      "price_pct_1d": -2.56,
+      "price": 50500,
+      "price_pct_1d": -7.68,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
-      "rsi": 64.14,
-      "bb_lower": 37092,
-      "bb_upper": 53483,
+      "final_score": 1,
+      "rsi": 58.62,
+      "bb_lower": 37447,
+      "bb_upper": 52848,
       "breakout_52w": false
     },
     {
@@ -2045,14 +4686,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "012450.KS",
-      "price": 748000,
-      "price_pct_1d": -0.4,
+      "price": 732000,
+      "price_pct_1d": -2.53,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -1,
-      "rsi": 67.49,
-      "bb_lower": 568421,
-      "bb_upper": 739579,
+      "final_score": 0,
+      "rsi": 63.88,
+      "bb_lower": 571092,
+      "bb_upper": 735308,
       "breakout_52w": false
     },
     {
@@ -2065,14 +4706,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "064350.KS",
-      "price": 73800,
-      "price_pct_1d": -2.25,
+      "price": 71300,
+      "price_pct_1d": -5.56,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 1,
-      "rsi": 55.08,
-      "bb_lower": 55625,
-      "bb_upper": 78665,
+      "final_score": -2,
+      "rsi": 51.63,
+      "bb_lower": 55752,
+      "bb_upper": 78288,
       "breakout_52w": false
     },
     {
@@ -2085,14 +4726,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "329180.KS",
-      "price": 265500,
-      "price_pct_1d": -2.57,
+      "price": 260000,
+      "price_pct_1d": -4.59,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 1,
-      "rsi": 47.93,
-      "bb_lower": 237052,
-      "bb_upper": 278298,
+      "final_score": 0,
+      "rsi": 45.61,
+      "bb_lower": 237072,
+      "bb_upper": 277728,
       "breakout_52w": false
     },
     {
@@ -2105,14 +4746,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "042660.KS",
-      "price": 52000,
-      "price_pct_1d": -0.38,
+      "price": 50100,
+      "price_pct_1d": -4.02,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 1,
-      "rsi": 61.02,
-      "bb_lower": 39427,
-      "bb_upper": 52713,
+      "final_score": -1,
+      "rsi": 56.47,
+      "bb_lower": 39642,
+      "bb_upper": 52308,
       "breakout_52w": false
     },
     {
@@ -2127,9 +4768,9 @@
       "ticker": "068270.KS",
       "price": 218000,
       "price_pct_1d": -0.46,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "final_score": 6,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "final_score": 5,
       "rsi": 53.15,
       "bb_lower": 201403,
       "bb_upper": 226047,
@@ -2145,14 +4786,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "035420.KS",
-      "price": 168000,
-      "price_pct_1d": -0.94,
+      "price": 164800,
+      "price_pct_1d": -2.83,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 3,
-      "rsi": 44.52,
-      "bb_lower": 146385,
-      "bb_upper": 192925,
+      "final_score": -1,
+      "rsi": 41.54,
+      "bb_lower": 146133,
+      "bb_upper": 192857,
       "breakout_52w": false
     },
     {
@@ -2165,14 +4806,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "012330.KS",
-      "price": 362000,
-      "price_pct_1d": 1.83,
+      "price": 351000,
+      "price_pct_1d": -1.27,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": 4,
-      "rsi": 51.42,
-      "bb_lower": 319219,
-      "bb_upper": 371981,
+      "final_score": 1,
+      "rsi": 48.81,
+      "bb_lower": 319669,
+      "bb_upper": 370431,
       "breakout_52w": false
     },
     {
@@ -2185,14 +4826,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "042700.KS",
-      "price": 187400,
-      "price_pct_1d": 2.29,
+      "price": 176900,
+      "price_pct_1d": -3.44,
       "status": "관망 (중립)",
       "color": "gray",
       "final_score": 1,
-      "rsi": 58.65,
-      "bb_lower": 143956,
-      "bb_upper": 193004,
+      "rsi": 53.45,
+      "bb_lower": 144720,
+      "bb_upper": 191190,
       "breakout_52w": false
     },
     {
@@ -2205,14 +4846,14 @@
       "surgePct": 3.0,
       "dropPct": -2.5,
       "ticker": "006400.KS",
-      "price": 485000,
-      "price_pct_1d": 1.36,
+      "price": 461000,
+      "price_pct_1d": -3.66,
       "status": "관망 (중립)",
       "color": "gray",
-      "final_score": -2,
-      "rsi": 54.7,
-      "bb_lower": 393332,
-      "bb_upper": 504768,
+      "final_score": 1,
+      "rsi": 49.7,
+      "bb_lower": 394404,
+      "bb_upper": 501296,
       "breakout_52w": false
     }
   ]

@@ -134,6 +134,21 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
                 errors.append(f"[signals.json] signals[{i}] ({item.get('ticker', '?')}) 필수 키 누락: {k}")
         if not isinstance(item.get("final_score"), int):
             errors.append(f"[signals.json] signals[{i}].final_score는 int여야 합니다.")
+        if item.get("score_model"):
+            comp = item.get("composite")
+            if not isinstance(comp, (int, float)) or not (0 <= comp <= 100):
+                errors.append(f"[signals.json] signals[{i}].composite는 0~100 숫자여야 합니다.")
+            factors = item.get("factors")
+            if not isinstance(factors, dict):
+                errors.append(f"[signals.json] signals[{i}].factors는 dict여야 합니다.")
+            else:
+                for fk in ("trend", "volume", "rs", "rr", "momentum", "risk"):
+                    if fk not in factors:
+                        errors.append(f"[signals.json] signals[{i}].factors.{fk} 누락")
+            if not isinstance(item.get("risk_reward"), dict):
+                errors.append(f"[signals.json] signals[{i}].risk_reward 누락")
+            if not isinstance(item.get("entry_plan"), dict):
+                errors.append(f"[signals.json] signals[{i}].entry_plan 누락")
         daily = item.get("daily", {})
         if not isinstance(daily, dict) or not isinstance(daily.get("snapshot"), dict):
             errors.append(f"[signals.json] signals[{i}].daily.snapshot 누락")

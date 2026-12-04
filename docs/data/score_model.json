@@ -1,0 +1,29 @@
+{
+  "model": "mf_v1",
+  "version": 1,
+  "weights": {
+    "trend": 0.25,
+    "volume": 0.2,
+    "rs": 0.2,
+    "rr": 0.15,
+    "momentum": 0.1,
+    "risk": 0.1
+  },
+  "thresholds": {
+    "strong_buy": 90,
+    "buy": 75,
+    "sell": 25,
+    "strong_sell": 10,
+    "rr_min_entry": 1.0
+  },
+  "caps": {
+    "falling_knife": 45,
+    "low_rr": 60
+  },
+  "adjust": {
+    "tf_agree": 3,
+    "index_overbought": -5,
+    "high_volatility": -5
+  },
+  "notes": "웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다"
+}
