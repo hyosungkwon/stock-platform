@@ -844,8 +844,12 @@ button, input, select, textarea {
 /* ── Stocks Tab Layout ──────────────────────────────────────── */
 .stocks-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+
+.stocks-sidebar, .stock-detail {
+  min-width: 0;
 }
 
 .search-box input {
@@ -868,6 +872,7 @@ button, input, select, textarea {
   gap: 8px;
   margin: 10px 0 12px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .chip-row {
@@ -875,7 +880,12 @@ button, input, select, textarea {
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 2px;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: none;
 }
+
+.chip-row::-webkit-scrollbar { display: none; }
 
 .chip {
   border: 1px solid var(--border);
@@ -961,6 +971,13 @@ button, input, select, textarea {
 @media (max-width: 767px) {
   .section { margin-bottom: 14px; }
   .index-card { padding: 10px 11px; }
+  .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
 }
 
 .returns-strip {
@@ -1862,7 +1879,7 @@ button, input, select, textarea {
   .metrics-grid { grid-template-columns: repeat(4, 1fr); }
 
   .stocks-layout {
-    grid-template-columns: 340px 1fr;
+    grid-template-columns: 340px minmax(0, 1fr);
     align-items: start;
   }
 
