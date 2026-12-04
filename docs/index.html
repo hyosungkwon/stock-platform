@@ -31,10 +31,11 @@
         </a>
       </nav>
 
-      <nav class="desktop-nav" aria-label="주 메뉴">
-        <button class="nav-pill active" data-tab="market">시장</button>
-        <button class="nav-pill" data-tab="stocks">종목</button>
-        <button class="nav-pill" data-tab="sim">모의투자</button>
+      <nav class="desktop-nav" aria-label="주 메뉴" role="tablist">
+        <button class="nav-pill active" data-tab="market" role="tab" aria-selected="true">요약</button>
+        <button class="nav-pill" data-tab="watch" role="tab" aria-selected="false">관심</button>
+        <button class="nav-pill" data-tab="stocks" role="tab" aria-selected="false">종목</button>
+        <button class="nav-pill" data-tab="sim" role="tab" aria-selected="false">모의투자</button>
       </nav>
     </div>
   </header>
@@ -42,128 +43,105 @@
   <main class="container">
     <div id="load-error" class="alert-banner hidden" role="alert"></div>
 
-    <!-- ═══ TAB 1: 시장 ═══════════════════════════════════════════ -->
+    <!-- ═══ TAB 1: 요약 ═══════════════════════════════════════════ -->
     <section id="tab-market" class="tab-panel active" aria-labelledby="tab-btn-market">
+      <!-- ① AI 브리핑: 기본 2줄 -->
       <section id="ai-brief-section" class="section hidden">
         <div class="card ai-brief-card">
-          <div class="section-head" style="margin-bottom:8px">
-            <h2>✨ AI 시장 브리핑</h2>
+          <div class="section-head compact">
+            <h2>✨ 오늘의 시장</h2>
             <span class="badge badge-muted" id="ai-brief-meta">—</span>
           </div>
-          <p id="ai-brief-text" class="ai-brief-text"></p>
+          <p id="ai-brief-text" class="ai-brief-text clamp-2"></p>
+          <button type="button" id="ai-brief-more" class="btn-link">전문 보기 ▾</button>
         </div>
       </section>
 
-      <section id="home-readiness-section" class="section hidden">
-        <div class="card readiness-card">
-          <div class="section-head" style="margin-bottom:8px">
-            <h2 id="readiness-title">🏠 내집마련 준비도</h2>
-            <span class="badge badge-emerald" id="readiness-band">금액 비공개</span>
-          </div>
-          <div class="readiness-row">
-            <strong class="readiness-pct" id="readiness-pct">0.0%</strong>
-            <span class="hint" id="readiness-target">목표일 —</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="readiness-bar" style="width:0%"></div>
-          </div>
-        </div>
-      </section>
-
+      <!-- ② 핵심 4지표 (7개 → 4개 노출, 나머지는 시트) -->
       <section class="section">
-        <div class="section-head">
-          <h2>주요 지수 · 환율</h2>
-          <span class="badge badge-muted" id="usdkrw-pill">USD/KRW —</span>
+        <div class="section-head compact">
+          <h2>지금 시장</h2>
+          <button type="button" class="btn-link" id="indices-open-sheet">지수 전체 7 ▾</button>
         </div>
         <div id="indices-grid" class="indices-grid"></div>
-        <div class="mobile-only-more">
-          <button type="button" id="indices-more-btn" class="btn-secondary wl-more-btn">환율 · VIX · 미국 10Y 더 보기</button>
-        </div>
       </section>
 
+      <!-- ③ 시장 흐름: 카드 3장 → 칩 3개 인라인 -->
+      <section class="section" id="sec-regimes">
+        <div id="regimes-chips" class="regime-chips"></div>
+      </section>
+
+      <!-- ④ 신호 분포: 1줄 바 + 3카운트 -->
       <section class="section" id="breadth-section">
-        <div class="section-head">
-          <h2>신호 분포 요약</h2>
-          <span class="hint" id="breadth-total">전체 스캔 종목 기준 · 탭하여 필터 이동</span>
-        </div>
-        <div class="card breadth-card">
+        <div class="card breadth-card compact">
           <div id="breadth-bar" class="breadth-bar" aria-label="매수·관망·매도 분포"></div>
           <div id="breadth-legend" class="breadth-legend"></div>
-          <div id="breadth-pills" class="breadth-pills"></div>
+          <button type="button" class="btn-link" data-jump-filter="buy" id="breadth-jump">매수신호 보기 →</button>
         </div>
       </section>
 
-      <section class="section mobile-foldable is-collapsed" id="sec-regimes">
-        <div class="section-head">
-          <h2>시장 흐름 필터</h2>
-          <div class="fold-head-right">
-            <span class="hint">utils/indicators.py 기준</span>
-            <button type="button" class="fold-toggle-btn" data-fold-target="sec-regimes" aria-expanded="false">펼치기 ▾</button>
-          </div>
+      <!-- ⑤ 매수 후보 3행 -->
+      <section class="section" id="sec-picks">
+        <div class="section-head compact">
+          <h2>지금 살 만한 후보</h2>
+          <button type="button" class="btn-link" id="picks-open-stocks">종목 전체 →</button>
         </div>
-        <div class="fold-body">
-          <div id="regimes-grid" class="regimes-grid"></div>
-        </div>
+        <div id="top-candidates" class="candidate-list"></div>
       </section>
+    </section>
 
-      <section class="section">
-        <div class="section-head">
-          <h2>🎯 감시 종목 <span class="badge badge-muted" id="wl-count-badge">0</span></h2>
-          <div class="wl-controls">
-            <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
-              <option value="near_buy1">매수선 근접순</option>
-              <option value="score">점수순</option>
-              <option value="pct_desc">등락률순</option>
-              <option value="rsi_asc">RSI 낮은순</option>
-            </select>
-          </div>
+    <!-- ═══ TAB 2: 관심 ═══════════════════════════════════════════ -->
+    <section id="tab-watch" class="tab-panel" aria-labelledby="tab-btn-watch">
+      <div class="section-head">
+        <h2>🎯 관심 종목 <span class="badge badge-muted" id="wl-count-badge">0</span></h2>
+        <button type="button" id="wl-manage-btn" class="btn-primary">＋ 종목 관리</button>
+      </div>
+      <div class="wl-controls-row">
+        <div class="chip-row" id="wl-filter-chips">
+          <button class="chip active" data-wl-filter="all" aria-pressed="true">전체</button>
+          <button class="chip" data-wl-filter="near" aria-pressed="false">🎯 근접</button>
+          <button class="chip" data-wl-filter="value" aria-pressed="false">📉 저평가</button>
+          <button class="chip" data-wl-filter="holding" aria-pressed="false">💼 보유</button>
         </div>
-        <div class="chip-row wl-chip-row" id="wl-filter-chips">
-          <button class="chip active" data-wl-filter="all">전체</button>
-          <button class="chip" data-wl-filter="near">🎯 매수선 근접</button>
-          <button class="chip" data-wl-filter="value">📉 저평가·과매도</button>
-          <button class="chip" data-wl-filter="overbought">🔥 과매수</button>
-        </div>
-        <div id="watchlist-grid" class="watchlist-grid"></div>
-        <div id="wl-more-wrap" class="wl-more-wrap hidden">
-          <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
-        </div>
-      </section>
+        <select id="wl-sort" class="sort-select" aria-label="감시 종목 정렬">
+          <option value="near_buy1">매수선 근접순</option>
+          <option value="score">점수순</option>
+          <option value="pct_desc">등락률순</option>
+          <option value="rsi_asc">RSI 낮은순</option>
+        </select>
+      </div>
+      <div id="watchlist-grid" class="watchlist-grid"></div>
+      <div id="wl-more-wrap" class="wl-more-wrap hidden">
+        <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
+      </div>
 
-      <section class="section mobile-foldable is-collapsed" id="sec-heatmap">
-        <div class="section-head">
-          <h2>섹터 히트맵</h2>
-          <div class="fold-head-right">
-            <button type="button" class="fold-toggle-btn" data-fold-target="sec-heatmap" aria-expanded="false">펼치기 ▾</button>
-          </div>
-        </div>
-        <div class="fold-body">
-          <div class="heatmap-controls" style="margin-bottom:10px">
-            <div class="seg-group" role="group" aria-label="섹터 기간 선택">
-              <button class="seg-btn active" data-sector-tf="d1">1D</button>
-              <button class="seg-btn" data-sector-tf="w1">1W</button>
-              <button class="seg-btn" data-sector-tf="m1">1M</button>
+      <section class="section" id="sec-heatmap">
+        <details class="fold">
+          <summary>섹터 히트맵 <span class="badge badge-muted" id="sector-count-badge">11</span></summary>
+          <div class="fold-content">
+            <div class="heatmap-controls" style="margin-bottom:10px">
+              <div class="seg-group" role="group" aria-label="섹터 기간 선택">
+                <button class="seg-btn active" data-sector-tf="d1">1D</button>
+                <button class="seg-btn" data-sector-tf="w1">1W</button>
+                <button class="seg-btn" data-sector-tf="m1">1M</button>
+              </div>
+              <div class="seg-group" role="group" aria-label="섹터 시장 선택">
+                <button class="seg-btn active" data-sector-mkt="us">미국 11섹터</button>
+                <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
+              </div>
             </div>
-            <div class="seg-group" role="group" aria-label="섹터 시장 선택">
-              <button class="seg-btn active" data-sector-mkt="us">미국 11섹터</button>
-              <button class="seg-btn" data-sector-mkt="kr">국내 대표주</button>
-            </div>
+            <div id="sector-heatmap" class="heatmap-grid"></div>
           </div>
-          <div id="sector-heatmap" class="heatmap-grid"></div>
-        </div>
+        </details>
       </section>
 
-      <section class="section mobile-foldable is-collapsed" id="sec-top10">
-        <div class="section-head">
-          <h2>신호 상위 TOP 10</h2>
-          <div class="fold-head-right">
-            <span class="hint">종합 점수순 · 탭하여 차트 보기</span>
-            <button type="button" class="fold-toggle-btn" data-fold-target="sec-top10" aria-expanded="false">펼치기 ▾</button>
+      <section class="section" id="sec-top10">
+        <details class="fold">
+          <summary>신호 상위 TOP 10</summary>
+          <div class="fold-content">
+            <div id="top-signals" class="candidate-list"></div>
           </div>
-        </div>
-        <div class="fold-body">
-          <div id="top-candidates" class="candidate-list"></div>
-        </div>
+        </details>
       </section>
     </section>
 
@@ -411,17 +389,32 @@
     <p class="footer-sub">투자 판단의 책임은 본인에게 있으며, 실제 보유·자산 금액은 공개되지 않습니다.</p>
   </footer>
 
+  <!-- Indices Bottom Sheet -->
+  <div id="indices-sheet" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="indices-sheet-title">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="indices-sheet-title">전체 주요 지수 · 환율</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="indices-sheet" aria-label="닫기">✕</button>
+      </div>
+      <div id="indices-sheet-grid" class="indices-grid"></div>
+    </div>
+  </div>
+
   <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="모바일 하단 메뉴">
-    <button id="tab-btn-market" class="bottom-btn active" data-tab="market">
-      <span class="bottom-ico">🌐</span>
-      <span>시장</span>
+  <nav class="bottom-nav" aria-label="모바일 하단 메뉴" role="tablist">
+    <button id="tab-btn-market" class="bottom-btn active" data-tab="market" role="tab" aria-selected="true">
+      <span class="bottom-ico">📋</span>
+      <span>요약</span>
     </button>
-    <button id="tab-btn-stocks" class="bottom-btn" data-tab="stocks">
+    <button id="tab-btn-watch" class="bottom-btn" data-tab="watch" role="tab" aria-selected="false">
+      <span class="bottom-ico">🎯</span>
+      <span>관심</span>
+    </button>
+    <button id="tab-btn-stocks" class="bottom-btn" data-tab="stocks" role="tab" aria-selected="false">
       <span class="bottom-ico">📊</span>
       <span>종목</span>
     </button>
-    <button id="tab-btn-sim" class="bottom-btn" data-tab="sim">
+    <button id="tab-btn-sim" class="bottom-btn" data-tab="sim" role="tab" aria-selected="false">
       <span class="bottom-ico">🎮</span>
       <span>모의투자</span>
     </button>

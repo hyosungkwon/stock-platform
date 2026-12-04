@@ -347,7 +347,7 @@
     const raw = (window.location.hash || "").replace(/^#/, "");
     if (!raw) return false;
     const [tab, param] = raw.split("/");
-    if (!["market", "stocks", "sim"].includes(tab)) return false;
+    if (!["market", "watch", "stocks", "sim"].includes(tab)) return false;
     if (tab === "stocks") {
       if (param) {
         const decoded = decodeURIComponent(param);
@@ -370,9 +370,13 @@
       el.classList.toggle("active", el.id === `tab-${tab}`);
     });
     document.querySelectorAll("[data-tab]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tab);
+      const isAct = btn.dataset.tab === tab;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", String(isAct));
     });
-    if (tab === "stocks") {
+    if (tab === "watch") {
+      renderWatchTab();
+    } else if (tab === "stocks") {
       if (!state.selectedTicker) setStockView("list");
       else if (state.selectedTicker) renderStockDetail();
     } else if (tab === "sim") {
@@ -411,10 +415,50 @@
     renderStockDetail();
   }
 
-  // ── TAB 1: 시장 렌더링 ───────────────────────────────────────
-  function renderBreadthSummary() {
-    const signals = (state.signalsDoc && state.signalsDoc.signals) || [];
+  // ── 시트 / 모달 공통 제어 ────────────────────────────────────
+  let _sheetTrigger = null;
+
+  function openSheet(id, triggerEl = null) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    _sheetTrigger = triggerEl || document.activeElement;
+    el.classList.remove("hidden");
+    const focusable = el.querySelector("input:not([disabled]), select:not([disabled]), button:not([disabled])");
+    if (focusable) focusable.focus();
+  }
+
+  function closeSheet(id) {
+    const el = document.getElementById(id);
+    if (!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    if (_sheetTrigger && typeof _sheetTrigger.focus === "function") {
+      _sheetTrigger.focus();
+    }
+    _sheetTrigger = null;
+  }
+
+  // ── TAB 1 (요약) & TAB 2 (관심) 공통 데이터 ──────────────────
+  function computeMarketSummary() {
+    const market = state.market || {};
+    const sigDoc = state.signalsDoc || {};
+    const signals = sigDoc.signals || [];
     const total = signals.length;
+    const buyCnt = signals.filter((s) => (s.final_score ?? 0) >= 5).length;
+    const sellCnt = signals.filter((s) => (s.final_score ?? 0) <= -5).length;
+    const midCnt = Math.max(0, total - buyCnt - sellCnt);
+    return {
+      indices: market.indices || [],
+      regimes: sigDoc.market || market.regimes || {},
+      tops: market.top_candidates || [],
+      total,
+      buyCnt,
+      midCnt,
+      sellCnt,
+    };
+  }
+
+  function renderBreadthSummary(summary = computeMarketSummary()) {
+    const { total, buyCnt, midCnt, sellCnt } = summary;
     const sec = document.getElementById("breadth-section");
     if (!total || !sec) {
       if (sec) sec.classList.add("hidden");
@@ -422,49 +466,31 @@
     }
     sec.classList.remove("hidden");
 
-    const buyCnt = signals.filter((s) => (s.final_score ?? 0) >= 5).length;
-    const sellCnt = signals.filter((s) => (s.final_score ?? 0) <= -5).length;
-    const midCnt = total - buyCnt - sellCnt;
-
-    const alignedCnt = signals.filter((s) => s.daily?.snapshot?.bullish_align).length;
-    const oversoldCnt = signals.filter((s) => typeof s.rsi === "number" && s.rsi < 30).length;
-    const overboughtCnt = signals.filter((s) => typeof s.rsi === "number" && s.rsi > 70).length;
-    const breakoutCnt = signals.filter((s) => s.daily?.snapshot?.breakout_52w).length;
-    const surgeCnt = signals.filter((s) => s.daily?.snapshot?.vol_surge).length;
-
     const buyPct = (buyCnt / total) * 100;
     const midPct = (midCnt / total) * 100;
     const sellPct = (sellCnt / total) * 100;
 
-    document.getElementById("breadth-total").textContent = `스캔 ${total}종목 기준 · 탭하여 종목 필터`;
-    document.getElementById("breadth-bar").innerHTML = `
-      <div class="breadth-seg breadth-seg-buy" style="width:${buyPct.toFixed(1)}%" title="매수 우위 ${buyCnt}종목"></div>
-      <div class="breadth-seg breadth-seg-mid" style="width:${midPct.toFixed(1)}%" title="관망 ${midCnt}종목"></div>
-      <div class="breadth-seg breadth-seg-sell" style="width:${sellPct.toFixed(1)}%" title="매도 우위 ${sellCnt}종목"></div>`;
+    const barEl = document.getElementById("breadth-bar");
+    if (barEl) {
+      barEl.innerHTML = `
+        <div class="breadth-seg breadth-seg-buy" style="width:${buyPct.toFixed(1)}%" title="매수 우위 ${buyCnt}종목"></div>
+        <div class="breadth-seg breadth-seg-mid" style="width:${midPct.toFixed(1)}%" title="관망 ${midCnt}종목"></div>
+        <div class="breadth-seg breadth-seg-sell" style="width:${sellPct.toFixed(1)}%" title="매도 우위 ${sellCnt}종목"></div>`;
+    }
 
-    document.getElementById("breadth-legend").innerHTML = `
-      <span><strong class="text-up">매수 우위(≥5)</strong> ${buyCnt} (${buyPct.toFixed(0)}%)</span>
-      <span><strong>관망(-4~+4)</strong> ${midCnt} (${midPct.toFixed(0)}%)</span>
-      <span><strong class="text-down">매도 우위(≤-5)</strong> ${sellCnt} (${sellPct.toFixed(0)}%)</span>`;
+    const legendEl = document.getElementById("breadth-legend");
+    if (legendEl) {
+      legendEl.innerHTML = `
+        <span><strong class="text-up">매수</strong> ${buyCnt} (${buyPct.toFixed(0)}%)</span>
+        <span><strong>관망</strong> ${midCnt} (${midPct.toFixed(0)}%)</span>
+        <span><strong class="text-down">매도</strong> ${sellCnt} (${sellPct.toFixed(0)}%)</span>`;
+    }
 
-    const pills = [
-      { key: "buy", label: "📈 매수신호", cnt: buyCnt },
-      { key: "aligned", label: "🧭 정배열", cnt: alignedCnt },
-      { key: "oversold", label: "💧 RSI 과매도", cnt: oversoldCnt },
-      { key: "breakout", label: "🚀 52주 신고가", cnt: breakoutCnt },
-      { key: "vol_surge", label: "⚡ 거래량 급등", cnt: surgeCnt },
-      { key: "overbought", label: "🔥 RSI 과매수", cnt: overboughtCnt },
-    ];
-    const pillsEl = document.getElementById("breadth-pills");
-    pillsEl.innerHTML = pills
-      .map(
-        (p) =>
-          `<button type="button" class="breadth-pill" data-jump-filter="${p.key}">${p.label} <strong>${p.cnt}</strong></button>`
-      )
-      .join("");
-    pillsEl.querySelectorAll("[data-jump-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => jumpToStockFilter(btn.dataset.jumpFilter));
-    });
+    const jumpBtn = document.getElementById("breadth-jump");
+    if (jumpBtn) {
+      jumpBtn.textContent = buyCnt > 0 ? `매수신호 ${buyCnt}종목 보기 →` : `전체 ${total}종목 보기 →`;
+      jumpBtn.dataset.jumpFilter = buyCnt > 0 ? "buy" : "all";
+    }
   }
 
   function getWatchlistStatus(w) {
@@ -519,6 +545,8 @@
       items = items.filter((w) => w._st.isNear || (w._st.dist1 !== null && w._st.dist1 <= 5.0));
     } else if (state.wlFilter === "value") {
       items = items.filter((w) => (w.final_score ?? 0) >= 3 || (typeof w.rsi === "number" && w.rsi < 45));
+    } else if (state.wlFilter === "holding") {
+      items = items.filter((w) => w.holding === true);
     } else if (state.wlFilter === "overbought") {
       items = items.filter((w) => typeof w.rsi === "number" && w.rsi >= 65);
     }
@@ -629,76 +657,28 @@
     }
   }
 
-  function renderMarketTab() {
-    const market = state.market;
-    const sigDoc = state.signalsDoc;
-    if (!market) return;
+  function renderIndexCardHtml(idx) {
+    const dec = idx.key === "USDKRW" || idx.key === "US10Y" || idx.key === "VIX" ? 2 : 1;
+    const unitSuffix = idx.unit === "KRW" ? "원" : idx.unit === "%" ? "%" : "";
+    return `
+      <div class="index-card">
+        <div class="index-name">
+          <span>${esc(idx.name)}</span>
+          <span class="${pctClass(idx.change_pct_1w)}">1W ${fmtPct(idx.change_pct_1w)}</span>
+        </div>
+        <div class="index-val">${fmtNum(idx.price, dec)}${unitSuffix}</div>
+        <div class="index-chg ${pctClass(idx.change_pct_1d)}">${fmtPct(idx.change_pct_1d)}</div>
+      </div>`;
+  }
 
-    const fxEl = document.getElementById("usdkrw-pill");
-    if (fxEl) fxEl.textContent = `USD/KRW ${fmtNum(market.usdkrw, 1)}원`;
-
-    // 1) 주요 지수
-    const idxGrid = document.getElementById("indices-grid");
-    idxGrid.innerHTML = (market.indices || [])
-      .map((idx) => {
-        const dec = idx.key === "USDKRW" || idx.key === "US10Y" || idx.key === "VIX" ? 2 : 1;
-        const unitSuffix = idx.unit === "KRW" ? "원" : idx.unit === "%" ? "%" : "";
-        return `
-          <div class="index-card">
-            <div class="index-name">
-              <span>${esc(idx.name)}</span>
-              <span class="${pctClass(idx.change_pct_1w)}">1W ${fmtPct(idx.change_pct_1w)}</span>
-            </div>
-            <div class="index-val">${fmtNum(idx.price, dec)}${unitSuffix}</div>
-            <div class="index-chg ${pctClass(idx.change_pct_1d)}">${fmtPct(idx.change_pct_1d)}</div>
-          </div>`;
-      })
-      .join("");
-
-    // 2) 신호 분포 요약
-    renderBreadthSummary();
-
-    // 3) 시장 흐름 필터
-    const regimes = (sigDoc && sigDoc.market) || market.regimes || {};
-    const regimeNames = ["KOSPI", "KOSDAQ", "SPY"];
-    const trendBadge = (trend) => {
-      if (trend === "bullish") return `<span class="badge badge-up">강세</span>`;
-      if (trend === "bearish") return `<span class="badge badge-down">약세</span>`;
-      if (trend === "overbought") return `<span class="badge badge-amber">과매수 주의</span>`;
-      return `<span class="badge badge-muted">중립</span>`;
-    };
-
-    document.getElementById("regimes-grid").innerHTML = regimeNames
-      .map((name) => {
-        const r = regimes[name] || {};
-        const maLabel =
-          r.index_ma_above === true
-            ? "200일선 상회"
-            : r.index_ma_above === false
-            ? "200일선 하회"
-            : "";
-        return `
-          <div class="regime-card">
-            <div class="regime-top">
-              <strong>${esc(name)}</strong>
-              <div>${trendBadge(r.trend)}</div>
-            </div>
-            <div class="regime-desc">${esc(r.description || "데이터 없음")}</div>
-            <div class="hint">RSI ${fmtNum(r.index_rsi, 1)} ${maLabel ? "· " + maLabel : ""}</div>
-          </div>`;
-      })
-      .join("");
-
-    // 4) 감시 종목 (watchlist.json)
-    renderWatchlistSection();
-
-    // 5) 섹터 히트맵
-    renderSectorHeatmap();
-
-    // 6) 신호 상위 TOP 10
-    const topEl = document.getElementById("top-candidates");
-    const tops = market.top_candidates || [];
-    topEl.innerHTML = tops
+  function renderTopCandidates(el, tops, limit = 10) {
+    if (!el) return;
+    const slice = (tops || []).slice(0, limit);
+    if (!slice.length) {
+      el.innerHTML = `<div class="card hint">표시할 종목이 없습니다.</div>`;
+      return;
+    }
+    el.innerHTML = slice
       .map(
         (c, idx) => `
         <div class="stock-row" data-open-ticker="${esc(c.ticker)}">
@@ -706,7 +686,7 @@
             <div class="row-title">
               <span class="text-muted">${idx + 1}.</span>
               <span>${esc(c.name)}</span>
-              <span class="badge badge-muted">${esc(c.code)}</span>
+              <span class="row-code">${esc(c.code)}</span>
             </div>
             <div class="row-sub">
               <span>${esc(c.status)}</span>
@@ -724,9 +704,71 @@
       )
       .join("");
 
-    topEl.querySelectorAll("[data-open-ticker]").forEach((el) => {
-      el.addEventListener("click", () => openTicker(el.dataset.openTicker));
+    el.querySelectorAll("[data-open-ticker]").forEach((node) => {
+      node.addEventListener("click", () => openTicker(node.dataset.openTicker));
     });
+  }
+
+  function renderBriefTab() {
+    if (!state.market) return;
+    const summary = computeMarketSummary();
+
+    // ① 핵심 4지표 + 전체 시트
+    const idxGrid = document.getElementById("indices-grid");
+    if (idxGrid) {
+      idxGrid.innerHTML = summary.indices.slice(0, 4).map(renderIndexCardHtml).join("");
+    }
+    const idxSheetGrid = document.getElementById("indices-sheet-grid");
+    if (idxSheetGrid) {
+      idxSheetGrid.innerHTML = summary.indices.map(renderIndexCardHtml).join("");
+    }
+    const idxSheetBtn = document.getElementById("indices-open-sheet");
+    if (idxSheetBtn) {
+      idxSheetBtn.textContent = `지수 전체 ${summary.indices.length} ▾`;
+    }
+
+    // ② 시장 흐름 3칩 인라인
+    const regimesEl = document.getElementById("regimes-chips");
+    if (regimesEl) {
+      const regimeNames = ["KOSPI", "KOSDAQ", "SPY"];
+      const trendInfo = (trend) => {
+        if (trend === "bullish") return { txt: "강세", cls: "text-up" };
+        if (trend === "bearish") return { txt: "약세", cls: "text-down" };
+        if (trend === "overbought") return { txt: "과열", cls: "text-amber" };
+        return { txt: "중립", cls: "text-muted" };
+      };
+      regimesEl.innerHTML = regimeNames
+        .map((name) => {
+          const r = summary.regimes[name] || {};
+          const ti = trendInfo(r.trend);
+          const title = `${r.description || name} (RSI ${fmtNum(r.index_rsi, 1)})`;
+          return `
+            <div class="regime-chip" title="${esc(title)}">
+              <span class="regime-chip-name">${esc(name)}</span>
+              <span class="regime-chip-trend ${ti.cls}">${ti.txt}</span>
+            </div>`;
+        })
+        .join("");
+    }
+
+    // ③ 신호 분포 1줄
+    renderBreadthSummary(summary);
+
+    // ④ 매수 후보 3행
+    renderTopCandidates(document.getElementById("top-candidates"), summary.tops, 3);
+  }
+
+  function renderWatchTab() {
+    if (!state.market && !state.signalsDoc) return;
+    const summary = computeMarketSummary();
+    renderWatchlistSection();
+    renderSectorHeatmap();
+    const secBadge = document.getElementById("sector-count-badge");
+    if (secBadge && state.market?.sectors) {
+      const cnt = state.sectorMarket === "us" ? (state.market.sectors.us || []).length : (state.market.sectors.kr || []).length;
+      secBadge.textContent = String(cnt);
+    }
+    renderTopCandidates(document.getElementById("top-signals"), summary.tops, 10);
   }
 
   function renderSectorHeatmap() {
@@ -2470,21 +2512,33 @@
       refreshEl.addEventListener("click", () => loadAllData(true));
     }
 
-    // Phase 5.7: 모바일 시장 탭 지수 더보기 & 섹션 접기/펼치기
-    document.getElementById("indices-more-btn")?.addEventListener("click", (e) => {
-      const grid = document.getElementById("indices-grid");
-      if (!grid) return;
-      const expanded = grid.classList.toggle("indices-expanded");
-      e.currentTarget.textContent = expanded ? "주요 지수 4개만 보기" : "환율 · VIX · 미국 10Y 더 보기";
+    // Phase 6.1: 요약 탭 지수 시트 · AI 브리핑 접기 · 신호 점프 · 시트 닫기
+    document.getElementById("indices-open-sheet")?.addEventListener("click", (e) => {
+      openSheet("indices-sheet", e.currentTarget);
     });
 
-    document.querySelectorAll("[data-fold-target]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const sec = document.getElementById(btn.dataset.foldTarget);
-        if (!sec) return;
-        const collapsed = sec.classList.toggle("is-collapsed");
-        btn.setAttribute("aria-expanded", String(!collapsed));
-        btn.textContent = collapsed ? "펼치기 ▾" : "접기 ▴";
+    document.getElementById("ai-brief-more")?.addEventListener("click", (e) => {
+      const txt = document.getElementById("ai-brief-text");
+      if (!txt) return;
+      const clamped = txt.classList.toggle("clamp-2");
+      e.currentTarget.textContent = clamped ? "전문 보기 ▾" : "접기 ▴";
+    });
+
+    document.getElementById("breadth-jump")?.addEventListener("click", (e) => {
+      jumpToStockFilter(e.currentTarget.dataset.jumpFilter || "buy");
+    });
+
+    document.getElementById("picks-open-stocks")?.addEventListener("click", () => {
+      jumpToStockFilter("all");
+    });
+
+    document.querySelectorAll("[data-close-sheet]").forEach((btn) => {
+      btn.addEventListener("click", () => closeSheet(btn.dataset.closeSheet));
+    });
+
+    document.querySelectorAll(".sheet-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeSheet(backdrop.id);
       });
     });
 
@@ -2492,9 +2546,11 @@
     document.querySelectorAll("#wl-filter-chips .chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         state.wlFilter = chip.dataset.wlFilter;
-        document.querySelectorAll("#wl-filter-chips .chip").forEach((c) =>
-          c.classList.toggle("active", c.dataset.wlFilter === state.wlFilter)
-        );
+        document.querySelectorAll("#wl-filter-chips .chip").forEach((c) => {
+          const on = c.dataset.wlFilter === state.wlFilter;
+          c.classList.toggle("active", on);
+          c.setAttribute("aria-pressed", String(on));
+        });
         renderWatchlistSection();
       });
     });
@@ -2649,6 +2705,10 @@
     window.addEventListener("hashchange", () => applyHashFromLocation());
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".sheet-backdrop:not(.hidden)").forEach((el) => closeSheet(el.id));
+        return;
+      }
       const tag = (e.target && e.target.tagName) || "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2661,8 +2721,10 @@
       } else if (e.key === "1") {
         switchTab("market");
       } else if (e.key === "2") {
-        switchTab("stocks");
+        switchTab("watch");
       } else if (e.key === "3") {
+        switchTab("stocks");
+      } else if (e.key === "4") {
         switchTab("sim");
       } else if (state.activeTab === "stocks" && e.key === "ArrowDown") {
         e.preventDefault();
@@ -2690,26 +2752,24 @@
     }
   }
 
-  function renderOptionalCards(networthPub, aiBrief) {
+  function renderOptionalCards(aiBrief) {
     if (aiBrief && aiBrief.summary) {
       const sec = document.getElementById("ai-brief-section");
-      sec.classList.remove("hidden");
-      document.getElementById("ai-brief-text").textContent = aiBrief.summary;
-      const metaLabel = aiBrief.provider
-        ? `${aiBrief.provider.toUpperCase()} · ${fmtKstDateTime(aiBrief.generated_at)}`
-        : fmtKstDateTime(aiBrief.generated_at);
-      document.getElementById("ai-brief-meta").textContent = metaLabel;
-    }
-
-    if (networthPub && typeof networthPub.readiness_pct === "number" && networthPub.show_amounts === false) {
-      const sec = document.getElementById("home-readiness-section");
-      sec.classList.remove("hidden");
-      const pct = Math.max(0, Math.min(100, Number(networthPub.readiness_pct)));
-      document.getElementById("readiness-title").textContent = `🏠 ${networthPub.complex || "내집마련"} 준비도`;
-      document.getElementById("readiness-band").textContent = networthPub.gap_band ? `잔여 구간: ${networthPub.gap_band}` : "금액 비공개";
-      document.getElementById("readiness-pct").textContent = `${pct.toFixed(1)}%`;
-      document.getElementById("readiness-target").textContent = `목표일 ${networthPub.target_date || "—"}${networthPub.bargain_detected ? " · 🔥 급매 감지" : ""}`;
-      document.getElementById("readiness-bar").style.width = `${pct}%`;
+      const textEl = document.getElementById("ai-brief-text");
+      const metaEl = document.getElementById("ai-brief-meta");
+      const moreBtn = document.getElementById("ai-brief-more");
+      if (sec) sec.classList.remove("hidden");
+      if (textEl) {
+        textEl.textContent = aiBrief.summary;
+        textEl.classList.add("clamp-2");
+      }
+      if (moreBtn) moreBtn.textContent = "전문 보기 ▾";
+      if (metaEl) {
+        const metaLabel = aiBrief.provider
+          ? `${aiBrief.provider.toUpperCase()} · ${fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "")}`
+          : fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "");
+        metaEl.textContent = metaLabel;
+      }
     }
   }
 
@@ -2722,13 +2782,12 @@
     }
 
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief, simPickle, exactBt, scoreModel] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, aiBrief, simPickle, exactBt, scoreModel] = await Promise.all([
         fetchJson("data/meta.json", forceBust),
         fetchJson("data/market.json", forceBust),
         fetchJson("data/signals.json", forceBust),
         fetchJson("data/charts.json", forceBust),
         fetchJson("data/sim.json", forceBust),
-        fetchOptionalJson("data/networth_public.json", forceBust),
         fetchOptionalJson("data/ai_brief.json", forceBust),
         fetchOptionalJson("data/sim_pickle.json", forceBust),
         fetchOptionalJson("backtest/latest.json", forceBust),
@@ -2752,8 +2811,9 @@
         state.selectedTicker = firstWl || signalsDoc.signals?.[0]?.ticker || null;
       }
 
-      renderOptionalCards(networthPub, aiBrief);
-      renderMarketTab();
+      renderOptionalCards(aiBrief);
+      renderBriefTab();
+      renderWatchTab();
       renderStockList();
       renderStockDetail();
       renderSimTab();

@@ -195,15 +195,19 @@ html, body {
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-.section { margin-bottom: 24px; }
+.section { margin-bottom: 16px; }
 
 .section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   flex-wrap: wrap;
+}
+
+.section-head.compact {
+  margin-bottom: 8px;
 }
 
 .section-head h2 {
@@ -212,56 +216,52 @@ html, body {
   letter-spacing: -0.01em;
 }
 
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+}
+
+.btn-link:hover { text-decoration: underline; }
+
 .hint {
   font-size: 11px;
   color: var(--text-muted);
 }
 
-/* ── AI Brief & Home Readiness Cards (Phase 3/4) ────────────── */
+/* ── AI Brief Card ───────────────────────────────────────────── */
 .ai-brief-card {
   background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), var(--surface) 65%);
   border-color: rgba(167, 139, 250, 0.3);
+  padding: 12px;
+  margin-bottom: 0;
 }
 
 .ai-brief-text {
-  font-size: 13.5px;
+  font-size: 13px;
   color: #e2e8f0;
-  line-height: 1.65;
+  line-height: 1.55;
   white-space: pre-line;
 }
 
-.readiness-card {
-  background: linear-gradient(135deg, rgba(52, 211, 153, 0.08), var(--surface) 65%);
-  border-color: rgba(52, 211, 153, 0.3);
-}
-
-.readiness-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.readiness-pct {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--emerald);
-}
-
-.progress-track {
-  width: 100%;
-  height: 10px;
-  background: var(--surface-2);
-  border-radius: 999px;
+.ai-brief-text.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  border: 1px solid var(--border);
+  white-space: normal;
 }
 
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #38bdf8, #34d399);
-  border-radius: 999px;
-  transition: width 0.4s ease;
+#ai-brief-more {
+  margin-top: 6px;
 }
 
 /* ── Cards & Badges ─────────────────────────────────────────── */
@@ -298,6 +298,7 @@ html, body {
 
 .text-up { color: var(--up); }
 .text-down { color: var(--down); }
+.text-amber { color: var(--amber); }
 .text-muted { color: var(--text-muted); }
 
 .alert-banner {
@@ -370,31 +371,127 @@ html, body {
   margin-top: 2px;
 }
 
-.regimes-grid {
+.regime-chips {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.regime-card {
+.regime-chip {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  padding: 7px 9px;
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.regime-top {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  min-width: 0;
 }
 
-.regime-desc {
-  font-size: 12px;
+.regime-chip-name {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.regime-chip-trend {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wl-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.fold {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after {
+  content: "▾";
   color: var(--text-muted);
+  font-size: 12px;
+  margin-left: auto;
+  padding-left: 8px;
+}
+.fold[open] > summary::after { content: "▴"; }
+.fold-content { margin-top: 10px; }
+
+.row-code {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* ── Bottom Sheet / Modal ───────────────────────────────────── */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.sheet-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sheet-head h3 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sheet-close-btn {
+  width: 34px;
+  height: 34px;
+}
+
+@media (min-width: 768px) {
+  .sheet-backdrop { align-items: center; padding: 20px; }
+  .sheet-panel { border-radius: var(--radius); padding: 18px; }
 }
 
 /* ── Watchlist Cards ────────────────────────────────────────── */
@@ -511,7 +608,22 @@ html, body {
 
 /* ── Signal Breadth Summary Card ────────────────────────────── */
 .breadth-card {
-  padding: 13px 14px;
+  padding: 12px;
+  margin-bottom: 0;
+}
+
+.breadth-card.compact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.breadth-card.compact .breadth-legend {
+  margin-top: 0;
+}
+
+#breadth-jump {
+  align-self: flex-start;
 }
 
 .breadth-bar {
@@ -811,16 +923,8 @@ html, body {
 }
 
 @media (max-width: 767px) {
-  #indices-grid:not(.indices-expanded) .index-card:nth-child(n+5) { display: none; }
-  .mobile-foldable.is-collapsed .fold-body { display: none; }
-  .mobile-foldable.is-collapsed {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 11px 12px;
-    margin-bottom: 10px;
-  }
-  .mobile-foldable.is-collapsed .section-head { margin-bottom: 0; }
+  .section { margin-bottom: 14px; }
+  .index-card { padding: 10px 11px; }
 }
 
 .returns-strip {
@@ -1549,7 +1653,7 @@ html, body {
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   z-index: 50;
 }
 
