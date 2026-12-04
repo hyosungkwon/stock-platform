@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T10:29:19+09:00",
+  "generated_at": "2026-12-04T11:12:16+09:00",
   "virtual": true,
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1314.69,
+  "usdkrw": 1317.14,
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 9966217,
+  "sim_total_krw": 10015710,
   "sim_cash_krw": 1868761,
-  "sim_stock_krw": 8097456,
-  "sim_pnl_krw": -33783,
-  "return_pct": -0.34,
-  "cash_weight_pct": 18.8,
+  "sim_stock_krw": 8146949,
+  "sim_pnl_krw": 15710,
+  "return_pct": 0.16,
+  "cash_weight_pct": 18.7,
   "positions": [
     {
       "ticker": "055550.KS",
@@ -20,12 +20,12 @@
       "currency": "KRW",
       "shares": 20,
       "avg_price": 87500.0,
-      "current_price": 86900.0,
-      "eval_krw": 1738000,
-      "sim_pnl_krw": -12000,
-      "return_pct": -0.69,
+      "current_price": 88500.0,
+      "eval_krw": 1770000,
+      "sim_pnl_krw": 20000,
+      "return_pct": 1.14,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.4
+      "weight_pct": 17.7
     },
     {
       "ticker": "068270.KS",
@@ -35,12 +35,12 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 222500.0,
-      "current_price": 216000.0,
-      "eval_krw": 1728000,
-      "sim_pnl_krw": -52000,
-      "return_pct": -2.92,
+      "current_price": 218000.0,
+      "eval_krw": 1744000,
+      "sim_pnl_krw": -36000,
+      "return_pct": -2.02,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.3
+      "weight_pct": 17.4
     },
     {
       "ticker": "V",
@@ -51,11 +51,11 @@
       "shares": 3,
       "avg_price": 430.28,
       "current_price": 429.62,
-      "eval_krw": 1694451,
-      "sim_pnl_krw": -2603,
+      "eval_krw": 1697609,
+      "sim_pnl_krw": -2608,
       "return_pct": -0.15,
       "entry_date": "2026-12-04",
-      "weight_pct": 17.0
+      "weight_pct": 16.9
     },
     {
       "ticker": "035420.KS",
@@ -65,12 +65,12 @@
       "currency": "KRW",
       "shares": 10,
       "avg_price": 166200.0,
-      "current_price": 168400.0,
-      "eval_krw": 1684000,
-      "sim_pnl_krw": 22000,
-      "return_pct": 1.32,
+      "current_price": 168000.0,
+      "eval_krw": 1680000,
+      "sim_pnl_krw": 18000,
+      "return_pct": 1.08,
       "entry_date": "2026-12-04",
-      "weight_pct": 16.9
+      "weight_pct": 16.8
     },
     {
       "ticker": "MSFT",
@@ -81,11 +81,11 @@
       "shares": 2,
       "avg_price": 467.65,
       "current_price": 476.54,
-      "eval_krw": 1253005,
-      "sim_pnl_krw": 23375,
+      "eval_krw": 1255340,
+      "sim_pnl_krw": 23419,
       "return_pct": 1.9,
       "entry_date": "2026-12-04",
-      "weight_pct": 12.6
+      "weight_pct": 12.5
     }
   ],
   "trades": [
@@ -153,8 +153,8 @@
   "equity_curve": [
     {
       "date": "2026-12-04",
-      "sim_total_krw": 9966217,
-      "return_pct": -0.34
+      "sim_total_krw": 10015710,
+      "return_pct": 0.16
     }
   ]
 }
