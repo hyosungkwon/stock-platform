@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T22:46:17+09:00",
+  "generated_at": "2026-12-04T23:41:01+09:00",
   "market": {
-    "usdkrw": 1316.48,
+    "usdkrw": 1317.08,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 52.9,
@@ -17,9 +17,9 @@
     },
     "SPY": {
       "trend": "bearish",
-      "index_rsi": 43.0,
+      "index_rsi": 42.3,
       "index_ma_above": true,
-      "description": "SPY 약세 (RSI 43, 주간 3.1%)"
+      "description": "SPY 약세 (RSI 42, 주간 0.8%)"
     }
   },
   "signals": [
@@ -3462,133 +3462,132 @@
       "name": "NVIDIA",
       "market": "US",
       "currency": "USD",
-      "price": 150.57,
-      "price_pct_1d": -0.76,
-      "status": "매도 검토",
-      "color": "#1f77b4",
+      "price": 139.41,
+      "price_pct_1d": -7.41,
+      "status": "관망 (중립)",
+      "color": "gray",
       "score_model": "mf_v1",
-      "composite": 23.7,
+      "composite": 26.2,
       "final_score": -5,
-      "final_score_legacy": -6,
+      "final_score_legacy": -3,
       "factors": {
         "trend": {
           "score": 1.0,
           "weight": 0.25,
           "notes": [
             "5<20<60 역배열",
-            "MA60 하락 -9.3%",
-            "역배열 낙폭과대 (20일 -24.6%)"
+            "MA60 하락 -9.6%",
+            "역배열 낙폭과대 (20일 -23.1%)"
           ]
         },
         "volume": {
           "score": 38.0,
           "weight": 0.2,
           "notes": [
-            "거래량 부진 (0.70배)"
+            "거래량 부진 (0.18배)"
           ]
         },
         "rs": {
           "score": 10.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 -21.0%p",
-            "기술(XLK) 섹터 대비 -19.3%p"
+            "SPY 대비 20일 -23.3%p",
+            "기술(XLK) 섹터 대비 -14.8%p"
           ]
         },
         "rr": {
-          "score": 78.0,
+          "score": 88.0,
           "weight": 0.15,
           "notes": [
-            "RR 2.29 (손절 -13.2% / 목표 +30.1%)"
+            "RR 5.53 (손절 -7.2% / 목표 +39.6%)"
           ]
         },
         "momentum": {
-          "score": 53.0,
+          "score": 46.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 하락",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 하락"
           ]
         },
         "risk": {
-          "score": 48.0,
+          "score": 35.0,
           "weight": 0.1,
           "notes": [
-            "고변동성·손절여유 확보 (ATR 5.2%)"
+            "고변동성 주의 (ATR 6.0%)"
           ]
         }
       },
       "risk_reward": {
-        "support": 130.76,
-        "resistance": 195.94,
-        "stop_pct": 13.16,
-        "target_pct": 30.13,
-        "rr": 2.29
+        "support": 129.43,
+        "resistance": 194.59,
+        "stop_pct": 7.16,
+        "target_pct": 39.58,
+        "rr": 5.53
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -24.64,
-        "index_ret_20": -3.6,
-        "rel_20": -21.04,
-        "rel_60": -29.69,
+        "ret_20": -23.11,
+        "index_ret_20": 0.16,
+        "rel_20": -23.27,
+        "rel_60": -33.17,
         "sector": "기술(XLK)",
-        "sector_rel_20": -19.31
+        "sector_rel_20": -14.79
       },
       "entry_plan": {
         "buy_zone": [
-          146.05,
-          150.57
+          135.23,
+          139.41
         ],
-        "stop": 130.76,
-        "target": 195.94,
-        "rr": 2.29,
+        "stop": 129.43,
+        "target": 194.59,
+        "rr": 5.53,
         "size_pct": 18
       },
       "flags": [
         "falling_knife"
       ],
-      "tf_agreement": "일치 (매도)",
-      "rsi": 42.96,
-      "macd": -13.16,
-      "bb_upper": 187.22,
-      "bb_lower": 130.76,
+      "tf_agreement": "중립",
+      "rsi": 40.08,
+      "macd": -13.44,
+      "bb_upper": 184.35,
+      "bb_lower": 129.43,
       "daily": {
         "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 42.96,
-          "stoch_k": 63.97,
-          "stoch_d": 64.53,
-          "macd": -13.16,
-          "macd_signal": -14.92,
-          "macd_hist": 1.76,
-          "bb_upper": 187.22,
-          "bb_lower": 130.76,
-          "bb_sma": 158.99,
-          "bb_width": 0.3551,
-          "price": 150.57,
-          "price_pct_1d": -0.76,
+          "rsi": 40.08,
+          "stoch_k": 35.69,
+          "stoch_d": 54.89,
+          "macd": -13.44,
+          "macd_signal": -14.62,
+          "macd_hist": 1.18,
+          "bb_upper": 184.35,
+          "bb_lower": 129.43,
+          "bb_sma": 156.89,
+          "bb_width": 0.3501,
+          "price": 139.41,
+          "price_pct_1d": -7.41,
           "bullish_align": false,
-          "obv": -2046070700,
-          "obv_ma20": -857606435,
+          "obv": -2111476377,
+          "obv_ma20": -1024482924,
           "vol_surge": false,
-          "vol_ratio": 0.7,
+          "vol_ratio": 0.18,
           "breakout_52w": false,
-          "atr": 7.78,
-          "atr_ratio": 0.0517,
+          "atr": 8.34,
+          "atr_ratio": 0.0598,
           "high_volatility": true
         }
       },
       "weekly": {
         "valid": true,
-        "score": -1
+        "score": 0
       },
       "signals": [
-        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.70배) | SPY 대비 20일 -21.0%p | RR 2.29 (손절 -13.2% / 목표 +30.1%) | OBV 20일 하락 | 고변동성·손절여유 확보 (ATR 5.2%)",
-        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.2%) — 점수 하향 조정",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=8.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
-        "[타임프레임] 일치 (매도)"
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.18배) | SPY 대비 20일 -23.3%p | RR 5.53 (손절 -7.2% / 목표 +39.6%) | OBV 20일 하락 | 고변동성 주의 (ATR 6.0%)",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=6.0%) — 점수 하향 조정",
+        "[주봉] RSI 강한 과매도 (29.0) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=9.4%) — 점수 하향 조정",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
+        "[타임프레임] 중립"
       ]
     },
     {
@@ -3597,52 +3596,51 @@
       "name": "Apple",
       "market": "US",
       "currency": "USD",
-      "price": 346.85,
-      "price_pct_1d": -1.17,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
+      "price": 350.86,
+      "price_pct_1d": 1.16,
+      "status": "관망 (중립)",
+      "color": "gray",
       "score_model": "mf_v1",
-      "composite": 78.0,
-      "final_score": 6,
-      "final_score_legacy": 2,
+      "composite": 61.5,
+      "final_score": 2,
+      "final_score_legacy": -5,
       "factors": {
         "trend": {
-          "score": 94.0,
+          "score": 68.0,
           "weight": 0.25,
           "notes": [
-            "5>20>60 정배열",
-            "MA60 상승 +3.8%",
-            "정배열 눌림목 (RSI 40.8)"
+            "단기 역배열 (5<20)",
+            "MA60 상승 +3.7%",
+            "20일 고점 근접"
           ]
         },
         "volume": {
-          "score": 50.0,
+          "score": 36.0,
           "weight": 0.2,
           "notes": [
-            "거래량 보통 (0.75배)"
+            "거래량 미동반 반등 (0.10배)"
           ]
         },
         "rs": {
           "score": 82.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +2.9%p",
-            "기술(XLK) 섹터 대비 +4.6%p"
+            "SPY 대비 20일 +1.9%p",
+            "기술(XLK) 섹터 대비 +10.3%p"
           ]
         },
         "rr": {
-          "score": 88.0,
+          "score": 55.0,
           "weight": 0.15,
           "notes": [
-            "RR 2.81 (손절 -1.4% / 목표 +4.0%)"
+            "RR 1.25 (손절 -2.3% / 목표 +2.8%)"
           ]
         },
         "momentum": {
-          "score": 29.0,
+          "score": 36.0,
           "weight": 0.1,
           "notes": [
             "OBV 20일 하락",
-            "MACD 히스토그램 하락 확산",
             "52주 고점 95% 근접"
           ]
         },
@@ -3655,64 +3653,64 @@
         }
       },
       "risk_reward": {
-        "support": 341.88,
+        "support": 342.86,
         "resistance": 360.83,
-        "stop_pct": 1.43,
-        "target_pct": 4.03,
-        "rr": 2.81
+        "stop_pct": 2.28,
+        "target_pct": 2.84,
+        "rr": 1.25
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -0.69,
-        "index_ret_20": -3.6,
-        "rel_20": 2.92,
-        "rel_60": 12.88,
+        "ret_20": 2.02,
+        "index_ret_20": 0.16,
+        "rel_20": 1.86,
+        "rel_60": 10.4,
         "sector": "기술(XLK)",
-        "sector_rel_20": 4.64
+        "sector_rel_20": 10.34
       },
       "entry_plan": {
         "buy_zone": [
-          345.3,
-          346.85
+          346.29,
+          350.86
         ],
-        "stop": 341.88,
+        "stop": 342.86,
         "target": 360.83,
-        "rr": 2.81,
+        "rr": 1.25,
         "size_pct": 18
       },
       "flags": [
-        "pullback_in_uptrend",
+        "fake_rebound",
         "near_52w_high"
       ],
-      "tf_agreement": "일치 (매수)",
-      "rsi": 40.84,
-      "macd": 2.11,
-      "bb_upper": 360.16,
-      "bb_lower": 341.88,
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 44.18,
+      "macd": 1.94,
+      "bb_upper": 359.87,
+      "bb_lower": 342.86,
       "daily": {
-        "score": 1,
+        "score": -2,
         "valid": true,
         "snapshot": {
-          "rsi": 40.84,
-          "stoch_k": 26.85,
-          "stoch_d": 44.45,
-          "macd": 2.11,
-          "macd_signal": 2.9,
-          "macd_hist": -0.79,
-          "bb_upper": 360.16,
-          "bb_lower": 341.88,
-          "bb_sma": 351.02,
-          "bb_width": 0.0521,
-          "price": 346.85,
-          "price_pct_1d": -1.17,
-          "bullish_align": true,
-          "obv": 1398613900,
-          "obv_ma20": 1496553105,
+          "rsi": 44.18,
+          "stoch_k": 51.94,
+          "stoch_d": 43.76,
+          "macd": 1.94,
+          "macd_signal": 2.71,
+          "macd_hist": -0.77,
+          "bb_upper": 359.87,
+          "bb_lower": 342.86,
+          "bb_sma": 351.37,
+          "bb_width": 0.0484,
+          "price": 350.86,
+          "price_pct_1d": 1.16,
+          "bullish_align": false,
+          "obv": 1402815512,
+          "obv_ma20": 1489444956,
           "vol_surge": false,
-          "vol_ratio": 0.75,
+          "vol_ratio": 0.1,
           "breakout_52w": false,
-          "atr": 3.13,
-          "atr_ratio": 0.009,
+          "atr": 3.32,
+          "atr_ratio": 0.0095,
           "high_volatility": false
         }
       },
@@ -3721,11 +3719,11 @@
         "score": 1
       },
       "signals": [
-        "[mf_v1] 5>20>60 정배열 | 거래량 보통 (0.75배) | SPY 대비 20일 +2.9%p | RR 2.81 (손절 -1.4% / 목표 +4.0%) | OBV 20일 하락 | 저변동성 안정 (ATR 0.9%)",
-        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 이동평균 정배열 (5>20>60일 상승세)",
+        "[mf_v1] 단기 역배열 (5<20) | 거래량 미동반 반등 (0.10배) | SPY 대비 20일 +1.9%p | RR 1.25 (손절 -2.3% / 목표 +2.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 0.9%)",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
         "[주봉] MACD 데드크로스 + 히스토그램 전환 확인 | OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
-        "[타임프레임] 일치 (매수)"
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -3734,14 +3732,14 @@
       "name": "Microsoft",
       "market": "US",
       "currency": "USD",
-      "price": 467.11,
-      "price_pct_1d": -1.98,
+      "price": 454.58,
+      "price_pct_1d": -2.68,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 47.9,
-      "final_score": 0,
-      "final_score_legacy": 2,
+      "composite": 43.7,
+      "final_score": -1,
+      "final_score_legacy": -5,
       "factors": {
         "trend": {
           "score": 30.0,
@@ -3751,25 +3749,25 @@
           ]
         },
         "volume": {
-          "score": 50.0,
+          "score": 44.0,
           "weight": 0.2,
           "notes": [
-            "거래량 보통 (0.72배)"
+            "거래량 부진 (0.11배)"
           ]
         },
         "rs": {
           "score": 17.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 -12.2%p",
-            "기술(XLK) 섹터 대비 -10.5%p"
+            "SPY 대비 20일 -15.2%p",
+            "기술(XLK) 섹터 대비 -6.7%p"
           ]
         },
         "rr": {
           "score": 88.0,
           "weight": 0.15,
           "notes": [
-            "RR 13.82 (손절 -1.4% / 목표 +19.1%)"
+            "RR 2.91 (손절 -7.0% / 목표 +20.4%)"
           ]
         },
         "momentum": {
@@ -3784,79 +3782,79 @@
           "score": 85.0,
           "weight": 0.1,
           "notes": [
-            "저변동성 안정 (ATR 1.4%)"
+            "저변동성 안정 (ATR 1.6%)"
           ]
         }
       },
       "risk_reward": {
-        "support": 460.64,
-        "resistance": 556.54,
-        "stop_pct": 1.39,
-        "target_pct": 19.15,
-        "rr": 13.82
+        "support": 422.76,
+        "resistance": 547.22,
+        "stop_pct": 7.0,
+        "target_pct": 20.38,
+        "rr": 2.91
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -15.79,
-        "index_ret_20": -3.6,
-        "rel_20": -12.19,
-        "rel_60": -2.0,
+        "ret_20": -15.02,
+        "index_ret_20": 0.16,
+        "rel_20": -15.18,
+        "rel_60": -4.63,
         "sector": "기술(XLK)",
-        "sector_rel_20": -10.46
+        "sector_rel_20": -6.7
       },
       "entry_plan": {
         "buy_zone": [
-          465.25,
-          467.11
+          440.94,
+          454.58
         ],
-        "stop": 460.64,
-        "target": 556.54,
-        "rr": 13.82,
+        "stop": 422.76,
+        "target": 547.22,
+        "rr": 2.91,
         "size_pct": 18
       },
       "flags": [],
-      "tf_agreement": "일치 (매수)",
-      "rsi": 20.16,
-      "macd": -12.61,
-      "bb_upper": 548.94,
-      "bb_lower": 460.64,
+      "tf_agreement": "불일치 (신호 상충)",
+      "rsi": 17.04,
+      "macd": -14.45,
+      "bb_upper": 547.91,
+      "bb_lower": 453.64,
       "daily": {
         "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 20.16,
+          "rsi": 17.04,
           "stoch_k": 0.0,
           "stoch_d": 0.76,
-          "macd": -12.61,
-          "macd_signal": -8.7,
-          "macd_hist": -3.91,
-          "bb_upper": 548.94,
-          "bb_lower": 460.64,
-          "bb_sma": 504.79,
-          "bb_width": 0.1749,
-          "price": 467.11,
-          "price_pct_1d": -1.98,
+          "macd": -14.45,
+          "macd_signal": -9.85,
+          "macd_hist": -4.6,
+          "bb_upper": 547.91,
+          "bb_lower": 453.64,
+          "bb_sma": 500.78,
+          "bb_width": 0.1882,
+          "price": 454.58,
+          "price_pct_1d": -2.68,
           "bullish_align": false,
-          "obv": 177793700,
-          "obv_ma20": 262543395,
+          "obv": 174888575,
+          "obv_ma20": 254488304,
           "vol_surge": false,
-          "vol_ratio": 0.72,
+          "vol_ratio": 0.11,
           "breakout_52w": false,
-          "atr": 6.57,
-          "atr_ratio": 0.0141,
+          "atr": 7.4,
+          "atr_ratio": 0.0163,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 1
+        "score": -2
       },
       "signals": [
-        "[mf_v1] 5<20<60 역배열 | 거래량 보통 (0.72배) | SPY 대비 20일 -12.2%p | RR 13.82 (손절 -1.4% / 목표 +19.1%) | OBV 20일 하락 | 저변동성 안정 (ATR 1.4%)",
-        "[일봉] RSI 강한 과매도 (20.2) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
-        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
-        "[타임프레임] 일치 (매수)"
+        "[mf_v1] 5<20<60 역배열 | 거래량 부진 (0.11배) | SPY 대비 20일 -15.2%p | RR 2.91 (손절 -7.0% / 목표 +20.4%) | OBV 20일 하락 | 저변동성 안정 (ATR 1.6%)",
+        "[일봉] RSI 강한 과매도 (17.0) + 스토캐스틱 확인 | OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
+        "[타임프레임] 불일치 (신호 상충)"
       ]
     },
     {
@@ -3865,12 +3863,12 @@
       "name": "Alphabet",
       "market": "US",
       "currency": "USD",
-      "price": 291.71,
-      "price_pct_1d": 0.03,
+      "price": 292.89,
+      "price_pct_1d": 0.4,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 60.1,
+      "composite": 59.4,
       "final_score": 2,
       "final_score_legacy": 3,
       "factors": {
@@ -3879,38 +3877,37 @@
           "weight": 0.25,
           "notes": [
             "단기 상승 배열 (5>20)",
-            "MA60 하락 -5.6%",
+            "MA60 하락 -5.5%",
             "20일 고점 근접"
           ]
         },
         "volume": {
-          "score": 50.0,
+          "score": 44.0,
           "weight": 0.2,
           "notes": [
-            "거래량 보통 (0.72배)"
+            "거래량 부진 (0.08배)"
           ]
         },
         "rs": {
           "score": 48.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +4.6%p",
-            "통신(XLC) 섹터 대비 -2.5%p"
+            "SPY 대비 20일 +3.5%p",
+            "통신(XLC) 섹터 대비 -1.4%p"
           ]
         },
         "rr": {
-          "score": 78.0,
+          "score": 68.0,
           "weight": 0.15,
           "notes": [
-            "RR 2.02 (손절 -2.3% / 목표 +4.5%)"
+            "RR 1.67 (손절 -2.5% / 목표 +4.1%)"
           ]
         },
         "momentum": {
-          "score": 53.0,
+          "score": 73.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 하락",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 상승"
           ]
         },
         "risk": {
@@ -3922,61 +3919,61 @@
         }
       },
       "risk_reward": {
-        "support": 285.14,
+        "support": 285.66,
         "resistance": 304.97,
-        "stop_pct": 2.25,
-        "target_pct": 4.55,
-        "rr": 2.02
+        "stop_pct": 2.47,
+        "target_pct": 4.12,
+        "rr": 1.67
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": 0.96,
-        "index_ret_20": -3.6,
-        "rel_20": 4.57,
-        "rel_60": -8.97,
+        "ret_20": 3.65,
+        "index_ret_20": 0.16,
+        "rel_20": 3.49,
+        "rel_60": -9.06,
         "sector": "통신(XLC)",
-        "sector_rel_20": -2.54
+        "sector_rel_20": -1.41
       },
       "entry_plan": {
         "buy_zone": [
-          287.99,
-          291.71
+          288.51,
+          292.89
         ],
-        "stop": 285.14,
+        "stop": 285.66,
         "target": 304.97,
-        "rr": 2.02,
+        "rr": 1.67,
         "size_pct": 18
       },
       "flags": [],
       "tf_agreement": "일치 (매수)",
-      "rsi": 46.47,
-      "macd": -5.61,
-      "bb_upper": 303.9,
-      "bb_lower": 266.38,
+      "rsi": 48.52,
+      "macd": -4.74,
+      "bb_upper": 304.68,
+      "bb_lower": 266.63,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 46.47,
-          "stoch_k": 76.16,
-          "stoch_d": 84.03,
-          "macd": -5.61,
-          "macd_signal": -9.24,
-          "macd_hist": 3.63,
-          "bb_upper": 303.9,
-          "bb_lower": 266.38,
-          "bb_sma": 285.14,
-          "bb_width": 0.1316,
-          "price": 291.71,
-          "price_pct_1d": 0.03,
+          "rsi": 48.52,
+          "stoch_k": 79.56,
+          "stoch_d": 77.22,
+          "macd": -4.74,
+          "macd_signal": -8.34,
+          "macd_hist": 3.6,
+          "bb_upper": 304.68,
+          "bb_lower": 266.63,
+          "bb_sma": 285.66,
+          "bb_width": 0.1332,
+          "price": 292.89,
+          "price_pct_1d": 0.4,
           "bullish_align": false,
-          "obv": 478919600,
-          "obv_ma20": 463776535,
+          "obv": 481916612,
+          "obv_ma20": 465114886,
           "vol_surge": false,
-          "vol_ratio": 0.72,
+          "vol_ratio": 0.08,
           "breakout_52w": false,
-          "atr": 7.07,
-          "atr_ratio": 0.0242,
+          "atr": 6.95,
+          "atr_ratio": 0.0237,
           "high_volatility": false
         }
       },
@@ -3985,10 +3982,10 @@
         "score": 1
       },
       "signals": [
-        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 보통 (0.72배) | SPY 대비 20일 +4.6%p | RR 2.02 (손절 -2.3% / 목표 +4.5%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.4%)",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.08배) | SPY 대비 20일 +3.5%p | RR 1.67 (손절 -2.5% / 목표 +4.1%) | OBV 20일 상승 | 저변동성 안정 (ATR 2.4%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
         "[타임프레임] 일치 (매수)"
       ]
     },
@@ -3998,50 +3995,50 @@
       "name": "Amazon",
       "market": "US",
       "currency": "USD",
-      "price": 258.78,
-      "price_pct_1d": -1.41,
+      "price": 257.8,
+      "price_pct_1d": -0.38,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 57.3,
-      "final_score": 1,
-      "final_score_legacy": -2,
+      "composite": 64.6,
+      "final_score": 3,
+      "final_score_legacy": 5,
       "factors": {
         "trend": {
-          "score": 46.0,
+          "score": 88.0,
           "weight": 0.25,
           "notes": [
-            "단기 역배열 (5<20)"
+            "5>20>60 정배열",
+            "정배열 눌림목 (RSI 44.6)"
           ]
         },
         "volume": {
-          "score": 50.0,
+          "score": 44.0,
           "weight": 0.2,
           "notes": [
-            "거래량 보통 (0.73배)"
+            "거래량 부진 (0.09배)"
           ]
         },
         "rs": {
-          "score": 69.0,
+          "score": 47.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +0.9%p",
-            "임의소비재(XLY) 섹터 대비 -1.4%p"
+            "SPY 대비 20일 -1.1%p",
+            "임의소비재(XLY) 섹터 대비 +0.1%p"
           ]
         },
         "rr": {
           "score": 55.0,
           "weight": 0.15,
           "notes": [
-            "RR 1.27 (손절 -5.0% / 목표 +6.4%)"
+            "RR 1.44 (손절 -4.7% / 목표 +6.8%)"
           ]
         },
         "momentum": {
-          "score": 53.0,
+          "score": 46.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 하락",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 하락"
           ]
         },
         "risk": {
@@ -4053,61 +4050,63 @@
         }
       },
       "risk_reward": {
-        "support": 245.73,
+        "support": 245.59,
         "resistance": 275.34,
-        "stop_pct": 5.04,
-        "target_pct": 6.4,
-        "rr": 1.27
+        "stop_pct": 4.74,
+        "target_pct": 6.8,
+        "rr": 1.44
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -2.73,
-        "index_ret_20": -3.6,
-        "rel_20": 0.88,
-        "rel_60": 5.33,
+        "ret_20": -0.93,
+        "index_ret_20": 0.16,
+        "rel_20": -1.09,
+        "rel_60": 5.23,
         "sector": "임의소비재(XLY)",
-        "sector_rel_20": -1.45
+        "sector_rel_20": 0.08
       },
       "entry_plan": {
         "buy_zone": [
-          251.02,
-          258.78
+          250.07,
+          257.8
         ],
-        "stop": 245.73,
+        "stop": 245.59,
         "target": 275.34,
-        "rr": 1.27,
+        "rr": 1.44,
         "size_pct": 18
       },
-      "flags": [],
-      "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 44.71,
-      "macd": 0.44,
-      "bb_upper": 273.65,
-      "bb_lower": 245.73,
+      "flags": [
+        "pullback_in_uptrend"
+      ],
+      "tf_agreement": "일치 (매수)",
+      "rsi": 44.6,
+      "macd": 0.41,
+      "bb_upper": 273.55,
+      "bb_lower": 245.59,
       "daily": {
-        "score": -2,
+        "score": 1,
         "valid": true,
         "snapshot": {
-          "rsi": 44.71,
-          "stoch_k": 61.56,
-          "stoch_d": 72.13,
-          "macd": 0.44,
-          "macd_signal": 0.29,
-          "macd_hist": 0.16,
-          "bb_upper": 273.65,
-          "bb_lower": 245.73,
-          "bb_sma": 259.69,
-          "bb_width": 0.1075,
-          "price": 258.78,
-          "price_pct_1d": -1.41,
-          "bullish_align": false,
-          "obv": 596376400,
-          "obv_ma20": 658711580,
+          "rsi": 44.6,
+          "stoch_k": 57.36,
+          "stoch_d": 65.44,
+          "macd": 0.41,
+          "macd_signal": 0.31,
+          "macd_hist": 0.1,
+          "bb_upper": 273.55,
+          "bb_lower": 245.59,
+          "bb_sma": 259.57,
+          "bb_width": 0.1077,
+          "price": 257.8,
+          "price_pct_1d": -0.38,
+          "bullish_align": true,
+          "obv": 592341350,
+          "obv_ma20": 654152352,
           "vol_surge": false,
-          "vol_ratio": 0.73,
+          "vol_ratio": 0.09,
           "breakout_52w": false,
-          "atr": 5.85,
-          "atr_ratio": 0.0226,
+          "atr": 5.86,
+          "atr_ratio": 0.0227,
           "high_volatility": false
         }
       },
@@ -4116,11 +4115,11 @@
         "score": 4
       },
       "signals": [
-        "[mf_v1] 단기 역배열 (5<20) | 거래량 보통 (0.73배) | SPY 대비 20일 +0.9%p | RR 1.27 (손절 -5.0% / 목표 +6.4%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.3%)",
-        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[mf_v1] 5>20>60 정배열 | 거래량 부진 (0.09배) | SPY 대비 20일 -1.1%p | RR 1.44 (손절 -4.7% / 목표 +6.8%) | OBV 20일 하락 | 저변동성 안정 (ATR 2.3%)",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 이동평균 정배열 (5>20>60일 상승세)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
-        "[타임프레임] 불일치 (신호 상충)"
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
+        "[타임프레임] 일치 (매수)"
       ]
     },
     {
@@ -4129,116 +4128,120 @@
       "name": "Meta Platforms",
       "market": "US",
       "currency": "USD",
-      "price": 627.51,
-      "price_pct_1d": -2.91,
+      "price": 645.47,
+      "price_pct_1d": 2.86,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 58.9,
+      "composite": 60.0,
       "final_score": 2,
       "final_score_legacy": -3,
       "factors": {
         "trend": {
-          "score": 60.0,
+          "score": 68.0,
           "weight": 0.25,
           "notes": [
             "단기 상승 배열 (5>20)",
-            "MA60 상승 +2.0%"
+            "MA60 상승 +1.9%",
+            "20일 고점 근접"
           ]
         },
         "volume": {
-          "score": 44.0,
+          "score": 36.0,
           "weight": 0.2,
           "notes": [
-            "거래량 부진 (0.67배)"
+            "거래량 미동반 반등 (0.11배)"
           ]
         },
         "rs": {
-          "score": 49.0,
+          "score": 79.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +3.2%p",
-            "통신(XLC) 섹터 대비 -3.9%p"
+            "SPY 대비 20일 +6.5%p",
+            "통신(XLC) 섹터 대비 +1.6%p"
           ]
         },
         "rr": {
-          "score": 88.0,
+          "score": 25.0,
           "weight": 0.15,
           "notes": [
-            "RR 3.58 (손절 -1.3% / 목표 +4.5%)"
+            "RR 0.43 (손절 -3.7% / 목표 +1.6%)"
           ]
         },
         "momentum": {
-          "score": 46.0,
+          "score": 80.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 하락"
+            "OBV 20일 상승",
+            "MACD 히스토그램 상승 확산"
           ]
         },
         "risk": {
-          "score": 75.0,
+          "score": 85.0,
           "weight": 0.1,
           "notes": [
-            "ATR 2.5%"
+            "저변동성 안정 (ATR 2.5%)"
           ]
         }
       },
       "risk_reward": {
-        "support": 619.61,
+        "support": 621.63,
         "resistance": 655.75,
-        "stop_pct": 1.26,
-        "target_pct": 4.5,
-        "rr": 3.58
+        "stop_pct": 3.69,
+        "target_pct": 1.59,
+        "rr": 0.43
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -0.4,
-        "index_ret_20": -3.6,
-        "rel_20": 3.21,
-        "rel_60": -1.12,
+        "ret_20": 6.68,
+        "index_ret_20": 0.16,
+        "rel_20": 6.51,
+        "rel_60": 3.13,
         "sector": "통신(XLC)",
-        "sector_rel_20": -3.9
+        "sector_rel_20": 1.62
       },
       "entry_plan": {
         "buy_zone": [
-          625.81,
-          627.51
+          627.85,
+          645.47
         ],
-        "stop": 619.61,
+        "stop": 621.63,
         "target": 655.75,
-        "rr": 3.58,
+        "rr": 0.43,
         "size_pct": 18
       },
-      "flags": [],
+      "flags": [
+        "fake_rebound"
+      ],
       "tf_agreement": "불일치 (신호 상충)",
-      "rsi": 50.88,
-      "macd": -5.3,
-      "bb_upper": 663.67,
-      "bb_lower": 575.56,
+      "rsi": 50.85,
+      "macd": -3.23,
+      "bb_upper": 666.58,
+      "bb_lower": 576.69,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 50.88,
-          "stoch_k": 76.52,
-          "stoch_d": 91.53,
-          "macd": -5.3,
-          "macd_signal": -11.56,
-          "macd_hist": 6.26,
-          "bb_upper": 663.67,
-          "bb_lower": 575.56,
-          "bb_sma": 619.61,
-          "bb_width": 0.1422,
-          "price": 627.51,
-          "price_pct_1d": -2.91,
+          "rsi": 50.85,
+          "stoch_k": 97.13,
+          "stoch_d": 90.58,
+          "macd": -3.23,
+          "macd_signal": -9.9,
+          "macd_hist": 6.66,
+          "bb_upper": 666.58,
+          "bb_lower": 576.69,
+          "bb_sma": 621.63,
+          "bb_width": 0.1446,
+          "price": 645.47,
+          "price_pct_1d": 2.86,
           "bullish_align": false,
-          "obv": -34166500,
-          "obv_ma20": -34243525,
+          "obv": -32531990,
+          "obv_ma20": -33686114,
           "vol_surge": false,
-          "vol_ratio": 0.67,
+          "vol_ratio": 0.11,
           "breakout_52w": false,
-          "atr": 15.86,
-          "atr_ratio": 0.0253,
+          "atr": 15.85,
+          "atr_ratio": 0.0246,
           "high_volatility": false
         }
       },
@@ -4247,10 +4250,10 @@
         "score": -1
       },
       "signals": [
-        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.67배) | SPY 대비 20일 +3.2%p | RR 3.58 (손절 -1.3% / 목표 +4.5%) | OBV 20일 하락 | ATR 2.5%",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 미동반 반등 (0.11배) | SPY 대비 20일 +6.5%p | RR 0.43 (손절 -3.7% / 목표 +1.6%) | OBV 20일 상승 | 저변동성 안정 (ATR 2.5%)",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
         "[주봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.7%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
         "[타임프레임] 불일치 (신호 상충)"
       ]
     },
@@ -4260,8 +4263,8 @@
       "name": "Tesla",
       "market": "US",
       "currency": "USD",
-      "price": 424.76,
-      "price_pct_1d": 0.04,
+      "price": 418.83,
+      "price_pct_1d": -1.4,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
@@ -4274,38 +4277,37 @@
           "weight": 0.25,
           "notes": [
             "5>20>60 정배열",
-            "MA60 상승 +3.2%",
+            "MA60 상승 +3.3%",
             "20일 고점 근접"
           ]
         },
         "volume": {
-          "score": 50.0,
+          "score": 44.0,
           "weight": 0.2,
           "notes": [
-            "거래량 보통 (0.72배)"
+            "거래량 부진 (0.11배)"
           ]
         },
         "rs": {
           "score": 92.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +13.9%p",
-            "임의소비재(XLY) 섹터 대비 +11.6%p"
+            "SPY 대비 20일 +21.7%p",
+            "임의소비재(XLY) 섹터 대비 +22.9%p"
           ]
         },
         "rr": {
           "score": 25.0,
           "weight": 0.15,
           "notes": [
-            "RR 0.15 (손절 -8.9% / 목표 +1.4%)"
+            "RR 0.42 (손절 -6.7% / 목표 +2.8%)"
           ]
         },
         "momentum": {
-          "score": 80.0,
+          "score": 73.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 상승",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 상승"
           ]
         },
         "risk": {
@@ -4317,61 +4319,61 @@
         }
       },
       "risk_reward": {
-        "support": 386.99,
+        "support": 390.75,
         "resistance": 430.5,
-        "stop_pct": 8.89,
-        "target_pct": 1.35,
-        "rr": 0.15
+        "stop_pct": 6.7,
+        "target_pct": 2.79,
+        "rr": 0.42
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": 10.27,
-        "index_ret_20": -3.6,
-        "rel_20": 13.88,
-        "rel_60": 18.29,
+        "ret_20": 21.86,
+        "index_ret_20": 0.16,
+        "rel_20": 21.7,
+        "rel_60": 18.08,
         "sector": "임의소비재(XLY)",
-        "sector_rel_20": 11.55
+        "sector_rel_20": 22.87
       },
       "entry_plan": {
         "buy_zone": [
-          412.02,
-          424.76
+          406.26,
+          418.83
         ],
-        "stop": 386.99,
+        "stop": 390.75,
         "target": 430.5,
-        "rr": 0.15,
+        "rr": 0.42,
         "size_pct": 18
       },
       "flags": [],
       "tf_agreement": "중립",
-      "rsi": 59.15,
-      "macd": 10.1,
-      "bb_upper": 433.14,
-      "bb_lower": 340.84,
+      "rsi": 59.67,
+      "macd": 10.7,
+      "bb_upper": 434.21,
+      "bb_lower": 347.29,
       "daily": {
         "score": 4,
         "valid": true,
         "snapshot": {
-          "rsi": 59.15,
-          "stoch_k": 100.0,
-          "stoch_d": 100.0,
-          "macd": 10.1,
-          "macd_signal": 4.95,
-          "macd_hist": 5.15,
-          "bb_upper": 433.14,
-          "bb_lower": 340.84,
-          "bb_sma": 386.99,
-          "bb_width": 0.2385,
-          "price": 424.76,
-          "price_pct_1d": 0.04,
+          "rsi": 59.67,
+          "stoch_k": 92.48,
+          "stoch_d": 97.49,
+          "macd": 10.7,
+          "macd_signal": 6.1,
+          "macd_hist": 4.6,
+          "bb_upper": 434.21,
+          "bb_lower": 347.29,
+          "bb_sma": 390.75,
+          "bb_width": 0.2224,
+          "price": 418.83,
+          "price_pct_1d": -1.4,
           "bullish_align": true,
-          "obv": 1529822900,
-          "obv_ma20": 1426610195,
+          "obv": 1526378058,
+          "obv_ma20": 1436964233,
           "vol_surge": false,
-          "vol_ratio": 0.72,
+          "vol_ratio": 0.11,
           "breakout_52w": false,
-          "atr": 10.65,
-          "atr_ratio": 0.0251,
+          "atr": 10.56,
+          "atr_ratio": 0.0252,
           "high_volatility": false
         }
       },
@@ -4380,10 +4382,10 @@
         "score": 0
       },
       "signals": [
-        "[mf_v1] 5>20>60 정배열 | 거래량 보통 (0.72배) | SPY 대비 20일 +13.9%p | RR 0.15 (손절 -8.9% / 목표 +1.4%) | OBV 20일 상승 | ATR 2.5%",
+        "[mf_v1] 5>20>60 정배열 | 거래량 부진 (0.11배) | SPY 대비 20일 +21.7%p | RR 0.42 (손절 -6.7% / 목표 +2.8%) | OBV 20일 상승 | ATR 2.5%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인) | 이동평균 정배열 (5>20>60일 상승세)",
         "[주봉] 볼린저 상단 이탈 (과매수 구간) | OBV 상승 추세 (독립 세력 유입 확인) | 고변동성 구간 (ATR/가격=5.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
         "[타임프레임] 중립"
       ]
     },
@@ -4393,132 +4395,129 @@
       "name": "Broadcom",
       "market": "US",
       "currency": "USD",
-      "price": 344.08,
-      "price_pct_1d": 1.09,
+      "price": 322.62,
+      "price_pct_1d": -6.24,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 60.1,
+      "composite": 57.9,
       "final_score": 2,
-      "final_score_legacy": 0,
+      "final_score_legacy": 3,
       "factors": {
         "trend": {
-          "score": 52.0,
+          "score": 40.0,
           "weight": 0.25,
           "notes": [
             "단기 상승 배열 (5>20)",
-            "MA60 하락 -4.2%"
+            "MA60 하락 -3.8%"
           ]
         },
         "volume": {
-          "score": 36.0,
+          "score": 38.0,
           "weight": 0.2,
           "notes": [
-            "거래량 미동반 반등 (0.51배)"
+            "거래량 부진 (0.08배)"
           ]
         },
         "rs": {
           "score": 71.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 +9.3%p",
-            "기술(XLK) 섹터 대비 +11.0%p"
+            "SPY 대비 20일 +10.5%p",
+            "기술(XLK) 섹터 대비 +19.0%p"
           ]
         },
         "rr": {
-          "score": 68.0,
+          "score": 55.0,
           "weight": 0.15,
           "notes": [
-            "RR 1.56 (손절 -4.8% / 목표 +7.5%)"
+            "RR 1.41 (손절 -10.4% / 목표 +14.6%)"
           ]
         },
         "momentum": {
-          "score": 80.0,
+          "score": 73.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 상승",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 상승"
           ]
         },
         "risk": {
           "score": 75.0,
           "weight": 0.1,
           "notes": [
-            "ATR 3.5%"
+            "ATR 3.8%"
           ]
         }
       },
       "risk_reward": {
-        "support": 327.59,
+        "support": 289.2,
         "resistance": 369.82,
-        "stop_pct": 4.79,
-        "target_pct": 7.48,
-        "rr": 1.56
+        "stop_pct": 10.36,
+        "target_pct": 14.63,
+        "rr": 1.41
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": 5.71,
-        "index_ret_20": -3.6,
-        "rel_20": 9.32,
-        "rel_60": -2.59,
+        "ret_20": 10.66,
+        "index_ret_20": 0.16,
+        "rel_20": 10.5,
+        "rel_60": -7.55,
         "sector": "기술(XLK)",
-        "sector_rel_20": 11.04
+        "sector_rel_20": 18.98
       },
       "entry_plan": {
         "buy_zone": [
-          333.76,
-          344.08
+          312.94,
+          322.62
         ],
-        "stop": 327.59,
+        "stop": 289.2,
         "target": 369.82,
-        "rr": 1.56,
+        "rr": 1.41,
         "size_pct": 18
       },
-      "flags": [
-        "fake_rebound"
-      ],
-      "tf_agreement": "중립",
-      "rsi": 44.01,
-      "macd": -1.46,
-      "bb_upper": 370.88,
-      "bb_lower": 284.3,
+      "flags": [],
+      "tf_agreement": "일치 (매수)",
+      "rsi": 42.97,
+      "macd": -1.91,
+      "bb_upper": 369.09,
+      "bb_lower": 289.2,
       "daily": {
         "score": 2,
         "valid": true,
         "snapshot": {
-          "rsi": 44.01,
-          "stoch_k": 81.26,
-          "stoch_d": 69.34,
-          "macd": -1.46,
-          "macd_signal": -4.08,
-          "macd_hist": 2.62,
-          "bb_upper": 370.88,
-          "bb_lower": 284.3,
-          "bb_sma": 327.59,
-          "bb_width": 0.2643,
-          "price": 344.08,
-          "price_pct_1d": 1.09,
+          "rsi": 42.97,
+          "stoch_k": 40.91,
+          "stoch_d": 61.46,
+          "macd": -1.91,
+          "macd_signal": -3.65,
+          "macd_hist": 1.73,
+          "bb_upper": 369.09,
+          "bb_lower": 289.2,
+          "bb_sma": 329.14,
+          "bb_width": 0.2427,
+          "price": 322.62,
+          "price_pct_1d": -6.24,
           "bullish_align": false,
-          "obv": 841503400,
-          "obv_ma20": 813220210,
+          "obv": 839018068,
+          "obv_ma20": 819891863,
           "vol_surge": false,
-          "vol_ratio": 0.51,
+          "vol_ratio": 0.08,
           "breakout_52w": false,
-          "atr": 12.09,
-          "atr_ratio": 0.0351,
+          "atr": 12.39,
+          "atr_ratio": 0.0384,
           "high_volatility": false
         }
       },
       "weekly": {
         "valid": true,
-        "score": 0
+        "score": 1
       },
       "signals": [
-        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 미동반 반등 (0.51배) | SPY 대비 20일 +9.3%p | RR 1.56 (손절 -4.8% / 목표 +7.5%) | OBV 20일 상승 | ATR 3.5%",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.08배) | SPY 대비 20일 +10.5%p | RR 1.41 (손절 -10.4% / 목표 +14.6%) | OBV 20일 상승 | ATR 3.8%",
         "[일봉] OBV 상승 추세 (독립 세력 유입 확인)",
-        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=5.1%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
-        "[타임프레임] 중립"
+        "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
+        "[타임프레임] 일치 (매수)"
       ]
     },
     {
@@ -4527,119 +4526,116 @@
       "name": "TSMC",
       "market": "US",
       "currency": "USD",
-      "price": 376.05,
-      "price_pct_1d": 1.47,
+      "price": 360.96,
+      "price_pct_1d": -4.01,
       "status": "관망 (중립)",
       "color": "gray",
       "score_model": "mf_v1",
-      "composite": 41.2,
-      "final_score": -2,
-      "final_score_legacy": -4,
+      "composite": 49.7,
+      "final_score": 0,
+      "final_score_legacy": -3,
       "factors": {
         "trend": {
-          "score": 16.0,
+          "score": 40.0,
           "weight": 0.25,
           "notes": [
-            "5<20<60 역배열",
+            "단기 상승 배열 (5>20)",
             "MA60 하락 -3.9%"
           ]
         },
         "volume": {
-          "score": 30.0,
+          "score": 38.0,
           "weight": 0.2,
           "notes": [
-            "거래량 미동반 반등 (0.51배)"
+            "거래량 부진 (0.12배)"
           ]
         },
         "rs": {
-          "score": 26.0,
+          "score": 54.0,
           "weight": 0.2,
           "notes": [
-            "SPY 대비 20일 -1.4%p",
-            "기술(XLK) 섹터 대비 +0.4%p"
+            "SPY 대비 20일 +2.1%p",
+            "기술(XLK) 섹터 대비 +10.5%p"
           ]
         },
         "rr": {
-          "score": 88.0,
+          "score": 68.0,
           "weight": 0.15,
           "notes": [
-            "RR 6.55 (손절 -1.7% / 목표 +10.8%)"
+            "RR 1.54 (손절 -10.1% / 목표 +15.5%)"
           ]
         },
         "momentum": {
-          "score": 53.0,
+          "score": 46.0,
           "weight": 0.1,
           "notes": [
-            "OBV 20일 하락",
-            "MACD 히스토그램 상승 확산"
+            "OBV 20일 하락"
           ]
         },
         "risk": {
-          "score": 75.0,
+          "score": 65.0,
           "weight": 0.1,
           "notes": [
-            "ATR 3.9%"
+            "ATR 4.3%"
           ]
         }
       },
       "risk_reward": {
-        "support": 369.83,
+        "support": 324.59,
         "resistance": 416.8,
-        "stop_pct": 1.65,
-        "target_pct": 10.84,
-        "rr": 6.55
+        "stop_pct": 10.08,
+        "target_pct": 15.47,
+        "rr": 1.54
       },
       "relative_strength": {
         "index": "SPY",
-        "ret_20": -4.98,
-        "index_ret_20": -3.6,
-        "rel_20": -1.37,
-        "rel_60": -10.59,
+        "ret_20": 2.23,
+        "index_ret_20": 0.16,
+        "rel_20": 2.06,
+        "rel_60": -12.56,
         "sector": "기술(XLK)",
-        "sector_rel_20": 0.35
+        "sector_rel_20": 10.55
       },
       "entry_plan": {
         "buy_zone": [
-          373.53,
-          376.05
+          350.13,
+          360.96
         ],
-        "stop": 369.83,
+        "stop": 324.59,
         "target": 416.8,
-        "rr": 6.55,
+        "rr": 1.54,
         "size_pct": 18
       },
-      "flags": [
-        "fake_rebound"
-      ],
+      "flags": [],
       "tf_agreement": "중립",
-      "rsi": 42.92,
-      "macd": -12.14,
-      "bb_upper": 415.93,
-      "bb_lower": 323.73,
+      "rsi": 41.27,
+      "macd": -11.75,
+      "bb_upper": 415.85,
+      "bb_lower": 324.59,
       "daily": {
-        "score": -2,
+        "score": -1,
         "valid": true,
         "snapshot": {
-          "rsi": 42.92,
-          "stoch_k": 71.66,
-          "stoch_d": 64.82,
-          "macd": -12.14,
-          "macd_signal": -15.92,
-          "macd_hist": 3.78,
-          "bb_upper": 415.93,
-          "bb_lower": 323.73,
-          "bb_sma": 369.83,
-          "bb_width": 0.2493,
-          "price": 376.05,
-          "price_pct_1d": 1.47,
+          "rsi": 41.27,
+          "stoch_k": 70.88,
+          "stoch_d": 67.45,
+          "macd": -11.75,
+          "macd_signal": -15.09,
+          "macd_hist": 3.34,
+          "bb_upper": 415.85,
+          "bb_lower": 324.59,
+          "bb_sma": 370.22,
+          "bb_width": 0.2465,
+          "price": 360.96,
+          "price_pct_1d": -4.01,
           "bullish_align": false,
-          "obv": 136175300,
-          "obv_ma20": 149634095,
+          "obv": 134137601,
+          "obv_ma20": 149099935,
           "vol_surge": false,
-          "vol_ratio": 0.51,
+          "vol_ratio": 0.12,
           "breakout_52w": false,
-          "atr": 14.85,
-          "atr_ratio": 0.0395,
+          "atr": 15.45,
+          "atr_ratio": 0.0428,
           "high_volatility": false
         }
       },
@@ -4648,10 +4644,10 @@
         "score": 0
       },
       "signals": [
-        "[mf_v1] 5<20<60 역배열 | 거래량 미동반 반등 (0.51배) | SPY 대비 20일 -1.4%p | RR 6.55 (손절 -1.7% / 목표 +10.8%) | OBV 20일 하락 | ATR 3.9%",
-        "[일봉] OBV 하락 추세 (세력 이탈 신호) | 단기 이평 역배열 (하락세)",
+        "[mf_v1] 단기 상승 배열 (5>20) | 거래량 부진 (0.12배) | SPY 대비 20일 +2.1%p | RR 1.54 (손절 -10.1% / 목표 +15.5%) | OBV 20일 하락 | ATR 4.3%",
+        "[일봉] OBV 하락 추세 (세력 이탈 신호)",
         "[주봉] OBV 상승 추세 (독립 세력 유입 확인) | 단기 이평 역배열 (하락세) | 고변동성 구간 (ATR/가격=6.2%) — 점수 하향 조정",
-        "[시장] SPY 약세 (RSI 43, 주간 3.1%)",
+        "[시장] SPY 약세 (RSI 42, 주간 0.8%)",
         "[타임프레임] 중립"
       ]
     }

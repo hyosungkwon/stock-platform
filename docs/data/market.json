@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T22:46:17+09:00",
-  "usdkrw": 1316.48,
+  "generated_at": "2026-12-04T23:41:01+09:00",
+  "usdkrw": 1317.08,
   "indices": [
     {
       "key": "KOSPI",
@@ -26,27 +26,27 @@
       "symbol": "^GSPC",
       "name": "S&P 500",
       "unit": "pt",
-      "price": 7405.98,
-      "change_pct_1d": 0.06,
-      "change_pct_1w": 3.11
+      "price": 7352.89,
+      "change_pct_1d": -0.72,
+      "change_pct_1w": 0.76
     },
     {
       "key": "NASDAQ",
       "symbol": "^IXIC",
       "name": "NASDAQ",
       "unit": "pt",
-      "price": 24773.02,
-      "change_pct_1d": 0.34,
-      "change_pct_1w": 5.03
+      "price": 24416.87,
+      "change_pct_1d": -1.44,
+      "change_pct_1w": 1.19
     },
     {
       "key": "USDKRW",
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1316.48,
-      "change_pct_1d": -0.69,
-      "change_pct_1w": -2.01
+      "price": 1317.08,
+      "change_pct_1d": -0.64,
+      "change_pct_1w": -1.97
     },
     {
       "key": "VIX",
@@ -62,13 +62,13 @@
       "symbol": "^TNX",
       "name": "미국 10Y",
       "unit": "%",
-      "price": 5.03,
-      "change_pct_1d": -0.91,
-      "change_pct_1w": 1.9
+      "price": 5.04,
+      "change_pct_1d": -0.71,
+      "change_pct_1w": 2.11
     }
   ],
   "regimes": {
-    "usdkrw": 1316.48,
+    "usdkrw": 1317.08,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 52.9,
@@ -83,100 +83,100 @@
     },
     "SPY": {
       "trend": "bearish",
-      "index_rsi": 43.0,
+      "index_rsi": 42.3,
       "index_ma_above": true,
-      "description": "SPY 약세 (RSI 43, 주간 3.1%)"
+      "description": "SPY 약세 (RSI 42, 주간 0.8%)"
     }
   },
   "sectors": {
     "us": [
       {
-        "symbol": "XLK",
-        "name": "기술",
-        "price": 167.09,
-        "d1": 1.84,
-        "w1": 7.25,
-        "m1": -5.33
-      },
-      {
-        "symbol": "XLB",
-        "name": "소재",
-        "price": 52.2,
-        "d1": 1.24,
-        "w1": 1.93,
-        "m1": -3.15
-      },
-      {
-        "symbol": "XLI",
-        "name": "산업재",
-        "price": 172.3,
-        "d1": 0.83,
-        "w1": 5.74,
-        "m1": 1.68
-      },
-      {
-        "symbol": "XLU",
-        "name": "유틸리티",
-        "price": 44.65,
-        "d1": 0.34,
-        "w1": 2.38,
-        "m1": 2.38
-      },
-      {
-        "symbol": "XLRE",
-        "name": "부동산",
-        "price": 43.89,
-        "d1": 0.23,
-        "w1": 0.07,
-        "m1": -2.73
-      },
-      {
-        "symbol": "XLP",
-        "name": "필수소비재",
-        "price": 91.7,
-        "d1": 0.03,
-        "w1": -0.65,
-        "m1": -0.26
-      },
-      {
-        "symbol": "XLY",
-        "name": "임의소비재",
-        "price": 120.77,
-        "d1": -0.49,
-        "w1": 2.79,
-        "m1": -1.28
-      },
-      {
         "symbol": "XLV",
         "name": "헬스케어",
-        "price": 182.52,
-        "d1": -0.72,
-        "w1": -0.63,
-        "m1": -3.76
-      },
-      {
-        "symbol": "XLF",
-        "name": "금융",
-        "price": 56.6,
-        "d1": -1.07,
-        "w1": 0.16,
-        "m1": -4.39
-      },
-      {
-        "symbol": "XLE",
-        "name": "에너지",
-        "price": 62.83,
-        "d1": -1.27,
-        "w1": 3.17,
-        "m1": -1.09
+        "price": 185.8,
+        "d1": 1.8,
+        "w1": 0.87,
+        "m1": -2.04
       },
       {
         "symbol": "XLC",
         "name": "통신",
-        "price": 108.63,
-        "d1": -1.75,
-        "w1": 3.08,
-        "m1": 3.5
+        "price": 110.27,
+        "d1": 1.51,
+        "w1": 2.6,
+        "m1": 5.06
+      },
+      {
+        "symbol": "XLP",
+        "name": "필수소비재",
+        "price": 92.99,
+        "d1": 1.41,
+        "w1": 0.33,
+        "m1": 1.14
+      },
+      {
+        "symbol": "XLRE",
+        "name": "부동산",
+        "price": 44.24,
+        "d1": 0.81,
+        "w1": 0.24,
+        "m1": -1.94
+      },
+      {
+        "symbol": "XLB",
+        "name": "소재",
+        "price": 52.53,
+        "d1": 0.64,
+        "w1": 0.74,
+        "m1": -2.53
+      },
+      {
+        "symbol": "XLF",
+        "name": "금융",
+        "price": 56.95,
+        "d1": 0.62,
+        "w1": -0.37,
+        "m1": -3.8
+      },
+      {
+        "symbol": "XLY",
+        "name": "임의소비재",
+        "price": 121.1,
+        "d1": 0.27,
+        "w1": 0.94,
+        "m1": -1.01
+      },
+      {
+        "symbol": "XLU",
+        "name": "유틸리티",
+        "price": 44.71,
+        "d1": 0.13,
+        "w1": 2.24,
+        "m1": 2.52
+      },
+      {
+        "symbol": "XLE",
+        "name": "에너지",
+        "price": 62.66,
+        "d1": -0.27,
+        "w1": 1.61,
+        "m1": -1.35
+      },
+      {
+        "symbol": "XLI",
+        "name": "산업재",
+        "price": 171.7,
+        "d1": -0.35,
+        "w1": 3.71,
+        "m1": 1.32
+      },
+      {
+        "symbol": "XLK",
+        "name": "기술",
+        "price": 161.81,
+        "d1": -3.16,
+        "w1": 1.04,
+        "m1": -8.32
       }
     ],
     "kr": [
@@ -334,19 +334,6 @@
   },
   "top_candidates": [
     {
-      "ticker": "AAPL",
-      "code": "AAPL",
-      "name": "Apple",
-      "market": "US",
-      "currency": "USD",
-      "price": 346.85,
-      "price_pct_1d": -1.17,
-      "final_score": 6,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "rsi": 40.84
-    },
-    {
       "ticker": "068270.KS",
       "code": "068270",
       "name": "셀트리온",
@@ -358,6 +345,19 @@
       "status": "매수 검토",
       "color": "#ff4b4b",
       "rsi": 53.15
+    },
+    {
+      "ticker": "AMZN",
+      "code": "AMZN",
+      "name": "Amazon",
+      "market": "US",
+      "currency": "USD",
+      "price": 257.8,
+      "price_pct_1d": -0.38,
+      "final_score": 3,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 44.6
     },
     {
       "ticker": "055550.KS",
@@ -378,12 +378,25 @@
       "name": "Broadcom",
       "market": "US",
       "currency": "USD",
-      "price": 344.08,
-      "price_pct_1d": 1.09,
+      "price": 322.62,
+      "price_pct_1d": -6.24,
       "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 44.01
+      "rsi": 42.97
+    },
+    {
+      "ticker": "AAPL",
+      "code": "AAPL",
+      "name": "Apple",
+      "market": "US",
+      "currency": "USD",
+      "price": 350.86,
+      "price_pct_1d": 1.16,
+      "final_score": 2,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 44.18
     },
     {
       "ticker": "GOOGL",
@@ -391,12 +404,12 @@
       "name": "Alphabet",
       "market": "US",
       "currency": "USD",
-      "price": 291.71,
-      "price_pct_1d": 0.03,
+      "price": 292.89,
+      "price_pct_1d": 0.4,
       "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 46.47
+      "rsi": 48.52
     },
     {
       "ticker": "042700.KS",
@@ -417,25 +430,12 @@
       "name": "Meta Platforms",
       "market": "US",
       "currency": "USD",
-      "price": 627.51,
-      "price_pct_1d": -2.91,
+      "price": 645.47,
+      "price_pct_1d": 2.86,
       "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 50.88
-    },
-    {
-      "ticker": "TSLA",
-      "code": "TSLA",
-      "name": "Tesla",
-      "market": "US",
-      "currency": "USD",
-      "price": 424.76,
-      "price_pct_1d": 0.04,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 59.15
+      "rsi": 50.85
     },
     {
       "ticker": "000660.KS",
@@ -451,17 +451,17 @@
       "rsi": 59.54
     },
     {
-      "ticker": "AMZN",
-      "code": "AMZN",
-      "name": "Amazon",
+      "ticker": "TSLA",
+      "code": "TSLA",
+      "name": "Tesla",
       "market": "US",
       "currency": "USD",
-      "price": 258.78,
-      "price_pct_1d": -1.41,
-      "final_score": 1,
+      "price": 418.83,
+      "price_pct_1d": -1.4,
+      "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 44.71
+      "rsi": 59.67
     }
   ]
 }
