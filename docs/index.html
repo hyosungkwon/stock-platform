@@ -299,50 +299,73 @@
 
     <!-- ═══ TAB 3: 모의투자 ════════════════════════════════════════ -->
     <section id="tab-sim" class="tab-panel" aria-labelledby="tab-btn-sim">
-      <div class="l1-banner">
-        <strong>🧪 가상 1,000만 원 공개 모의투자</strong>
-        <span>신호 기반 자동 정산 스냅샷이며, 실제 계좌 보유·현금 데이터는 공개 페이지에 포함되지 않습니다.</span>
+      <div class="sim-subnav seg-group" id="sim-subnav" role="tablist" aria-label="모의투자 화면">
+        <button type="button" class="seg-btn active" data-sim-sub="summary">요약</button>
+        <button type="button" class="seg-btn" data-sim-sub="trades">보유·거래</button>
+        <button type="button" class="seg-btn" data-sim-sub="strategy">전략·설정</button>
       </div>
 
-      <div id="sim-kpis" class="kpi-grid"></div>
+      <!-- 서브패널 1: 요약 -->
+      <div id="sim-panel-summary" class="sim-panel active">
+        <div id="sim-strategy-card" class="card strategy-card"></div>
 
-      <div class="sim-charts-grid">
-        <div class="card">
-          <h3 class="card-title">자산 구성 비중</h3>
-          <div class="chart-wrap sim-chart-wrap">
-            <canvas id="sim-alloc-chart"></canvas>
+        <div id="sim-pickle-section" class="pickle-notice-wrap"></div>
+
+        <div id="sim-kpis" class="kpi-grid"></div>
+
+        <div class="sim-charts-grid">
+          <div class="card">
+            <h3 class="card-title">자산 구성 비중</h3>
+            <div class="chart-wrap sim-chart-wrap">
+              <canvas id="sim-alloc-chart"></canvas>
+            </div>
           </div>
-        </div>
-        <div class="card">
-          <h3 class="card-title">누적 자산 추이</h3>
-          <div class="chart-wrap sim-chart-wrap">
-            <canvas id="sim-equity-chart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <section class="section">
-        <div class="section-head">
-          <h2>모의 보유 종목</h2>
-          <span class="hint">현재 기술 점수 포함 · 탭하여 차트 이동</span>
-        </div>
-        <div id="sim-positions" class="sim-list"></div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2>최근 모의 거래 내역</h2>
-          <div class="sim-trade-controls">
-            <span class="hint" id="sim-usdkrw-note"></span>
-            <div class="seg-group" id="sim-trade-filter" role="group" aria-label="거래 유형 필터">
-              <button class="seg-btn active" data-trade-filter="ALL">전체</button>
-              <button class="seg-btn" data-trade-filter="BUY">매수</button>
-              <button class="seg-btn" data-trade-filter="SELL">매도</button>
+          <div class="card">
+            <h3 class="card-title">누적 자산 추이</h3>
+            <div id="sim-equity-empty" class="equity-empty hidden"></div>
+            <div class="chart-wrap sim-chart-wrap" id="sim-equity-wrap">
+              <canvas id="sim-equity-chart"></canvas>
             </div>
           </div>
         </div>
-        <div id="sim-trades" class="trade-list"></div>
-      </section>
+      </div>
+
+      <!-- 서브패널 2: 보유·거래 -->
+      <div id="sim-panel-trades" class="sim-panel">
+        <div id="sim-stats-strip" class="stats-strip"></div>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>모의 보유 종목</h2>
+            <span class="hint">현재 기술 점수 포함 · 탭하여 차트 이동</span>
+          </div>
+          <div id="sim-positions" class="sim-list"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>최근 모의 거래 내역</h2>
+            <div class="sim-trade-controls">
+              <span class="hint" id="sim-usdkrw-note"></span>
+              <div class="seg-group" id="sim-trade-filter" role="group" aria-label="거래 유형 필터">
+                <button class="seg-btn active" data-trade-filter="ALL">전체</button>
+                <button class="seg-btn" data-trade-filter="BUY">매수</button>
+                <button class="seg-btn" data-trade-filter="SELL">매도</button>
+              </div>
+            </div>
+          </div>
+          <div id="sim-trades" class="trade-list"></div>
+          <div id="sim-trades-more-wrap" class="wl-more-wrap hidden">
+            <button type="button" id="sim-trades-more-btn" class="btn-secondary wl-more-btn">20건 더 보기</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 서브패널 3: 전략·설정 -->
+      <div id="sim-panel-strategy" class="sim-panel">
+        <div class="card" id="sim-strategy-detail"></div>
+        <div id="sim-settings-root"></div>
+      </div>
     </section>
   </main>
 

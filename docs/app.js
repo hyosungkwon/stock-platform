@@ -10,7 +10,10 @@
     signalsDoc: null,
     chartsDoc: null,
     sim: null,
+    simPickle: null,
     activeTab: "market",
+    simSubTab: "summary",
+    simTradesLimit: 20,
     sectorMarket: "us",
     sectorTf: "d1",
     wlFilter: "all",
@@ -1339,117 +1342,259 @@
   }
 
   // ── TAB 3: 모의투자 렌더링 ───────────────────────────────────
+  const REASON_META = {
+    ENTRY_SCORE: { label: "종합 점수 편입", cls: "badge-reason-buy" },
+    ENTRY_RR: { label: "손익비 통과 편입", cls: "badge-reason-buy" },
+    ENTRY_COLDSTART: { label: "최초 시드 편입", cls: "badge-reason-cold" },
+    EXIT_SCORE: { label: "점수 이탈", cls: "badge-reason-stop" },
+    EXIT_STOP: { label: "손절", cls: "badge-reason-stop" },
+    EXIT_TAKE: { label: "익절", cls: "badge-reason-take" },
+    EXIT_TRAILING: { label: "트레일링 스톱", cls: "badge-reason-trailing" },
+  };
+
+  function switchSimSub(sub) {
+    state.simSubTab = sub;
+    document.querySelectorAll("#sim-subnav [data-sim-sub]").forEach((btn) =>
+      btn.classList.toggle("active", btn.dataset.simSub === sub)
+    );
+    document.querySelectorAll(".sim-panel").forEach((el) =>
+      el.classList.toggle("active", el.id === `sim-panel-${sub}`)
+    );
+    if (sub === "summary" && state.sim) {
+      renderSimCharts();
+    }
+  }
+
+  function engineBadgeHtml(engine) {
+    const id = engine?.id;
+    if (id === "github_actions") {
+      return `<span class="badge badge-muted">🔄 GitHub Actions · ${esc(engine.schedule || "평일 30분")}</span>`;
+    }
+    if (id === "pickle_live") {
+      return `<span class="badge badge-amber">⚡ 피클 실시간 · ${esc(engine.schedule || "5분")}</span>`;
+    }
+    return `<span class="badge badge-muted">⚙ 엔진 미상</span>`;
+  }
+
+  function renderSimStrategy() {
+    const sim = state.sim;
+    const card = document.getElementById("sim-strategy-card");
+    const detail = document.getElementById("sim-strategy-detail");
+    if (!sim || !card) return;
+
+    const hasV2 = sim.sim_version >= 2 && sim.strategy;
+    const st = hasV2
+      ? sim.strategy
+      : {
+          name: "신호 편입 기본 전략",
+          universe: "signals.json 35종목",
+          initial_capital_krw: sim.initial_capital_krw || 10000000,
+          max_positions: 5,
+          position_weight_pct: 18.0,
+          min_cash_krw: 400000,
+          buy: [{ code: "ENTRY_SCORE", label: "종합 점수 ≥ 5" }],
+          sell: [
+            { code: "EXIT_SCORE", label: "점수 ≤ -5" },
+            { code: "EXIT_STOP", label: "손절 -7%" },
+            { code: "EXIT_TAKE", label: "익절 +15%" },
+          ],
+          fee_policy: { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0 },
+        };
+
+    const buyTxt = (st.buy || []).map((r) => esc(r.label)).join(" · ") || "종합 점수 ≥ 5";
+    const sellTxt = (st.sell || []).filter((r) => !(r.code === "EXIT_TRAILING" && Number(r.value) === 0)).map((r) => esc(r.label)).join(" · ");
+    const capMan = Math.round((st.initial_capital_krw || 10000000) / 10000);
+    const perMan = Math.round(((st.initial_capital_krw || 10000000) * ((st.position_weight_pct || 18) / 100)) / 10000);
+    const fp = st.fee_policy || {};
+    const feePct = ((fp.buy_bps ?? 1.5) / 100).toFixed(3);
+    const taxPct = ((fp.tax_bps_kr ?? 20) / 100).toFixed(2);
+    const legacyTag = !hasV2 ? ` <span class="badge badge-amber">구 스냅샷 · 다음 갱신 후 표시</span>` : "";
+
+    card.innerHTML = `
+      <div class="strategy-head">
+        <h2>🧭 이 모의투자는 이렇게 돌아갑니다</h2>
+        <div>${engineBadgeHtml(sim.engine)}${legacyTag}</div>
+      </div>
+      <div class="strategy-rows">
+        <div class="strategy-row"><span class="strategy-row-label">매수</span><span class="strategy-row-val">${buyTxt}</span></div>
+        <div class="strategy-row"><span class="strategy-row-label">매도</span><span class="strategy-row-val">${sellTxt}</span></div>
+        <div class="strategy-row"><span class="strategy-row-label">자금</span><span class="strategy-row-val">${fmtNum(capMan)}만 원 · 최대 ${st.max_positions || 5}종목 · 1종목 ${st.position_weight_pct || 18}% (${fmtNum(perMan)}만)</span></div>
+        <div class="strategy-row"><span class="strategy-row-label">비용</span><span class="strategy-row-val">수수료 ${feePct}% · 거래세 ${taxPct}%(국내)${fp.note ? ` · ${esc(fp.note)}` : ""}</span></div>
+      </div>
+      <div class="strategy-actions">
+        <button type="button" class="btn-secondary" data-go-sim-sub="strategy">규칙 자세히</button>
+        <button type="button" class="btn-secondary" data-go-sim-sub="strategy">전략·설정에서 직접 바꿔 백테스트 →</button>
+      </div>`;
+
+    card.querySelectorAll("[data-go-sim-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchSimSub(btn.dataset.goSimSub);
+        document.getElementById("sim-panel-strategy")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    if (detail) {
+      detail.innerHTML = `
+        <h3 class="card-title">📋 현재 자동 정산 전략 상세 (${esc(st.name || "기본 전략")})</h3>
+        <div class="strategy-rows">
+          <div class="strategy-row"><span class="strategy-row-label">대상</span><span class="strategy-row-val">${esc(st.universe || "signals.json 35종목")} · 최소 잔여현금 ${fmtKrw(st.min_cash_krw || 400000)}</span></div>
+          <div class="strategy-row"><span class="strategy-row-label">매수</span><span class="strategy-row-val">${(st.buy || []).map((r) => `<span class="badge badge-reason-buy">${esc(r.label)}</span>`).join("")}</span></div>
+          <div class="strategy-row"><span class="strategy-row-label">매도</span><span class="strategy-row-val">${(st.sell || []).map((r) => `<span class="badge badge-muted">${esc(r.label)}</span>`).join("")}</span></div>
+          <div class="strategy-row"><span class="strategy-row-label">수수료</span><span class="strategy-row-val">매수 ${fp.buy_bps ?? 1.5}bps · 매도 ${fp.sell_bps ?? 1.5}bps · 국내 거래세 ${fp.tax_bps_kr ?? 20}bps · 미국 세금 ${fp.tax_bps_us ?? 0}bps</span></div>
+        </div>`;
+    }
+  }
+
+  function renderSimPickle() {
+    const wrap = document.getElementById("sim-pickle-section");
+    if (!wrap) return;
+    const pk = state.simPickle;
+    if (!pk || pk.virtual !== true) {
+      wrap.innerHTML = `<div class="pickle-notice">⚡ 피클 실시간 모의투자는 비공개로 운용 중입니다(웹 미게시 · 필요하면 공개로 전환).</div>`;
+      return;
+    }
+    const recent = (pk.trades || []).slice(0, 10);
+    wrap.innerHTML = `
+      <div class="card strategy-card" style="border-color:rgba(251,191,36,0.4)">
+        <div class="strategy-head">
+          <h2>⚡ 피클 실시간 모의투자 (공개 스냅샷)</h2>
+          ${engineBadgeHtml(pk.engine || { id: "pickle_live", schedule: "5분" })}
+        </div>
+        <div class="kpi-grid" style="margin-bottom:8px">
+          <div class="kpi-card"><span>총자산</span><strong>${fmtKrw(pk.sim_total_krw)}</strong></div>
+          <div class="kpi-card"><span>수익률</span><strong class="${pctClass(pk.return_pct)}">${fmtPct(pk.return_pct)}</strong></div>
+        </div>
+        <div class="hint">최근 체결 ${recent.length}건 · 업데이트 ${fmtKstDateTime(pk.generated_at)}</div>
+      </div>`;
+  }
+
+  function renderSimStats() {
+    const el = document.getElementById("sim-stats-strip");
+    const sim = state.sim;
+    if (!el || !sim) return;
+    const st = sim.stats || null;
+    const winTxt = st && st.win_rate_pct != null ? `${st.win_rate_pct.toFixed(1)}% (${st.closed_trades}건)` : "—";
+    const holdTxt = st && st.avg_hold_days != null ? `${st.avg_hold_days.toFixed(1)}일` : "—";
+    const realTxt = st && st.closed_trades > 0 ? `${st.realized_pnl_krw >= 0 ? "+" : ""}${fmtKrw(st.realized_pnl_krw)}` : "—";
+    const mddTxt = st && st.mdd_pct != null ? `${Number(st.mdd_pct).toFixed(2)}%` : "—";
+    const engTxt = sim.engine?.id === "pickle_live" ? "피클 5분" : sim.engine?.id === "github_actions" ? "Actions 30분" : "—";
+
+    el.innerHTML = `
+      <div class="stat-chip"><span>승률</span><strong>${winTxt}</strong></div>
+      <div class="stat-chip"><span>평균 보유일</span><strong>${holdTxt}</strong></div>
+      <div class="stat-chip"><span>세후 실현손익</span><strong class="${st && st.closed_trades > 0 ? pctClass(st.realized_pnl_krw) : ""}">${realTxt}</strong></div>
+      <div class="stat-chip"><span>최대낙폭 (MDD)</span><strong class="${st && st.mdd_pct < 0 ? "text-down" : ""}">${mddTxt}</strong></div>
+      <div class="stat-chip"><span>정산 엔진</span><strong>${engTxt}</strong></div>`;
+  }
+
+  function fmtNextRefreshKst() {
+    const iso = state.meta?.generated_at || state.sim?.generated_at;
+    if (!iso) return "다음 30분 정산";
+    try {
+      const next = new Date(new Date(iso).getTime() + 30 * 60000);
+      return next.toLocaleString("ko-KR", {
+        timeZone: "Asia/Seoul",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }) + " KST";
+    } catch {
+      return "다음 30분 정산";
+    }
+  }
+
   function renderSimTrades() {
     const sim = state.sim;
     if (!sim) return;
     const trEl = document.getElementById("sim-trades");
-    const allTrades = sim.trades || [];
+    const moreWrap = document.getElementById("sim-trades-more-wrap");
+    const moreBtn = document.getElementById("sim-trades-more-btn");
+    const allTrades = (sim.trades || []).slice(0, 60);
     const trades =
       state.simTradeFilter === "ALL"
         ? allTrades
         : allTrades.filter((t) => t.action === state.simTradeFilter);
 
     if (!trades.length) {
-      trEl.innerHTML = `<div class="card hint">해당 조건의 모의 거래 내역이 없습니다.</div>`;
+      trEl.innerHTML = `<div class="card hint">오늘(KST) 정산에서 체결 없음 · 다음 갱신 ${fmtNextRefreshKst()}</div>`;
+      if (moreWrap) moreWrap.classList.add("hidden");
       return;
     }
 
-    trEl.innerHTML = trades
-      .slice(0, 20)
+    const shown = trades.slice(0, state.simTradesLimit);
+    trEl.innerHTML = shown
       .map((t) => {
         const isBuy = t.action === "BUY";
+        const rm = REASON_META[t.reason_code] || { label: isBuy ? "매수 편입" : "매도 청산", cls: isBuy ? "badge-reason-buy" : "badge-reason-stop" };
+        const atStr = t.at ? String(t.at).slice(5, 16).replace("T", " ") : esc(t.date);
+        const sigBits = [];
+        if (t.signal && t.signal.final_score != null) {
+          sigBits.push(`점수 ${t.signal.final_score > 0 ? "+" : ""}${t.signal.final_score}`);
+        }
+        if (t.signal && t.signal.composite != null) {
+          sigBits.push(`종합 ${Number(t.signal.composite).toFixed(1)}`);
+        }
+        if (t.signal && t.signal.rsi != null) {
+          sigBits.push(`RSI ${Number(t.signal.rsi).toFixed(1)}`);
+        }
+
+        const costBits = [];
+        if (t.fee_krw != null) costBits.push(`수수료 ${fmtKrw(t.fee_krw)}`);
+        if (!isBuy && t.tax_krw != null && t.tax_krw > 0) costBits.push(`거래세 ${fmtKrw(t.tax_krw)}`);
+        if (!isBuy && t.net_pnl_krw != null) {
+          costBits.push(`세후 손익 <strong class="${pctClass(t.net_pnl_krw)}">${t.net_pnl_krw >= 0 ? "+" : ""}${fmtKrw(t.net_pnl_krw)}</strong>`);
+        }
+        if (!isBuy && t.hold_days != null) costBits.push(`보유 ${t.hold_days}일`);
+
         return `
           <div class="trade-row">
-            <div>
-              <div class="row-title">
-                <span class="badge ${isBuy ? "badge-up" : "badge-down"}">${isBuy ? "매수" : "매도"}</span>
-                <span>${esc(t.name)}</span>
+            <div class="trade-top">
+              <div>
+                <div class="row-title">
+                  <span class="badge ${isBuy ? "badge-up" : "badge-down"}">${isBuy ? "매수" : "매도"}</span>
+                  <span>${esc(t.name)}</span>
+                  <span class="badge ${rm.cls}">${esc(rm.label)}</span>
+                </div>
+                <div class="trade-meta-line" style="margin-top:4px">
+                  <span>${esc(atStr)}</span>
+                  ${sigBits.length ? `<span>· ${sigBits.join(" · ")}</span>` : ""}
+                </div>
+                ${costBits.length ? `<div class="trade-meta-line" style="margin-top:2px">${costBits.join(" · ")}</div>` : ""}
               </div>
-              <div class="row-sub">
-                <span>${esc(t.date)}</span>
-                <span>· ${esc(t.reason || "")}</span>
+              <div class="row-right">
+                <div class="row-price">${fmtKrw(t.amount_krw)}</div>
+                <div class="row-sub" style="justify-content:flex-end">${fmtNum(t.shares)}주 @ ${fmtPrice(t.price, t.currency)}</div>
               </div>
             </div>
-            <div class="row-right">
-              <div class="row-price">${fmtKrw(t.amount_krw)}</div>
-              <div class="row-sub" style="justify-content:flex-end">${fmtNum(t.shares)}주 @ ${fmtPrice(t.price, t.currency)}</div>
-            </div>
+            ${
+              t.reason
+                ? `<details class="trade-reason-detail">
+                    <summary>사유 전문 보기</summary>
+                    <div class="trade-reason-body">${esc(t.reason)}</div>
+                  </details>`
+                : ""
+            }
           </div>`;
       })
       .join("");
+
+    if (moreWrap && moreBtn) {
+      if (trades.length > shown.length) {
+        moreWrap.classList.remove("hidden");
+        const rem = Math.min(20, trades.length - shown.length);
+        moreBtn.textContent = `${rem}건 더 보기 (${shown.length}/${trades.length}건 표시)`;
+      } else {
+        moreWrap.classList.add("hidden");
+      }
+    }
   }
 
-  function renderSimTab() {
+  function renderSimCharts() {
     const sim = state.sim;
-    if (!sim) return;
-
-    const kpis = [
-      ["가상 총자산", fmtKrw(sim.sim_total_krw), `초기 ${fmtKrw(sim.initial_capital_krw)}`, ""],
-      ["가용 현금", fmtKrw(sim.sim_cash_krw), `비중 ${fmtNum(sim.cash_weight_pct, 1)}%`, ""],
-      ["주식 평가액", fmtKrw(sim.sim_stock_krw), `보유 ${(sim.positions || []).length}종목`, ""],
-      ["누적 수익률", fmtPct(sim.return_pct), `${sim.sim_pnl_krw >= 0 ? "+" : ""}${fmtKrw(sim.sim_pnl_krw)}`, pctClass(sim.return_pct)],
-    ];
-    document.getElementById("sim-kpis").innerHTML = kpis
-      .map(
-        ([label, val, sub, cls]) => `
-        <div class="kpi-card">
-          <span>${label}</span>
-          <strong class="${cls}">${val}</strong>
-          <div class="kpi-sub text-muted">${sub}</div>
-        </div>`
-      )
-      .join("");
-
-    document.getElementById("sim-usdkrw-note").textContent = `적용 환율 ${fmtNum(sim.usdkrw, 1)}원`;
-
-    // 보유 종목 리스트 (현재 신호 점수 배지 포함)
-    const posEl = document.getElementById("sim-positions");
+    if (!sim || typeof Chart === "undefined") return;
     const positions = sim.positions || [];
-    if (!positions.length) {
-      posEl.innerHTML = `<div class="card hint">현재 모의 보유 종목이 없습니다.</div>`;
-    } else {
-      posEl.innerHTML = positions
-        .map((p) => {
-          const liveSig = findSignal(p.ticker);
-          const scoreBadge =
-            liveSig && typeof liveSig.final_score === "number"
-              ? `<span class="score-pill" style="${scoreBadgeStyle(liveSig.final_score)}">${liveSig.final_score > 0 ? "+" : ""}${liveSig.final_score}</span>`
-              : "";
-          const pnlText = Number.isFinite(Number(p.sim_pnl_krw))
-            ? `${p.sim_pnl_krw >= 0 ? "+" : ""}${fmtKrw(p.sim_pnl_krw)}`
-            : "";
-          return `
-            <div class="stock-row" data-open-ticker="${esc(p.ticker)}">
-              <div class="row-left">
-                <div class="row-title">${esc(p.name)} <span class="badge badge-muted">${esc(p.code)}</span> ${scoreBadge}</div>
-                <div class="row-sub">
-                  <span>${fmtNum(p.shares)}주</span>
-                  <span>· 평단 ${fmtPrice(p.avg_price, p.currency)}</span>
-                  <span>· 현재 ${fmtPrice(p.current_price, p.currency)}</span>
-                </div>
-              </div>
-              <div class="row-right">
-                <div class="row-price">${fmtKrw(p.eval_krw)}</div>
-                <div class="row-meta">
-                  <span class="${pctClass(p.return_pct)}">${fmtPct(p.return_pct)}</span>
-                  <span class="text-muted">${pnlText ? pnlText + " · " : ""}${fmtNum(p.weight_pct, 1)}%</span>
-                </div>
-              </div>
-            </div>`;
-        })
-        .join("");
-      posEl.querySelectorAll("[data-open-ticker]").forEach((el) => {
-        el.addEventListener("click", () => {
-          if (findSignal(el.dataset.openTicker)) openTicker(el.dataset.openTicker);
-        });
-      });
-    }
-
-    // 거래 내역
-    renderSimTrades();
-
-    // Charts
-    if (typeof Chart === "undefined") return;
 
     destroyChart("simAlloc");
     const allocLabels = ["현금", ...positions.map((p) => p.name)];
@@ -1482,6 +1627,23 @@
 
     destroyChart("simEquity");
     const curve = sim.equity_curve || [];
+    const eqEmpty = document.getElementById("sim-equity-empty");
+    const eqWrap = document.getElementById("sim-equity-wrap");
+    if (curve.length < 2) {
+      if (eqWrap) eqWrap.classList.add("hidden");
+      if (eqEmpty) {
+        eqEmpty.classList.remove("hidden");
+        const curPt = curve[0];
+        eqEmpty.innerHTML = `
+          <strong>📈 스냅샷 누적 ${curve.length}일 — 내일부터 추이가 그려집니다</strong>
+          <span>${curPt ? `기준일 ${esc(curPt.date)} · 현재 평가 ${fmtKrw(curPt.sim_total_krw)} (${fmtPct(curPt.return_pct)})` : "첫 정산 스냅샷 대기 중"}</span>`;
+      }
+      return;
+    }
+
+    if (eqEmpty) eqEmpty.classList.add("hidden");
+    if (eqWrap) eqWrap.classList.remove("hidden");
+
     const initCap = sim.initial_capital_krw || 10000000;
     state.charts.simEquity = new Chart(document.getElementById("sim-equity-chart"), {
       type: "line",
@@ -1533,6 +1695,82 @@
         },
       },
     });
+  }
+
+  function renderSimTab() {
+    const sim = state.sim;
+    if (!sim) return;
+
+    renderSimStrategy();
+    renderSimPickle();
+    renderSimStats();
+
+    const kpis = [
+      ["가상 총자산", fmtKrw(sim.sim_total_krw), `초기 ${fmtKrw(sim.initial_capital_krw)}`, ""],
+      ["가용 현금", fmtKrw(sim.sim_cash_krw), `비중 ${fmtNum(sim.cash_weight_pct, 1)}%`, ""],
+      ["주식 평가액", fmtKrw(sim.sim_stock_krw), `보유 ${(sim.positions || []).length}종목`, ""],
+      ["누적 수익률", fmtPct(sim.return_pct), `${sim.sim_pnl_krw >= 0 ? "+" : ""}${fmtKrw(sim.sim_pnl_krw)}`, pctClass(sim.return_pct)],
+    ];
+    document.getElementById("sim-kpis").innerHTML = kpis
+      .map(
+        ([label, val, sub, cls]) => `
+        <div class="kpi-card">
+          <span>${label}</span>
+          <strong class="${cls}">${val}</strong>
+          <div class="kpi-sub text-muted">${sub}</div>
+        </div>`
+      )
+      .join("");
+
+    document.getElementById("sim-usdkrw-note").textContent = `적용 환율 ${fmtNum(sim.usdkrw, 1)}원`;
+
+    // 보유 종목 리스트 (현재 신호 점수 배지 + 보유일 포함)
+    const posEl = document.getElementById("sim-positions");
+    const positions = sim.positions || [];
+    if (!positions.length) {
+      posEl.innerHTML = `<div class="card hint">현재 모의 보유 종목이 없습니다.</div>`;
+    } else {
+      posEl.innerHTML = positions
+        .map((p) => {
+          const liveSig = findSignal(p.ticker);
+          const scoreBadge =
+            liveSig && typeof liveSig.final_score === "number"
+              ? `<span class="score-pill" style="${scoreBadgeStyle(liveSig.final_score)}">${liveSig.final_score > 0 ? "+" : ""}${liveSig.final_score}</span>`
+              : "";
+          const pnlText = Number.isFinite(Number(p.sim_pnl_krw))
+            ? `${p.sim_pnl_krw >= 0 ? "+" : ""}${fmtKrw(p.sim_pnl_krw)}`
+            : "";
+          const holdBit = p.hold_days != null ? `<span>· ${p.hold_days}일</span>` : "";
+          return `
+            <div class="stock-row" data-open-ticker="${esc(p.ticker)}">
+              <div class="row-left">
+                <div class="row-title">${esc(p.name)} <span class="badge badge-muted">${esc(p.code)}</span> ${scoreBadge}</div>
+                <div class="row-sub">
+                  <span>${fmtNum(p.shares)}주</span>
+                  <span>· 평단 ${fmtPrice(p.avg_price, p.currency)}</span>
+                  <span>· 현재 ${fmtPrice(p.current_price, p.currency)}</span>
+                  ${holdBit}
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="row-price">${fmtKrw(p.eval_krw)}</div>
+                <div class="row-meta">
+                  <span class="${pctClass(p.return_pct)}">${fmtPct(p.return_pct)}</span>
+                  <span class="text-muted">${pnlText ? pnlText + " · " : ""}${fmtNum(p.weight_pct, 1)}%</span>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+      posEl.querySelectorAll("[data-open-ticker]").forEach((el) => {
+        el.addEventListener("click", () => {
+          if (findSignal(el.dataset.openTicker)) openTicker(el.dataset.openTicker);
+        });
+      });
+    }
+
+    renderSimTrades();
+    renderSimCharts();
   }
 
   // ── 이벤트 바인딩 ────────────────────────────────────────────
@@ -1689,15 +1927,25 @@
       if (sig) runMonteCarlo(sig);
     });
 
-    // Sim trade filter
+    // Sim subnav & trade filter
+    document.querySelectorAll("#sim-subnav [data-sim-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => switchSimSub(btn.dataset.simSub));
+    });
+
     document.querySelectorAll("#sim-trade-filter .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.simTradeFilter = btn.dataset.tradeFilter;
+        state.simTradesLimit = 20;
         document.querySelectorAll("#sim-trade-filter .seg-btn").forEach((b) =>
           b.classList.toggle("active", b.dataset.tradeFilter === state.simTradeFilter)
         );
         renderSimTrades();
       });
+    });
+
+    document.getElementById("sim-trades-more-btn")?.addEventListener("click", () => {
+      state.simTradesLimit = Math.min(60, state.simTradesLimit + 20);
+      renderSimTrades();
     });
 
     // Hash / history navigation & keyboard shortcuts
@@ -1782,7 +2030,7 @@
     }
 
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, networthPub, aiBrief, simPickle] = await Promise.all([
         fetchJson("data/meta.json", forceBust),
         fetchJson("data/market.json", forceBust),
         fetchJson("data/signals.json", forceBust),
@@ -1790,6 +2038,7 @@
         fetchJson("data/sim.json", forceBust),
         fetchOptionalJson("data/networth_public.json", forceBust),
         fetchOptionalJson("data/ai_brief.json", forceBust),
+        fetchOptionalJson("data/sim_pickle.json", forceBust),
       ]);
 
       state.meta = meta;
@@ -1797,6 +2046,7 @@
       state.signalsDoc = signalsDoc;
       state.chartsDoc = chartsDoc;
       state.sim = sim;
+      state.simPickle = simPickle;
 
       if (errBox) errBox.classList.add("hidden");
       if (updatedEl) updatedEl.textContent = fmtKstDateTime(meta.generated_at, true);
