@@ -137,6 +137,15 @@ def _write_valid_fixture(tmp_path: Path) -> None:
             {"code": "005930", "name": "삼성전자"},
         ],
     }), encoding="utf-8")
+    # 검증기 교차검증(watchlist.json ↔ signals[])은 픽스처 자체의 감시 종목으로 확인합니다.
+    # (실제 watchlist.json은 계속 늘어나므로 테스트가 그 크기에 묶이지 않게 합니다.)
+    (tmp_path / "watchlist.json").write_text(json.dumps({
+        "updated_at": "2026-12-04T15:45:00+09:00",
+        "watchlist": [
+            {"code": "267260", "name": "HD현대일렉트릭"},
+            {"code": "005930", "name": "삼성전자"},
+        ],
+    }), encoding="utf-8")
     (tmp_path / "charts.json").write_text(json.dumps({
         "schema": 1,
         "generated_at": "2026-12-04T15:45:00+09:00",
@@ -159,7 +168,7 @@ def _write_valid_fixture(tmp_path: Path) -> None:
 
 def test_validator_passes_valid_snapshot(tmp_path: Path):
     _write_valid_fixture(tmp_path)
-    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    errors = validate_directory(tmp_path, watchlist_path=tmp_path / "watchlist.json")
     assert errors == []
 
 
@@ -170,7 +179,7 @@ def test_validator_blocks_l2_forbidden_keys(tmp_path: Path):
     sim["positions"] = [{"ticker": "005930.KS", "quantity": 10, "value_krw": 1980000, "cost_krw": 1900000}]
     (tmp_path / "sim.json").write_text(json.dumps(sim), encoding="utf-8")
 
-    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    errors = validate_directory(tmp_path, watchlist_path=tmp_path / "watchlist.json")
     assert any("value_krw" in e for e in errors)
     assert any("quantity" in e for e in errors)
     assert any("cost_krw" in e for e in errors)
@@ -182,7 +191,7 @@ def test_validator_blocks_git_sha_in_meta(tmp_path: Path):
     meta["git_sha"] = "abc1234"
     (tmp_path / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
 
-    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    errors = validate_directory(tmp_path, watchlist_path=tmp_path / "watchlist.json")
     assert any("git_sha" in e for e in errors)
 
 
@@ -243,7 +252,7 @@ def test_validator_rejects_l2_keys_in_watchlist(tmp_path: Path):
     signals["watchlist"][1]["account"] = "123-456-789"
     (tmp_path / "signals.json").write_text(json.dumps(signals, ensure_ascii=False), encoding="utf-8")
 
-    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    errors = validate_directory(tmp_path, watchlist_path=tmp_path / "watchlist.json")
     assert any("avg_price" in e for e in errors)
     assert any("'account'" in e for e in errors)
 
@@ -255,7 +264,7 @@ def test_validator_rejects_bad_watchlist_field_types(tmp_path: Path):
     signals["watchlist"][1]["tpPrice"] = "203000"
     (tmp_path / "signals.json").write_text(json.dumps(signals, ensure_ascii=False), encoding="utf-8")
 
-    errors = validate_directory(tmp_path, watchlist_path=ROOT / "watchlist.json")
+    errors = validate_directory(tmp_path, watchlist_path=tmp_path / "watchlist.json")
     assert any("holding" in e for e in errors)
     assert any("tpPrice" in e for e in errors)
 
