@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T08:58:00+09:00",
+  "updated_at": "2026-12-04T10:25:00+09:00",
   "watchlist": [
     {
       "code": "000660",
@@ -16,6 +16,136 @@
       "name": "삼성전자",
       "buy1": 198000,
       "buy2": 195000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "buy1": 575000,
+      "buy2": 555000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "298040",
+      "name": "효성중공업",
+      "buy1": 2350000,
+      "buy2": 2250000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "buy1": 165000,
+      "buy2": 158000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "buy1": 52000,
+      "buy2": 49500,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "buy1": 725000,
+      "buy2": 700000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "064350",
+      "name": "현대로템",
+      "buy1": 72000,
+      "buy2": 69000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "buy1": 260000,
+      "buy2": 250000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "042660",
+      "name": "한화오션",
+      "buy1": 50500,
+      "buy2": 48500,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "buy1": 215000,
+      "buy2": 208000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "035420",
+      "name": "NAVER",
+      "buy1": 166000,
+      "buy2": 160000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "012330",
+      "name": "현대모비스",
+      "buy1": 350000,
+      "buy2": 338000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "buy1": 180000,
+      "buy2": 172000,
+      "tp_pct": 2.5,
+      "sl_pct": -2.0,
+      "surgePct": 3.0,
+      "dropPct": -2.5
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "buy1": 470000,
+      "buy2": 455000,
       "tp_pct": 2.5,
       "sl_pct": -2.0,
       "surgePct": 3.0,
