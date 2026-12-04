@@ -608,7 +608,7 @@ python -m http.server -d docs 8000                       # 390px / 1440px 눈 �
 
 | Phase | 커밋 | 내용(현재 동작 확인됨) |
 |---|---|---|
-| 1 | `6ca739e` | GitHub Pages 정적 웹(`docs/`) + Actions L1 스냅샷(`.github/workflows/snapshot.yml`, 평일 30분 주기 15회/일) |
+| 1 | `6ca739e` | GitHub Pages 정적 웹(`docs/`) + Actions L1 스냅샷(`.github/workflows/snapshot.yml`, 평일 30분 주기 **15회/일로 설정됨** — 정기 실행 실측은 아래 ⬜ 참고) |
 | 2 | `b7d1cb0` | n8n v5 실시간 알림 + Python 신호 SSOT(`utils/indicators.py`) |
 | 3 | `2795b58` | NAS FastAPI 허브(`hub/`), SweetHome tx 연동 준비도 계산 |
 | 4 | `10e152a` | Gemini 어댑터(`utils/llm.py`), `docs/data/ai_brief.json`(일 1회) |
@@ -627,6 +627,19 @@ python -m http.server -d docs 8000                       # 390px / 1440px 눈 �
 - `watchlist.json` 16종목(SK하이닉스·삼성전자·HD현대일렉트릭·효성중공업·LS ELECTRIC·두산에너빌리티·한화에어로스페이스·현대로템·HD현대중공업·한화오션·셀트리온·NAVER·현대모비스·한미반도체·삼성SDI·카카오)
 - n8n: `n8n-stock-alert-v5.json`(가격·신호·익절/손절) · `n8n-sim-trade-alert.json`(체결) · `n8n-stock-chatbot-v5.json`(**조회 전용**, `/add`·`/del` 없음) · `n8n-hub-daily-networth.json`
 - **`GEMINI_API_KEY` Secret 등록됨 · `GEMINI_MODEL` 변수 = `gemini-3.6-flash`(실행 로그 확인, `ai_brief.json` `source: llm`)** → 이전 문서의 "키 미등록" 표기는 **해소됨**
+
+### ⬜ 먼저 확인해야 할 것 — 정기 cron 이 도는가
+
+`snapshot.yml` 의 `schedule`(평일 30분)은 2026-12-04 **12:02 KST** `0b57b02` 로 배포됐는데, 그 뒤 도래한 회차(12:07 ~ 15:37 KST)의 **실행 기록이 없다**. `gh run list -R hyosungkwon/stock-platform --workflow=snapshot.yml --limit 15` 결과가 **전부 `workflow_dispatch`(수동)** 이다.
+
+```bash
+# 15:47 / 16:07 KST 회차가 자동으로 도는지 확인
+gh run list -R hyosungkwon/stock-platform --workflow=snapshot.yml --limit 10 --json createdAt,event,conclusion
+#   event 가 'schedule' 인 행이 나와야 정상
+```
+
+- 계속 안 돌면: Actions 탭에서 워크플로가 **활성**인지, 조직/계정 설정의 Actions 허용 범위, `schedule` 은 **기본 브랜치에서만** 동작한다는 조건을 확인한다.
+- **이 확인을 Phase 6 보다 먼저 한다** — 스냅샷이 자동으로 안 돌면 §6.4의 "저장 → 1분 뒤 반영" 검증이 성립하지 않는다(수동 `gh workflow run` 으로 대체 가능하지만, 원인은 따로 남는다).
 
 ---
 
