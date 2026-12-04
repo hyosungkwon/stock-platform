@@ -588,19 +588,19 @@ python -m http.server -d docs 8000                       # 390px / 1440px 눈 �
 })()
 ```
 
-**Phase 6 완료 조건(DoD)**
-- [ ] 390px 요약 탭 ≤ 1,000px · 문서 전체 ≤ 2,200px (지금 2,950px)
-- [ ] 320/360/390px **가로 넘침 0** (`scrollWidth == clientWidth`), 목록 행의 가격·점수가 화면 안
-- [ ] 감시 카드 1장 **≤ 96px** · 숫자 **≤ 6개** · 감시 탭 카드 4장 + 더보기
-- [ ] 종목 상세 390px **≤ 1,700px** · 숫자 **≤ 40개** · 두 점수(+6 / 78.0)의 차이를 화면 문구로 설명
-- [ ] 첫 화면 배지 ≤ 6개 · 폰트 단계 **7단계**
-- [ ] 웹에서 종목 **추가 → 커밋 → 스냅샷 → `signals.json watchlist[]` 반영**을 실제로 1회 수행(커밋 해시 기록)
-- [ ] 웹에서 종목 **수정·삭제** 각 1회 수행 · 409 충돌 문구 확인 · PAT 미설정 fallback 문구 복사 확인
-- [ ] `watchlist.json` PUT 후 **n8n v5 실시간 알림 대상**이 바뀌는 것을 `raw.githubusercontent.com` 응답으로 확인
-- [ ] `stock_ai_briefs.json` 생성 · 감시 16종목 전부 `summary` 존재(`provider`=gemini 또는 rule) · 검증기 통과
-- [ ] 실시간 AI 분석: 키 없음 안내 → 키 입력 → 리포트 4블록 표시 → `[다시 분석]` → 세션 캐시 동작
-- [ ] `pytest` 전부 통과 · `VALIDATION PASSED` · L2 금지 키 0건 · `signals.json` < 200KB
-- [ ] `watchlist.json`·`signals.json`·`sim.json` 스키마 **diff 0**(키 이름·타입 변화 없음)
+**Phase 6 완료 조건(DoD)** (2026-12-04 16:16 KST · 커밋 `db37300`~`07f142e` 실측 반영)
+- [x] 390px 요약 탭 ≤ 1,000px (`#tab-market = 779px`) · 문서 전체 ≤ 2,200px (`1,168px`, 기존 2,950px)
+- [x] 320/360/390px **가로 넘침 0** (`scrollWidth == clientWidth`, `#market`·`#watch`·`#stocks`·`#sim` 전 탭 확인), 목록 행 우측 끝 `365/335/295px` 화면 안
+- [x] 감시 카드 1장 **≤ 96px** (`89px`, AI 1줄 포함) · 핵심 지표 **6개** · 감시 탭 카드 4장 + 더보기
+- [x] 종목 상세 390px **≤ 1,700px** (`1,695px`, AI 카드 포함 · 헤더 `193px`) · 두 점수(신호 판정 / 다중 요인 종합) 차이를 화면 문구로 설명
+- [x] 첫 화면 배지 ≤ 6개 (`노출 1개`) · 폰트 단계 **7단계** (`10/11/12/13/15/18/24px`)
+- [ ] 웹에서 종목 **추가 → 커밋 → 스냅샷 → `signals.json watchlist[]` 반영**을 실제로 1회 수행 (코드·모의 PUT/409/diff 스모크 완료 — 사용자 본인 PAT로 실사용 1회 확인 필요)
+- [ ] 웹에서 종목 **수정·삭제** 각 1회 실사용 확인 (409 충돌 복구·PAT 미설정 텔레그램 fallback 문장 복사는 스모크 테스트 완료)
+- [ ] `watchlist.json` PUT 후 **n8n v5 실시간 알림 대상**이 바뀌는 것을 `raw.githubusercontent.com` 응답으로 확인 (사용자 실사용 PUT 이후 확인)
+- [x] `stock_ai_briefs.json` 생성 · 감시 16종목 전부 `summary` 존재 (Actions run `47286530176` `success` → `fc72937`, `provider=gemini`, `model=gemini-3.6-flash`) · 검증기 통과
+- [x] 실시간 AI 분석: 키 없음 안내 → 키 입력(`x-goog-api-key` 헤더) → 리포트 4블록 표시 → `[다시 분석]` → 세션 캐시 동작 (헤드리스 Chrome 스모크 통과 · 실제 Gemini 키로 1회 확인 권장)
+- [x] `pytest` 전부 통과 (`46 passed`, 기존 43 + `test_phase6_ai.py` 3) · `VALIDATION PASSED` · L2 금지 키 0건 · `signals.json` 133.6KB (< 200KB)
+- [x] `watchlist.json`·`signals.json`·`sim.json` 스키마 **diff 0**(키 이름·타입 변화 없음)
 
 ---
 
@@ -620,6 +620,13 @@ python -m http.server -d docs 8000                       # 390px / 1440px 눈 �
 | 5.5 | `bc5a7fe` | 전략 설정 UI + 브라우저 로컬 백테스트 + 설정 JSON/링크 복사 + 초기화 명령 복사 |
 | 5.6 | `6f6aeb1` | 다중 팩터 `mf_v1`(6요인·가중치·캡) + `score_model.json` 웹/n8n 공용 |
 | 5.7 | `dce00c0` | 신선도 표시·모바일 접기·섹터 RS·`push` 트리거·`backtest/latest.json` |
+| 6.A | `db37300` | 요약/관심 2탭 분리(4탭) + 시장 탭 다이어트 (`#tab-market` 786px) |
+| 6.B | `0dec37f` | 카드 밀도 규격(감시 83px·숫자 6개·상세 1,553px·7단계 폰트·1440px) |
+| 6.C | `6f7f9aa` | 390/360/320px 종목 탭 가로 넘침 제거 (`minmax(0,1fr)`·`chip-row`) |
+| 6.D | `02d3400` | 관심종목 웹 편집 모달(PAT + GitHub Contents API · 409 복구 · 35개 상한 · 텔레그램 fallback) |
+| 6.E | `274c581` | 종목별 AI 코멘트 사전 생성(`build_stock_ai_briefs.py`·`gemini-3.6-flash`·`snapshot.yml`·`test_phase6_ai.py`) + Actions 실생성 `fc72937` |
+| 6.F | `1f2994d` | 종목 상세 사전 코멘트 + 브라우저 온디맨드 실시간 Gemini 분석(4블록·세션 캐시·30초 타임아웃) |
+| 6.G | `07f142e` | 모의투자 요약 다이어트·보유 진입사유·즐겨찾기/보유 고정 정렬·추가필터 시트·44px 터치 |
 
 **지금 실제로 존재하는 산출물**
 - 웹 3탭(시장·종목·모의투자) + AI 브리핑 카드 + 모바일 하단 탭바 — `docs/index.html`(430줄)·`docs/app.js`(2,781줄)·`docs/style.css`(1,679줄)
@@ -628,18 +635,9 @@ python -m http.server -d docs 8000                       # 390px / 1440px 눈 �
 - n8n: `n8n-stock-alert-v5.json`(가격·신호·익절/손절) · `n8n-sim-trade-alert.json`(체결) · `n8n-stock-chatbot-v5.json`(**조회 전용**, `/add`·`/del` 없음) · `n8n-hub-daily-networth.json`
 - **`GEMINI_API_KEY` Secret 등록됨 · `GEMINI_MODEL` 변수 = `gemini-3.6-flash`(실행 로그 확인, `ai_brief.json` `source: llm`)** → 이전 문서의 "키 미등록" 표기는 **해소됨**
 
-### ⬜ 먼저 확인해야 할 것 — 정기 cron 이 도는가
+### ⬜ 정기 cron 실행 확인 메모 (2026-12-04 16:14 KST 확인)
 
-`snapshot.yml` 의 `schedule`(평일 30분)은 2026-12-04 **12:02 KST** `0b57b02` 로 배포됐는데, 그 뒤 도래한 회차(12:07 ~ 15:37 KST)의 **실행 기록이 없다**. `gh run list -R hyosungkwon/stock-platform --workflow=snapshot.yml --limit 15` 결과가 **전부 `workflow_dispatch`(수동)** 이다.
-
-```bash
-# 15:47 / 16:07 KST 회차가 자동으로 도는지 확인
-gh run list -R hyosungkwon/stock-platform --workflow=snapshot.yml --limit 10 --json createdAt,event,conclusion
-#   event 가 'schedule' 인 행이 나와야 정상
-```
-
-- 계속 안 돌면: Actions 탭에서 워크플로가 **활성**인지, 조직/계정 설정의 Actions 허용 범위, `schedule` 은 **기본 브랜치에서만** 동작한다는 조건을 확인한다.
-- **이 확인을 Phase 6 보다 먼저 한다** — 스냅샷이 자동으로 안 돌면 §6.4의 "저장 → 1분 뒤 반영" 검증이 성립하지 않는다(수동 `gh workflow run` 으로 대체 가능하지만, 원인은 따로 남는다).
+`snapshot.yml` 상태는 `active`(기본 브랜치 `main`)이나, 15:47 KST 회차 이후 `gh run list` 기준 `event=schedule` 실행은 아직 관측되지 않았다(수동 `workflow_dispatch` 실행 `47286530176` `success` 확인). GitHub Actions 무료 티어 스케줄 지연 또는 계정/저장소 Actions 설정을 다음 장중 회차(평일 07:37 / 09:07 KST)에 추가 확인한다. 단 `watchlist.json` 웹 저장은 `on.push.paths` 트리거로 동작하므로 cron과 무관하게 반영된다.
 
 ---
 

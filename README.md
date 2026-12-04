@@ -17,7 +17,7 @@
 | 🎮 mind-arena | <https://hyosungkwon.github.io/mind-arena/> | 두뇌·심리전 게임 아케이드 |
 | 🗺️ land-rpg | <https://hyosungkwon.github.io/land-rpg/> | 부동산 통합 방치형 RPG |
 
-> 상단 링크는 `docs/index.html`의 `.app-links`(390px 이하에서는 아이콘만), 푸터는 `.footer-app-links`입니다. 모바일 하단 탭바는 시장·종목·모의투자 3개 그대로 둡니다.
+> 상단 링크는 `docs/index.html`의 `.app-links`(600px 이하에서는 아이콘만), 푸터는 `.footer-app-links`입니다. 모바일 하단 탭바는 **요약·관심·종목·모의투자 4개**입니다.
 
 ## 주요 기능
 
@@ -43,10 +43,10 @@ stock-platform/
 ├── main.py                      # Streamlit 메인 앱 엔트리포인트 (PC 전체 기능)
 ├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
-├── watchlist.json               # n8n 실시간 감시 기준선 (읽기 전용 계약)
+├── watchlist.json               # n8n 실시간 감시 기준선 (웹 PAT 직접 편집 지원)
 ├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1) 계층
 ├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
-├── scripts/                     # build_snapshot.py, build_ai_brief.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
+├── scripts/                     # build_snapshot.py, build_ai_brief.py, build_stock_ai_briefs.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
 ├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
@@ -104,6 +104,14 @@ python scripts/build_snapshot.py --out docs/data --max-tickers 35
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
+
+## ✨ Phase 6 — 웹 UI 전면 정돈 · 웹 종목관리 · 종목별 실시간 AI 분석
+
+- **4탭 정보 구조(`요약 / 관심 / 종목 / 모의투자`)**: 기존 시장 탭을 `요약`(AI 브리핑 2줄·핵심 4지표+전체 시트·시장 흐름 3칩·신호 분포 1줄·매수 후보 3행)과 `관심`(감시 종목·섹터 히트맵·TOP 10)으로 분리해 390px 첫 화면을 779px(≤ 1,000px)로 다이어트했습니다.
+- **카드 밀도·7단계 폰트·가로 넘침 제거**: 감시 카드는 89px·핵심 6지표+라벨 없는 게이지·1줄 AI 코멘트로 정리하고, 폰트는 7단계(`10/11/12/13/15/18/24px`)로 통일했으며, `minmax(0, 1fr)`·`chip-row` 수정으로 390/360/320px 전 탭 가로 넘침 0을 달성했습니다.
+- **관심종목 웹 직접 편집**: 관심 탭 `＋ 종목 관리` 모달에서 사용자 본인 Fine-grained PAT(`localStorage` 전용)로 GitHub Contents API(`GET`/`PUT`)를 호출해 `watchlist.json`을 추가·수정·삭제하고(35개 상한·diff 확인·409 충돌 복구·반영 폴링), PAT 미설정 시 텔레그램 요청 문장 복사를 제공합니다.
+- **종목별 AI 분석 (사전 생성 + 브라우저 실시간)**: `scripts/build_stock_ai_briefs.py`가 캐시 기반으로 `docs/data/stock_ai_briefs.json`(`gemini-3.6-flash` · 폴백 `rule`)을 생성하고, 종목 상세 `#detail-ai-card`에서 사용자 Gemini API 키(`x-goog-api-key` 헤더 전용·세션 캐시·30초 타임아웃)로 온디맨드 정밀 분석을 실행할 수 있습니다.
+- **모의투자 요약 다이어트 & 사용성**: `equity_curve < 2` 시 빈 추이 카드를 숨기고 1줄 안내로 대체했으며, 보유 행에 최근 매수 진입 사유 1줄을 추가하고 즐겨찾기·보유 상단 고정(`⭐·💼 고정`), 추가 필터 시트, 44px 터치 영역을 적용했습니다.
 
 ## 🧠 Phase 5 — 다중 팩터(mf_v1) · 모의투자 v2 · 모바일 UI 개편
 
