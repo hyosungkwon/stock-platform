@@ -223,6 +223,7 @@
 
             <div id="detail-freshness" class="freshness-line"></div>
             <div id="detail-watchlist-bar" class="wl-strip hidden"></div>
+            <div id="detail-pos-gauge" class="detail-pos-gauge hidden"></div>
             <div id="detail-tags" class="tag-row"></div>
 
             <details class="inline-fold" id="detail-more-fold">
@@ -320,6 +321,14 @@
             </details>
           </div>
 
+          <details class="card mc-card" id="detail-sim-card">
+            <summary class="mc-summary">
+              <span>🎯 목표가·손절가 예상 손익 시뮬레이터</span>
+              <span class="hint" id="sim-calc-summary-hint">열기</span>
+            </summary>
+            <div class="mc-body" id="detail-sim-calc-body"></div>
+          </details>
+
           <details class="card mc-card" id="mc-details">
             <summary class="mc-summary">
               <span>🎲 간이 몬테카를로 시뮬레이션</span>
@@ -358,16 +367,28 @@
         <div id="sim-equity-note" class="pickle-notice hidden" style="margin-bottom:12px"></div>
 
         <div class="sim-charts-grid" id="sim-charts-grid">
+          <div class="card" id="sim-equity-card">
+            <div class="sim-eq-head">
+              <h3 class="card-title" style="margin-bottom:0">누적 자산 추이</h3>
+              <div class="sim-eq-controls">
+                <div class="seg-group" id="sim-eq-range" role="group" aria-label="자산 곡선 기간">
+                  <button type="button" class="seg-btn" data-eq-days="22">1M</button>
+                  <button type="button" class="seg-btn active" data-eq-days="65">3M</button>
+                  <button type="button" class="seg-btn" data-eq-days="130">6M</button>
+                  <button type="button" class="seg-btn" data-eq-days="0">전체</button>
+                </div>
+                <button type="button" id="sim-eq-mode-btn" class="btn-secondary btn-compact" aria-pressed="false">수익률 보기</button>
+              </div>
+            </div>
+            <div class="chart-wrap sim-chart-wrap" id="sim-equity-wrap">
+              <canvas id="sim-equity-chart"></canvas>
+            </div>
+            <div id="sim-pnl-split" class="sim-pnl-split"></div>
+          </div>
           <div class="card">
             <h3 class="card-title">자산 구성 비중</h3>
             <div class="chart-wrap sim-chart-wrap">
               <canvas id="sim-alloc-chart"></canvas>
-            </div>
-          </div>
-          <div class="card" id="sim-equity-card">
-            <h3 class="card-title">누적 자산 추이</h3>
-            <div class="chart-wrap sim-chart-wrap" id="sim-equity-wrap">
-              <canvas id="sim-equity-chart"></canvas>
             </div>
           </div>
         </div>

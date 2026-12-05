@@ -2000,6 +2000,140 @@ button, input, select, textarea {
   grid-template-columns: 1fr;
 }
 
+.sim-eq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sim-eq-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.sim-eq-controls .seg-btn {
+  padding: 4px 7px;
+  font-size: var(--fs-11);
+}
+
+.sim-pnl-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pnl-split-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.pnl-split-item span {
+  display: block;
+  font-size: var(--fs-10);
+  color: var(--text-muted);
+}
+
+.pnl-split-item strong {
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+.pos-tp-sl-gauge {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  margin-top: 4px;
+  overflow: visible;
+}
+
+.pos-tp-sl-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.pos-tp-sl-fill.is-danger { background: var(--up-strong); }
+.pos-tp-sl-fill.is-safe { background: var(--emerald); }
+.pos-tp-sl-fill.is-mid { background: var(--text-dim); }
+
+.pos-tp-sl-dot {
+  position: absolute;
+  top: -2px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #f8fafc;
+  border: 1.5px solid var(--bg);
+}
+
+.detail-pos-gauge {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detail-pos-gauge-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.sim-calc-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sim-calc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: var(--fs-12);
+}
+
+.sim-calc-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-calc-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.sim-calc-row input[type="number"] {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: var(--fs-12);
+  width: 100%;
+}
+
+.sim-calc-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
 /* ── Sim Settings & Local Backtest (Phase 5.5) ──────────────── */
 .sim-form-grid {
   display: grid;
