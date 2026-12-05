@@ -1,0 +1,360 @@
+"""Phase 7.1 단위 테스트: 주문 큐 엔진(core/orders.py) 및 validate_orders.py 12케이스."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from core.orders import apply_manual_orders, load_orders_doc  # noqa: E402
+from core.snapshot import SIM_DEFAULTS  # noqa: E402
+from scripts.validate_orders import validate_orders_doc  # noqa: E402
+
+GEN_AT = "2026-12-05T12:00:00+09:00"
+TS_NOW = "2026-12-05T11:55:00+09:00"
+
+
+def _mk_order(**kw):
+    base = {
+        "id": "tg-1764902398123-a4f1",
+        "ts": TS_NOW,
+        "action": "BUY",
+        "code": "005930",
+        "name": "삼성전자",
+        "qty": 10,
+        "price": None,
+        "source": "telegram",
+        "note": "",
+        "processed": False,
+    }
+    base.update(kw)
+    return base
+
+
+def test_market_buy_fee_and_cash():
+    """1) 시장가 10주 · 현재 188,800 → amount 1,888,000, fee 283, cash 정확, MANUAL_BUY."""
+    res = apply_manual_orders(
+        orders=[_mk_order(qty=10, price=None)],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(res["applied"]) == 1
+    assert res["applied"][0]["amount_krw"] == 1_888_000
+    assert res["applied"][0]["fee_krw"] == 283
+    assert res["sim_cash_krw"] == 5_000_000 - 1_888_000 - 283
+    assert res["trades"][0]["reason_code"] == "MANUAL_BUY"
+    assert res["trades"][0]["order_id"] == "tg-1764902398123-a4f1"
+    assert res["orders"][0]["processed"] is True
+    assert res["orders"][0]["fill"]["fee_krw"] == 283
+
+
+def test_buy_merges_position_weighted_avg():
+    """2) 보유 10주@180,000 + 10주@190,000 → shares 20, avg 185,000, entry_fee 합산, entry_date 유지."""
+    pos0 = {
+        "ticker": "005930.KS", "code": "005930", "name": "삼성전자",
+        "market": "KR", "currency": "KRW", "shares": 10, "avg_price": 180_000,
+        "current_price": 190_000, "peak_price": 182_000, "entry_fee_krw": 270,
+        "entry_date": "2026-12-01",
+    }
+    res = apply_manual_orders(
+        orders=[_mk_order(qty=10, price=None)],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[pos0],
+        trades=[],
+        price_map={"005930.KS": 190_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(res["positions"]) == 1
+    p = res["positions"][0]
+    assert p["shares"] == 20
+    assert p["avg_price"] == 185_000
+    assert p["entry_fee_krw"] == 270 + int(1_900_000 * 1.5 / 10000)
+    assert p["entry_date"] == "2026-12-01"
+    assert p["peak_price"] == 190_000
+
+
+def test_sell_partial_and_all():
+    """3) 20주 중 5주 매도 → 잔여 15주, 세금 20bps·수수료 1.5bps 반영 / qty=0 → 전량·포지션 제거."""
+    pos0 = {
+        "ticker": "005930.KS", "code": "005930", "name": "삼성전자",
+        "market": "KR", "currency": "KRW", "shares": 20, "avg_price": 180_000,
+        "current_price": 200_000, "peak_price": 200_000, "entry_fee_krw": 400,
+        "entry_date": "2026-12-01",
+    }
+    # 부분 매도 5주
+    r1 = apply_manual_orders(
+        orders=[_mk_order(id="tg-sell-part-0001", action="SELL", qty=5, price=None)],
+        processed_ids=set(),
+        sim_cash=1_000_000,
+        positions=[pos0],
+        trades=[],
+        price_map={"005930.KS": 200_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(r1["positions"]) == 1
+    assert r1["positions"][0]["shares"] == 15
+    assert r1["positions"][0]["entry_fee_krw"] == 300
+    tr = r1["trades"][0]
+    assert tr["reason_code"] == "MANUAL_SELL"
+    assert tr["fee_krw"] == 150      # 1,000,000 * 1.5bps
+    assert tr["tax_krw"] == 2_000    # 1,000,000 * 20bps
+    assert tr["net_pnl_krw"] == 1_000_000 - 900_000 - 100 - 150 - 2_000
+    assert tr["hold_days"] == 4
+
+    # 전량 매도 qty=0
+    r2 = apply_manual_orders(
+        orders=[_mk_order(id="tg-sell-all-00002", action="SELL", qty=0, price=None)],
+        processed_ids=set(),
+        sim_cash=r1["sim_cash_krw"],
+        positions=r1["positions"],
+        trades=r1["trades"],
+        price_map={"005930.KS": 200_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert r2["positions"] == []
+    assert r2["applied"][0]["qty"] == 15
+
+
+def test_insufficient_cash_rejected():
+    """4) 현금 100만 · 주문 2,000만 → INSUFFICIENT_CASH, 장부 불변."""
+    res = apply_manual_orders(
+        orders=[_mk_order(qty=100, price=None)],
+        processed_ids=set(),
+        sim_cash=1_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 200_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert res["sim_cash_krw"] == 1_000_000
+    assert res["positions"] == []
+    assert res["rejected"][0]["reason_code"] == "INSUFFICIENT_CASH"
+    assert res["orders"][0]["processed"] is True
+
+
+def test_no_position_and_qty_exceeds():
+    """5) NO_POSITION / QTY_EXCEEDS_POSITION 거절 검증."""
+    r1 = apply_manual_orders(
+        orders=[_mk_order(id="tg-nopos-0000001", action="SELL", qty=5)],
+        processed_ids=set(),
+        sim_cash=1_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert r1["rejected"][0]["reason_code"] == "NO_POSITION"
+
+    pos0 = {
+        "ticker": "005930.KS", "code": "005930", "name": "삼성전자",
+        "market": "KR", "currency": "KRW", "shares": 20, "avg_price": 180_000,
+        "current_price": 188_800, "peak_price": 188_800, "entry_fee_krw": 0,
+        "entry_date": "2026-12-04",
+    }
+    r2 = apply_manual_orders(
+        orders=[_mk_order(id="tg-exceed-000001", action="SELL", qty=30)],
+        processed_ids=set(),
+        sim_cash=1_000_000,
+        positions=[pos0],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert r2["rejected"][0]["reason_code"] == "QTY_EXCEEDS_POSITION"
+    assert "20주" in r2["rejected"][0]["message"]
+
+
+def test_price_out_of_range():
+    """6) 현재가 +20% 지정가 → PRICE_OUT_OF_RANGE."""
+    res = apply_manual_orders(
+        orders=[_mk_order(id="tg-range-0000001", qty=5, price=228_000)],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 190_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert res["rejected"][0]["reason_code"] == "PRICE_OUT_OF_RANGE"
+
+
+def test_limit_waits_then_expires():
+    """7) BUY 지정가가 현재가 아래 → 미체결·processed=False 유지, 24시간 뒤 EXPIRED."""
+    order = _mk_order(id="tg-limit-wait-01", qty=5, price=180_000, ts="2026-12-05T10:00:00+09:00")
+    r_wait = apply_manual_orders(
+        orders=[order],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at="2026-12-05T12:00:00+09:00",
+    )
+    assert r_wait["applied"] == [] and r_wait["rejected"] == []
+    assert r_wait["orders"][0]["processed"] is False
+
+    r_exp = apply_manual_orders(
+        orders=r_wait["orders"],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at="2026-12-06T11:00:00+09:00",
+    )
+    assert r_exp["rejected"][0]["reason_code"] == "EXPIRED"
+    assert r_exp["orders"][0]["processed"] is True
+
+
+def test_limit_fills_at_favorable_price():
+    """8) BUY 지정가 200,000 · 현재 188,800 → 체결가 188,800 (유리한 가격)."""
+    res = apply_manual_orders(
+        orders=[_mk_order(id="tg-limit-fav-001", qty=5, price=200_000)],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(res["applied"]) == 1
+    assert res["applied"][0]["fill_price"] == 188_800
+    assert res["positions"][0]["avg_price"] == 188_800
+
+
+def test_processed_ids_guard_no_double_apply():
+    """9) 같은 id를 두 번 넣어도 체결 1회, 두 번째는 processed만 정리."""
+    o = _mk_order(id="tg-dup-guard-001", qty=5, price=None)
+    r1 = apply_manual_orders(
+        orders=[o],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(r1["applied"]) == 1
+    # 마킹 유실 시뮬레이션: 같은 주문을 processed=False로 다시 넣되 processed_ids에 존재
+    r2 = apply_manual_orders(
+        orders=[o],
+        processed_ids=set(r1["ids_marked"]),
+        sim_cash=r1["sim_cash_krw"],
+        positions=r1["positions"],
+        trades=r1["trades"],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert r2["applied"] == [] and r2["rejected"] == []
+    assert r2["sim_cash_krw"] == r1["sim_cash_krw"]
+    assert r2["positions"][0]["shares"] == 5
+    assert r2["orders"][0]["processed"] is True
+
+
+def test_us_stock_krw_conversion():
+    """10) NVDA 2주@467.65 · usdkrw 1317.08 → amount_krw 반올림 · 미국 tax 0."""
+    r_buy = apply_manual_orders(
+        orders=[_mk_order(id="web-us-buy-00001", code="NVDA", name="NVIDIA", qty=2, source="web")],
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"NVDA": 467.65},
+        usdkrw=1317.08,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    expected_amt = round(2 * 467.65 * 1317.08)
+    assert r_buy["applied"][0]["amount_krw"] == expected_amt
+    assert r_buy["positions"][0]["currency"] == "USD"
+
+    r_sell = apply_manual_orders(
+        orders=[_mk_order(id="web-us-sell-0001", action="SELL", code="NVDA", name="NVIDIA", qty=0, source="web")],
+        processed_ids=set(),
+        sim_cash=r_buy["sim_cash_krw"],
+        positions=r_buy["positions"],
+        trades=r_buy["trades"],
+        price_map={"NVDA": 480.00},
+        usdkrw=1317.08,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert r_sell["trades"][0]["tax_krw"] == 0
+    assert r_sell["positions"] == []
+
+
+def test_max_orders_trim_keeps_unprocessed():
+    """11) 205건 → 200건, 미처리(processed=False) 우선 보존."""
+    old_done = [_mk_order(id=f"tg-old-done-{i:04d}", processed=True) for i in range(202)]
+    pending = [_mk_order(id=f"tg-pend-000{i:04d}", price=175_000, processed=False) for i in range(3)]
+    res = apply_manual_orders(
+        orders=old_done + pending,
+        processed_ids=set(),
+        sim_cash=5_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 188_800},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert len(res["orders"]) == 200
+    pend_ids = {o["id"] for o in res["orders"] if o["processed"] is False}
+    assert pend_ids == {p["id"] for p in pending}
+
+
+def test_bad_schema_ignored(tmp_path: Path):
+    """12) 최상위가 list/스키마 불일치 → 예외 없이 이전 장부 유지 + 검증기 차단."""
+    bad_file = tmp_path / "sim_orders.json"
+    bad_file.write_text(json.dumps([1, 2, 3]), encoding="utf-8")
+    assert load_orders_doc(bad_file) is None
+
+    res = apply_manual_orders(
+        orders="not-a-list",
+        processed_ids=set(),
+        sim_cash=3_000_000,
+        positions=[],
+        trades=[],
+        price_map={},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert res["sim_cash_krw"] == 3_000_000
+    assert validate_orders_doc([1, 2, 3]) != []
+    assert validate_orders_doc({"schema": 1, "orders": [_mk_order()]}) == []
