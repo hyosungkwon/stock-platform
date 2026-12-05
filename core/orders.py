@@ -424,6 +424,22 @@ def apply_manual_orders(
                 out_orders.append(entry)
                 continue
 
+            max_order_krw = int(safe_number((cfg or {}).get("max_order_krw"), 0))
+            if max_order_krw > 0 and amount_krw > max_order_krw:
+                _mark_reject(
+                    entry,
+                    oid,
+                    code,
+                    name,
+                    action,
+                    qty,
+                    norm["ts"],
+                    "ORDER_EXCEEDS_MAX",
+                    f"1회 주문 상한 초과 (주문 {amount_krw:,}원 / 상한 {max_order_krw:,}원)",
+                )
+                out_orders.append(entry)
+                continue
+
             cash -= (amount_krw + fee_krw)
 
             if pos_idx >= 0:

@@ -463,3 +463,40 @@ def test_sim_history_pnl_identity_and_validator():
     assert len(dup_errs) == 1
 
 
+def test_order_exceeds_max_krw_guard():
+    """1회 주문 상한(max_order_krw) 초과 거절 및 0(무제한) 해제 검증."""
+    # 기본값 3,000,000원 초과(20주 × 200,000원 = 4,000,000원, 가용현금 8,000,000원) → ORDER_EXCEEDS_MAX
+    res = apply_manual_orders(
+        orders=[_mk_order(id="web-maxcap-00001", qty=20, price=None, source="web")],
+        processed_ids=set(),
+        sim_cash=8_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 200_000},
+        usdkrw=1400.0,
+        cfg=SIM_DEFAULTS,
+        generated_at=GEN_AT,
+    )
+    assert res["sim_cash_krw"] == 8_000_000
+    assert res["positions"] == []
+    assert res["rejected"][0]["reason_code"] == "ORDER_EXCEEDS_MAX"
+    assert res["orders"][0]["processed"] is True
+
+    # max_order_krw=0 (무제한) 설정 시 정상 체결
+    cfg_unlimited = {**SIM_DEFAULTS, "max_order_krw": 0}
+    res_ok = apply_manual_orders(
+        orders=[_mk_order(id="web-maxcap-00002", qty=20, price=None, source="web")],
+        processed_ids=set(),
+        sim_cash=8_000_000,
+        positions=[],
+        trades=[],
+        price_map={"005930.KS": 200_000},
+        usdkrw=1400.0,
+        cfg=cfg_unlimited,
+        generated_at=GEN_AT,
+    )
+    assert len(res_ok["applied"]) == 1
+    assert res_ok["positions"][0]["shares"] == 20
+
+
+
