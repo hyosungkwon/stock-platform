@@ -1,0 +1,22 @@
+{
+  "initial_capital_krw": 10000000,
+  "max_positions": 5,
+  "position_weight_pct": 18.0,
+  "min_cash_krw": 400000,
+  "max_order_krw": 3000000,
+  "buy_score": 5,
+  "cold_start_buy_score": 1,
+  "sell_score": -5,
+  "take_profit_pct": 15.0,
+  "stop_loss_pct": -7.0,
+  "trailing_stop_pct": 0.0,
+  "min_rr": 0.0,
+  "reset_token": "2026-12-05T23:58:51+09:00",
+  "fee_policy": {
+    "buy_bps": 1.5,
+    "sell_bps": 1.5,
+    "tax_bps_kr": 20.0,
+    "tax_bps_us": 0.0,
+    "note": "토스증권 KRX 정규장 기준(원 미만 절사)"
+  }
+}
