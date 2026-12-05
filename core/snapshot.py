@@ -35,6 +35,7 @@ from core.market import (
     ticker_market,
 )
 from core.factors import load_score_model
+from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
 
@@ -489,12 +490,60 @@ def _format_top_factors_suffix(sig: Optional[dict]) -> str:
     return f"{prefix} · RR {safe_number(rr):.1f}" if rr is not None else prefix
 
 
+def _merge_orders_log(
+    prev_log: Optional[dict],
+    applied: list[dict],
+    rejected: list[dict],
+    ids_marked: list[str],
+    generated_at: str,
+) -> dict:
+    """sim_orders_log.json 누적 병합 (results 최신 20건, processed_ids 최근 200개)."""
+    prev_ids: list[str] = []
+    prev_results: list[dict] = []
+    if isinstance(prev_log, dict):
+        if isinstance(prev_log.get("processed_ids"), list):
+            prev_ids = [str(x) for x in prev_log["processed_ids"] if isinstance(x, str)]
+        if isinstance(prev_log.get("results"), list):
+            prev_results = [dict(r) for r in prev_log["results"] if isinstance(r, dict)]
+
+    # processed_ids: 순서 보존 중복 제거 후 최근 200개
+    id_list = list(prev_ids)
+    seen_id = set(id_list)
+    for oid in ids_marked:
+        if oid and oid not in seen_id:
+            id_list.append(oid)
+            seen_id.add(oid)
+    id_list = id_list[-MAX_ORDERS:]
+
+    # results: 신규 결과(최신 먼저)로 같은 id 덮어쓰기 후 최근 20건
+    new_results = list(reversed(applied + rejected))
+    by_id: dict[str, dict] = {}
+    ordered_results: list[dict] = []
+    for item in new_results + prev_results:
+        oid = str(item.get("id") or "")
+        if oid:
+            if oid in by_id:
+                continue
+            by_id[oid] = item
+        ordered_results.append(item)
+
+    return sanitize_json({
+        "schema": SCHEMA_VERSION,
+        "generated_at": generated_at,
+        "processed_ids": id_list,
+        "results": ordered_results[:20],
+    })
+
+
 def _update_virtual_sim(
     signals_list: list[dict],
     prev_sim: Optional[dict],
     usdkrw: float,
     generated_at: str,
     sim_config: Optional[dict[str, Any]] = None,
+    orders_doc: Optional[dict] = None,
+    prev_orders_log: Optional[dict] = None,
+    orders_out: Optional[dict[str, Any]] = None,
 ) -> dict:
     """
     가상 모의투자 스냅샷 정산 (v2, L1 전용).
@@ -609,6 +658,65 @@ def _update_virtual_sim(
 
     positions = kept_positions
     held_tickers = {p["ticker"] for p in positions}
+
+    # 1.5) 수동 주문 큐(sim_orders.json) 정산 — 자동 매도 직후 · 자동 매수 직전
+    #      reset_triggered 직후 틱에서도 사용자가 넣은 주문은 유실하지 않고 적용
+    queue_summary = {"pending": 0, "filled_today": 0, "rejected_today": 0}
+    if isinstance(orders_doc, dict) and isinstance(orders_doc.get("orders"), list):
+        prev_proc_ids = set(
+            str(x) for x in ((prev_orders_log or {}).get("processed_ids") or [])
+            if isinstance(x, str)
+        )
+        ord_res = apply_manual_orders(
+            orders=orders_doc["orders"],
+            processed_ids=prev_proc_ids,
+            sim_cash=sim_cash,
+            positions=positions,
+            trades=trades,
+            price_map=price_map,
+            usdkrw=usdkrw,
+            cfg=cfg,
+            generated_at=generated_at,
+            sig_by_ticker=sig_by_ticker,
+        )
+        sim_cash = ord_res["sim_cash_krw"]
+        positions = ord_res["positions"]
+        trades = ord_res["trades"]
+        held_tickers = {p["ticker"] for p in positions}
+
+        updated_orders = ord_res["orders"]
+        updated_orders_doc = sanitize_json({
+            "schema": ORDER_SCHEMA,
+            "updated_at": generated_at if ord_res["ids_marked"] else orders_doc.get("updated_at", generated_at),
+            "orders": updated_orders,
+        })
+        updated_orders_log = _merge_orders_log(
+            prev_log=prev_orders_log,
+            applied=ord_res["applied"],
+            rejected=ord_res["rejected"],
+            ids_marked=ord_res["ids_marked"],
+            generated_at=generated_at,
+        )
+        pending_cnt = sum(1 for o in updated_orders if isinstance(o, dict) and o.get("processed") is False)
+        filled_today = sum(
+            1 for o in updated_orders
+            if isinstance(o, dict) and o.get("processed") is True and o.get("fill")
+            and str(o.get("processed_at") or "").startswith(today)
+        )
+        rejected_today = sum(
+            1 for o in updated_orders
+            if isinstance(o, dict) and o.get("processed") is True and o.get("reject")
+            and str(o.get("processed_at") or "").startswith(today)
+        )
+        queue_summary = {
+            "pending": pending_cnt,
+            "filled_today": filled_today,
+            "rejected_today": rejected_today,
+        }
+        if orders_out is not None:
+            orders_out["orders_doc"] = updated_orders_doc
+            orders_out["orders_log"] = updated_orders_log
+            orders_out["changed"] = bool(ord_res["ids_marked"]) or len(updated_orders) != len(orders_doc["orders"])
 
     # 2) 신규 가상 매수 (reset_token 직후 틱은 깨끗한 초기화 상태 유지)
     if not reset_triggered:
@@ -767,6 +875,7 @@ def _update_virtual_sim(
         },
         "strategy": strategy,
         "stats": stats,
+        "queue": queue_summary,
         **evaluated,
         "trades": trades_trimmed,
         "equity_curve": equity_curve,
@@ -781,7 +890,8 @@ def build_all_snapshots(
     cache_dir: Optional[str] = "cache",
     ttl_sec: int = 600,
     sim_config_path: str | Path = "sim_config.json",
-) -> dict[str, dict]:
+    orders_path: Optional[str | Path] = "sim_orders.json",
+) -> tuple[dict[str, dict], Optional[dict]]:
     """
     모든 공개 스냅샷 페이로드(signals, charts, market, sim, meta)를 생성해 반환합니다.
     개별 종목 실패 시 직전 스냅샷의 해당 종목 항목을 보존합니다.
@@ -994,15 +1104,25 @@ def build_all_snapshots(
     })
 
     sim_cfg = load_sim_config(sim_config_path)
+    orders_doc_in = load_orders_doc(orders_path) if orders_path else None
+    prev_orders_log = load_json_if_exists(out_path / "sim_orders_log.json")
+    orders_out: dict[str, Any] = {}
     sim_payload = _update_virtual_sim(
         signals_list=signals_list,
         prev_sim=prev_sim_doc,
         usdkrw=usdkrw,
         generated_at=generated_at,
         sim_config=sim_cfg,
+        orders_doc=orders_doc_in,
+        prev_orders_log=prev_orders_log,
+        orders_out=orders_out,
     )
 
     score_model_payload = sanitize_json(load_score_model())
+
+    files_list = ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "score_model.json"]
+    if orders_out.get("orders_log") is not None:
+        files_list.append("sim_orders_log.json")
 
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,
@@ -1016,11 +1136,12 @@ def build_all_snapshots(
             "us_sectors": len(sectors.get("us", [])),
             "kr_sectors": len(sectors.get("kr", [])),
             "sim_positions": len(sim_payload.get("positions", [])),
+            "sim_orders_pending": int((sim_payload.get("queue") or {}).get("pending", 0)),
         },
-        "files": ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "score_model.json"],
+        "files": files_list,
     })
 
-    return {
+    payloads: dict[str, dict] = {
         "signals.json": signals_payload,
         "charts.json": charts_payload,
         "market.json": market_payload,
@@ -1028,3 +1149,8 @@ def build_all_snapshots(
         "score_model.json": score_model_payload,
         "meta.json": meta_payload,
     }
+    if orders_out.get("orders_log") is not None:
+        payloads["sim_orders_log.json"] = orders_out["orders_log"]
+
+    updated_orders_doc = orders_out.get("orders_doc") if orders_out.get("changed") else None
+    return payloads, updated_orders_doc

@@ -32,7 +32,9 @@ jobs:
       - name: Install snapshot dependencies
         run: pip install -r requirements-snapshot.txt
       - name: Build public JSON snapshots
-        run: python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache
+        run: python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache --orders sim_orders.json
+      - name: Validate orders queue
+        run: python scripts/validate_orders.py --path sim_orders.json
       - name: Build daily AI market brief (max 1x/day, graceful fallback)
         env:
           LLM_PROVIDER: gemini
@@ -52,5 +54,11 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data
-          git diff --quiet --cached || git commit -m "chore(snapshot): $(date -u +%FT%TZ)"
-          git push
+          [ -f sim_orders.json ] && git add sim_orders.json || true
+          if git diff --quiet --cached; then echo "no change"; exit 0; fi
+          git commit -m "chore(snapshot): $(date -u +%FT%TZ)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then echo "pushed"; exit 0; fi
+            echo "push retry $i"; git rebase --abort || true; sleep $((i*5))
+          done
+          echo "::warning::push failed after retries (다음 실행에서 재시도)"

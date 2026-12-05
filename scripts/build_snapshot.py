@@ -49,6 +49,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--codes", default="", help="쉼표로 구분된 분석 종목 코드 (예: 005930,267260,NVDA)")
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로 (읽기 전용)")
     parser.add_argument("--sim-config", default="sim_config.json", help="모의투자 전략 설정 JSON 경로 (없으면 기본값)")
+    parser.add_argument("--orders", default="sim_orders.json", help="수동 주문 큐 JSON 경로 (기본: sim_orders.json)")
+    parser.add_argument("--no-orders", action="store_true", help="수동 주문 큐 정산 비활성화 (테스트·비상용)")
     parser.add_argument("--no-cache", action="store_true", help="로컬 시세 파일 캐시 비활성화")
     return parser.parse_args(argv)
 
@@ -59,22 +61,25 @@ def main(argv: list[str] | None = None) -> int:
     watchlist_path = Path(args.watchlist)
     custom_codes = [c.strip() for c in args.codes.split(",") if c.strip()] if args.codes else None
     cache_dir = None if args.no_cache else str(ROOT_DIR / "cache")
+    orders_path = None if args.no_orders else Path(args.orders)
 
     logger.info(
-        "스냅샷 빌드 시작 (out=%s, max_tickers=%d, custom_codes=%s)",
+        "스냅샷 빌드 시작 (out=%s, max_tickers=%d, custom_codes=%s, orders=%s)",
         out_dir,
         args.max_tickers,
         custom_codes or "default",
+        orders_path or "disabled",
     )
 
     try:
-        payloads = build_all_snapshots(
+        payloads, orders_doc = build_all_snapshots(
             out_dir=out_dir,
             watchlist_path=watchlist_path,
             max_tickers=max(1, args.max_tickers),
             custom_codes=custom_codes,
             cache_dir=cache_dir,
             sim_config_path=Path(args.sim_config),
+            orders_path=orders_path,
         )
     except RuntimeError as e:
         logger.error("스냅샷 빌드 중단 (직전 파일 유지): %s", e)
@@ -92,13 +97,18 @@ def main(argv: list[str] | None = None) -> int:
             size = _write_json_atomic(out_dir / filename, data, compact=True)
         logger.info("생성 완료: %s (%.1f KB)", out_dir / filename, size / 1024.0)
 
+    if orders_doc is not None and orders_path is not None:
+        size = _write_json_atomic(orders_path, orders_doc, compact=False)
+        logger.info("주문 큐 마킹 완료: %s (%.1f KB)", orders_path, size / 1024.0)
+
     counts = payloads["meta.json"].get("counts", {})
     logger.info(
-        "빌드 성공 — 종목 %d개, 감시 %d개, 지수 %d개, 모의보유 %d개",
+        "빌드 성공 — 종목 %d개, 감시 %d개, 지수 %d개, 모의보유 %d개, queue pending %d",
         counts.get("signals", 0),
         counts.get("watchlist", 0),
         counts.get("indices", 0),
         counts.get("sim_positions", 0),
+        counts.get("sim_orders_pending", 0),
     )
     return 0
 

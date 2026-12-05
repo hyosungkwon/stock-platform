@@ -11,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.orders import apply_manual_orders, load_orders_doc  # noqa: E402
-from core.snapshot import SIM_DEFAULTS  # noqa: E402
+from core.snapshot import SIM_DEFAULTS, _update_virtual_sim  # noqa: E402
 from scripts.validate_orders import validate_orders_doc  # noqa: E402
 
 GEN_AT = "2026-12-05T12:00:00+09:00"
@@ -358,3 +358,58 @@ def test_bad_schema_ignored(tmp_path: Path):
     assert res["sim_cash_krw"] == 3_000_000
     assert validate_orders_doc([1, 2, 3]) != []
     assert validate_orders_doc({"schema": 1, "orders": [_mk_order()]}) == []
+
+
+def test_update_virtual_sim_wiring_order_and_queue_log():
+    """배선 순서: 자동 매도 → 수동 주문 → 자동 매수(중복 편입 방지) + queue/orders_log 생성."""
+    signals_list = [
+        {
+            "ticker": "005930.KS", "code": "005930", "name": "삼성전자",
+            "market": "KR", "currency": "KRW", "price": 188_800,
+            "final_score": 7, "composite": 80.0, "status": "매수 검토", "rsi": 48.0,
+        },
+        {
+            "ticker": "000660.KS", "code": "000660", "name": "SK하이닉스",
+            "market": "KR", "currency": "KRW", "price": 1_200_000,
+            "final_score": -6, "composite": 20.0, "status": "매도 검토", "rsi": 72.0,
+        },
+    ]
+    prev_sim = {
+        "virtual": True,
+        "initial_capital_krw": 10_000_000,
+        "sim_cash_krw": 5_000_000,
+        "positions": [
+            {
+                "ticker": "000660.KS", "code": "000660", "name": "SK하이닉스",
+                "market": "KR", "currency": "KRW", "shares": 2, "avg_price": 1_250_000,
+                "current_price": 1_200_000, "peak_price": 1_250_000, "entry_fee_krw": 375,
+                "entry_date": "2026-12-01",
+            }
+        ],
+        "trades": [],
+        "equity_curve": [],
+    }
+    orders_doc = {
+        "schema": 1,
+        "updated_at": TS_NOW,
+        "orders": [_mk_order(id="tg-wire-buy-0001", code="005930", qty=5, price=None)],
+    }
+    orders_out = {}
+    sim = _update_virtual_sim(
+        signals_list=signals_list,
+        prev_sim=prev_sim,
+        usdkrw=1400.0,
+        generated_at=GEN_AT,
+        orders_doc=orders_doc,
+        prev_orders_log=None,
+        orders_out=orders_out,
+    )
+    # 000660은 점수 -6으로 자동 매도, 005930은 수동 매수 5주 후 같은 틱 자동 매수 중복 금지
+    assert [p["ticker"] for p in sim["positions"]] == ["005930.KS"]
+    assert sim["positions"][0]["shares"] == 5
+    assert sim["queue"] == {"pending": 0, "filled_today": 1, "rejected_today": 0}
+    assert orders_out["changed"] is True
+    assert orders_out["orders_doc"]["orders"][0]["processed"] is True
+    assert orders_out["orders_log"]["results"][0]["status"] == "FILLED"
+    assert "tg-wire-buy-0001" in orders_out["orders_log"]["processed_ids"]
+
