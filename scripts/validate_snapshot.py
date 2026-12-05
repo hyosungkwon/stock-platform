@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -247,6 +248,34 @@ def _validate_sim(doc: dict, errors: list[str]) -> None:
                 errors.append(f"[sim.json] trades[{i}].reason_code는 문자열이어야 합니다.")
 
 
+def _validate_sim_history(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[sim_history.json] schema는 1이어야 합니다.")
+    points = doc.get("points")
+    if not isinstance(points, list):
+        errors.append("[sim_history.json] points는 list여야 합니다.")
+        return
+    if len(points) > 250:
+        errors.append(f"[sim_history.json] points 길이 초과: {len(points)} > 250")
+    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    seen_dates: set[str] = set()
+    for i, pt in enumerate(points):
+        label = f"[sim_history.json] points[{i}]"
+        if not isinstance(pt, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        d = pt.get("date")
+        if not isinstance(d, str) or not date_re.fullmatch(d):
+            errors.append(f"{label}.date 형식 오류: {d!r}")
+        elif d in seen_dates:
+            errors.append(f"{label}.date 중복: {d}")
+        else:
+            seen_dates.add(d)
+        tot = pt.get("sim_total_krw")
+        if isinstance(tot, bool) or not isinstance(tot, (int, float)):
+            errors.append(f"{label}.sim_total_krw는 숫자여야 합니다.")
+
+
 def _validate_stock_ai_briefs(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
         errors.append("[stock_ai_briefs.json] schema는 1이어야 합니다.")
@@ -321,6 +350,8 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             errors.append("[networth_public.json] readiness_pct는 숫자여야 합니다.")
     if "stock_ai_briefs.json" in loaded:
         _validate_stock_ai_briefs(loaded["stock_ai_briefs.json"], errors)
+    if "sim_history.json" in loaded:
+        _validate_sim_history(loaded["sim_history.json"], errors)
 
     return errors
 

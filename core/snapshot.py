@@ -490,6 +490,83 @@ def _format_top_factors_suffix(sig: Optional[dict]) -> str:
     return f"{prefix} · RR {safe_number(rr):.1f}" if rr is not None else prefix
 
 
+def _build_sim_history(
+    sim_payload: dict,
+    prev_history: Optional[dict],
+    usdkrw: float,
+    generated_at: str,
+    reset_triggered: bool = False,
+) -> dict:
+    """일별 총자산 · 실현/평가손익 항등식 이력(docs/data/sim_history.json, 최대 250거래일)."""
+    today = str(generated_at)[:10] if generated_at and len(str(generated_at)) >= 10 else today_kst_str()
+    init_cap = round(safe_number(sim_payload.get("initial_capital_krw"), VIRTUAL_INITIAL_CAPITAL))
+    sim_total = round(safe_number(sim_payload.get("sim_total_krw"), init_cap))
+    sim_cash = round(safe_number(sim_payload.get("sim_cash_krw"), 0.0))
+    sim_stock = round(safe_number(sim_payload.get("sim_stock_krw"), 0.0))
+    return_pct = round(safe_number(sim_payload.get("return_pct"), 0.0), 2)
+    positions = sim_payload.get("positions") or []
+    closed_trades = int((sim_payload.get("stats") or {}).get("closed_trades", 0))
+
+    # 항등식 분해: unrealized = Σ(eval_krw - basis_krw - entry_fee_krw), realized = (total - initial) - unrealized
+    unrealized_pnl = 0
+    for p in positions:
+        if not isinstance(p, dict):
+            continue
+        eval_krw = round(safe_number(p.get("eval_krw"), 0.0))
+        shares = safe_number(p.get("shares"), 0.0)
+        avg_p = safe_number(p.get("avg_price"), 0.0)
+        currency = str(p.get("currency") or "KRW")
+        basis_krw = round(to_krw(shares * avg_p, currency, usdkrw))
+        entry_fee = int(safe_number(p.get("entry_fee_krw"), 0))
+        unrealized_pnl += (eval_krw - basis_krw - entry_fee)
+    realized_pnl = (sim_total - init_cap) - unrealized_pnl
+
+    today_pt = {
+        "date": today,
+        "sim_total_krw": sim_total,
+        "return_pct": return_pct,
+        "realized_pnl_krw": realized_pnl,
+        "unrealized_pnl_krw": unrealized_pnl,
+        "sim_cash_krw": sim_cash,
+        "sim_stock_krw": sim_stock,
+        "positions": len(positions),
+        "closed_trades": closed_trades,
+    }
+
+    by_date: dict[str, dict] = {}
+    if not reset_triggered:
+        if isinstance(prev_history, dict) and isinstance(prev_history.get("points"), list):
+            for pt in prev_history["points"]:
+                if isinstance(pt, dict) and isinstance(pt.get("date"), str) and len(pt["date"]) == 10:
+                    by_date[pt["date"]] = dict(pt)
+        else:
+            # 최초 생성 시 기존 equity_curve 의 이전 날짜를 이관
+            for pt in sim_payload.get("equity_curve") or []:
+                if isinstance(pt, dict) and isinstance(pt.get("date"), str) and len(pt["date"]) == 10 and pt["date"] != today:
+                    pt_tot = round(safe_number(pt.get("sim_total_krw"), init_cap))
+                    by_date[pt["date"]] = {
+                        "date": pt["date"],
+                        "sim_total_krw": pt_tot,
+                        "return_pct": round(safe_number(pt.get("return_pct"), 0.0), 2),
+                        "realized_pnl_krw": 0,
+                        "unrealized_pnl_krw": pt_tot - init_cap,
+                        "sim_cash_krw": 0,
+                        "sim_stock_krw": pt_tot,
+                        "positions": 0,
+                        "closed_trades": 0,
+                    }
+
+    by_date[today] = today_pt
+    points = [by_date[d] for d in sorted(by_date.keys())][-250:]
+
+    return sanitize_json({
+        "schema": SCHEMA_VERSION,
+        "generated_at": generated_at,
+        "initial_capital_krw": init_cap,
+        "points": points,
+    })
+
+
 def _merge_orders_log(
     prev_log: Optional[dict],
     applied: list[dict],
@@ -1106,6 +1183,9 @@ def build_all_snapshots(
     sim_cfg = load_sim_config(sim_config_path)
     orders_doc_in = load_orders_doc(orders_path) if orders_path else None
     prev_orders_log = load_json_if_exists(out_path / "sim_orders_log.json")
+    prev_sim_history = load_json_if_exists(out_path / "sim_history.json")
+    prev_token = str((prev_sim_doc or {}).get("reset_token") or "")
+    reset_triggered = bool(str(sim_cfg.get("reset_token") or "") and str(sim_cfg.get("reset_token") or "") != prev_token)
     orders_out: dict[str, Any] = {}
     sim_payload = _update_virtual_sim(
         signals_list=signals_list,
@@ -1117,10 +1197,17 @@ def build_all_snapshots(
         prev_orders_log=prev_orders_log,
         orders_out=orders_out,
     )
+    sim_history_payload = _build_sim_history(
+        sim_payload=sim_payload,
+        prev_history=prev_sim_history,
+        usdkrw=usdkrw,
+        generated_at=generated_at,
+        reset_triggered=reset_triggered,
+    )
 
     score_model_payload = sanitize_json(load_score_model())
 
-    files_list = ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "score_model.json"]
+    files_list = ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "sim_history.json", "score_model.json"]
     if orders_out.get("orders_log") is not None:
         files_list.append("sim_orders_log.json")
 
@@ -1146,6 +1233,7 @@ def build_all_snapshots(
         "charts.json": charts_payload,
         "market.json": market_payload,
         "sim.json": sim_payload,
+        "sim_history.json": sim_history_payload,
         "score_model.json": score_model_payload,
         "meta.json": meta_payload,
     }

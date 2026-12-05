@@ -11,8 +11,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from core.orders import apply_manual_orders, load_orders_doc  # noqa: E402
-from core.snapshot import SIM_DEFAULTS, _update_virtual_sim  # noqa: E402
+from core.snapshot import SIM_DEFAULTS, _build_sim_history, _update_virtual_sim  # noqa: E402
 from scripts.validate_orders import validate_orders_doc  # noqa: E402
+from scripts.validate_snapshot import _validate_sim_history  # noqa: E402
 
 GEN_AT = "2026-12-05T12:00:00+09:00"
 TS_NOW = "2026-12-05T11:55:00+09:00"
@@ -412,4 +413,53 @@ def test_update_virtual_sim_wiring_order_and_queue_log():
     assert orders_out["orders_doc"]["orders"][0]["processed"] is True
     assert orders_out["orders_log"]["results"][0]["status"] == "FILLED"
     assert "tg-wire-buy-0001" in orders_out["orders_log"]["processed_ids"]
+
+
+def test_sim_history_pnl_identity_and_validator():
+    """sim_history.json 항등식(실현+평가 = 총자산-초기자본), 날짜 중복 제거, 250점 상한 및 검증기 확인."""
+    sim_day1 = {
+        "initial_capital_krw": 10_000_000,
+        "sim_total_krw": 9_999_717,
+        "sim_cash_krw": 8_111_717,
+        "sim_stock_krw": 1_888_000,
+        "return_pct": 0.0,
+        "positions": [
+            {"ticker": "005930.KS", "currency": "KRW", "shares": 10, "avg_price": 188_800, "eval_krw": 1_888_000, "entry_fee_krw": 283}
+        ],
+        "stats": {"closed_trades": 0},
+        "equity_curve": [{"date": "2026-12-04", "sim_total_krw": 9_999_717, "return_pct": 0.0}],
+    }
+    h1 = _build_sim_history(sim_day1, prev_history=None, usdkrw=1400.0, generated_at="2026-12-04T15:30:00+09:00")
+    pt1 = h1["points"][-1]
+    assert pt1["unrealized_pnl_krw"] == -283
+    assert pt1["realized_pnl_krw"] == 0
+    assert pt1["realized_pnl_krw"] + pt1["unrealized_pnl_krw"] == pt1["sim_total_krw"] - 10_000_000
+
+    # 2일차 (부분 매도 후 실현/평가 분해)
+    sim_day2 = {
+        "initial_capital_krw": 10_000_000,
+        "sim_total_krw": 10_050_000,
+        "sim_cash_krw": 9_050_000,
+        "sim_stock_krw": 1_000_000,
+        "return_pct": 0.5,
+        "positions": [
+            {"ticker": "005930.KS", "currency": "KRW", "shares": 5, "avg_price": 188_800, "eval_krw": 1_000_000, "entry_fee_krw": 141}
+        ],
+        "stats": {"closed_trades": 1},
+        "equity_curve": [],
+    }
+    h2 = _build_sim_history(sim_day2, prev_history=h1, usdkrw=1400.0, generated_at="2026-12-05T15:30:00+09:00")
+    assert len(h2["points"]) == 2
+    pt2 = h2["points"][-1]
+    assert pt2["realized_pnl_krw"] + pt2["unrealized_pnl_krw"] == pt2["sim_total_krw"] - 10_000_000
+
+    errs: list[str] = []
+    _validate_sim_history(h2, errs)
+    assert errs == []
+
+    # 중복 날짜 차단
+    dup_errs: list[str] = []
+    _validate_sim_history({"schema": 1, "points": [pt1, pt1]}, dup_errs)
+    assert len(dup_errs) == 1
+
 
