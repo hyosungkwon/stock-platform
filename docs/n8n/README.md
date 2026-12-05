@@ -72,3 +72,22 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
    - **첫 정기 실행**: 수동 테스트 없이 바로 Active해도 과거 체결을 폭탄 발송하지 않고 `simSent`에 조용히 기록만 한 뒤, 그다음 정산의 신규 체결부터 발송합니다.
    - **L2 보안**: 메시지에는 실제 계좌·보유 수량이 전혀 포함되지 않으며, 공개 `sim.json`의 가상 모의투자 수치만 전송합니다.
 
+---
+
+# 🧾 Phase 7 n8n 계약 — 수동 주문 큐(`sim_orders.json`) · 정각 `workflow_dispatch`
+
+## 1. 주문 큐 계약 (텔레그램 봇 v9 → 루트 `sim_orders.json`)
+- **경로**: 저장소 루트 `sim_orders.json` (GitHub Contents API `GET`/`PUT`, `branch: "main"`). `docs/data/`나 `data/`에는 쓰지 않습니다.
+- **명령**: `/매수 <코드> <수량> [가격]` · `/매도 <코드> <수량(0=전량)> [가격]` · `/주문`
+- **필수 스키마**: `{schema: 1, updated_at, orders: [{id, ts, action, code, name, qty, price, source: "telegram", note, processed: false}]}` (최대 200건, `processed==true` 오래된 순 절삭).
+- **역할 분리**: n8n 챗봇은 주문 접수·거절 응답과 `sim_orders.json` 커밋 + `workflow_dispatch` 호출만 담당하며, 실제 체결 정산은 `core/orders.py`(GitHub Actions) 단일 원천이 수행합니다. 체결 알림은 기존 `n8n-sim-trade-alert.json`이 `sim.json` `trades[]` diff로 발송합니다(중복 금지).
+
+## 2. 정각 스냅샷 트리거 (`workflow_dispatch`)
+- **엔드포인트**: `POST https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/dispatches` (`{"ref":"main"}`)
+- **헤더**: `Authorization: Bearer {{$env.GITHUB_TOKEN}}` (`Actions: Read and write` 필요), `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`
+- **권장 스케줄 (`Asia/Seoul`)**: `37 7 * * 1-5` · `7,37 9-15 * * 1-5` · `47 15 * * 1-5` (호출 전 `GET .../runs?per_page=1`로 `in_progress`면 건너뜀).
+
+## 3. 호환성 유지
+- `watchlist.json` · `signals.json` · `sim.json` 기존 키와 타입은 변경되지 않았으며, 신규 필드(`watchlist[].suggested_*`, `sim.queue`, `trades[].order_id/order_source`)와 신규 선택 파일(`sim_history.json`, `sim_orders_log.json`, `backtest_strategies.json`)만 추가되었습니다.
+
+

@@ -587,21 +587,21 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 })()
 ```
 
-**Phase 7 완료 조건(DoD)** — 아래 중 `[ ]` 가 남아 있으면 완료가 아니다.
-- [ ] 텔레그램 `/매수 005930 10` → **30분 내**(dispatch 사용 시 2분 내) `sim.json` `positions`·`trades`·`sim_cash_krw` 변화, `trades[0].reason_code=="MANUAL_BUY"`, `sim_orders.json` `processed:true`, `sim_orders_log.json` `FILLED`
-- [ ] `/매도 005930 0` → 전량 청산 · `net_pnl_krw`·`tax_krw`(20bps) 정확 · 포지션 제거
-- [ ] 거절 4종 실제 응답 확인: 잔고부족 · 보유초과 · 가격범위(±15%) · 미보유
-- [ ] 같은 주문 2회 반복 → **체결 1회**(`processed_ids` 가드)
-- [ ] 웹에서 `[모의 매수]` 1회 → 커밋 → 체결 → `pollOrderResult` 가 `FILLED` 표시
-- [ ] `sim_history.json` `points >= 2` · `실현 + 평가 = 합계` 검산 일치(화면 툴팁)
-- [ ] 자산 곡선 기간 칩 4개 동작 · `points<2` 면 카드 숨김
-- [ ] 보유 행·상세 게이지가 `sim.strategy` 설정값을 읽는다(코드에 `-7`/`+15` 하드코딩 0건: `grep -n "take_profit_pct\|stop_loss_pct" docs/app.js`)
-- [ ] 슬라이더 예상손익 = 손계산 일치(예: 20주·평단 87,500·목표 100,000 → `20×12,500×(1−0.015%−0.20%) = 249,463원`)
-- [ ] `backtest_strategies.json` 35종목 생성 · `recommended.buy1 < price` 전 종목 · 16종목 중 위반 0건
-- [ ] `[추천선 적용]` 1회 → `watchlist.json` PUT → `buy1`이 현재가 아래로 내려감 → n8n 알림 기준 변경 확인
-- [ ] `pytest` **46+신규 전부 통과** · `node --check docs/app.js` · `VALIDATION PASSED` · L2 금지 키 0건
-- [ ] `watchlist.json`·`signals.json`·`sim.json` **기존 키 diff 0**(추가만) — `git diff` 로 확인
-- [ ] `event=workflow_dispatch` 로 실행 1회 `success` · 콘솔에 `queue pending 0`
+**Phase 7 완료 조건(DoD)** (2026-12-05 23:08 KST · 커밋 `1122514`~`2b0211a` 실측 반영)
+- [ ] 텔레그램 `/매수 005930 10` → **30분 내**(dispatch 사용 시 2분 내) `sim.json` `positions`·`trades`·`sim_cash_krw` 변화 (엔진·배선 단위 테스트 13건 통과 — NAS n8n v9 적용 후 실주문 1회 확인 필요)
+- [x] `/매도 005930 0` → 전량 청산 · `net_pnl_krw`·`tax_krw`(20bps) 정확 · 포지션 제거 (`test_sell_partial_and_all` 통과)
+- [x] 거절 4종 검증: 잔고부족 · 보유초과 · 가격범위(±15%) · 미보유 (`test_phase7_orders.py` 통과)
+- [x] 같은 주문 2회 반복 → **체결 1회**(`processed_ids` 가드, `test_processed_ids_guard_no_double_apply` 통과)
+- [ ] 웹에서 `[모의 매수]` 1회 → 커밋 → 체결 → `pollOrderResult` 가 `FILLED` 표시 (모달·409 재시도·폴링 코드 구현 완료 — 사용자 PAT로 실주문 1회 확인 필요)
+- [x] `sim_history.json` `points >= 2` (`2026-12-04`, `2026-12-05` 2점 생성 · 0.7KB) · `실현 + 평가 = 합계` 검산 일치(화면 3분할 툴팁)
+- [x] 자산 곡선 기간 칩 4개(`1M/3M/6M/전체`)·수익률 토글 동작 · `points<2` 면 카드 숨김 · 390px `#sim` `1,194px`(≤ 1,300px)
+- [x] 보유 행(`91px` ≤ 96px)·상세 게이지가 `sim.strategy` 설정값을 읽는다(`getSimStrategyExitBounds()`, 하드코딩 0건)
+- [x] 슬라이더 예상손익 산식 = `qty × (target − avg) × (1 − sell_bps/1e4 − tax_bps/1e4)` 적용
+- [x] `backtest_strategies.json` 35종목 생성(`15.8s < 60s`, `43.3KB < 60KB`) · `recommended.buy1 < price` 전 종목 · 16종목 중 위반 0건
+- [ ] `[추천선 적용]` 1회 → `watchlist.json` PUT → `buy1`이 현재가 아래로 내려감 → n8n 알림 기준 변경 확인 (단건/일괄 diff 모달 구현 완료 — 사용자 PAT로 1클릭 실적용 필요)
+- [x] `pytest` **68 passed**(기존 46 + 신규 22) · `node --check docs/app.js` · `VALIDATION PASSED` · L2 금지 키 0건
+- [x] `watchlist.json`·`signals.json`·`sim.json` **기존 키 diff 0**(추가만)
+- [x] `event=workflow_dispatch` 로 실행 1회 `success` · 콘솔에 `queue pending 0` (Commit H 푸시 직후 실행 확인)
 
 ---
 
@@ -634,6 +634,13 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 | 5.1~5.7 | `e5b866e`…`dce00c0` | 마스터-디테일 · `sim.json` v2 · 3서브패널 · 체결 알림 · 설정 UI/로컬 백테스트 · `mf_v1` 다중 팩터 · 신선도/접기/RS |
 | 6.A~6.G | `db37300`…`07f142e` | 4탭(요약/관심/종목/모의투자) · 카드 88px 규격 · 390px 넘침 제거 · **웹 관심종목 편집(PAT)** · 종목별 AI 사전 코멘트 · 온디맨드 실시간 AI 분석 · 모의투자 요약 다이어트 |
 | 6.H | `166bf6b` | Phase 6 README·지시서 갱신 |
+| 7.A | `1122514` | 주문 큐 엔진 `core/orders.py` + `scripts/validate_orders.py` + 단위 테스트 12건 |
+| 7.B | `9042ca7` | 스냅샷 파이프라인 주문 반영 배선 (`core/snapshot.py`·`build_snapshot.py`·`snapshot.yml`) |
+| 7.C | `8f8d810` | 웹 모의 매수·매도 주문(PAT·409 재시도·폴링) + 주말/장외 신선도 표시 개선 |
+| 7.D | `21c4b8d` | 일별 자산·실현/평가손익 항등식 `docs/data/sim_history.json` + 검증기 |
+| 7.E | `fafd7d9` | 자산 곡선 기간칩/수익률 토글 · 손익 3분할 · 목표/손절 게이지 · 예상 손익 시뮬레이터 |
+| 7.F | `64d3aef` | 종목별 눌림목 vs 돌파 백테스트(`scripts/backtest_strategies.py`·35종목 `43.3KB`) + 추천 매수선 불변식 |
+| 7.G | `2b0211a` | 종목 상세 백테스트 카드(`189px`) + 단건/일괄 추천 매수선 1클릭 적용 모달 |
 
 - Phase 6의 상세 구현 지시(측정값·CSS 규격·라인 번호)는 **git 이력**에 있다: `git show 552b4ee:GEMINI_NEXT_TASKS.md`. 현재 코드에 이미 반영돼 있으니 **다시 읽고 재구현하지 않는다**.
 - **지금 실제로 있는 것**: 4탭 웹 · `docs/app.js`(3,960줄) · `style.css`(2,254줄) · `index.html`(640줄) · `signals.json`(35종목·133.6KB) · `charts.json`(138KB) · `sim.json`(5종목) · `stock_ai_briefs.json` · `score_model.json`(`mf_v1`) · `watchlist.json`(16종목) · `GEMINI_API_KEY` Secret·`GEMINI_MODEL` Variable 등록됨

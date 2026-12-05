@@ -44,9 +44,10 @@ stock-platform/
 ├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── watchlist.json               # n8n 실시간 감시 기준선 (웹 PAT 직접 편집 지원)
-├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1) 계층
+├── sim_orders.json              # 모의투자 수동 주문 큐 입력 (텔레그램·웹 적재 → Actions 정산, 선택)
+├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1)·주문엔진(orders.py) 계층
 ├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
-├── scripts/                     # build_snapshot.py, build_ai_brief.py, build_stock_ai_briefs.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
+├── scripts/                     # build_snapshot.py, backtest_strategies.py, validate_orders.py, build_ai_brief.py, build_stock_ai_briefs.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
 ├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
@@ -104,6 +105,13 @@ python scripts/build_snapshot.py --out docs/data --max-tickers 35
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
+
+## 🚀 Phase 7 — 주문 큐(텔레그램·웹) · 자산 곡선 · 종목별 전략 백테스트 · 추천 매수선
+
+- **수동 주문 큐 SSOT (`core/orders.py` · `sim_orders.json` · `scripts/validate_orders.py`)**: 텔레그램(`/매수`·`/매도`)과 웹(`[모의 매수]`·보유 행 `⋯`)에서 루트 `sim_orders.json`에 주문을 적재하면, `build_snapshot.py --orders sim_orders.json`이 자동 매도 → 수동 주문 정산(±15% 지정가 가드·24시간 만료·`processed_ids` 이중체결 방지·세금/수수료 반영) → 자동 매수 순서로 정산하고 `docs/data/sim_orders_log.json`에 결과를 기록합니다.
+- **일별 자산 곡선 & 손익 시각화 (`docs/data/sim_history.json`)**: 최대 250거래일 일별 총자산과 항등식 기반 실현/평가손익 분해를 저장하며, 웹 모의투자 요약 탭에 기간 칩(`1M/3M/6M/전체`)·수익률 토글·실현/평가/합계 3분할 카드·보유/상세 목표·손절 게이지·예상 손익 시뮬레이터 슬라이더를 제공합니다.
+- **종목별 2전략 백테스트 & 추천 매수선 (`scripts/backtest_strategies.py` · `docs/data/backtest_strategies.json`)**: 35종목 최근 90거래일 눌림목 vs 돌파 백테스트와 KRX 2023 호가 단위 내림·불변식(`buy1 < price`, `buy2 < buy1`, `buy1/price ≥ 0.90`) 기반 추천 매수선을 산출하고, 웹에서 전/후 diff 확인 후 단건 또는 일괄 1클릭으로 `watchlist.json`에 반영할 수 있습니다.
+- **운영 안정화**: 주말·장 마감 시간대 상단 신선도 오탐을 수정했고, `utils/llm.py`에 404 시 `gemini-3.6-flash` 1회 폴백 재시도와 `snapshot.yml` push 재시도 루프를 적용했습니다.
 
 ## ✨ Phase 6 — 웹 UI 전면 정돈 · 웹 종목관리 · 종목별 실시간 AI 분석
 

@@ -76,28 +76,42 @@ def generate(prompt: str, model: str = "", temperature: float = 0.1) -> str:
         if not api_key:
             logger.warning("GEMINI_API_KEY가 설정되지 않아 생성 요청을 건너뜁니다.")
             return ""
+        fallback_model = "gemini-3.6-flash"
         gemini_model = get_gemini_model()
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{gemini_model}:generateContent?key={api_key}"
-        )
+        models_to_try = [gemini_model]
+        if gemini_model != fallback_model:
+            models_to_try.append(fallback_model)
+
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature},
         }
-        try:
-            r = requests.post(url, json=body, timeout=TIMEOUT)
-            r.raise_for_status()
-            data = r.json()
-            candidates = data.get("candidates") or []
-            if not candidates:
+        for idx, target_model in enumerate(models_to_try):
+            url = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{target_model}:generateContent?key={api_key}"
+            )
+            try:
+                r = requests.post(url, json=body, timeout=TIMEOUT)
+                if r.status_code == 404 and idx == 0 and len(models_to_try) > 1:
+                    logger.warning(
+                        "Gemini 모델 404(%s) — model_fallback=True (%s로 1회 재시도)",
+                        target_model,
+                        fallback_model,
+                    )
+                    continue
+                r.raise_for_status()
+                data = r.json()
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    return ""
+                parts = candidates[0].get("content", {}).get("parts") or []
+                text = "".join(str(p.get("text", "")) for p in parts).strip()
+                return text
+            except Exception as e:
+                logger.warning("Gemini API 호출 실패 (%s): %s", target_model, e)
                 return ""
-            parts = candidates[0].get("content", {}).get("parts") or []
-            text = "".join(str(p.get("text", "")) for p in parts).strip()
-            return text
-        except Exception as e:
-            logger.warning("Gemini API 호출 실패: %s", e)
-            return ""
+        return ""
 
     try:
         import ollama  # 지연 import

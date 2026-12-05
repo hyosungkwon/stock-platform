@@ -11,7 +11,7 @@ cat > /volume1/docker/hub/data/.env <<'EOF'
 HUB_TOKEN=여기에_랜덤_32자_토큰
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=여기에_GEMINI_키
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.6-flash
 EOF
 ```
 
