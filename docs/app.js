@@ -44,6 +44,7 @@
     simTradesLimit: 20,
     simSettings: loadSimSettings(),
     exactBacktest: null,
+    backtestStrategies: null,
     scoreModel: null,
     stockAiBriefs: null,
     simOrdersLog: null,
@@ -887,6 +888,11 @@
     if (!state.market && !state.signalsDoc) return;
     const summary = computeMarketSummary();
     renderWatchlistSection();
+    const bulkBtn = document.getElementById("wl-suggest-all-btn");
+    if (bulkBtn) {
+      const hasBt = Boolean(state.backtestStrategies && state.backtestStrategies.tickers);
+      bulkBtn.classList.toggle("hidden", !hasBt);
+    }
     renderSectorHeatmap();
     const secBadge = document.getElementById("sector-count-badge");
     if (secBadge && state.market?.sectors) {
@@ -1209,6 +1215,9 @@
 
     // Multi-Factor Scoreboard (§5.6-F + §6.2-D)
     renderMultiFactorCard(sig);
+
+    // Strategy Backtest & Recommended Buy Levels (§7.3.4)
+    renderDetailBacktestCard(sig, wlMatch);
 
     // Metrics grid: 핵심 4개 노출 + 나머지 4개 <details>
     const coreMetrics = [
@@ -2897,6 +2906,231 @@
       <div class="code-cmd">python scripts/backtest_multifactor.py --config sim_config.json</div>`;
   }
 
+  // ── Phase 7.3.4: 종목 상세 백테스트 카드 & 추천 매수선 1클릭 적용 ──
+  function renderDetailBacktestCard(sig, wlMatch) {
+    const card = document.getElementById("detail-backtest-card");
+    if (!card || !sig) return;
+    const btDoc = state.backtestStrategies;
+    const entry = btDoc?.tickers?.[sig.ticker];
+    if (!entry || !entry.recommended) {
+      card.classList.add("hidden");
+      card.innerHTML = "";
+      return;
+    }
+
+    const pb = entry.pullback || {};
+    const bo = entry.breakout || {};
+    const rec = entry.recommended;
+    const cur = Number(sig.price || entry.price || 0);
+    const currency = sig.currency || entry.currency || "KRW";
+    const d1 = cur > 0 ? ((rec.buy1 / cur) - 1) * 100 : null;
+    const d2 = cur > 0 ? ((rec.buy2 / cur) - 1) * 100 : null;
+    const win = btDoc.window || {};
+    const winTxt = win.from && win.to ? `${win.bars || 90}일 · ${String(win.from).slice(5)}~${String(win.to).slice(5)}` : `${win.bars || 90}일`;
+    const isLowConf = rec.confidence === "낮음";
+
+    const stratLine = (label, st, isBetter) => `
+      <div class="bt-strat-row">
+        <span class="bt-strat-label">${label}</span>
+        <span class="bt-strat-stats">승률 ${fmtNum(st.win_rate_pct, 0)}% · 기대 ${fmtPct(st.expectancy_pct, 1)} · MDD ${fmtPct(st.mdd_pct, 1)} · ${st.trades ?? 0}건</span>
+        ${isBetter ? `<span class="badge badge-emerald">추천</span>` : ""}
+      </div>`;
+
+    const lowConfBadge = isLowConf ? `<span class="badge badge-muted">표본 부족</span>` : "";
+
+    card.classList.remove("hidden");
+    card.innerHTML = `
+      <div class="section-head compact">
+        <h3 class="card-title" style="margin-bottom:0">📊 전략 백테스트 ${lowConfBadge}</h3>
+        <span class="hint">${esc(winTxt)}</span>
+      </div>
+      <div class="bt-strat-rows">
+        ${stratLine("눌림목", pb, entry.better === "pullback")}
+        ${stratLine("돌파", bo, entry.better === "breakout")}
+      </div>
+      <div class="bt-rec-box">
+        <div>🎯 <strong>추천선</strong> 1차 <strong>${fmtPrice(rec.buy1, currency)}</strong>(${d1 !== null ? fmtPct(d1, 1) : "—"}) · 2차 <strong>${fmtPrice(rec.buy2, currency)}</strong>(${d2 !== null ? fmtPct(d2, 1) : "—"})</div>
+        <div class="bt-rec-basis" title="${esc(rec.basis || "")}">목표 +${rec.tp_pct}% / 손절 ${rec.sl_pct}% · ${esc(rec.basis || "")}</div>
+        <div class="bt-actions-row">
+          <button type="button" id="bt-apply-rec-btn" class="btn-secondary btn-compact ${isLowConf ? "btn-muted-warn" : ""}" title="${isLowConf ? "전략 표본 부족 — 확인 후 MA20·ATR 추천선 적용 가능" : "watchlist.json에 추천 매수선 반영"}">추천선 적용</button>
+          <button type="button" id="bt-sim-buy-btn" class="btn-primary btn-compact" data-sim-order="BUY">모의 매수</button>
+        </div>
+      </div>`;
+
+    card.querySelector("#bt-apply-rec-btn")?.addEventListener("click", (e) => {
+      openSuggestLevelsModal([sig.ticker], e.currentTarget);
+    });
+    card.querySelector("#bt-sim-buy-btn")?.addEventListener("click", (e) => {
+      openSimOrderModal(sig.ticker, "BUY", e.currentTarget);
+    });
+  }
+
+  let _suggestCandidates = [];
+
+  function setSuggestFeedback(msg, kind = "ok") {
+    const el = document.getElementById("wl-suggest-feedback");
+    if (!el) return;
+    if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+    el.classList.remove("hidden", "is-error", "is-info");
+    if (kind === "error") el.classList.add("is-error");
+    else if (kind === "info") el.classList.add("is-info");
+    el.textContent = msg;
+  }
+
+  function openSuggestLevelsModal(tickersFilter = null, triggerEl = null) {
+    const btTickers = state.backtestStrategies?.tickers || {};
+    const wlList = (state.signalsDoc && state.signalsDoc.watchlist) || [];
+    const wlByCode = new Map(wlList.map((w) => [String(w.code), w]));
+
+    const rows = [];
+    if (Array.isArray(tickersFilter) && tickersFilter.length) {
+      for (const t of tickersFilter) {
+        const bt = btTickers[t];
+        if (!bt || !bt.recommended) continue;
+        const curWl = wlByCode.get(String(bt.code)) || null;
+        rows.push({ ticker: t, bt, curWl, checked: true });
+      }
+    } else {
+      for (const w of wlList) {
+        const t = w.ticker || `${w.code}.KS`;
+        const bt = btTickers[t];
+        if (!bt || !bt.recommended) continue;
+        const needsFix = !w.buy1 || w.buy1 >= bt.price || w.buy1 !== bt.recommended.buy1;
+        rows.push({ ticker: t, bt, curWl: w, checked: needsFix });
+      }
+    }
+
+    _suggestCandidates = rows;
+    const listEl = document.getElementById("wl-suggest-list");
+    const lowEl = document.getElementById("wl-suggest-lowconf");
+    const applyBtn = document.getElementById("wl-suggest-apply-btn");
+    const patBtn = document.getElementById("wl-suggest-pat-btn");
+
+    const lowCount = rows.filter((r) => r.bt.recommended?.confidence === "낮음").length;
+    if (lowEl) {
+      if (lowCount > 0) {
+        lowEl.classList.remove("hidden");
+        lowEl.textContent = `ℹ ${lowCount}개 종목은 최근 90일 전략 표본이 부족하지만, 현재가·MA20·ATR 기준 추천선(현재가 아래)으로 안전하게 갱신할 수 있습니다.`;
+      } else {
+        lowEl.classList.add("hidden");
+      }
+    }
+
+    if (listEl) {
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="hint">적용할 추천 매수선 데이터가 없습니다.</div>`;
+      } else {
+        listEl.innerHTML = rows
+          .map((r, i) => {
+            const curP = r.bt.price;
+            const curB1 = r.curWl ? fmtNum(r.curWl.buy1) : "미등록";
+            const curB2 = r.curWl ? fmtNum(r.curWl.buy2) : "—";
+            const rec = r.bt.recommended;
+            const warnAbove = r.curWl && curP && r.curWl.buy1 >= curP ? ` <span class="text-up">(현재가 위)</span>` : "";
+            return `
+              <label class="wl-suggest-row">
+                <input type="checkbox" data-sug-idx="${i}" ${r.checked ? "checked" : ""} />
+                <div class="wl-manage-info">
+                  <strong>${esc(r.bt.name)} <span class="wl-code">${esc(r.bt.code)}</span> · 현재 ${fmtPrice(curP, r.bt.currency)}${warnAbove}</strong>
+                  <span class="wl-manage-sub">기존 ${curB1} / ${curB2} → <strong>추천 ${fmtPrice(rec.buy1, r.bt.currency)} / ${fmtPrice(rec.buy2, r.bt.currency)}</strong> (익절 +${rec.tp_pct}% · 손절 ${rec.sl_pct}%)</span>
+                </div>
+              </label>`;
+          })
+          .join("");
+      }
+    }
+
+    const hasPat = Boolean(getStoredPat());
+    if (patBtn) patBtn.classList.toggle("hidden", hasPat);
+    if (applyBtn) applyBtn.disabled = !hasPat || !rows.length;
+    setSuggestFeedback(hasPat ? "" : "GitHub PAT를 연결하면 추천 매수선을 watchlist.json에 바로 커밋할 수 있습니다.", hasPat ? "ok" : "info");
+
+    openSheet("wl-suggest-modal", triggerEl);
+  }
+
+  async function applySelectedSuggestedLevels() {
+    const pat = getStoredPat();
+    if (!pat) {
+      setSuggestFeedback("먼저 GitHub PAT를 연결하세요.", "error");
+      return;
+    }
+    const checkedIndices = [...document.querySelectorAll("#wl-suggest-list [data-sug-idx]:checked")].map((el) =>
+      Number(el.dataset.sugIdx)
+    );
+    const selected = checkedIndices.map((i) => _suggestCandidates[i]).filter(Boolean);
+    if (!selected.length) {
+      setSuggestFeedback("적용할 종목을 1개 이상 선택하세요.", "error");
+      return;
+    }
+
+    const applyBtn = document.getElementById("wl-suggest-apply-btn");
+    if (applyBtn) applyBtn.disabled = true;
+    setSuggestFeedback("GitHub에서 최신 watchlist.json 조회 중…", "info");
+
+    try {
+      const getRes = await fetch(`${GH_WL_API}?ref=main&t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
+      });
+      if (!getRes.ok) throw new Error(`watchlist.json 조회 실패 (${getRes.status})`);
+      const payload = await getRes.json();
+      const doc = JSON.parse(decodeB64Utf8(payload.content));
+      const list = (doc.watchlist || []).map(sanitizeWatchItem);
+      const byCode = new Map(list.map((w) => [String(w.code), w]));
+
+      for (const item of selected) {
+        const rec = item.bt.recommended;
+        const code = String(item.bt.code);
+        const existing = byCode.get(code);
+        if (existing) {
+          existing.buy1 = rec.buy1;
+          existing.buy2 = rec.buy2;
+          if (rec.tp_pct != null) existing.tp_pct = rec.tp_pct;
+          if (rec.sl_pct != null) existing.sl_pct = rec.sl_pct;
+        } else if (list.length < WL_MAX_CAP) {
+          const added = sanitizeWatchItem({
+            code,
+            name: item.bt.name,
+            buy1: rec.buy1,
+            buy2: rec.buy2,
+            tp_pct: rec.tp_pct ?? 2.5,
+            sl_pct: rec.sl_pct ?? -2,
+            surgePct: 3,
+            dropPct: -2.5,
+          });
+          list.push(added);
+          byCode.set(code, added);
+        }
+      }
+
+      const updatedDoc = { updated_at: nowKstIso(), watchlist: list };
+      const namesTxt = selected.slice(0, 3).map((s) => s.bt.name).join(", ") + (selected.length > 3 ? ` 외 ${selected.length - 3}건` : "");
+      const putRes = await fetch(GH_WL_API, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${pat}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: `feat(watchlist): 추천 매수선 적용 (${namesTxt})`,
+          content: b64utf8(JSON.stringify(updatedDoc, null, 2) + "\n"),
+          sha: payload.sha,
+          branch: "main",
+        }),
+      });
+      if (putRes.status === 409) throw new Error("409 충돌: 다른 커밋이 먼저 반영되었습니다. 다시 시도하세요.");
+      if (!putRes.ok) throw new Error(`저장 실패 (${putRes.status})`);
+      const out = await putRes.json();
+      const shaShort = out.commit?.sha ? out.commit.sha.slice(0, 7) : "";
+      setSuggestFeedback(`✅ 추천 매수선 ${selected.length}종목 적용 완료${shaShort ? ` (${shaShort})` : ""} — 약 1분 뒤 스냅샷 및 n8n 알림에 반영됩니다.`, "ok");
+      startSnapshotSyncPolling(state.meta?.generated_at || "");
+    } catch (err) {
+      setSuggestFeedback(err.message || "추천선 적용에 실패했습니다.", "error");
+    } finally {
+      if (applyBtn) applyBtn.disabled = false;
+    }
+  }
+
   // ── Phase 7.1.7: 웹 모의 매수·매도 주문 (PAT + sim_orders.json) ──
   const simOrderState = {
     ticker: "",
@@ -4189,6 +4423,18 @@
       copyTextFeedback(buildTelegramDelSentence(), e.currentTarget, "✅ 삭제 문장 복사됨");
     });
 
+    // Phase 7.3.3: 추천 매수선 일괄 적용 모달 바인딩
+    document.getElementById("wl-suggest-all-btn")?.addEventListener("click", (e) => {
+      openSuggestLevelsModal(null, e.currentTarget);
+    });
+    document.getElementById("wl-suggest-apply-btn")?.addEventListener("click", () => {
+      applySelectedSuggestedLevels();
+    });
+    document.getElementById("wl-suggest-pat-btn")?.addEventListener("click", (e) => {
+      closeSheet("wl-suggest-modal");
+      openWatchlistModal(e.currentTarget);
+    });
+
     // Phase 7.1.7: 웹 모의 주문 모달 바인딩
     document.getElementById("detail-sim-buy-btn")?.addEventListener("click", (e) => {
       if (state.selectedTicker) openSimOrderModal(state.selectedTicker, "BUY", e.currentTarget);
@@ -4576,7 +4822,7 @@
     }
 
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, scoreModel, simOrdersLog] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog] = await Promise.all([
         fetchJson("data/meta.json", forceBust),
         fetchJson("data/market.json", forceBust),
         fetchJson("data/signals.json", forceBust),
@@ -4587,6 +4833,7 @@
         fetchOptionalJson("data/stock_ai_briefs.json", forceBust),
         fetchOptionalJson("data/sim_pickle.json", forceBust),
         fetchOptionalJson("backtest/latest.json", forceBust),
+        fetchOptionalJson("data/backtest_strategies.json", forceBust),
         fetchOptionalJson("data/score_model.json", forceBust),
         fetchOptionalJson(GH_ORDERS_LOG, forceBust),
       ]);
@@ -4600,6 +4847,7 @@
       state.stockAiBriefs = stockAiBriefs;
       state.simPickle = simPickle;
       state.exactBacktest = exactBt;
+      state.backtestStrategies = backtestStrategies;
       state.scoreModel = scoreModel;
       state.simOrdersLog = simOrdersLog;
 
