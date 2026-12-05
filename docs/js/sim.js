@@ -1,8 +1,9 @@
-import { DEFAULT_SIM_SETTINGS, REASON_META } from "./constants.js";
-import { findSignal, saveSimSettings, state } from "./state.js";
-import { buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
+import { DEFAULT_SIM_SETTINGS, GH_SIM_CFG_API, REASON_META } from "./constants.js";
+import { findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
+import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker } from "./nav.js";
 import { openSimOrderModal, renderSimOrdersLog } from "./orders.js";
+import { startSnapshotSyncPolling } from "./watchlist.js";
 
 export function switchSimSub(sub) {
   state.simSubTab = sub;
@@ -90,7 +91,7 @@ export function renderSimStrategy() {
     detail.innerHTML = `
       <h3 class="card-title">📋 현재 자동 정산 전략 상세 (${esc(st.name || "기본 전략")})</h3>
       <div class="strategy-rows">
-        <div class="strategy-row"><span class="strategy-row-label">대상</span><span class="strategy-row-val">${esc(st.universe || "signals.json 35종목")} · 최소 잔여현금 ${fmtKrw(st.min_cash_krw || 400000)}</span></div>
+        <div class="strategy-row"><span class="strategy-row-label">대상</span><span class="strategy-row-val">${esc(st.universe || "signals.json 35종목")} · 최소 잔여현금 ${fmtKrw(st.min_cash_krw || 400000)}${Number(st.max_order_krw) > 0 ? ` · 1회 수동상한 ${fmtKrw(st.max_order_krw)}` : ""}</span></div>
         <div class="strategy-row"><span class="strategy-row-label">매수</span><span class="strategy-row-val">${(st.buy || []).map((r) => `<span class="badge badge-reason-buy">${esc(r.label)}</span>`).join("")}</span></div>
         <div class="strategy-row"><span class="strategy-row-label">매도</span><span class="strategy-row-val">${(st.sell || []).map((r) => `<span class="badge badge-muted">${esc(r.label)}</span>`).join("")}</span></div>
         <div class="strategy-row"><span class="strategy-row-label">수수료</span><span class="strategy-row-val">매수 ${fp.buy_bps ?? 1.5}bps · 매도 ${fp.sell_bps ?? 1.5}bps · 국내 거래세 ${fp.tax_bps_kr ?? 20}bps · 미국 세금 ${fp.tax_bps_us ?? 0}bps</span></div>
@@ -474,28 +475,127 @@ export function renderSimTab() {
   renderExactBacktestCard();
 }
 
-export function buildSimConfigPayload(s) {
+export function buildSimConfigPayload(s, resetToken = "") {
+  const maxOrder = Math.max(0, Math.round(Number(s.max_order_krw ?? DEFAULT_SIM_SETTINGS.max_order_krw)));
   return {
     initial_capital_krw: Number(s.initial_capital_krw),
     max_positions: Number(s.max_positions),
     position_weight_pct: Number(s.position_weight_pct),
     min_cash_krw: 400000,
+    max_order_krw: maxOrder,
     buy_score: Number(s.buy_score),
+    cold_start_buy_score: 1,
     sell_score: -Math.abs(Number(s.buy_score)),
     take_profit_pct: Number(s.take_profit_pct),
     stop_loss_pct: Number(s.stop_loss_pct),
     trailing_stop_pct: Number(s.trailing_stop_pct),
     min_rr: 0.0,
+    reset_token: String(resetToken || ""),
     fee_policy: s.fee_enabled
-      ? { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0 }
-      : { buy_bps: 0, sell_bps: 0, tax_bps_kr: 0, tax_bps_us: 0 },
+      ? { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0, note: "토스증권 KRX 정규장 기준(원 미만 절사)" }
+      : { buy_bps: 0, sell_bps: 0, tax_bps_kr: 0, tax_bps_us: 0, note: "수수료·세금 미반영" },
   };
+}
+
+function setSimCfgFeedback(msg, kind = "ok") {
+  const el = document.getElementById("sim-cfg-feedback");
+  if (!el) return;
+  if (!msg) {
+    el.classList.add("hidden");
+    el.textContent = "";
+    return;
+  }
+  el.classList.remove("hidden", "is-error", "is-info");
+  if (kind === "error") el.classList.add("is-error");
+  else if (kind === "info") el.classList.add("is-info");
+  el.textContent = msg;
+}
+
+export async function saveSimConfigToGithub({ triggerReset = false } = {}) {
+  const pat = getStoredPat();
+  if (!pat) {
+    setSimCfgFeedback("먼저 상단 ⚙ 관심종목 관리에서 GitHub PAT(Contents: Read & Write)를 저장해 주세요.", "error");
+    return false;
+  }
+  const saveBtn = document.getElementById("bt-save-gh-btn");
+  const resetBtn = document.getElementById("bt-reset-gh-btn");
+  if (saveBtn) saveBtn.disabled = true;
+  if (resetBtn) resetBtn.disabled = true;
+  setSimCfgFeedback(triggerReset ? "GitHub sim_config.json에 초기화 토큰을 기록하는 중…" : "GitHub sim_config.json에 전략 설정을 저장하는 중…", "info");
+
+  try {
+    const attemptPut = async (retryCount) => {
+      let sha = null;
+      let prevToken = "";
+      const getRes = await fetch(GH_SIM_CFG_API, {
+        headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
+        cache: "no-store",
+      });
+      if (getRes.ok) {
+        const data = await getRes.json();
+        sha = data.sha || null;
+        try {
+          const parsed = JSON.parse(decodeB64Utf8(data.content || ""));
+          if (parsed && typeof parsed.reset_token === "string") prevToken = parsed.reset_token;
+        } catch {
+          /* ignore */
+        }
+      } else if (getRes.status !== 404) {
+        throw new Error(`기존 설정 조회 실패 (HTTP ${getRes.status})`);
+      }
+
+      const nextToken = triggerReset ? nowKstIso() : prevToken;
+      const payload = buildSimConfigPayload(state.simSettings, nextToken);
+      const body = {
+        message: triggerReset
+          ? `chore(sim): web cold-start reset (${nextToken})`
+          : `chore(sim): update sim_config.json from web`,
+        content: b64utf8(JSON.stringify(payload, null, 2) + "\n"),
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(GH_SIM_CFG_API, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${pat}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+      if (putRes.status === 409 && retryCount < 1) {
+        return attemptPut(retryCount + 1);
+      }
+      if (!putRes.ok) {
+        const errJson = await putRes.json().catch(() => ({}));
+        throw new Error(errJson.message || `HTTP ${putRes.status}`);
+      }
+      return nextToken;
+    };
+
+    const tokenUsed = await attemptPut(0);
+    setSimCfgFeedback(
+      triggerReset
+        ? `✅ 초기화 토큰(${tokenUsed})을 sim_config.json에 저장했습니다. GitHub Actions 정산이 자동 실행됩니다(~1분).`
+        : "✅ 전략 설정을 GitHub sim_config.json에 저장했습니다. GitHub Actions 정산이 자동 실행됩니다(~1분).",
+      "ok"
+    );
+    startSnapshotSyncPolling(state.meta?.generated_at || null);
+    return true;
+  } catch (err) {
+    setSimCfgFeedback(`저장 실패: ${err.message}`, "error");
+    return false;
+  } finally {
+    if (saveBtn) saveBtn.disabled = false;
+    if (resetBtn) resetBtn.disabled = false;
+  }
 }
 
 export function renderSimSettingsUI() {
   const root = document.getElementById("sim-settings-root");
   if (!root) return;
   const s = state.simSettings;
+  const maxOrderVal = Number(s.max_order_krw ?? DEFAULT_SIM_SETTINGS.max_order_krw);
 
   root.innerHTML = `
     <div class="section-head" style="margin-bottom:4px">
@@ -522,6 +622,14 @@ export function renderSimSettingsUI() {
         <div class="sim-preset-row">
           ${[3, 5, 8].map((n) => `<button type="button" class="chip ${Number(s.max_positions) === n ? "active" : ""}" data-maxpos="${n}">${n}종목</button>`).join("")}
         </div>
+      </div>
+
+      <div class="sim-field">
+        <div class="sim-field-head"><span>1회 수동 주문 상한</span><strong id="set-maxorder-val">${maxOrderVal > 0 ? fmtKrw(maxOrderVal) : "무제한 (0원)"}</strong></div>
+        <div class="sim-preset-row">
+          ${[[1000000, "100만"], [3000000, "300만"], [5000000, "500만"], [0, "무제한"]].map(([v, lbl]) => `<button type="button" class="chip ${maxOrderVal === v ? "active" : ""}" data-maxorder="${v}">${lbl}</button>`).join("")}
+        </div>
+        <input type="number" id="set-maxorder-input" min="0" max="1000000000" step="500000" value="${maxOrderVal}" />
       </div>
 
       <div class="sim-field">
@@ -558,15 +666,20 @@ export function renderSimSettingsUI() {
 
     <div class="sim-btn-row">
       <button type="button" id="bt-run-btn" class="btn-primary">▶ 이 설정으로 백테스트</button>
+      <button type="button" id="bt-save-gh-btn" class="btn-primary">💾 GitHub sim_config.json 저장</button>
       <button type="button" id="bt-reset-local-btn" class="btn-secondary">↺ 기본값 초기화 (로컬)</button>
       <button type="button" id="bt-copy-json-btn" class="btn-secondary">📋 설정 JSON 복사</button>
       <button type="button" id="bt-copy-link-btn" class="btn-secondary">🔗 설정 링크 복사</button>
     </div>
+    <div id="sim-cfg-feedback" class="wl-feedback hidden" role="status" aria-live="polite"></div>
 
     <div class="sim-reset-box">
-      <div><strong>🔄 GitHub Actions 엔진 콜드 스타트 (레포 초기화)</strong> — 아래 명령을 PC에서 실행해 푸시하면 다음 30분 정산에서 포지션·거래가 0부터 새로 시작됩니다.</div>
+      <div><strong>🔄 GitHub Actions 엔진 콜드 스타트 (레포 초기화)</strong> — 웹에서 바로 초기화 토큰을 발급·저장하거나 PC에서 아래 명령을 실행하면 다음 정산에서 포지션·거래가 0부터 새로 시작됩니다.</div>
       <div class="code-cmd">python scripts/reset_sim.py --token now --commit</div>
-      <div><button type="button" id="bt-copy-reset-cmd" class="btn-secondary">📋 초기화 명령 복사</button></div>
+      <div class="sim-btn-row" style="margin-top:6px">
+        <button type="button" id="bt-reset-gh-btn" class="btn-secondary">🔄 웹에서 초기화 실행 (PAT)</button>
+        <button type="button" id="bt-copy-reset-cmd" class="btn-secondary">📋 초기화 명령 복사</button>
+      </div>
     </div>`;
 
   root.querySelectorAll("[data-cap-preset]").forEach((b) => {
@@ -593,6 +706,20 @@ export function renderSimSettingsUI() {
       saveSimSettings();
       renderSimSettingsUI();
     });
+  });
+  root.querySelectorAll("[data-maxorder]").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.simSettings.max_order_krw = Number(b.dataset.maxorder);
+      saveSimSettings();
+      renderSimSettingsUI();
+    });
+  });
+  document.getElementById("set-maxorder-input")?.addEventListener("change", (e) => {
+    const raw = Number(e.target.value);
+    const v = Number.isFinite(raw) ? Math.max(0, Math.min(1000000000, Math.round(raw))) : DEFAULT_SIM_SETTINGS.max_order_krw;
+    state.simSettings.max_order_krw = v;
+    saveSimSettings();
+    renderSimSettingsUI();
   });
   document.getElementById("set-buy")?.addEventListener("input", (e) => {
     state.simSettings.buy_score = Number(e.target.value);
@@ -630,6 +757,7 @@ export function renderSimSettingsUI() {
   });
 
   document.getElementById("bt-run-btn")?.addEventListener("click", () => runLocalBacktest());
+  document.getElementById("bt-save-gh-btn")?.addEventListener("click", () => saveSimConfigToGithub({ triggerReset: false }));
   document.getElementById("bt-reset-local-btn")?.addEventListener("click", () => {
     state.simSettings = { ...DEFAULT_SIM_SETTINGS };
     saveSimSettings();
@@ -646,6 +774,24 @@ export function renderSimSettingsUI() {
     const encoded = btoa(JSON.stringify(state.simSettings));
     const url = `${window.location.origin}${window.location.pathname}?simcfg=${encodeURIComponent(encoded)}#sim`;
     copyTextFeedback(url, e.currentTarget, "✅ 링크 복사됨");
+  });
+  let resetArmTimer = null;
+  document.getElementById("bt-reset-gh-btn")?.addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    if (btn.dataset.armed === "1") {
+      clearTimeout(resetArmTimer);
+      btn.dataset.armed = "0";
+      btn.textContent = "🔄 웹에서 초기화 실행 (PAT)";
+      saveSimConfigToGithub({ triggerReset: true });
+      return;
+    }
+    btn.dataset.armed = "1";
+    btn.textContent = "⚠ 정말 초기화? 한 번 더 클릭";
+    clearTimeout(resetArmTimer);
+    resetArmTimer = setTimeout(() => {
+      btn.dataset.armed = "0";
+      btn.textContent = "🔄 웹에서 초기화 실행 (PAT)";
+    }, 5000);
   });
   document.getElementById("bt-copy-reset-cmd")?.addEventListener("click", (e) => {
     copyTextFeedback("python scripts/reset_sim.py --token now --commit", e.currentTarget, "✅ 명령 복사됨");

@@ -14,6 +14,10 @@ export const GH_WL_PATH = "watchlist.json";
 
 export const GH_WL_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_WL_PATH}`;
 
+export const GH_SIM_CFG_PATH = "sim_config.json";
+
+export const GH_SIM_CFG_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_SIM_CFG_PATH}`;
+
 export const GH_ORDERS_PATH = "sim_orders.json";
 
 export const GH_ORDERS_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_ORDERS_PATH}`;
@@ -32,6 +36,7 @@ export const DEFAULT_SIM_SETTINGS = {
   initial_capital_krw: 10000000,
   position_weight_pct: 18,
   max_positions: 5,
+  max_order_krw: 3000000,
   buy_score: 5,
   take_profit_pct: 15,
   stop_loss_pct: -7,

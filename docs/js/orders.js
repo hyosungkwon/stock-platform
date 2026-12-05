@@ -103,7 +103,11 @@ export function updateSimOrderPreview() {
     : 0;
   const tax = Math.floor((amountKrw * taxBps) / 10000);
   const taxTxt = tax > 0 ? ` · 예상 거래세 ${fmtKrw(tax)}` : "";
-  prevEl.textContent = `예상 금액 ${fmtKrw(amountKrw)} · 예상 수수료 ${fmtKrw(fee)}${taxTxt}`;
+  const maxOrderKrw = Number(state.sim?.strategy?.max_order_krw ?? state.simSettings?.max_order_krw ?? 3000000);
+  const capWarn = simOrderState.action === "BUY" && maxOrderKrw > 0 && amountKrw > maxOrderKrw
+    ? ` · ⚠ 1회 상한(${fmtKrw(maxOrderKrw)}) 초과`
+    : "";
+  prevEl.textContent = `예상 금액 ${fmtKrw(amountKrw)} · 예상 수수료 ${fmtKrw(fee)}${taxTxt}${capWarn}`;
 }
 
 export function syncSimOrderActionUI() {
