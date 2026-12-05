@@ -1,0 +1,372 @@
+import { DEFAULT_SIM_SETTINGS } from "./constants.js";
+import { state } from "./state.js";
+
+export function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function fmtNum(val, dec = 0) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  return Number(val).toLocaleString("ko-KR", {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec,
+  });
+}
+
+export function fmtPrice(val, currency = "KRW") {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  if (currency === "KRW") return `${fmtNum(Math.round(val), 0)}원`;
+  return `$${fmtNum(val, 2)}`;
+}
+
+export function fmtKrw(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  return `${fmtNum(Math.round(val), 0)}원`;
+}
+
+export function fmtKrwCompact(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  const n = Number(val);
+  if (Math.abs(n) >= 10000) return `${fmtNum(Math.round(n / 10000), 0)}만`;
+  return fmtNum(Math.round(n), 0);
+}
+
+export function fmtPct(val, dec = 2) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
+  const n = Number(val);
+  return `${n > 0 ? "+" : ""}${n.toFixed(dec)}%`;
+}
+
+export function pctClass(val) {
+  if (val === null || val === undefined || !Number.isFinite(Number(val))) return "text-muted";
+  if (Number(val) > 0) return "text-up";
+  if (Number(val) < 0) return "text-down";
+  return "text-muted";
+}
+
+export function scoreBadgeStyle(score) {
+  if (score >= 8) return "background:rgba(239,68,68,0.22);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);";
+  if (score >= 5) return "background:rgba(251,146,60,0.2);color:#fdba74;border:1px solid rgba(251,146,60,0.4);";
+  if (score <= -8) return "background:rgba(59,130,246,0.24);color:#93c5fd;border:1px solid rgba(59,130,246,0.5);";
+  if (score <= -5) return "background:rgba(59,130,246,0.16);color:#93c5fd;border:1px solid rgba(59,130,246,0.35);";
+  return "background:rgba(148,163,184,0.14);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25);";
+}
+
+export function fmtRelativeTime(iso) {
+  if (!iso) return "";
+  const ms = Date.now() - new Date(iso).getTime();
+  if (!Number.isFinite(ms) || ms < 0) return "";
+  const mins = Math.floor(ms / 60000);
+  if (mins < 1) return "방금 전";
+  if (mins < 60) return `${mins}분 전`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}시간 전`;
+  return `${Math.floor(hrs / 24)}일 전`;
+}
+
+export function fmtKstTimeOnly(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+  } catch {
+    return "—";
+  }
+}
+
+export function fmtNextRefreshTimeOnly() {
+  const iso = state.meta?.generated_at || state.sim?.generated_at;
+  if (!iso) return "—";
+  try {
+    return fmtKstTimeOnly(new Date(new Date(iso).getTime() + 30 * 60000).toISOString());
+  } catch {
+    return "—";
+  }
+}
+
+export function fmtNextRefreshKst() {
+  const iso = state.meta?.generated_at || state.sim?.generated_at;
+  if (!iso) return "다음 30분 정산";
+  try {
+    const next = new Date(new Date(iso).getTime() + 30 * 60000);
+    return next.toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }) + " KST";
+  } catch {
+    return "다음 30분 정산";
+  }
+}
+
+export function fmtKstDateTime(iso, withRel = false) {
+  if (!iso) return "갱신 시각 없음";
+  try {
+    const d = new Date(iso);
+    const base = d.toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    });
+    const rel = withRel ? fmtRelativeTime(iso) : "";
+    return rel ? `↻ ${base} KST (${rel})` : `업데이트 ${base} KST`;
+  } catch {
+    return `업데이트 ${iso}`;
+  }
+}
+
+export function fmtShortDate(yymmdd) {
+  if (!yymmdd || yymmdd.length !== 6) return yymmdd || "";
+  return `${yymmdd.slice(2, 4)}/${yymmdd.slice(4, 6)}`;
+}
+
+export function heatColor(pct, scale = 4.0) {
+  if (pct === null || pct === undefined || !Number.isFinite(Number(pct))) {
+    return "rgba(51, 65, 85, 0.55)";
+  }
+  const v = Number(pct);
+  const intensity = Math.min(Math.abs(v) / scale, 1.0);
+  if (v > 0.05) {
+    const alpha = 0.18 + intensity * 0.48;
+    return `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
+  }
+  if (v < -0.05) {
+    const alpha = 0.18 + intensity * 0.48;
+    return `rgba(59, 130, 246, ${alpha.toFixed(2)})`;
+  }
+  return "rgba(51, 65, 85, 0.55)";
+}
+
+export function clampPct(val) {
+  if (!Number.isFinite(val)) return 50;
+  return Math.max(0, Math.min(100, val));
+}
+
+export function isKstMarketHours(now = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Seoul",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const wd = map.weekday;
+    if (wd === "Sat" || wd === "Sun") return false;
+    const hm = Number(map.hour) * 60 + Number(map.minute);
+    return hm >= 7 * 60 + 30 && hm <= 16 * 60;
+  } catch {
+    return true;
+  }
+}
+
+export function calcSMA(arr, win) {
+  const out = new Array(arr.length).fill(null);
+  let sum = 0;
+  for (let i = 0; i < arr.length; i++) {
+    sum += arr[i];
+    if (i >= win) sum -= arr[i - win];
+    if (i >= win - 1) out[i] = sum / win;
+  }
+  return out;
+}
+
+export function calcEMA(arr, span) {
+  const out = new Array(arr.length).fill(null);
+  if (!arr.length) return out;
+  const k = 2 / (span + 1);
+  let ema = arr[0];
+  out[0] = ema;
+  for (let i = 1; i < arr.length; i++) {
+    ema = arr[i] * k + ema * (1 - k);
+    out[i] = ema;
+  }
+  return out;
+}
+
+export function calcBB(arr, win = 20, mult = 2) {
+  const upper = new Array(arr.length).fill(null);
+  const mid = new Array(arr.length).fill(null);
+  const lower = new Array(arr.length).fill(null);
+  for (let i = win - 1; i < arr.length; i++) {
+    let sum = 0;
+    for (let j = i - win + 1; j <= i; j++) sum += arr[j];
+    const mean = sum / win;
+    let sq = 0;
+    for (let j = i - win + 1; j <= i; j++) sq += (arr[j] - mean) ** 2;
+    const std = Math.sqrt(sq / (win - 1));
+    mid[i] = mean;
+    upper[i] = mean + std * mult;
+    lower[i] = mean - std * mult;
+  }
+  return { upper, mid, lower };
+}
+
+export function calcRSI(arr, period = 14) {
+  const out = new Array(arr.length).fill(null);
+  const gains = [0];
+  const losses = [0];
+  for (let i = 1; i < arr.length; i++) {
+    const d = arr[i] - arr[i - 1];
+    gains.push(d > 0 ? d : 0);
+    losses.push(d < 0 ? -d : 0);
+  }
+  for (let i = period; i < arr.length; i++) {
+    let g = 0, l = 0;
+    for (let j = i - period + 1; j <= i; j++) {
+      g += gains[j];
+      l += losses[j];
+    }
+    g /= period;
+    l /= period;
+    if (l === 0) out[i] = g === 0 ? 50 : 100;
+    else out[i] = 100 - 100 / (1 + g / l);
+  }
+  return out;
+}
+
+export function calcMACD(arr, fast = 12, slow = 26, smooth = 9) {
+  const emaFast = calcEMA(arr, fast);
+  const emaSlow = calcEMA(arr, slow);
+  const macd = arr.map((_, i) => emaFast[i] - emaSlow[i]);
+  const signal = calcEMA(macd, smooth);
+  const hist = macd.map((v, i) => v - signal[i]);
+  return { macd, signal, hist };
+}
+
+export function calcDrawdown(arr) {
+  const out = [];
+  let peak = -Infinity;
+  for (let i = 0; i < arr.length; i++) {
+    const v = arr[i];
+    if (v > peak) peak = v;
+    out.push(peak > 0 ? ((v / peak - 1) * 100) : 0);
+  }
+  return out;
+}
+
+let _sheetTrigger = null;
+
+export function openSheet(id, triggerEl = null) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  _sheetTrigger = triggerEl || document.activeElement;
+  el.classList.remove("hidden");
+  const focusable = el.querySelector("input:not([disabled]), select:not([disabled]), button:not([disabled])");
+  if (focusable) focusable.focus();
+}
+
+export function closeSheet(id) {
+  const el = document.getElementById(id);
+  if (!el || el.classList.contains("hidden")) return;
+  el.classList.add("hidden");
+  if (_sheetTrigger && typeof _sheetTrigger.focus === "function") {
+    _sheetTrigger.focus();
+  }
+  _sheetTrigger = null;
+}
+
+export function destroyChart(key) {
+  if (state.charts[key]) {
+    state.charts[key].destroy();
+    state.charts[key] = null;
+  }
+}
+
+export function copyTextFeedback(text, btn, okLabel) {
+  const done = () => {
+    const orig = btn.textContent;
+    btn.textContent = okLabel;
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => {
+      window.prompt("아래 내용을 복사하세요:", text);
+    });
+  } else {
+    window.prompt("아래 내용을 복사하세요:", text);
+  }
+}
+
+export function firstSentence(text) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const m = clean.match(/^.+?[.!?。](?:\s|$)/);
+  return m ? m[0].trim() : clean;
+}
+
+export function b64utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => {
+    bin += String.fromCharCode(b);
+  });
+  return btoa(bin);
+}
+
+export function decodeB64Utf8(b64) {
+  const bin = atob(String(b64 || "").replace(/\n/g, ""));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+export function nowKstIso() {
+  const kst = new Date(Date.now() + 9 * 3600000);
+  return kst.toISOString().slice(0, 19) + "+09:00";
+}
+
+export async function fetchJson(path, forceBust = false) {
+  const bust = forceBust ? Date.now() : Math.floor(Date.now() / 60000);
+  const res = await fetch(`${path}?v=${bust}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`${path} (${res.status})`);
+  return res.json();
+}
+
+export async function fetchOptionalJson(path, forceBust = false) {
+  try {
+    return await fetchJson(path, forceBust);
+  } catch {
+    return null;
+  }
+}
+
+export function getSimStrategyExitBounds() {
+  const sellRules = state.sim?.strategy?.sell || [];
+  const stopRule = sellRules.find((r) => r.code === "EXIT_STOP");
+  const takeRule = sellRules.find((r) => r.code === "EXIT_TAKE");
+  const slPct = Number.isFinite(Number(stopRule?.value))
+    ? Number(stopRule.value)
+    : Number(state.simSettings?.stop_loss_pct ?? DEFAULT_SIM_SETTINGS.stop_loss_pct);
+  const tpPct = Number.isFinite(Number(takeRule?.value))
+    ? Number(takeRule.value)
+    : Number(state.simSettings?.take_profit_pct ?? DEFAULT_SIM_SETTINGS.take_profit_pct);
+  return { slPct, tpPct };
+}
+
+export function buildTpSlGaugeHtml(cur, sl, tp, currency = "KRW") {
+  if (!Number.isFinite(cur) || !Number.isFinite(sl) || !Number.isFinite(tp) || tp <= sl) return "";
+  const ratio = Math.max(0, Math.min(1, (cur - sl) / (tp - sl)));
+  const pct = (ratio * 100).toFixed(1);
+  const cls = ratio <= 0.2 ? "is-danger" : ratio >= 0.75 ? "is-safe" : "is-mid";
+  const title = `손절 ${fmtPrice(sl, currency)} · 현재 ${fmtPrice(cur, currency)} · 목표 ${fmtPrice(tp, currency)} (위치 ${Math.round(ratio * 100)}/100)`;
+  return `
+    <div class="pos-tp-sl-gauge" title="${esc(title)}">
+      <div class="pos-tp-sl-fill ${cls}" style="width:${pct}%"></div>
+      <div class="pos-tp-sl-dot" style="left:${pct}%"></div>
+    </div>`;
+}

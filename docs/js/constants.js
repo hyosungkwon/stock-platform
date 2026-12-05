@@ -1,0 +1,63 @@
+export const FAV_KEY = "stock_platform_favorites_v1";
+
+export const SIM_SETTINGS_KEY = "stock_platform_sim_settings_v1";
+
+export const GH_PAT_KEY = "stock_platform_gh_pat_v1";
+
+export const GEMINI_KEY_STORAGE = "stock_platform_gemini_key_v1";
+
+export const GEMINI_LIVE_MODEL = "gemini-3.6-flash";
+
+export const GH_REPO = "hyosungkwon/stock-platform";
+
+export const GH_WL_PATH = "watchlist.json";
+
+export const GH_WL_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_WL_PATH}`;
+
+export const GH_ORDERS_PATH = "sim_orders.json";
+
+export const GH_ORDERS_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_ORDERS_PATH}`;
+
+export const GH_ORDERS_LOG = "data/sim_orders_log.json";
+
+export const GH_DISPATCH_API = `https://api.github.com/repos/${GH_REPO}/actions/workflows/snapshot.yml/dispatches`;
+
+export const WL_DEFAULT_LIMIT = 4;
+
+export const WL_MAX_CAP = 35;
+
+export const WL_WARN_CAP = 30;
+
+export const DEFAULT_SIM_SETTINGS = {
+  initial_capital_krw: 10000000,
+  position_weight_pct: 18,
+  max_positions: 5,
+  buy_score: 5,
+  take_profit_pct: 15,
+  stop_loss_pct: -7,
+  trailing_stop_pct: 0,
+  fee_enabled: true,
+  universe: "all",
+};
+
+export const EXTRA_FILTER_LABELS = {
+  KR: "🇰🇷 국내",
+  US: "🇺🇸 미국",
+  aligned: "🧭 정배열",
+  oversold: "💧 과매도",
+  breakout: "🚀 신고가",
+  vol_surge: "⚡ 거래량급등",
+  overbought: "🔥 과매수",
+};
+
+export const REASON_META = {
+  ENTRY_SCORE: { label: "종합 점수 편입", cls: "badge-reason-buy" },
+  ENTRY_RR: { label: "손익비 통과 편입", cls: "badge-reason-buy" },
+  ENTRY_COLDSTART: { label: "최초 시드 편입", cls: "badge-reason-cold" },
+  MANUAL_BUY: { label: "수동 매수", cls: "badge-reason-buy" },
+  MANUAL_SELL: { label: "수동 매도", cls: "badge-reason-trailing" },
+  EXIT_SCORE: { label: "점수 이탈", cls: "badge-reason-score" },
+  EXIT_STOP: { label: "손절", cls: "badge-reason-stop" },
+  EXIT_TAKE: { label: "익절", cls: "badge-reason-take" },
+  EXIT_TRAILING: { label: "트레일링 스톱", cls: "badge-reason-trailing" },
+};
