@@ -1132,6 +1132,41 @@ button, input, select, textarea {
   text-overflow: ellipsis;
 }
 
+.sim-pos-right-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sim-pos-menu-btn {
+  width: 32px;
+  height: 32px;
+  font-size: var(--fs-13);
+}
+
+.sim-order-head-info {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font-size: var(--fs-12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-order-preview {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: var(--fs-12);
+  color: var(--text);
+}
+
 .chip {
   border: 1px solid var(--border);
   background: var(--surface);

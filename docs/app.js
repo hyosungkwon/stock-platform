@@ -9,6 +9,9 @@
   const GH_REPO = "hyosungkwon/stock-platform";
   const GH_WL_PATH = "watchlist.json";
   const GH_WL_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_WL_PATH}`;
+  const GH_ORDERS_PATH = "sim_orders.json";
+  const GH_ORDERS_API = `https://api.github.com/repos/${GH_REPO}/contents/${GH_ORDERS_PATH}`;
+  const GH_ORDERS_LOG = "data/sim_orders_log.json";
   const GH_DISPATCH_API = `https://api.github.com/repos/${GH_REPO}/actions/workflows/snapshot.yml/dispatches`;
   const WL_DEFAULT_LIMIT = 4;
   const WL_MAX_CAP = 35;
@@ -40,6 +43,7 @@
     exactBacktest: null,
     scoreModel: null,
     stockAiBriefs: null,
+    simOrdersLog: null,
     sectorMarket: "us",
     sectorTf: "d1",
     wlFilter: "all",
@@ -483,6 +487,25 @@
     });
   }
 
+  function isKstMarketHours(now = new Date()) {
+    try {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+      const wd = map.weekday;
+      if (wd === "Sat" || wd === "Sun") return false;
+      const hm = Number(map.hour) * 60 + Number(map.minute);
+      return hm >= 7 * 60 + 30 && hm <= 16 * 60;
+    } catch {
+      return true;
+    }
+  }
+
   function updateTopbarFreshness(iso) {
     const el = document.getElementById("updated-at");
     if (!el) return;
@@ -493,6 +516,12 @@
     }
     const base = fmtKstTimeOnly(iso);
     const next = fmtNextRefreshTimeOnly();
+    if (!isKstMarketHours()) {
+      el.classList.remove("stale");
+      const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
+      el.textContent = `🕒 기준 ${baseDt} · 장 마감`;
+      return;
+    }
     const ageMin = (Date.now() - new Date(iso).getTime()) / 60000;
     const isStale = Number.isFinite(ageMin) && ageMin > 40;
     el.classList.toggle("stale", isStale);
@@ -1685,6 +1714,8 @@
     ENTRY_SCORE: { label: "종합 점수 편입", cls: "badge-reason-buy" },
     ENTRY_RR: { label: "손익비 통과 편입", cls: "badge-reason-buy" },
     ENTRY_COLDSTART: { label: "최초 시드 편입", cls: "badge-reason-cold" },
+    MANUAL_BUY: { label: "수동 매수", cls: "badge-reason-buy" },
+    MANUAL_SELL: { label: "수동 매도", cls: "badge-reason-trailing" },
     EXIT_SCORE: { label: "점수 이탈", cls: "badge-reason-score" },
     EXIT_STOP: { label: "손절", cls: "badge-reason-stop" },
     EXIT_TAKE: { label: "익절", cls: "badge-reason-take" },
@@ -2099,22 +2130,33 @@
                 </div>
                 ${entryReason ? `<div class="sim-pos-reason" title="${esc(entryReason)}">↳ ${esc(entryReason)}</div>` : ""}
               </div>
-              <div class="row-right">
-                <div class="row-price ${pctClass(p.return_pct)}">${fmtPct(p.return_pct)}</div>
-                <div class="row-meta">
-                  <span class="text-muted">${fmtKrw(p.eval_krw)}</span>
+              <div class="sim-pos-right-wrap">
+                <div class="row-right">
+                  <div class="row-price ${pctClass(p.return_pct)}">${fmtPct(p.return_pct)}</div>
+                  <div class="row-meta">
+                    <span class="text-muted">${fmtKrw(p.eval_krw)}</span>
+                  </div>
                 </div>
+                <button type="button" class="icon-btn sim-pos-menu-btn" data-sim-order="SELL" data-ord-ticker="${esc(p.ticker)}" title="가상 매도/매수 주문" aria-label="${esc(p.name)} 주문">⋯</button>
               </div>
             </div>`;
         })
         .join("");
       posEl.querySelectorAll("[data-open-ticker]").forEach((el) => {
-        el.addEventListener("click", () => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("[data-sim-order]")) return;
           if (findSignal(el.dataset.openTicker)) openTicker(el.dataset.openTicker);
+        });
+      });
+      posEl.querySelectorAll("[data-sim-order]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSimOrderModal(btn.dataset.ordTicker, btn.dataset.simOrder || "SELL", btn);
         });
       });
     }
 
+    renderSimOrdersLog();
     renderSimTrades();
     renderSimCharts();
     renderSimSettingsUI();
@@ -2612,6 +2654,326 @@
         <div class="kpi-card"><span>청산 거래</span><strong>${fmtNum(bt.closed_trades)}건</strong></div>
       </div>
       <div class="code-cmd">python scripts/backtest_multifactor.py --config sim_config.json</div>`;
+  }
+
+  // ── Phase 7.1.7: 웹 모의 매수·매도 주문 (PAT + sim_orders.json) ──
+  const simOrderState = {
+    ticker: "",
+    code: "",
+    name: "",
+    currency: "KRW",
+    market: "KR",
+    price: 0,
+    action: "BUY",
+    pollTimer: null,
+  };
+
+  function setSimOrderFeedback(msg, kind = "ok") {
+    const el = document.getElementById("sim-order-feedback");
+    if (!el) return;
+    if (!msg) {
+      el.classList.add("hidden");
+      el.textContent = "";
+      return;
+    }
+    el.classList.remove("hidden", "is-error", "is-info");
+    if (kind === "error") el.classList.add("is-error");
+    else if (kind === "info") el.classList.add("is-info");
+    el.textContent = msg;
+  }
+
+  function renderSimOrdersLog() {
+    const sec = document.getElementById("sim-orders-log-section");
+    const listEl = document.getElementById("sim-orders-log-list");
+    const badgeEl = document.getElementById("sim-queue-badge");
+    if (!sec || !listEl) return;
+    const results = (state.simOrdersLog && state.simOrdersLog.results) || [];
+    const q = state.sim?.queue;
+    if (badgeEl && q) {
+      badgeEl.textContent = `대기 ${q.pending ?? 0} · 오늘 체결 ${q.filled_today ?? 0} · 거절 ${q.rejected_today ?? 0}`;
+    }
+    if (!results.length) {
+      sec.classList.add("hidden");
+      return;
+    }
+    sec.classList.remove("hidden");
+    listEl.innerHTML = results
+      .slice(0, 5)
+      .map((r) => {
+        const ok = r.status === "FILLED";
+        const isBuy = r.action === "BUY";
+        const badgeCls = ok ? "badge-emerald" : "badge-up";
+        const badgeTxt = ok ? "체결" : `거절(${r.reason_code || "ERR"})`;
+        const tsTxt = r.ts ? String(r.ts).slice(5, 16).replace("T", " ") : "";
+        const amtTxt = r.amount_krw ? fmtKrw(r.amount_krw) : "";
+        return `
+          <div class="trade-row">
+            <div class="trade-top">
+              <div>
+                <div class="row-title">
+                  <span class="badge ${isBuy ? "badge-up" : "badge-down"}">${isBuy ? "매수" : "매도"}</span>
+                  <span>${esc(r.name || r.code)}</span>
+                  <span class="badge ${badgeCls}">${esc(badgeTxt)}</span>
+                </div>
+                <div class="trade-meta-line" style="margin-top:3px">
+                  <span>${esc(tsTxt)}</span>
+                  <span>· ${esc(r.message || "")}</span>
+                </div>
+              </div>
+              <div class="row-right">
+                <div class="row-price">${amtTxt || `${r.qty ?? 0}주`}</div>
+                ${r.fill_price ? `<div class="row-sub" style="justify-content:flex-end">${fmtNum(r.qty)}주 @ ${fmtNum(r.fill_price)}</div>` : ""}
+              </div>
+            </div>
+          </div>`;
+      })
+      .join("");
+  }
+
+  function findSimPosition(ticker) {
+    return ((state.sim && state.sim.positions) || []).find((p) => p.ticker === ticker) || null;
+  }
+
+  function updateSimOrderPreview() {
+    const prevEl = document.getElementById("sim-order-preview");
+    if (!prevEl) return;
+    const qtyRaw = Number(document.getElementById("ord-qty")?.value);
+    const priceInput = document.getElementById("ord-price")?.value?.trim();
+    const pos = findSimPosition(simOrderState.ticker);
+    const qty = simOrderState.action === "SELL" && qtyRaw === 0 ? (pos ? Number(pos.shares) : 0) : qtyRaw;
+    const unit = priceInput ? Number(priceInput) : simOrderState.price;
+    if (!Number.isFinite(qty) || qty <= 0 || !Number.isFinite(unit) || unit <= 0) {
+      prevEl.textContent = simOrderState.action === "SELL" && !pos
+        ? "보유 중인 포지션이 없습니다."
+        : "수량과 가격을 입력하면 예상 금액·수수료가 표시됩니다.";
+      return;
+    }
+    const fx = simOrderState.currency === "KRW" ? 1 : Number(state.sim?.usdkrw || state.market?.usdkrw || 1400);
+    const amountKrw = Math.round(qty * unit * fx);
+    const fp = state.sim?.strategy?.fee_policy || { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0 };
+    const bps = simOrderState.action === "BUY" ? Number(fp.buy_bps ?? 1.5) : Number(fp.sell_bps ?? 1.5);
+    const fee = Math.floor((amountKrw * bps) / 10000);
+    const taxBps = simOrderState.action === "SELL"
+      ? (simOrderState.market === "KR" || simOrderState.currency === "KRW" ? Number(fp.tax_bps_kr ?? 20) : Number(fp.tax_bps_us ?? 0))
+      : 0;
+    const tax = Math.floor((amountKrw * taxBps) / 10000);
+    const taxTxt = tax > 0 ? ` · 예상 거래세 ${fmtKrw(tax)}` : "";
+    prevEl.textContent = `예상 금액 ${fmtKrw(amountKrw)} · 예상 수수료 ${fmtKrw(fee)}${taxTxt}`;
+  }
+
+  function syncSimOrderActionUI() {
+    document.querySelectorAll("#sim-order-action-group [data-ord-action]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.ordAction === simOrderState.action);
+    });
+    const sellAllBtn = document.getElementById("ord-sell-all-btn");
+    if (sellAllBtn) sellAllBtn.classList.toggle("hidden", simOrderState.action !== "SELL");
+    const pos = findSimPosition(simOrderState.ticker);
+    const qtyEl = document.getElementById("ord-qty");
+    if (qtyEl) {
+      if (simOrderState.action === "BUY") {
+        const fx = simOrderState.currency === "KRW" ? 1 : Number(state.sim?.usdkrw || state.market?.usdkrw || 1400);
+        const unitKrw = simOrderState.price * fx;
+        const cap = Number(state.sim?.initial_capital_krw || 10000000);
+        const weightPct = Number(state.sim?.strategy?.position_weight_pct || 18);
+        const budget = Math.min(cap * (weightPct / 100), Number(state.sim?.sim_cash_krw || cap));
+        qtyEl.value = unitKrw > 0 ? Math.max(1, Math.floor(budget / unitKrw)) : 1;
+      } else {
+        qtyEl.value = pos ? Number(pos.shares) : 0;
+      }
+    }
+    updateSimOrderPreview();
+  }
+
+  function openSimOrderModal(ticker, defaultAction = "BUY", triggerEl = null) {
+    const sig = findSignal(ticker);
+    const pos = findSimPosition(ticker);
+    if (!sig && !pos) return;
+    simOrderState.ticker = ticker;
+    simOrderState.code = String(sig?.code || pos?.code || ticker);
+    simOrderState.name = String(sig?.name || pos?.name || ticker);
+    simOrderState.currency = String(sig?.currency || pos?.currency || "KRW");
+    simOrderState.market = String(sig?.market || pos?.market || "KR");
+    simOrderState.price = Number(sig?.price || pos?.current_price || 0);
+    simOrderState.action = defaultAction === "SELL" ? "SELL" : "BUY";
+
+    const infoEl = document.getElementById("sim-order-stock-info");
+    if (infoEl) {
+      const cashTxt = state.sim ? `가용 현금 ${fmtKrw(state.sim.sim_cash_krw)}` : "";
+      const holdTxt = pos ? ` · 보유 ${fmtNum(pos.shares)}주` : "";
+      infoEl.innerHTML = `
+        <strong>${esc(simOrderState.name)} <span class="wl-code">${esc(simOrderState.code)}</span> · ${fmtPrice(simOrderState.price, simOrderState.currency)}</strong>
+        <span class="hint">${cashTxt}${holdTxt}</span>`;
+    }
+
+    const priceEl = document.getElementById("ord-price");
+    if (priceEl) priceEl.value = "";
+    const noteEl = document.getElementById("ord-note");
+    if (noteEl) noteEl.value = "";
+
+    const hasPat = Boolean(getStoredPat());
+    const patBtn = document.getElementById("ord-open-pat-btn");
+    const submitBtn = document.getElementById("ord-submit-btn");
+    if (patBtn) patBtn.classList.toggle("hidden", hasPat);
+    if (submitBtn) submitBtn.disabled = !hasPat;
+    if (!hasPat) {
+      setSimOrderFeedback("GitHub PAT가 설정되지 않았습니다. [PAT 연결하기]로 먼저 연결하세요.", "info");
+    } else {
+      setSimOrderFeedback("");
+    }
+
+    syncSimOrderActionUI();
+    openSheet("sim-order-modal", triggerEl);
+  }
+
+  function trimOrdersLocal(orders, maxOrders = 200) {
+    if (orders.length <= maxOrders) return orders;
+    let drop = orders.length - maxOrders;
+    const keep = new Array(orders.length).fill(true);
+    for (let i = 0; i < orders.length && drop > 0; i++) {
+      if (orders[i]?.processed === true) { keep[i] = false; drop -= 1; }
+    }
+    for (let i = 0; i < orders.length && drop > 0; i++) {
+      if (keep[i]) { keep[i] = false; drop -= 1; }
+    }
+    return orders.filter((_, idx) => keep[idx]);
+  }
+
+  function pollOrderResult(orderId) {
+    if (simOrderState.pollTimer) clearTimeout(simOrderState.pollTimer);
+    let tries = 0;
+    const check = async () => {
+      tries += 1;
+      try {
+        const logDoc = await fetchOptionalJson(GH_ORDERS_LOG, true);
+        if (logDoc && Array.isArray(logDoc.results)) {
+          const hit = logDoc.results.find((r) => r.id === orderId);
+          if (hit) {
+            state.simOrdersLog = logDoc;
+            if (hit.status === "FILLED") {
+              setSimOrderFeedback(`✅ 체결 완료: ${hit.name} ${hit.qty}주 (${fmtKrw(hit.amount_krw)})`, "ok");
+            } else {
+              setSimOrderFeedback(`⚠ 거절 (${hit.reason_code || "REJECTED"}): ${hit.message || ""}`, "error");
+            }
+            await loadAllData(true);
+            return;
+          }
+        }
+      } catch {
+        /* ignore */
+      }
+      if (tries < 6) {
+        simOrderState.pollTimer = setTimeout(check, 20000);
+      } else {
+        setSimOrderFeedback("⏳ 아직 정산 전입니다. 잠시 뒤 상단 시각을 탭해 새로고침하세요.", "info");
+      }
+    };
+    simOrderState.pollTimer = setTimeout(check, 20000);
+  }
+
+  async function submitSimOrder({ action, code, name, qty, price, note }) {
+    const pat = getStoredPat();
+    if (!pat) {
+      setSimOrderFeedback("먼저 GitHub PAT를 연결하세요.", "error");
+      return false;
+    }
+    const submitBtn = document.getElementById("ord-submit-btn");
+    if (submitBtn) submitBtn.disabled = true;
+    setSimOrderFeedback("sim_orders.json에 가상 주문 기록 중…", "info");
+
+    const rand4 = Math.random().toString(16).slice(2, 6).padEnd(4, "0");
+    const newOrder = {
+      id: `web-${Date.now()}-${rand4}`,
+      ts: nowKstIso(),
+      action,
+      code,
+      name,
+      qty,
+      price: price && Number(price) > 0 ? Number(price) : null,
+      source: "web",
+      note: String(note || "").trim().slice(0, 40),
+      processed: false,
+    };
+
+    const putOnce = async () => {
+      const getRes = await fetch(`${GH_ORDERS_API}?ref=main&t=${Date.now()}`, {
+        headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
+      });
+      let doc = { schema: 1, updated_at: nowKstIso(), orders: [] };
+      let sha = null;
+      if (getRes.status === 200) {
+        const payload = await getRes.json();
+        sha = payload.sha;
+        const parsed = JSON.parse(decodeB64Utf8(payload.content));
+        if (parsed && parsed.schema === 1 && Array.isArray(parsed.orders)) {
+          doc = parsed;
+        }
+      } else if (getRes.status !== 404) {
+        throw new Error(`주문 큐 조회 실패 (${getRes.status})`);
+      }
+
+      doc.updated_at = nowKstIso();
+      doc.orders = trimOrdersLocal([...doc.orders, newOrder], 200);
+      const body = {
+        message: `feat(orders): web ${action} ${code} x${qty}`,
+        content: b64utf8(JSON.stringify(doc, null, 2) + "\n"),
+        branch: "main",
+      };
+      if (sha) body.sha = sha;
+
+      return fetch(GH_ORDERS_API, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${pat}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body),
+      });
+    };
+
+    try {
+      let res = await putOnce();
+      if (res.status === 409) {
+        res = await putOnce();
+      }
+      if (res.status === 409) {
+        throw new Error("다른 커밋과 충돌했습니다(409). 잠시 뒤 다시 시도하세요.");
+      }
+      if (!res.ok) {
+        throw new Error(`주문 접수 실패 (${res.status}) — PAT Contents 권한을 확인하세요.`);
+      }
+
+      // 즉시 스냅샷 실행 시도 (403이면 최대 30분 뒤 자동 체결 안내)
+      let dispatchOk = false;
+      try {
+        const dRes = await fetch(GH_DISPATCH_API, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${pat}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ ref: "main" }),
+        });
+        dispatchOk = dRes.status === 204 || dRes.ok;
+      } catch {
+        dispatchOk = false;
+      }
+
+      setSimOrderFeedback(
+        dispatchOk
+          ? `⏳ 접수됨 (${newOrder.id}) · 약 1~2분 뒤 체결 결과를 확인합니다…`
+          : `⏳ 접수됨 (${newOrder.id}) · Actions 권한 없음 — 최대 30분 뒤 자동 체결`,
+        "ok"
+      );
+      pollOrderResult(newOrder.id);
+      return true;
+    } catch (err) {
+      setSimOrderFeedback(err.message || "가상 주문 접수에 실패했습니다.", "error");
+      return false;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   }
 
   // ── Phase 6.5: 종목별 AI 코멘트 & 브라우저 실시간 Gemini 분석 ──
@@ -3586,6 +3948,63 @@
       copyTextFeedback(buildTelegramDelSentence(), e.currentTarget, "✅ 삭제 문장 복사됨");
     });
 
+    // Phase 7.1.7: 웹 모의 주문 모달 바인딩
+    document.getElementById("detail-sim-buy-btn")?.addEventListener("click", (e) => {
+      if (state.selectedTicker) openSimOrderModal(state.selectedTicker, "BUY", e.currentTarget);
+    });
+
+    document.querySelectorAll("#sim-order-action-group [data-ord-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simOrderState.action = btn.dataset.ordAction;
+        syncSimOrderActionUI();
+      });
+    });
+
+    document.getElementById("ord-qty")?.addEventListener("input", updateSimOrderPreview);
+    document.getElementById("ord-price")?.addEventListener("input", updateSimOrderPreview);
+
+    document.getElementById("ord-sell-all-btn")?.addEventListener("click", () => {
+      const qtyEl = document.getElementById("ord-qty");
+      if (qtyEl) qtyEl.value = "0";
+      updateSimOrderPreview();
+    });
+
+    document.getElementById("ord-open-pat-btn")?.addEventListener("click", (e) => {
+      closeSheet("sim-order-modal");
+      openWatchlistModal(e.currentTarget);
+    });
+
+    document.getElementById("sim-order-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const qtyRaw = Number(document.getElementById("ord-qty")?.value);
+      const priceRaw = document.getElementById("ord-price")?.value?.trim();
+      const note = document.getElementById("ord-note")?.value || "";
+      if (!Number.isInteger(qtyRaw) || qtyRaw < 0) {
+        setSimOrderFeedback("수량은 0 이상의 정수여야 합니다.", "error");
+        return;
+      }
+      if (simOrderState.action === "BUY" && qtyRaw <= 0) {
+        setSimOrderFeedback("매수 수량은 1 이상이어야 합니다.", "error");
+        return;
+      }
+      let priceVal = null;
+      if (priceRaw) {
+        priceVal = Number(priceRaw);
+        if (!Number.isFinite(priceVal) || priceVal <= 0) {
+          setSimOrderFeedback("지정가는 0보다 큰 숫자여야 합니다.", "error");
+          return;
+        }
+      }
+      await submitSimOrder({
+        action: simOrderState.action,
+        code: simOrderState.code,
+        name: simOrderState.name,
+        qty: qtyRaw,
+        price: priceVal,
+        note,
+      });
+    });
+
     // Phase 6.5-b: Gemini API 키 모달 바인딩
     document.getElementById("gemini-key-save-btn")?.addEventListener("click", () => {
       const val = (document.getElementById("gemini-key-input")?.value || "").trim();
@@ -3897,7 +4316,7 @@
     }
 
     try {
-      const [meta, market, signalsDoc, chartsDoc, sim, aiBrief, stockAiBriefs, simPickle, exactBt, scoreModel] = await Promise.all([
+      const [meta, market, signalsDoc, chartsDoc, sim, aiBrief, stockAiBriefs, simPickle, exactBt, scoreModel, simOrdersLog] = await Promise.all([
         fetchJson("data/meta.json", forceBust),
         fetchJson("data/market.json", forceBust),
         fetchJson("data/signals.json", forceBust),
@@ -3908,6 +4327,7 @@
         fetchOptionalJson("data/sim_pickle.json", forceBust),
         fetchOptionalJson("backtest/latest.json", forceBust),
         fetchOptionalJson("data/score_model.json", forceBust),
+        fetchOptionalJson(GH_ORDERS_LOG, forceBust),
       ]);
 
       state.meta = meta;
@@ -3919,6 +4339,7 @@
       state.simPickle = simPickle;
       state.exactBacktest = exactBt;
       state.scoreModel = scoreModel;
+      state.simOrdersLog = simOrdersLog;
 
       if (errBox) errBox.classList.add("hidden");
       updateTopbarFreshness(meta.generated_at);

@@ -216,6 +216,7 @@
                 <div class="score-inline">
                   <strong id="detail-score" class="score-num">0</strong>
                   <span id="detail-status" class="status-pill">관망</span>
+                  <button type="button" id="detail-sim-buy-btn" class="btn-secondary btn-compact" data-sim-order="BUY">모의 매수</button>
                 </div>
               </div>
             </div>
@@ -375,6 +376,14 @@
       <!-- 서브패널 2: 보유·거래 -->
       <div id="sim-panel-trades" class="sim-panel">
         <div id="sim-stats-strip" class="stats-strip"></div>
+
+        <section class="section hidden" id="sim-orders-log-section">
+          <div class="section-head compact">
+            <h2>🧾 최근 수동 주문 처리 로그</h2>
+            <span class="hint" id="sim-queue-badge"></span>
+          </div>
+          <div id="sim-orders-log-list" class="trade-list"></div>
+        </section>
 
         <section class="section">
           <div class="section-head">
@@ -590,6 +599,45 @@
           </div>
           <div id="wl-manage-list" class="wl-manage-list"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sim Manual Order Modal (Phase 7.1.7) -->
+  <div id="sim-order-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sim-order-title">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h3 id="sim-order-title">🧾 가상 모의 주문</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="sim-order-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="wl-modal-body">
+        <div class="wl-warn-box">⚠ 가상 모의투자 전용 · 실제 계좌 및 실보유와 무관합니다.</div>
+        <div class="sim-order-head-info" id="sim-order-stock-info"></div>
+        <div class="seg-group" id="sim-order-action-group" role="group" aria-label="주문 구분">
+          <button type="button" class="seg-btn active" data-ord-action="BUY">매수 (BUY)</button>
+          <button type="button" class="seg-btn" data-ord-action="SELL">매도 (SELL)</button>
+        </div>
+        <form id="sim-order-form" class="wl-form-grid" novalidate>
+          <label class="wl-field">
+            <span>수량 (매도 0=전량) *</span>
+            <input type="number" id="ord-qty" min="0" step="1" required />
+          </label>
+          <label class="wl-field">
+            <span>지정가 (비우면 시장가)</span>
+            <input type="number" id="ord-price" min="0" step="any" placeholder="시장가" />
+          </label>
+          <label class="wl-field wl-field-full">
+            <span>메모 (선택, 40자 이내)</span>
+            <input type="text" id="ord-note" maxlength="40" placeholder="예: 1차 분할 매수" />
+          </label>
+          <div class="wl-field-full sim-order-preview" id="sim-order-preview">예상 금액 계산 중…</div>
+          <div class="wl-field-full wl-btn-row">
+            <button type="submit" id="ord-submit-btn" class="btn-primary">가상 주문 접수</button>
+            <button type="button" id="ord-sell-all-btn" class="btn-secondary hidden">전량 매도(0)</button>
+            <button type="button" id="ord-open-pat-btn" class="btn-secondary hidden">PAT 연결하기</button>
+          </div>
+        </form>
+        <div id="sim-order-feedback" class="wl-feedback hidden" role="status"></div>
       </div>
     </div>
   </div>
