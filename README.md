@@ -44,11 +44,12 @@ stock-platform/
 ├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── watchlist.json               # n8n 실시간 감시 기준선 (웹 PAT 직접 편집 지원)
+├── sim_config.json              # 모의투자 전략·상한(max_order_krw)·초기화 토큰 설정 (웹 PAT 직접 저장 지원)
 ├── sim_orders.json              # 모의투자 수동 주문 큐 입력 (텔레그램·웹 적재 → Actions 정산, 선택)
 ├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1)·주문엔진(orders.py) 계층
 ├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
 ├── scripts/                     # build_snapshot.py, backtest_strategies.py, validate_orders.py, build_ai_brief.py, build_stock_ai_briefs.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
-├── docs/                        # GitHub Pages 정적 웹앱 + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
+├── docs/                        # GitHub Pages 정적 웹앱(app.js + js/*.js ES 모듈) + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
 ├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
 ├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
 ├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
@@ -105,6 +106,13 @@ python scripts/build_snapshot.py --out docs/data --max-tickers 35
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
+
+## 🧩 Phase 8 — 프론트엔드 ES 모듈화 · 웹 `sim_config.json` 저장 · 주문 상한 가드
+
+- **프론트엔드 ES 모듈 분리 (`docs/app.js` + `docs/js/*.js`)**: ~4,900줄 단일 IIFE를 빌드 도구 없이 11개 순수 ES 모듈(`constants`, `state`, `utils`, `nav`, `charts`, `ai`, `watchlist`, `orders`, `market`, `stocks`, `sim`)로 분리해 유지보수성과 모듈 경계를 확보했습니다(순환 참조 0건).
+- **1회 수동 매수 상한 가드 (`max_order_krw`)**: `SIM_DEFAULTS`·`sim_config.json`·`core/orders.py`에 1회 매수 금액 상한(기본 3,000,000원, `0` = 무제한)을 추가해 초과 시 `ORDER_EXCEEDS_MAX`로 거절하고, 웹 주문 모달 예상 금액 미리보기에 초과 경고를 표시합니다.
+- **웹 → `sim_config.json` 직접 저장 & 콜드 스타트 초기화**: 모의투자 `전략·설정` 탭에서 PAT(`localStorage`)로 전략 설정과 `max_order_krw`를 `sim_config.json`에 직접 저장(기존 `reset_token` 보존 · 409 충돌 재시도 · 자동 스냅샷 트리거)하거나, 2단계 확인으로 웹에서 즉시 초기화 토큰을 발급할 수 있습니다.
+- **감시 기준선 갱신 & 모의투자 v2 초기화**: 현재가 위에 머물던 14종목의 `buy1`/`buy2`를 추천 매수선으로 갱신하고, `sim_config.json`의 `reset_token`으로 가상 장부를 v2 포맷으로 콜드 스타트했습니다.
 
 ## 🚀 Phase 7 — 주문 큐(텔레그램·웹) · 자산 곡선 · 종목별 전략 백테스트 · 추천 매수선
 
