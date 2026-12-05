@@ -143,12 +143,17 @@ def load_json_if_exists(path: Path) -> Optional[dict]:
         return None
 
 
-def enrich_watchlist(watchlist_items: list[dict], signals_by_code: dict[str, dict]) -> list[dict]:
+def enrich_watchlist(
+    watchlist_items: list[dict],
+    signals_by_code: dict[str, dict],
+    bt_tickers: Optional[dict[str, dict]] = None,
+) -> list[dict]:
     """
     watchlist.json 항목을 그대로 복사하고 신호 요약만 덧붙입니다(원본 파일 수정 금지).
 
     작업 2 스키마: holding(bool)·tpPrice·slPrice 같은 선택 필드는 손대지 않고 통과시키며,
     1차/2차 매수선·급등·급락 기준(buy1·buy2·surgePct·dropPct)도 그대로 보존합니다.
+    Phase 7.3: backtest_strategies.json이 있으면 suggested_* 키만 덧붙입니다.
     """
     enriched_items: list[dict] = []
     for raw_item in watchlist_items or []:
@@ -171,6 +176,16 @@ def enrich_watchlist(watchlist_items: list[dict], signals_by_code: dict[str, dic
                 "bb_upper": matched["bb_upper"],
                 "breakout_52w": bool(snap.get("breakout_52w", False)),
             })
+            bt_item = (bt_tickers or {}).get(matched["ticker"])
+            rec = (bt_item or {}).get("recommended") if isinstance(bt_item, dict) else None
+            if isinstance(rec, dict) and rec.get("buy1") and rec.get("buy2"):
+                enriched.update({
+                    "suggested_buy1": rec["buy1"],
+                    "suggested_buy2": rec["buy2"],
+                    "suggested_tp_pct": rec.get("tp_pct"),
+                    "suggested_sl_pct": rec.get("sl_pct"),
+                    "suggest_basis": rec.get("basis", ""),
+                })
         enriched_items.append(enriched)
     return enriched_items
 
@@ -1129,9 +1144,11 @@ def build_all_snapshots(
     if fresh_count == 0 and prev_signals_doc.get("signals"):
         raise RuntimeError("모든 종목 시세 조회에 실패하여 직전 스냅샷을 유지합니다.")
 
-    # 3) watchlist.json 항목 그대로 복사 + 신호 요약 덧붙임 (원본 파일 수정 금지)
+    # 3) watchlist.json 항목 그대로 복사 + 신호 요약 + 추천 매수선(있을 때만) 덧붙임
     sig_by_code = {s["code"]: s for s in signals_list}
-    watchlist_enriched = enrich_watchlist(wl_items, sig_by_code)
+    bt_doc = load_json_if_exists(out_path / "backtest_strategies.json") or {}
+    bt_tickers = bt_doc.get("tickers") if isinstance(bt_doc.get("tickers"), dict) else None
+    watchlist_enriched = enrich_watchlist(wl_items, sig_by_code, bt_tickers=bt_tickers)
 
     # 4) 최종 페이로드 5종 조립
     signals_payload = sanitize_json({
@@ -1210,6 +1227,8 @@ def build_all_snapshots(
     files_list = ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "sim_history.json", "score_model.json"]
     if orders_out.get("orders_log") is not None:
         files_list.append("sim_orders_log.json")
+    if (out_path / "backtest_strategies.json").exists():
+        files_list.append("backtest_strategies.json")
 
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,

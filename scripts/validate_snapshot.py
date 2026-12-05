@@ -248,6 +248,45 @@ def _validate_sim(doc: dict, errors: list[str]) -> None:
                 errors.append(f"[sim.json] trades[{i}].reason_code는 문자열이어야 합니다.")
 
 
+def _validate_backtest_strategies(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[backtest_strategies.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("window"), dict):
+        errors.append("[backtest_strategies.json] window는 dict여야 합니다.")
+    tickers = doc.get("tickers")
+    if not isinstance(tickers, dict):
+        errors.append("[backtest_strategies.json] tickers는 dict여야 합니다.")
+        return
+    for sym, item in tickers.items():
+        label = f"[backtest_strategies.json] tickers.{sym}"
+        if not isinstance(item, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        for strat_key in ("pullback", "breakout"):
+            st = item.get(strat_key)
+            if not isinstance(st, dict):
+                errors.append(f"{label}.{strat_key} 누락")
+                continue
+            for num_k in ("trades", "win_rate_pct", "expectancy_pct", "mdd_pct"):
+                v = st.get(num_k)
+                if isinstance(v, bool) or not isinstance(v, (int, float)):
+                    errors.append(f"{label}.{strat_key}.{num_k}는 숫자여야 합니다.")
+        rec = item.get("recommended")
+        if not isinstance(rec, dict):
+            errors.append(f"{label}.recommended 누락")
+        else:
+            b1 = rec.get("buy1")
+            b2 = rec.get("buy2")
+            px = item.get("price")
+            if isinstance(b1, bool) or not isinstance(b1, (int, float)) or isinstance(b2, bool) or not isinstance(b2, (int, float)):
+                errors.append(f"{label}.recommended.buy1/buy2는 숫자여야 합니다.")
+            else:
+                if b1 <= b2:
+                    errors.append(f"{label}.recommended 불변식 위반: buy1({b1}) <= buy2({b2})")
+                if isinstance(px, (int, float)) and not isinstance(px, bool) and px > 0 and b1 >= px:
+                    errors.append(f"{label}.recommended 불변식 위반: buy1({b1}) >= price({px})")
+
+
 def _validate_sim_history(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
         errors.append("[sim_history.json] schema는 1이어야 합니다.")
@@ -352,6 +391,8 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         _validate_stock_ai_briefs(loaded["stock_ai_briefs.json"], errors)
     if "sim_history.json" in loaded:
         _validate_sim_history(loaded["sim_history.json"], errors)
+    if "backtest_strategies.json" in loaded:
+        _validate_backtest_strategies(loaded["backtest_strategies.json"], errors)
 
     return errors
 
