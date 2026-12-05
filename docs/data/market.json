@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T23:41:01+09:00",
-  "usdkrw": 1317.08,
+  "generated_at": "2026-12-05T23:10:16+09:00",
+  "usdkrw": 1322.7,
   "indices": [
     {
       "key": "KOSPI",
@@ -26,49 +26,49 @@
       "symbol": "^GSPC",
       "name": "S&P 500",
       "unit": "pt",
-      "price": 7352.89,
-      "change_pct_1d": -0.72,
-      "change_pct_1w": 0.76
+      "price": 7297.07,
+      "change_pct_1d": -1.47,
+      "change_pct_1w": -0.01
     },
     {
       "key": "NASDAQ",
       "symbol": "^IXIC",
       "name": "NASDAQ",
       "unit": "pt",
-      "price": 24416.87,
-      "change_pct_1d": -1.44,
-      "change_pct_1w": 1.19
+      "price": 24186.78,
+      "change_pct_1d": -2.37,
+      "change_pct_1w": 0.24
     },
     {
       "key": "USDKRW",
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1317.08,
-      "change_pct_1d": -0.64,
-      "change_pct_1w": -1.97
+      "price": 1322.7,
+      "change_pct_1d": 0.48,
+      "change_pct_1w": -0.66
     },
     {
       "key": "VIX",
       "symbol": "^VIX",
       "name": "VIX",
       "unit": "pt",
-      "price": 19.92,
-      "change_pct_1d": 7.91,
-      "change_pct_1w": -16.34
+      "price": 21.67,
+      "change_pct_1d": 17.39,
+      "change_pct_1w": -8.99
     },
     {
       "key": "US10Y",
       "symbol": "^TNX",
       "name": "미국 10Y",
       "unit": "%",
-      "price": 5.04,
-      "change_pct_1d": -0.71,
-      "change_pct_1w": 2.11
+      "price": 5.02,
+      "change_pct_1d": -1.06,
+      "change_pct_1w": 1.74
     }
   ],
   "regimes": {
-    "usdkrw": 1317.08,
+    "usdkrw": 1322.7,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 52.9,
@@ -83,9 +83,9 @@
     },
     "SPY": {
       "trend": "bearish",
-      "index_rsi": 42.3,
-      "index_ma_above": true,
-      "description": "SPY 약세 (RSI 42, 주간 0.8%)"
+      "index_rsi": 40.4,
+      "index_ma_above": false,
+      "description": "SPY 약세 (RSI 40, 주간 -0.0%)"
     }
   },
   "sectors": {
@@ -93,90 +93,90 @@
       {
         "symbol": "XLV",
         "name": "헬스케어",
-        "price": 185.8,
-        "d1": 1.8,
-        "w1": 0.87,
-        "m1": -2.04
-      },
-      {
-        "symbol": "XLC",
-        "name": "통신",
-        "price": 110.27,
-        "d1": 1.51,
-        "w1": 2.6,
-        "m1": 5.06
-      },
-      {
-        "symbol": "XLP",
-        "name": "필수소비재",
-        "price": 92.99,
-        "d1": 1.41,
-        "w1": 0.33,
-        "m1": 1.14
+        "price": 185.38,
+        "d1": 1.57,
+        "w1": 0.64,
+        "m1": 0.25
       },
       {
         "symbol": "XLRE",
         "name": "부동산",
-        "price": 44.24,
-        "d1": 0.81,
-        "w1": 0.24,
-        "m1": -1.94
+        "price": 44.36,
+        "d1": 1.07,
+        "w1": 0.5,
+        "m1": 0.14
+      },
+      {
+        "symbol": "XLP",
+        "name": "필수소비재",
+        "price": 92.62,
+        "d1": 1.0,
+        "w1": -0.06,
+        "m1": 1.5
       },
       {
         "symbol": "XLB",
         "name": "소재",
-        "price": 52.53,
-        "d1": 0.64,
-        "w1": 0.74,
-        "m1": -2.53
-      },
-      {
-        "symbol": "XLF",
-        "name": "금융",
-        "price": 56.95,
-        "d1": 0.62,
-        "w1": -0.37,
-        "m1": -3.8
-      },
-      {
-        "symbol": "XLY",
-        "name": "임의소비재",
-        "price": 121.1,
-        "d1": 0.27,
-        "w1": 0.94,
-        "m1": -1.01
-      },
-      {
-        "symbol": "XLU",
-        "name": "유틸리티",
-        "price": 44.71,
-        "d1": 0.13,
-        "w1": 2.24,
-        "m1": 2.52
+        "price": 52.59,
+        "d1": 0.75,
+        "w1": 0.84,
+        "m1": 0.5
       },
       {
         "symbol": "XLE",
         "name": "에너지",
-        "price": 62.66,
+        "price": 62.91,
+        "d1": 0.13,
+        "w1": 2.01,
+        "m1": 2.08
+      },
+      {
+        "symbol": "XLF",
+        "name": "금융",
+        "price": 56.45,
         "d1": -0.27,
-        "w1": 1.61,
-        "m1": -1.35
+        "w1": -1.24,
+        "m1": -1.83
+      },
+      {
+        "symbol": "XLU",
+        "name": "유틸리티",
+        "price": 44.41,
+        "d1": -0.54,
+        "w1": 1.55,
+        "m1": 2.56
+      },
+      {
+        "symbol": "XLC",
+        "name": "통신",
+        "price": 108.03,
+        "d1": -0.55,
+        "w1": 0.51,
+        "m1": 3.54
+      },
+      {
+        "symbol": "XLY",
+        "name": "임의소비재",
+        "price": 119.95,
+        "d1": -0.68,
+        "w1": -0.02,
+        "m1": 1.96
       },
       {
         "symbol": "XLI",
         "name": "산업재",
-        "price": 171.7,
-        "d1": -0.35,
-        "w1": 3.71,
-        "m1": 1.32
+        "price": 170.65,
+        "d1": -0.96,
+        "w1": 3.07,
+        "m1": 5.03
       },
       {
         "symbol": "XLK",
         "name": "기술",
-        "price": 161.81,
-        "d1": -3.16,
-        "w1": 1.04,
-        "m1": -8.32
+        "price": 160.81,
+        "d1": -3.76,
+        "w1": 0.41,
+        "m1": -0.97
       }
     ],
     "kr": [
@@ -347,17 +347,17 @@
       "rsi": 53.15
     },
     {
-      "ticker": "AMZN",
-      "code": "AMZN",
-      "name": "Amazon",
+      "ticker": "AAPL",
+      "code": "AAPL",
+      "name": "Apple",
       "market": "US",
       "currency": "USD",
-      "price": 257.8,
-      "price_pct_1d": -0.38,
+      "price": 345.87,
+      "price_pct_1d": -0.28,
       "final_score": 3,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 44.6
+      "rsi": 38.03
     },
     {
       "ticker": "055550.KS",
@@ -373,43 +373,17 @@
       "rsi": 41.78
     },
     {
-      "ticker": "AVGO",
-      "code": "AVGO",
-      "name": "Broadcom",
+      "ticker": "META",
+      "code": "META",
+      "name": "Meta Platforms",
       "market": "US",
       "currency": "USD",
-      "price": 322.62,
-      "price_pct_1d": -6.24,
+      "price": 625.7,
+      "price_pct_1d": -0.29,
       "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 42.97
-    },
-    {
-      "ticker": "AAPL",
-      "code": "AAPL",
-      "name": "Apple",
-      "market": "US",
-      "currency": "USD",
-      "price": 350.86,
-      "price_pct_1d": 1.16,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 44.18
-    },
-    {
-      "ticker": "GOOGL",
-      "code": "GOOGL",
-      "name": "Alphabet",
-      "market": "US",
-      "currency": "USD",
-      "price": 292.89,
-      "price_pct_1d": 0.4,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 48.52
+      "rsi": 46.12
     },
     {
       "ticker": "042700.KS",
@@ -425,17 +399,17 @@
       "rsi": 49.73
     },
     {
-      "ticker": "META",
-      "code": "META",
-      "name": "Meta Platforms",
+      "ticker": "TSLA",
+      "code": "TSLA",
+      "name": "Tesla",
       "market": "US",
       "currency": "USD",
-      "price": 645.47,
-      "price_pct_1d": 2.86,
+      "price": 410.65,
+      "price_pct_1d": -3.32,
       "final_score": 2,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 50.85
+      "rsi": 56.55
     },
     {
       "ticker": "000660.KS",
@@ -451,17 +425,43 @@
       "rsi": 59.54
     },
     {
-      "ticker": "TSLA",
-      "code": "TSLA",
-      "name": "Tesla",
+      "ticker": "AVGO",
+      "code": "AVGO",
+      "name": "Broadcom",
       "market": "US",
       "currency": "USD",
-      "price": 418.83,
-      "price_pct_1d": -1.4,
-      "final_score": 2,
+      "price": 317.18,
+      "price_pct_1d": -7.82,
+      "final_score": 1,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 59.67
+      "rsi": 41.66
+    },
+    {
+      "ticker": "000270.KS",
+      "code": "000270",
+      "name": "기아",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 97900,
+      "price_pct_1d": -1.11,
+      "final_score": 1,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 55.05
+    },
+    {
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 30450,
+      "price_pct_1d": -4.09,
+      "final_score": 0,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 40.57
     }
   ]
 }
