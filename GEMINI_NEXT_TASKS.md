@@ -2,13 +2,123 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-05 11:50 KST · 코드 `552b4ee`(main) · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **46 passed**(로컬 실측) 기준.
-> **작업 순서**: **Phase 7(§7.1~§7.5)만** 한다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. Phase 1~6은 **완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
-> **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 7(7.1→7.5)을 순서대로, 커밋 A~H 단위로 구현하고 각 커밋마다 pytest·validate·node --check 통과를 확인해 push해줘`
+> **작성 기준**: 2026-12-07 01:00 KST · 코드 `c0070a3`(main) · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **69 passed**(9개 파일) 기준.
+> **작업 순서**: **Phase 9(§9.0~§9.6)만** 한다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. **Phase 1~8은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
+> **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 9(9.0→9.6)을 순서대로 구현하고 각 커밋마다 pytest·validate·node --check 통과를 확인해 push해줘`
 
 ---
 
-## 🚀 Phase 7 — 주문 큐(텔레그램·웹) · 자산 곡선 · 전략 백테스트 · 안정화 (2026-12-05 신규)
+## 🚀 Phase 9 — 실사용 안정화 · 모의투자 재가동 · 백테스트 고도화 (2026-12-07 신규)
+
+> **Phase 7·8 완료 후 상태(실측 2026-12-07 00:40 KST, `c0070a3`)**
+>
+> | 항목 | 실측값 | 근거 |
+> |---|---|---|
+> | 테스트 | **69 passed** (9개 파일) | `tests/` |
+> | 프론트 | `docs/app.js` + `docs/js/*.js` **11개 ES 모듈**(constants·state·utils·nav·charts·ai·watchlist·orders·market·stocks·sim) | `docs/js/` |
+> | `sim.json` | `2026-12-06T00:09:47+09:00` · **총자산 10,000,000원(+0.00%)** · 현금 10,000,000 · **보유 0종목 · 거래 0건** · `sim_version 2` · `queue{pending:0,filled_today:0,rejected_today:0}` | `docs/data/sim.json` |
+> | `sim_history.json` | **points 1** (콜드 스타트 직후) | `docs/data/sim_history.json` |
+> | `sim_config.json` | 저장소에 존재 · `max_order_krw 3,000,000` · `reset_token 2026-12-05T23:58:51+09:00` | 루트 |
+> | `watchlist.json` | 16종목 · `updated_at 2026-12-05T23:58` · **`buy1`이 현재가보다 위인 종목 0건**(Phase 7의 14건 문제 해소) | 대조 계산 |
+> | `backtest_strategies.json` | 35종목 · `2026-12-06T00:09:46+09:00` | `docs/data/` |
+> | 정기 실행 | `event=schedule` 최근 실행 **12-04 22:45 · 23:40 KST 두 건뿐**(둘 다 장외 시각) · **12-05(금) 장중 09:07~14:37 실행 0건** | `gh run list --event schedule` |
+> | 데이터 신선도 | `generated_at 2026-12-06T00:09`(금요일 마감 후 push 트리거) — 주말 공백은 설계상 정상, **월 07:37 첫 실행이 이번 주 첫 신선도 시험** | `docs/data/meta.json` |
+
+### 9.0 [P0·확인만] 정기 실행이 실제로 도는지 — 장중 신선도 (2026-12-07 월요일이 시험대)
+
+**문제** — `snapshot.yml` cron은 선언상 KST 07:37 · 장중 09:07~14:37(30분) · 15:07/15:47인데, 최근 **`event=schedule` 실행은 12-04 22:45·23:40 KST 두 건**뿐이고 **금요일(12-05) 장중 실행은 0건**이었다. 그날 데이터는 23:58 KST `watchlist.json` push가 만든 것이다. 즉 **장중 자동 갱신이 실제로 안 돌고 있을 가능성**이 남아 있다.
+
+**할 일(코드 변경 없음)**
+1. 월요일 장 시작 후 확인:
+   ```bash
+   gh run list -R hyosungkwon/stock-platform --event schedule --limit 10
+   curl -s https://hyosungkwon.github.io/stock-platform/data/meta.json | head -5   # generated_at 확인
+   ```
+2. 실행이 없으면 원인을 순서대로 좁힌다: ① 워크플로 `state=active` ② 저장소 60일 무활동 아님 ③ cron 요일 표기(현재 `0-4`=UTC 일~목) ④ 그래도 0건이면 **GitHub 무료 티어 스케줄 지연·누락**으로 판정.
+3. 대응은 **PC/사용자 작업**이다: NAS n8n이 정각 `workflow_dispatch`(`§7.4.2` 규격, 204 확인)를 실제로 쏘고 있는지 사용자에게 확인을 요청한다. n8n이 꺼져 있으면 그게 금요일 공백의 원인이다.
+
+**수용 기준**
+- [ ] 월요일 07:37·09:07·09:37 중 최소 1건 `schedule` 실행, `meta.generated_at`이 당일로 갱신
+- [ ] 장중 `generated_at`이 30분 이내로 유지(또는 NAS dispatch 실행 기록 존재)
+- [ ] 둘 다 아니면 이 문서에 "무료 cron 미신뢰" 결론을 적고 사용자에게 NAS 트리거 점검을 요청한 기록을 남긴다
+
+### 9.1 [P0] 모의투자 재가동 검증 — 콜드 스타트 후 첫 체결
+
+**왜** — Phase 8에서 `reset_token`으로 장부를 v2 콜드 스타트했다(0종목·1,000만원). 이후 **자동매수가 한 번도 체결되지 않았다**. 이게 안 되면 모의투자 탭 전체(자산 곡선·손익·게이지)가 빈 화면으로 남는다.
+
+**할 일**
+1. 월요일 장중 스냅샷 후 `sim.json`의 `positions`·`trades`가 생기는지 확인한다(`buy_score 5` · `cold_start_buy_score 1` 조건).
+2. `sim_history.json` `points >= 2`(12-06·12-07)와 `실현 + 평가 = 합계` 검산을 확인한다.
+3. 체결이 0건이면 **왜 0건인지**를 남긴다: 신호 점수 분포(`signals[].score`)가 threshold 미달인지, 현금/`max_positions` 제약인지, `cold_start_buy_score` 경로가 안 타는지. **조건을 임의로 낮추지 않는다**(사용자 결정 항목).
+
+**수용 기준**
+- [ ] `positions` ≥ 1 또는 "0건인 이유"가 문서·커밋 메시지에 수치로 기록됨
+- [ ] `sim_history.points` ≥ 2 · 검증기 PASS
+- [ ] 매수 체결 시 `n8n-sim-trade-alert` 알림 1통(텔레그램) 확인
+
+### 9.2 [P0] Phase 7 DoD 잔여 3건 실사용 확인 (대부분 사용자 손이 필요)
+
+| # | 항목 | 현재 | 필요한 사람 |
+|---|---|---|---|
+| 1 | 텔레그램 `/매수 005930 10` → `sim_orders.json` 적재 → 체결 | **미확인** (엔진·테스트는 완료) | **사용자**(n8n v9 Import·Active) |
+| 2 | 웹 `[모의 매수]` → `sim_orders_log.json` `FILLED` 표시 | **미확인**(모달·409 재시도·폴링 구현됨) | 사용자(브라우저 PAT) |
+| 3 | `[추천선 적용]` → `watchlist.json` `buy1` 갱신 | **완료** — 16종목 전부 `buy1 < 현재가`(2026-12-05 23:58 저장분) 확인 | — |
+
+- 이 3건은 **PC Gemini가 코드로 더 할 일이 없다**. 사용자가 실제로 눌러야 검증되는 항목이므로, 실패 시의 증상(409·403·`INSUFFICIENT_CASH`·`ORDER_EXCEEDS_MAX`)을 로그·`sim_orders_log.json`에서 읽어 원인을 적는다.
+
+### 9.3 [P1] 전략 백테스트 고도화 — 표본·검증 구간·벤치마크
+
+**왜** — 지금은 최근 90거래일 고정 · 전략 2종 · 벤치마크 없음. 35종목 중 `trades < 3`인 종목이 많아 `confidence: "낮음"`이 붙고, "승률 75%"가 **표본 4건**인 경우가 있다(§7.3.2 예시 그대로). 사용자가 이 숫자로 매수선을 정하므로 표본·검증 구간이 곧 신뢰도다.
+
+**할 일**
+1. `scripts/backtest_strategies.py`에 옵션 2개 추가: `--bars 180`(성과 구간 확대) · `--split 0.6`(앞 60% 학습/뒤 40% 검증). 출력에 `train`/`test` 두 블록과 `test_win_rate_pct`를 넣는다(전체 승률만 보여 주면 과최적화를 못 본다).
+2. **벤치마크**: 같은 구간 `KOSPI`(또는 종목 시장 지수) 수익률을 `bench_pct`로 함께 계산해 `excess_pct = avg_ret_pct - bench_pct`를 표시한다(상승장에서 아무거나 사도 이기는 문제 방지).
+3. `confidence` 기준을 명시적으로 고정: `trades >= 10` 보통 · `5~9` 낮음 · `<5` 표본 부족(추천선 계산에는 쓰되 `recommended.confidence="낮음"`).
+4. 미국 종목 포함 여부: `charts.json`이 종가만 있으므로 OHLCV 캐시(`cache/`)에서 가져온다 — 실패 종목은 `warnings`에 남기고 건너뛴다.
+5. 파일 크기 상한 유지(`< 60KB`) — `train`/`test` 2블록이면 35종목 × 약 1.1KB ≈ 39KB, 여유 있음. 초과 시 상위 종목만 남기고 `truncated: true`.
+
+**수용 기준**
+- [ ] `--bars 180 --split 0.6` 실행 < 120초 · 결과 `< 60KB` · `validate_snapshot.py` PASS
+- [ ] 모든 종목에 `bench_pct`·`excess_pct`·`test_win_rate_pct` 존재(없으면 `null`)
+- [ ] `confidence` 규칙이 테스트로 고정됨(`trades=4` → 표본 부족)
+- [ ] 웹 백테스트 카드에 `검증 구간 승률`·`지수 대비` 1줄 추가(카드 높이 ≤ 190px 유지)
+
+### 9.4 [P1] ES 모듈 분리 회귀 방지 — 자동 점검 추가
+
+**왜** — Phase 8에서 4,900줄 IIFE를 11개 모듈로 쪼갰지만 **빌드 도구가 없어** 순환 참조·미정의 import가 런타임에야 드러난다(과거 `periodMonths is not defined` 사고와 같은 유형).
+
+**할 일**
+1. `scripts/check_es_modules.py` 신규: ① `docs/js/*.js` 11개 + `docs/app.js` 전부 `node --check` ② `import ... from './x.js'` 문을 파싱해 **참조 그래프 순환 0** ③ 각 모듈이 `export`한 이름과 다른 모듈이 `import`한 이름의 **불일치 0** ④ `index.html`이 참조하는 파일이 실제로 존재.
+2. 이 스크립트를 검증 치트시트에 넣고, 커밋 전 필수로 만든다(`node --check docs/app.js` 단독으로는 모듈 그래프를 못 본다).
+3. 390px 실측 1회: `#sim`·`#tab-watch`·`#stock-detail` 가로 넘침 0 · 콘솔 에러 0.
+
+**수용 기준**
+- [ ] `python scripts/check_es_modules.py` → `ES MODULE CHECK PASSED`(순환 0·미정의 0)
+- [ ] 일부러 `import { nope } from './utils.js'`를 넣으면 exit 1로 잡아낸다(자기 검증)
+- [ ] 390/360px 넘침 0 · 콘솔 0
+
+### 9.5 [P1] 주문 안전장치 마감 — 상한·확인·로그
+
+**현재** — `max_order_krw 3,000,000`이 `SIM_DEFAULTS`·`sim_config.json`·`core/orders.py`(427~438행)에 있고 `ORDER_EXCEEDS_MAX`로 거절 + 테스트 1건(`test_phase7_orders.py:467`)이 있다. 부족한 것은 **사용자 쪽 안내**다.
+
+**할 일**
+1. 웹 주문 모달: 예상 금액이 상한을 넘으면 `⚠️ 1회 주문 상한 3,000,000원 초과`를 미리 보여 주고 `[주문]`을 비활성화한다(눌러서 거절당하는 것보다 먼저 알려 준다). 상한 값은 `sim_config.json`에서 읽는다(하드코딩 금지).
+2. 거절 사유 문구 통일: `INSUFFICIENT_CASH`·`QTY_EXCEEDS_POSITION`·`PRICE_OUT_OF_RANGE`·`ORDER_EXCEEDS_MAX`·`EXPIRED` 5종을 `sim_orders_log.json`에서 그대로 화면에 보여 준다(원문 유지 + 한국어 1줄).
+3. (선택) 하루 주문 총액 상한은 **사용자 결정 없이 만들지 않는다**.
+
+**수용 기준**
+- [ ] 3,000,000원 초과 주문이 UI에서 사전 차단되고, API로 우회해도 `ORDER_EXCEEDS_MAX`로 거절된다
+- [ ] 거절 5종이 웹·텔레그램에서 같은 문구로 보인다
+
+### 9.6 [P2] 알림·문서 정리
+
+- `ai_brief.json`이 **하루 1회**만 갱신되는지 확인(스냅샷이 30분마다 돌아도 브리프는 1일 1회). 실행 요약에 `ai_brief: skipped(already today)`가 보이게.
+- `README.md` Phase 9 절 추가 + 이 문서의 Phase 9 체크박스 갱신.
+- `docs/n8n/README.md`에 "n8n은 큐에 넣기만 한다" 계약(§7.4.4)을 Phase 8 변경분(`sim_config.json` 저장·`reset_token`)까지 확장해 적는다.
+
+---
+
+## 🚀 Phase 7 — 주문 큐(텔레그램·웹) · 자산 곡선 · 전략 백테스트 · 안정화 (2026-12-05 · ✅ 완료)
 
 > **사용자 요청 요지 (2026-12-05 11:19~11:44 KST, 원문)**
 > - `챗봇기능 추가할수있는거 검토해서 넣어줘 한번에 나도 넣게`
@@ -641,6 +751,14 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 | 7.E | `fafd7d9` | 자산 곡선 기간칩/수익률 토글 · 손익 3분할 · 목표/손절 게이지 · 예상 손익 시뮬레이터 |
 | 7.F | `64d3aef` | 종목별 눌림목 vs 돌파 백테스트(`scripts/backtest_strategies.py`·35종목 `43.3KB`) + 추천 매수선 불변식 |
 | 7.G | `2b0211a` | 종목 상세 백테스트 카드(`189px`) + 단건/일괄 추천 매수선 1클릭 적용 모달 |
+| 8.A | `1ed36fa` | 프론트엔드 **ES 모듈 분리** — `docs/app.js` 단일 IIFE(~4,900줄) → `docs/js/*.js` 11개 순수 모듈(constants·state·utils·nav·charts·ai·watchlist·orders·market·stocks·sim), 빌드 도구 없음 · 순환 참조 0 |
+| 8.B | `e160101` | **1회 주문 상한 가드** `max_order_krw`(기본 3,000,000원 · 0=무제한) — `SIM_DEFAULTS`·`core/orders.py` 거절 코드 `ORDER_EXCEEDS_MAX` + 테스트 |
+| 8.C | `a395fc4` | 현재가 위에 있던 **14종목 `buy1`/`buy2`를 추천 매수선으로 갱신**(16/16 현재가 아래 확임) + `sim_config.json` `reset_token`으로 가상 장부 v2 콜드 스타트 |
+| 8.D | `f92d55d` | **웹 → `sim_config.json` 저장**(전략·`max_order_krw`, 기존 `reset_token` 보존·409 재시도·스냅샷 트리거) + 웹 2단계 확인 **재설정 토큰 발급** |
+| 8.E | `c0070a3` | README에 Phase 8(ES 모듈·`max_order_krw`·웹 `sim_config` 저장) 문서화 |
+
+- Phase 8의 상세 구현 지시는 **git 이력**에 있다: `git show c0070a3:GEMINI_NEXT_TASKS.md`.
+- **지금 실제로 있는 것(2026-12-07 실측)**: 4탭 웹(11개 ES 모듈) · `docs/app.js`+`docs/js/*` · `signals.json`(35종목) · `charts.json`(35종목) · `backtest_strategies.json`(35종목) · `sim.json`(v2 · 0종목 · 1,000만원 콜드 스타트) · `sim_history.json`(1점) · `sim_config.json`(저장소에 있음) · `watchlist.json`(16종목 · `buy1` 전부 현재가 아래) · 테스트 **69 passed**
 
 - Phase 6의 상세 구현 지시(측정값·CSS 규격·라인 번호)는 **git 이력**에 있다: `git show 552b4ee:GEMINI_NEXT_TASKS.md`. 현재 코드에 이미 반영돼 있으니 **다시 읽고 재구현하지 않는다**.
 - **지금 실제로 있는 것**: 4탭 웹 · `docs/app.js`(3,960줄) · `style.css`(2,254줄) · `index.html`(640줄) · `signals.json`(35종목·133.6KB) · `charts.json`(138KB) · `sim.json`(5종목) · `stock_ai_briefs.json` · `score_model.json`(`mf_v1`) · `watchlist.json`(16종목) · `GEMINI_API_KEY` Secret·`GEMINI_MODEL` Variable 등록됨
@@ -653,14 +771,16 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 | 항목 | 현재 | 결정할 사람 |
 |---|---|---|
 | **텔레그램에서 주문 허용 범위** | 설계는 시장가·지정가·전량매도 | 사용자 — 지정가까지 필요? 24시간 만료가 맞나? |
-| 주문 1건 최대 금액(오타 방지) | 없음(현금 한도만) | 사용자 — 예: 300만 원 상한 |
+| 주문 1건 최대 금액(오타 방지) | **확정: `max_order_krw 3,000,000원`** (2026-12-05, `v8.B`) — 0으로 두면 무제한 | 변경하려면 웹 `전략·설정`에서 본인이 직접(또는 사용자 지시) |
+| 하루 주문 총액 상한 | 없음 | 사용자 — 필요하면 만든다(§9.5에서 임의로 만들지 않음) |
 | `sim_config.json` 저장소 편입 | 안 함(기본값 사용) | 사용자 |
 | 추천 매수선 **자동 적용**(클릭 없이) | 금지(1클릭 확인) | 사용자 — 원하면 자동으로 바꾼다 |
 | `watchlist.json` `buy1/buy2` 16종목 일괄 갱신 | 대기(현재 14종목이 현재가 위) | 사용자 — `[전체 적용]` 1회 |
-| 백테스트 기간 | 90거래일 | 사용자 — 180일로 늘리면 표본↑·체감↓ |
-| 모의투자 초기화 시점 | 미정(`reset_token`) | 사용자 — 주문 큐 도입 뒤 초기화 권장 |
+| 백테스트 기간 | **90거래일**(Phase 9에서 `--bars 180 --split 0.6` 옵션을 추가할 예정) | 사용자 — 기본값을 180으로 바꿀지 |
+| 모의투자 초기화 시점 | **2026-12-05 23:58 `reset_token`으로 v2 콜드 스타트 완료** | 완료 |
 | PAT 종류 | Contents: RW (+ Actions: RW 필요) | 사용자 |
-| 챗봇 v9 적용·Active 전환 | 미적용 | 사용자 |
+| 챗봇 v9 적용·Active 전환 | **미적용** (텔레그램 `/매수`가 이에 달려 있음) | 사용자 |
+| NAS n8n 정각 `workflow_dispatch` | **동작 여부 미확인** — 금요일(12-05) 장중 `schedule` 실행 0건 | 사용자(§9.0) |
 
 ---
 
@@ -726,4 +846,4 @@ grep -o '"\(quantity\|value_krw\|cost_krw\|account\)"' docs/data/*.json | sort -
 git add -A && git commit -m "feat(sim): …" && git push origin main
 ```
 
-*기준 코드 `552b4ee` · 2026-12-05 11:50 KST · 실측: pytest 46 passed / schedule 실행 2회(22:45·23:40 KST) / buy1 현재가 위반 14·16 · 다음 확인: Phase 7 커밋 A→H, 텔레그램 `/매수` 실주문 1회, `[추천선 적용]` 1회*
+*기준 코드 `c0070a3` · 2026-12-07 01:00 KST · 실측: pytest 69 passed / `sim` v2 콜드 스타트(0종목·1,000만원, 12-06 00:09) / `watchlist` buy1 현재가 위 0건 / schedule 최근 12-04 22:45·23:40(장외) · 다음 확인: Phase 9-0(월요일 장중 자동 실행) → 9.1(첫 자동매수) → 9.2(사용자 실주문)*
