@@ -107,6 +107,14 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 200종목) · 지연 로딩 데이터 분리 (2026-12-07)
+
+- **유니버스 SSOT `universe.json`**: 국내 101 + 미국 99 = **200종목**(대형주·2차전지·바이오·방산·조선·반도체장비·엔터 + 미국 빅테크/반도체/AI/헬스케어/금융/배당/ETF)을 파일 하나로 관리합니다. `universe.json.max_tickers`가 종목 수의 단일 기준이고, `.github/workflows/snapshot.yml`의 레거시 `--max-tickers 35`는 이 값이 있으면 무시됩니다(로그에 남김).
+- **배치 시세 조회 `fetch_ohlcv_batch`**: 종목당 1회씩 `yf.download` 하던 방식을 40종목 청크 배치로 바꿔 **200종목 OHLCV를 약 12초**에 받습니다(실패 종목은 단건 1회 폴백). 전체 파이프라인 실측: 백테스트 **23.6초** + 스냅샷 **26초**(네트워크 포함) — 30분 주기 스케줄과 월 2,000분 한도에 여유가 있습니다.
+- **초기 로딩 절감(지연 로딩 3분할)**: 목록용 `signals.json`은 200종목 **175KB**(이전 35종목 132KB), `charts.json`은 매니페스트 10KB로 줄이고 무거운 필드는 종목을 열 때만 받습니다 — `detail/<코드>.json`(요인·근거·전체 스냅샷) · `charts/<코드>.json`(1년 일봉) · `bt/<코드>.json`(전략 백테스트). 첫 화면 데이터가 오히려 가벼워졌습니다.
+- **웹 UI**: 종목 탭 상단에 **시장 구분(전체/🇰🇷 국내/🇺🇸 미국)** 세그먼트와 종목 수, 목록 **40개 단위 더 보기**(200행 렌더 부담 제거), 요약 탭에 **국내·미국 장 상태 시계**(`🟢 🇰🇷 장중 · 09:00~15:30 | ⚫ 🇺🇸 개장 전 · 23:30~06:00 KST`, 서머타임 자동 반영), 원화(₩)/달러($) 표기는 기존 `fmtPrice` 그대로 종목별 통화로 표시합니다.
+- **n8n 호환**: `signals.json` 목록에는 NAS 알림·챗봇이 읽는 `final_score`·`composite`·`factors(점수·가중치)`·`daily.snapshot(rsi·stoch_k·bb_lower·price·vol_ratio·breakout_52w)`·`risk_reward.rr`·`signals[0]`을 유지했습니다(근거 문장 전체·요인 notes는 `detail/`로 이동).
+
 ## 🧪 Phase 9 — 실사용 안정화 · 백테스트 검증 구간 · 주문 안전장치 · 콜드 스타트 UI (2026-12-07)
 
 - **ES 모듈 회귀 방지 (`scripts/check_es_modules.py`)**: `docs/app.js` + `docs/js/*.js` 12개 모듈을 ① `node --check`(ESM으로 임시 복사) ② import 그래프 **순환 참조 0** ③ 다른 모듈이 import한 이름의 **export 존재** ④ `index.html` 로컬 자산 존재로 자동 점검합니다. 커밋 전 필수: `python scripts/check_es_modules.py` → `ES MODULE CHECK PASSED`.

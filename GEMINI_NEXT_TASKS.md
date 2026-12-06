@@ -8,6 +8,33 @@
 
 ---
 
+## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 200종목) + 지연 로딩 분리 (2026-12-07 · ✅ Pickle 구현/배포)
+
+> **적용 결과(실측 2026-12-07 01:32 KST)**: `universe.json`(200종목) · `signals.json` 175KB · `charts.json` 10KB 매니페스트 + `charts/<코드>.json` 200개 · `detail/<코드>.json` 200개 · `bt/<코드>.json` 200개 · `backtest_strategies.json` 59.2KB(지수 52종목) · `validate_snapshot.py` PASS · 테스트 83 passed.
+
+### 10.1 유니버스 · 배치 수집
+- `universe.json`이 **단일 기준(SSOT)**. `max_tickers`가 종목 수를 결정하고, `--max-tickers`(워크플로의 레거시 35)는 이 파일이 있으면 무시됩니다(로그: `유니버스 상한: universe.json(200종목) 우선 — 레거시 --max-tickers=35 무시`). 종목을 늘리려면 `universe.json`의 `tickers[]`에 `{symbol,name,sector}`를 추가하면 됩니다.
+- `core/market.py: fetch_ohlcv_batch(tickers, period, chunk_size=40)` — 청크 배치 `yf.download` + 실패 시 단건 폴백 1회. **200종목 11.9초**.
+- `build_all_snapshots` / `build_backtest_strategies` 모두 배치 수집으로 전환, `select_universe(..., universe_items=...)`로 universe.json 순서 사용.
+
+### 10.2 데이터 분할(초기 로딩 절감)
+| 파일 | 내용 | 크기(200종목) | 로딩 |
+|---|---|---|---|
+| `signals.json` | 목록 계약(점수·상태·가격·rsi·factors점수·daily압축·signals[0]) | 174.7KB | 첫 화면 |
+| `detail/<코드>.json` | factors notes·근거 문장 전체·전체 스냅샷·relative_strength·entry_plan·weekly·macd·bb | 1.8KB/개 | 종목 열 때 |
+| `charts.json` | 매니페스트(공유 dates + `{points,last}`) | 9.9KB | 첫 화면 |
+| `charts/<코드>.json` | 1년 일봉 `{d,c}` | 3.9KB/개 | 종목 열 때 |
+| `bt/<코드>.json` | 종목별 전략 백테스트 | 1.1KB/개 | 종목 열 때 |
+| `backtest_strategies.json` | 우선순위 상위 52종목(추천선 일괄 적용 모달용) | 59.2KB | 첫 화면 |
+
+- 프론트 지연 로딩: `docs/js/lazy.js` (`ensureTickerDetail`·`ensureChart`·`ensureBacktest`·`ensureChartsFor`). `renderStockDetail`은 async이며 로딩 후 state에 병합하므로 기존 렌더 함수는 그대로 동작합니다.
+- **주의**: `signals.json`에서 `tf_agreement`·`macd`·`bb_*`·`weekly`·`entry_plan`·`relative_strength`·`factors.notes`·`daily.snapshot`(전체)·`signals`(2줄 이상)는 목록에 더 이상 없습니다. 새 소비자를 만들 때는 `detail/<코드>.json`을 함께 읽으세요. NAS n8n이 쓰는 키는 남겨 두었습니다(`docs/n8n/README.md` §4).
+
+### 10.3 남은 PC 작업 (Pickle은 workflows 권한 403)
+- `.github/workflows/snapshot.yml`의 백테스트 스텝을 `--bars 180 --split 0.6`으로 바꾸면 검증 표본이 2배가 됩니다(§9.3).
+- 30분 주기 실행이 200종목으로도 1분 안팎인지 Actions 실행 시간에서 한 번 확인(현재 로컬 23.6초 + 26초).
+- git 저장소 증가량: `docs/data`가 400여 개 작은 JSON으로 늘었습니다(2.8MB). 문제가 되면 `charts/`를 60종목만 발행하는 방식으로 줄일 수 있습니다.
+
 ## 🚀 Phase 9 — 실사용 안정화 · 모의투자 재가동 · 백테스트 고도화 (2026-12-07 신규)
 
 > ### ✅ 2026-12-07 01:30 KST — Pickle이 직접 구현 완료한 범위 (PC Gemini는 다시 구현하지 말 것)

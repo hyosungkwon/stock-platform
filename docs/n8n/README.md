@@ -100,6 +100,17 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 | 주문 결과 | `docs/data/sim_orders_log.json` | 읽기(체결/거절 알림 발송) | 파일 쓰기 금지 — `core/orders.py` 산출물 |
 | 백테스트 | `docs/data/backtest_strategies.json` | 읽기(`test_win_rate_pct`·`excess_pct`로 알림 문구 보강) | 재계산·덮어쓰기 금지 — `scripts/backtest_strategies.py`가 단일 생성자 |
 
+### `signals.json` 필드 변경 (2026-12-07, 200종목 대응) — n8n 확인 사항
+목록 파일이 가벼워졌습니다. **n8n이 읽는 키는 그대로 남아 있습니다.**
+
+| n8n 노드 | 읽는 키 | 상태 |
+|---|---|---|
+| `Code: Evaluate Python Signals` (알림 v5) | `s.daily.snapshot.{stoch_k, bb_lower, price, breakout_52w}`, `s.rsi`, `s.bb_lower`, `s.price`, `s.final_score`, `s.signals[0]` | ✅ 유지 (`signals` 문장은 **첫 1줄만** 남음, 전체는 `detail/<코드>.json`) |
+| `Code: Format mf_v1 Response` (챗봇 v5) | `sig.factors.*.score`, `sig.composite`, `sig.risk_reward.rr`, `sig.flags` | ✅ 유지 (`factors`는 점수·가중치만, notes는 detail) |
+
+- 목록에 더 이상 없는 키: `tf_agreement`, `macd`, `bb_upper`, `bb_lower`, `weekly`, `entry_plan`, `relative_strength`, `factors.*.notes`, `daily.snapshot`의 전체 필드.
+  n8n에서 이 중 하나가 필요해지면 `https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/detail/<코드>.json`을 따로 받아야 합니다(종목당 1회).
+
 ### 주문 거절 문구 통일(§9.5) — 텔레그램 알림을 붙일 때 그대로 사용
 `sim_orders_log.json`의 `results[]`에서 `status != "FILLED"` 인 항목을 골라 `reason_code`를 아래 문구로 매핑합니다(웹 `docs/js/orders.js`의 `ORDER_REJECT_REASONS`와 동일).
 
