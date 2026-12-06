@@ -1,6 +1,6 @@
 import { WL_DEFAULT_LIMIT } from "./constants.js";
 import { findSignal, state } from "./state.js";
-import { clampPct, esc, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, heatColor, pctClass, scoreBadgeStyle } from "./utils.js";
+import { clampPct, esc, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 
 export function computeMarketSummary() {
@@ -263,6 +263,29 @@ export function renderTopCandidates(el, tops, limit = 10) {
   el.querySelectorAll("[data-open-ticker]").forEach((node) => {
     node.addEventListener("click", () => openTicker(node.dataset.openTicker));
   });
+}
+
+/** 국내·미국 장 상태 시계 — 200종목(국내+해외) 유니버스에서 지금 어느 시장이 열려 있는지 명확히. */
+export function renderMarketClock() {
+  const el = document.getElementById("market-clock");
+  if (!el) return;
+  const krPhase = kstMarketPhase();
+  const usPhase = usMarketPhaseSafe();
+  const KR_TXT = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장" };
+  const US_TXT = { pre: "개장 전", live: "장중", closed: "마감", weekend: "주말 휴장" };
+  const dot = (phase) => (phase === "live" ? "🟢" : phase === "weekend" ? "⚪" : "⚫");
+  el.innerHTML = `
+    <span class="mkt-chip"><b>${dot(krPhase)} 🇰🇷 국내</b> ${esc(KR_TXT[krPhase] || "")} <span class="text-dim">· 09:00~15:30</span></span>
+    <span class="mkt-sep">|</span>
+    <span class="mkt-chip"><b>${dot(usPhase)} 🇺🇸 미국</b> ${esc(US_TXT[usPhase] || "")} <span class="text-dim">· ${esc(usSessionKstLabel())} (KST)</span></span>`;
+}
+
+function usMarketPhaseSafe() {
+  try {
+    return usMarketPhase();
+  } catch {
+    return "closed";
+  }
 }
 
 export function renderBriefTab() {

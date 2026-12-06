@@ -73,6 +73,8 @@ export const state = {
   wlExpanded: false,
   favFirst: true,
   filter: "all",
+  marketFilter: "ALL",
+  listLimit: 40,
   sort: "score",
   search: "",
   selectedTicker: null,

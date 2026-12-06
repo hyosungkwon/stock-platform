@@ -7,8 +7,8 @@ import { runMonteCarlo } from "./js/charts.js";
 import { renderGeminiKeyModalState } from "./js/ai.js";
 import { applySelectedSuggestedLevels, buildTelegramAddSentence, buildTelegramDelSentence, dispatchSnapshotWorkflow, fetchWatchlistFromGithub, openSuggestLevelsModal, openWatchlistModal, readAndValidateWlForm, renderWlEditorState, resetWlForm, saveWatchlistToGithub, setWlFeedback, wlEditor } from "./js/watchlist.js";
 import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, syncSimOrderActionUI, updateSimOrderPreview } from "./js/orders.js";
-import { renderBriefTab, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
-import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock } from "./js/stocks.js";
+import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
+import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock, syncMarketSeg } from "./js/stocks.js";
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
 
 // 모듈 간 콜백 레지스트리 연결
@@ -309,6 +309,22 @@ function bindEvents() {
   // Stock tab filters & controls
   document.getElementById("stock-search").addEventListener("input", (e) => {
     state.search = e.target.value;
+    state.listLimit = 40;
+    renderStockList();
+  });
+
+  // 시장 구분(전체/국내/미국) — 200종목 유니버스에서 가장 자주 쓰는 필터
+  document.querySelectorAll("#stock-market-seg [data-market-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.marketFilter = btn.dataset.marketFilter;
+      state.listLimit = 40;
+      syncMarketSeg();
+      renderStockList();
+    });
+  });
+
+  document.getElementById("stock-list-more-btn")?.addEventListener("click", () => {
+    state.listLimit = Number(state.listLimit || 40) + 40;
     renderStockList();
   });
 
@@ -317,6 +333,7 @@ function bindEvents() {
       const key = chip.dataset.filter;
       if (!key) return;
       state.filter = key;
+      state.listLimit = 40;
       syncStockFilterChips();
       renderStockList();
     });
@@ -347,6 +364,7 @@ function bindEvents() {
 
   document.getElementById("stock-sort").addEventListener("change", (e) => {
     state.sort = e.target.value;
+    state.listLimit = 40;
     renderStockList();
   });
 
@@ -549,6 +567,7 @@ async function loadAllData(forceBust = false) {
 
     renderOptionalCards(aiBrief);
     renderBriefTab();
+    renderMarketClock();
     renderWatchTab();
     renderStockList();
     renderStockDetail();
@@ -571,6 +590,15 @@ async function init() {
   bindEvents();
   await loadAllData(false);
   updateTopbarHeightVar();
+  // 국내·미국 장 상태는 시간이 흐르면 바뀌므로 1분마다 갱신
+  setInterval(() => {
+    try {
+      renderMarketClock();
+      updateTopbarFreshness(state.meta?.generated_at);
+    } catch {
+      /* ignore */
+    }
+  }, 60000);
 }
 
 if (document.readyState === "loading") {

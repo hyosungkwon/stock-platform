@@ -116,6 +116,51 @@ export function kstMarketPhase(now = new Date()) {
 
 const PHASE_LABELS = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장" };
 
+/** 미국 정규장(09:30~16:00 ET) 상태 — KST 기준 시차는 자동(서머타임 반영). */
+export function usMarketPhase(now = new Date()) {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    if (map.weekday === "Sat" || map.weekday === "Sun") return "weekend";
+    const mins = Number(map.hour) * 60 + Number(map.minute);
+    if (mins < 9 * 60 + 30) return "pre";
+    if (mins <= 16 * 60) return "live";
+    return "closed";
+  } catch {
+    return "closed";
+  }
+}
+
+export function fmtUsMarketPhase() {
+  return PHASE_LABELS[usMarketPhase()] || "";
+}
+
+/** KST 기준 미국장 정규장 시각 라벨(예: 23:30~06:00) */
+export function usSessionKstLabel(now = new Date()) {
+  try {
+    // ET 09:30 기준의 UTC 시각 → KST 표기 (서머타임 반영)
+    const etOffsetMin = Number(
+      new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" })
+        .formatToParts(now)
+        .find((p) => p.type === "timeZoneName")?.value.replace("GMT", "").split(":")[0] || -5
+    ) * 60;
+    const toKst = (etMinutes) => {
+      const utc = etMinutes - etOffsetMin;
+      const kst = (utc + 9 * 60 + 24 * 60) % (24 * 60);
+      return `${String(Math.floor(kst / 60)).padStart(2, "0")}:${String(kst % 60).padStart(2, "0")}`;
+    };
+    return `${toKst(9 * 60 + 30)}~${toKst(16 * 60)}`;
+  } catch {
+    return "22:30~05:00";
+  }
+}
+
 export function fmtMarketPhase() {
   return PHASE_LABELS[kstMarketPhase()] || "";
 }

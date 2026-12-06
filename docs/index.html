@@ -63,6 +63,7 @@
           <h2>지금 시장</h2>
           <button type="button" class="btn-link" id="indices-open-sheet">지수 전체 7 ▾</button>
         </div>
+        <div class="market-clock" id="market-clock" aria-live="polite"></div>
         <div id="indices-grid" class="indices-grid"></div>
       </section>
 
@@ -164,6 +165,11 @@
             />
           </div>
           <div class="filter-bar">
+            <div class="seg-group market-seg" id="stock-market-seg" role="group" aria-label="시장 구분">
+              <button type="button" class="seg-btn active" data-market-filter="ALL" aria-pressed="true">전체 <span class="seg-count" id="mkt-count-all"></span></button>
+              <button type="button" class="seg-btn" data-market-filter="KR" aria-pressed="false">🇰🇷 국내 <span class="seg-count" id="mkt-count-kr"></span></button>
+              <button type="button" class="seg-btn" data-market-filter="US" aria-pressed="false">🇺🇸 미국 <span class="seg-count" id="mkt-count-us"></span></button>
+            </div>
             <div class="chip-row" id="stock-filter-chips">
               <button class="chip active" data-filter="all" aria-pressed="true">전체</button>
               <button class="chip" data-filter="watchlist" aria-pressed="false">🎯 감시</button>
@@ -187,6 +193,9 @@
             </div>
           </div>
           <div id="stock-list" class="stock-list"></div>
+          <div id="stock-list-more-wrap" class="wl-more-wrap hidden">
+            <button type="button" id="stock-list-more-btn" class="btn-secondary wl-more-btn">더 보기</button>
+          </div>
         </aside>
 
         <div class="stock-detail" id="stock-detail">

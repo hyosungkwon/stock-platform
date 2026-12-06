@@ -1,6 +1,7 @@
 import { findSignal, getWatchlistMap, state } from "./state.js";
 import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker, pinPriority, syncHash } from "./nav.js";
+import { ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
 import { renderDetailAiCard } from "./ai.js";
 import { openSuggestLevelsModal } from "./watchlist.js";
@@ -13,6 +14,8 @@ export function getFilteredSignals() {
 
   let out = list.filter((s) => {
     const snap = s.daily?.snapshot || {};
+    if (state.marketFilter === "KR" && s.market !== "KR") return false;
+    if (state.marketFilter === "US" && s.market !== "US") return false;
     if (state.filter === "watchlist" && !wlMap.has(String(s.code))) return false;
     if (state.filter === "fav" && !state.favorites.has(s.ticker)) return false;
     if (state.filter === "KR" && s.market !== "KR") return false;
@@ -62,21 +65,43 @@ export function stepSelectedStock(delta, scrollTop = false) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
 }
 
+export function syncMarketSeg() {
+  const list = (state.signalsDoc && state.signalsDoc.signals) || [];
+  const kr = list.filter((s) => s.market === "KR").length;
+  const us = list.filter((s) => s.market === "US").length;
+  const setTxt = (id, txt) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  };
+  setTxt("mkt-count-all", `${kr + us}`);
+  setTxt("mkt-count-kr", `${kr}`);
+  setTxt("mkt-count-us", `${us}`);
+  document.querySelectorAll("#stock-market-seg [data-market-filter]").forEach((btn) => {
+    const on = btn.dataset.marketFilter === state.marketFilter;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+}
+
 export function renderStockList() {
   const listEl = document.getElementById("stock-list");
   const countEl = document.getElementById("stock-count");
   const total = ((state.signalsDoc && state.signalsDoc.signals) || []).length;
   const items = getFilteredSignals();
   const wlMap = getWatchlistMap();
+  syncMarketSeg();
 
   if (countEl) {
+    const marketTxt = state.marketFilter === "ALL" ? "" : state.marketFilter === "KR" ? " 🇰🇷" : " 🇺🇸";
     countEl.textContent = state.search.trim()
-      ? `${total} → ${items.length}`
-      : `${items.length} / ${total}종목`;
+      ? `${total} → ${items.length}${marketTxt}`
+      : `${items.length} / ${total}종목${marketTxt}`;
   }
 
   if (!items.length) {
     listEl.innerHTML = `<div class="card hint">조건에 맞는 종목이 없습니다.</div>`;
+    const moreWrap0 = document.getElementById("stock-list-more-wrap");
+    if (moreWrap0) moreWrap0.classList.add("hidden");
     return;
   }
 
@@ -84,7 +109,10 @@ export function renderStockList() {
     state.selectedTicker = items[0].ticker;
   }
 
-  listEl.innerHTML = items
+  const limit = Math.max(20, Number(state.listLimit) || 40);
+  const shown = items.slice(0, limit);
+
+  listEl.innerHTML = shown
     .map((s) => {
       const isSel = s.ticker === state.selectedTicker;
       const star = state.favorites.has(s.ticker) ? "⭐ " : "";
@@ -115,6 +143,17 @@ export function renderStockList() {
       openTicker(el.dataset.ticker);
     });
   });
+
+  const moreWrap = document.getElementById("stock-list-more-wrap");
+  const moreBtn = document.getElementById("stock-list-more-btn");
+  if (moreWrap && moreBtn) {
+    if (items.length > shown.length) {
+      moreWrap.classList.remove("hidden");
+      moreBtn.textContent = `더 보기 (${shown.length} / ${items.length}종목)`;
+    } else {
+      moreWrap.classList.add("hidden");
+    }
+  }
 }
 
 export function renderPeriodReturnsAnd52W(sig) {
@@ -176,9 +215,16 @@ export function renderPeriodReturnsAnd52W(sig) {
   }
 }
 
-export function renderStockDetail() {
+export async function renderStockDetail() {
   const sig = findSignal(state.selectedTicker);
   if (!sig) return;
+
+  // 목록에는 가벼운 필드만 있으므로, 상세(요인·근거·전체 스냅샷)·차트·백테스트는
+  // 필요할 때 한 번만 받아 sig/state에 병합한다(200종목 초기 로딩 절감).
+  if (!sig.__detailLoaded) {
+    await Promise.all([ensureTickerDetail(sig), ensureChart(sig.ticker), ensureBacktest(sig.ticker)]);
+    if (state.selectedTicker !== sig.ticker) return; // 그새 다른 종목을 열었으면 중단
+  }
 
   document.getElementById("detail-name").textContent = sig.name;
   document.getElementById("detail-ticker").textContent = sig.ticker;

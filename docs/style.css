@@ -2630,3 +2630,61 @@ button, input, select, textarea {
 @media (min-width: 768px) {
   #updated-at { max-width: none; overflow: visible; text-overflow: clip; }
 }
+
+/* ── 200종목 유니버스 UI (2026-12-07): 시장 구분·장 상태 시계 ───── */
+.market-seg {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.market-seg .seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 6px;
+  font-size: var(--fs-12);
+  white-space: nowrap;
+}
+
+.market-seg .seg-count {
+  font-size: var(--fs-10);
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+.market-seg .seg-btn.active .seg-count { color: var(--accent); }
+
+.market-clock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: -2px 0 10px;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.market-clock:empty { display: none; }
+
+.mkt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.mkt-chip b { font-weight: 700; color: var(--text); }
+.mkt-sep { color: var(--text-dim); }
+
+@media (max-width: 600px) {
+  .market-seg .seg-btn { padding: 8px 4px; font-size: var(--fs-11); }
+  .market-clock { font-size: var(--fs-10); gap: 6px; }
+  .mkt-chip { padding: 3px 6px; }
+}

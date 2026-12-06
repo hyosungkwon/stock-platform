@@ -2,6 +2,7 @@ import { DEFAULT_SIM_SETTINGS, GH_SIM_CFG_API, REASON_META } from "./constants.j
 import { findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
 import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateShort, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker } from "./nav.js";
+import { ensureChartsFor } from "./lazy.js";
 import { openSimOrderModal, renderSimOrdersLog } from "./orders.js";
 import { startSnapshotSyncPolling } from "./watchlist.js";
 
@@ -819,7 +820,7 @@ export function renderSimSettingsUI() {
   });
 }
 
-export function runLocalBacktest() {
+export async function runLocalBacktest() {
   const resBox = document.getElementById("sim-bt-result");
   if (!resBox || !state.chartsDoc?.tickers || !state.signalsDoc?.signals) return;
   const t0 = performance.now();
@@ -828,13 +829,21 @@ export function runLocalBacktest() {
   const usdkrw = Number(state.market?.usdkrw || 1400);
   const wlCodes = new Set((state.signalsDoc.watchlist || []).map((w) => String(w.code)));
 
-  const universeSigs = state.signalsDoc.signals.filter((sig) => {
-    if (!state.chartsDoc.tickers[sig.ticker]?.c?.length) return false;
+  // 200종목 시대: 차트는 종목을 열 때만 받으므로, 백테스트 직전에 필요한 만큼만 모아 온다.
+  const candidateSigs = state.signalsDoc.signals.filter((sig) => {
     if (cfg.universe === "KR") return sig.market === "KR";
     if (cfg.universe === "US") return sig.market === "US";
     if (cfg.universe === "watchlist") return wlCodes.has(String(sig.code));
     return true;
   });
+  resBox.classList.remove("hidden");
+  resBox.innerHTML = `<div class="hint">1년 차트 데이터 준비 중… (${candidateSigs.length}종목)</div>`;
+  const readyTickers = new Set(
+    await ensureChartsFor(candidateSigs.map((s) => s.ticker), (done, total) => {
+      if (total > 0) resBox.innerHTML = `<div class="hint">1년 차트 데이터 준비 중… ${done} / ${total}</div>`;
+    })
+  );
+  const universeSigs = candidateSigs.filter((sig) => readyTickers.has(sig.ticker));
 
   if (!universeSigs.length) {
     resBox.classList.remove("hidden");
