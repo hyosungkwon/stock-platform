@@ -50,10 +50,12 @@ def _rule_based_brief(market_doc: dict, signals_doc: dict) -> str:
     return f"{s1}\n{s2}\n{s3}"
 
 
-def build_ai_brief(data_dir: Path, force: bool = False) -> dict:
+def build_ai_brief(data_dir: Path, force: bool = False, status: dict | None = None) -> dict:
     out_path = data_dir / "ai_brief.json"
     now = _now_kst()
     today = now.strftime("%Y-%m-%d")
+    if status is not None:
+        status.setdefault("skipped", False)
 
     # 하루 1회 제한: 같은 KST 날짜에 LLM 응답이 이미 있으면 재호출하지 않음
     if not force and out_path.exists():
@@ -65,6 +67,10 @@ def build_ai_brief(data_dir: Path, force: bool = False) -> dict:
                 and (existing.get("source") == "llm" or not llm.available())
             ):
                 logger.info("오늘(%s) ai_brief.json이 이미 존재해 호출을 건너뜁니다.", today)
+                if status is not None:
+                    status["skipped"] = True
+                    status["date"] = today
+                    status["source"] = existing.get("source")
                 return existing
         except Exception:
             pass
@@ -117,6 +123,10 @@ def build_ai_brief(data_dir: Path, force: bool = False) -> dict:
     tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(out_path)
     logger.info("ai_brief.json 생성 완료 (source=%s, provider=%s)", source, provider)
+    if status is not None:
+        status["skipped"] = False
+        status["date"] = today
+        status["source"] = source
     return payload
 
 
@@ -129,7 +139,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    build_ai_brief(Path(args.dir), force=args.force)
+    status: dict = {}
+    build_ai_brief(Path(args.dir), force=args.force, status=status)
+    # Actions 실행 로그에 한 줄 요약(§9.6): 하루 1회 제한이 걸렸는지 바로 보이게
+    if status.get("skipped"):
+        print(f"ai_brief: skipped(already today) — date={status.get('date')} source={status.get('source')}")
+    else:
+        print(f"ai_brief: generated — date={status.get('date')} source={status.get('source')}")
     return 0
 
 

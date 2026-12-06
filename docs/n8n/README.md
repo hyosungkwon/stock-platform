@@ -90,4 +90,27 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 ## 3. 호환성 유지
 - `watchlist.json` · `signals.json` · `sim.json` 기존 키와 타입은 변경되지 않았으며, 신규 필드(`watchlist[].suggested_*`, `sim.queue`, `trades[].order_id/order_source`)와 신규 선택 파일(`sim_history.json`, `sim_orders_log.json`, `backtest_strategies.json`)만 추가되었습니다.
 
+## 4. Phase 8·9 추가 계약 — n8n은 **큐에 넣기만** 한다 (2026-12-07 갱신)
+
+| 항목 | 파일 | n8n이 해도 되는 것 | 절대 하지 않는 것 |
+|---|---|---|---|
+| 전략 설정 | 루트 `sim_config.json` | 읽기(현재 상한·비중 표시용) | **쓰기 금지** — 웹 `[💾 GitHub sim_config.json 저장]`과 `reset_sim.py`만 씁니다 |
+| 콜드 스타트 | `sim_config.json`의 `reset_token` | 읽기(초기화 시각 표시용) | 토큰 발급·수정 금지(웹 2단계 확인 전용) |
+| 1회 주문 상한 | `sim.json` `strategy.max_order_krw` | 읽기 | 클라이언트에서 임의로 캡을 바꾸지 않음 — 초과 주문은 서버가 `ORDER_EXCEEDS_MAX`로 거절 |
+| 주문 결과 | `docs/data/sim_orders_log.json` | 읽기(체결/거절 알림 발송) | 파일 쓰기 금지 — `core/orders.py` 산출물 |
+| 백테스트 | `docs/data/backtest_strategies.json` | 읽기(`test_win_rate_pct`·`excess_pct`로 알림 문구 보강) | 재계산·덮어쓰기 금지 — `scripts/backtest_strategies.py`가 단일 생성자 |
+
+### 주문 거절 문구 통일(§9.5) — 텔레그램 알림을 붙일 때 그대로 사용
+`sim_orders_log.json`의 `results[]`에서 `status != "FILLED"` 인 항목을 골라 `reason_code`를 아래 문구로 매핑합니다(웹 `docs/js/orders.js`의 `ORDER_REJECT_REASONS`와 동일).
+
+| `reason_code` | 문구 |
+|---|---|
+| `INSUFFICIENT_CASH` | 가용 현금이 부족합니다. |
+| `QTY_EXCEEDS_POSITION` | 보유 수량보다 많이 매도할 수 없습니다. |
+| `PRICE_OUT_OF_RANGE` | 지정가가 현재가 허용 범위를 벗어났습니다. |
+| `ORDER_EXCEEDS_MAX` | 1회 수동 주문 상한을 넘었습니다. |
+| `EXPIRED` | 지정가 주문이 24시간 안에 체결되지 않아 만료됐습니다. |
+
+> ⚠️ 현재 `n8n-sim-trade-alert.json`은 **체결(`sim.json` `trades[]`)** 만 발송합니다. 거절 알림을 받으려면 PC에서 같은 워크플로에 `HTTP: sim_orders_log.json` 조회 노드(실패 시 `continueRegularOutput`)를 추가하고 재Import 하세요.
+
 

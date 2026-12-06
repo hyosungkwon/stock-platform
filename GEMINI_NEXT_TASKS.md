@@ -10,6 +10,20 @@
 
 ## 🚀 Phase 9 — 실사용 안정화 · 모의투자 재가동 · 백테스트 고도화 (2026-12-07 신규)
 
+> ### ✅ 2026-12-07 01:30 KST — Pickle이 직접 구현 완료한 범위 (PC Gemini는 다시 구현하지 말 것)
+>
+> | 항목 | 상태 | 구현 내용 |
+> |---|---|---|
+> | 9.3 백테스트 고도화 | **코드 완료** | `scripts/backtest_strategies.py`에 `--split`(0.6)·`train`/`test` 블록·`bench_pct`/`excess_pct`/`test_win_rate_pct`·`confidence` 고정 규칙(10↑ 보통·5~9 낮음·<5 표본 부족)·**60KB 상한** 추가. `docs/data/backtest_strategies.json` 재생성(35종목·39.9KB). 웹 백테스트 카드에 `🧪 검증 승률·지수 대비` 1줄 추가. 테스트 `tests/test_phase9_backtest.py` 7건 신규 |
+> | 9.4 ES 모듈 점검 | **완료** | `scripts/check_es_modules.py` 신규(문법·순환 0·export 누락 0·index.html 자산 존재) + `tests/test_phase9_modules.py` 7건. 실행 결과 `ES MODULE CHECK PASSED (12 modules, cycles 0)` — `module=12`은 `app.js` 포함 수치다 |
+> | 9.5 주문 안전장치 | **웹 완료 / 텔레그램 남음** | 모달 사전 차단(`#ord-cap-warn`·`[가상 주문 접수]` 비활성)·거절 5종 코드→한국어 1줄 매핑(`ORDER_REJECT_REASONS`) 반영. **텔레그램 거절 알림은 n8n 재Import가 필요해 남겨 둠** — `docs/n8n/n8n-sim-trade-alert.json`에 `sim_orders_log.json` 조회 노드를 PC에서 추가할 것 |
+> | 9.6 알림·문서 | **완료** | `build_ai_brief.py`가 `ai_brief: skipped(already today)` / `generated` 한 줄 출력, README Phase 9 절·`docs/n8n/README.md` 계약(§Phase 8 변경분) 추가 |
+> | 9.0 정기 실행 | **여전히 미확인** | 12-07 07:37 이후 `gh run list --event schedule` 로 확인 |
+> | 9.1 재가동 · 9.2 DoD 3건 | **사용자 손 필요** | 그대로 남음 |
+>
+> **PC에서 남은 단 한 줄**: `.github/workflows/snapshot.yml`의 백테스트 스텝을
+> `python scripts/backtest_strategies.py --bars 180 --split 0.6 ...` 로 바꾸면 검증 표본이 2배(108/72봉)가 됩니다(Pickle은 `workflows` 권한 403으로 수정 불가).
+
 > **Phase 7·8 완료 후 상태(실측 2026-12-07 00:40 KST, `c0070a3`)**
 >
 > | 항목 | 실측값 | 근거 |
@@ -77,11 +91,12 @@
 4. 미국 종목 포함 여부: `charts.json`이 종가만 있으므로 OHLCV 캐시(`cache/`)에서 가져온다 — 실패 종목은 `warnings`에 남기고 건너뛴다.
 5. 파일 크기 상한 유지(`< 60KB`) — `train`/`test` 2블록이면 35종목 × 약 1.1KB ≈ 39KB, 여유 있음. 초과 시 상위 종목만 남기고 `truncated: true`.
 
-**수용 기준**
-- [ ] `--bars 180 --split 0.6` 실행 < 120초 · 결과 `< 60KB` · `validate_snapshot.py` PASS
-- [ ] 모든 종목에 `bench_pct`·`excess_pct`·`test_win_rate_pct` 존재(없으면 `null`)
-- [ ] `confidence` 규칙이 테스트로 고정됨(`trades=4` → 표본 부족)
-- [ ] 웹 백테스트 카드에 `검증 구간 승률`·`지수 대비` 1줄 추가(카드 높이 ≤ 190px 유지)
+**수용 기준** (2026-12-07 Pickle 구현 완료)
+- [x] `--bars 180 --split 0.6` 실행 < 120초 · 결과 `< 60KB` · `validate_snapshot.py` PASS — 180봉 40.2KB·90봉 39.9KB, 소요 수 초
+- [x] 모든 종목에 `bench_pct`·`excess_pct`·`test_win_rate_pct` 존재(없으면 `null`) — 35/35 `bench_pct` 채움
+- [x] `confidence` 규칙이 테스트로 고정됨(`trades=4` → 표본 부족) — `tests/test_phase9_backtest.py`
+- [x] 웹 백테스트 카드에 `검증 구간 승률`·`지수 대비` 1줄 추가(`.bt-test-line`)
+- [ ] **남음(PC)**: `snapshot.yml`의 `--bars 90` → `--bars 180 --split 0.6` 한 줄 교체
 
 ### 9.4 [P1] ES 모듈 분리 회귀 방지 — 자동 점검 추가
 
@@ -92,10 +107,10 @@
 2. 이 스크립트를 검증 치트시트에 넣고, 커밋 전 필수로 만든다(`node --check docs/app.js` 단독으로는 모듈 그래프를 못 본다).
 3. 390px 실측 1회: `#sim`·`#tab-watch`·`#stock-detail` 가로 넘침 0 · 콘솔 에러 0.
 
-**수용 기준**
-- [ ] `python scripts/check_es_modules.py` → `ES MODULE CHECK PASSED`(순환 0·미정의 0)
-- [ ] 일부러 `import { nope } from './utils.js'`를 넣으면 exit 1로 잡아낸다(자기 검증)
-- [ ] 390/360px 넘침 0 · 콘솔 0
+**수용 기준** (2026-12-07 Pickle 구현 완료)
+- [x] `python scripts/check_es_modules.py` → `ES MODULE CHECK PASSED`(순환 0·미정의 0)
+- [x] 일부러 `import { nope } from './utils.js'`를 넣으면 exit 1로 잡아낸다(자기 검증) — 실측 확인, 테스트 7건
+- [ ] 390/360px 넘침 0 · 콘솔 0 — 푸시 후 라이브에서 재확인
 
 ### 9.5 [P1] 주문 안전장치 마감 — 상한·확인·로그
 
@@ -106,9 +121,9 @@
 2. 거절 사유 문구 통일: `INSUFFICIENT_CASH`·`QTY_EXCEEDS_POSITION`·`PRICE_OUT_OF_RANGE`·`ORDER_EXCEEDS_MAX`·`EXPIRED` 5종을 `sim_orders_log.json`에서 그대로 화면에 보여 준다(원문 유지 + 한국어 1줄).
 3. (선택) 하루 주문 총액 상한은 **사용자 결정 없이 만들지 않는다**.
 
-**수용 기준**
-- [ ] 3,000,000원 초과 주문이 UI에서 사전 차단되고, API로 우회해도 `ORDER_EXCEEDS_MAX`로 거절된다
-- [ ] 거절 5종이 웹·텔레그램에서 같은 문구로 보인다
+**수용 기준** (2026-12-07 Pickle: 웹 완료)
+- [x] 3,000,000원 초과 주문이 UI에서 사전 차단되고, API로 우회해도 `ORDER_EXCEEDS_MAX`로 거절된다 — `#ord-cap-warn` + 버튼 비활성 + `submitSimOrder` 선검사
+- [ ] 거절 5종이 웹·텔레그램에서 같은 문구로 보인다 — **웹만 완료**(`ORDER_REJECT_REASONS`). 텔레그램은 `sim_orders_log.json` 조회 노드를 n8n에 추가하고 재Import해야 한다
 
 ### 9.6 [P2] 알림·문서 정리
 

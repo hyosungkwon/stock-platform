@@ -107,6 +107,14 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🧪 Phase 9 — 실사용 안정화 · 백테스트 검증 구간 · 주문 안전장치 · 콜드 스타트 UI (2026-12-07)
+
+- **ES 모듈 회귀 방지 (`scripts/check_es_modules.py`)**: `docs/app.js` + `docs/js/*.js` 12개 모듈을 ① `node --check`(ESM으로 임시 복사) ② import 그래프 **순환 참조 0** ③ 다른 모듈이 import한 이름의 **export 존재** ④ `index.html` 로컬 자산 존재로 자동 점검합니다. 커밋 전 필수: `python scripts/check_es_modules.py` → `ES MODULE CHECK PASSED`.
+- **전략 백테스트 검증 구간·벤치마크 (`--split 0.6` · `bench_pct` · `excess_pct` · `test_win_rate_pct`)**: 전체 구간을 앞 60%(학습)/뒤 40%(검증)로 나눠 두 블록 승률을 함께 내고(과최적화 가시화), 같은 검증 구간의 KOSPI·S&P 500 수익률과 초과수익을 붙였습니다. `confidence` 규칙은 **10건↑ 보통 · 5~9 낮음 · 5건 미만 표본 부족**(추천선은 그대로 계산하되 `recommended.confidence`는 `낮음`)으로 고정했고, 종목 상세 백테스트 카드에 `🧪 검증 승률·지수 대비` 1줄을 추가했습니다.
+- **주문 안전장치 마감 (§9.5)**: 웹 주문 모달이 예상 금액이 1회 상한(`sim.json`의 `strategy.max_order_krw`, 하드코딩 없음)을 넘으면 `⚠️ 1회 주문 상한 초과`를 미리 띄우고 `[가상 주문 접수]`를 비활성화하며, API로 우회해도 `core/orders.py`가 `ORDER_EXCEEDS_MAX`로 거절합니다. 거절 5종(`INSUFFICIENT_CASH`·`QTY_EXCEEDS_POSITION`·`PRICE_OUT_OF_RANGE`·`ORDER_EXCEEDS_MAX`·`EXPIRED`)은 원문 코드 + 한국어 1줄로 통일해 화면·주문 로그에 표시합니다.
+- **콜드 스타트·신선도 UI**: 보유 0종목일 때 자산 구성 도넛을 150px로 줄이고 가운데에 `현금 100%`를 표시하며(거대한 빈 링 제거), 자산 곡선은 `자산 곡선 대기 중 · 다음 정산 12.07 07:37 KST`처럼 다음 슬롯을 안내합니다. **"다음 갱신"을 생성시각+30분으로 계산하던 버그를 고쳤습니다** — 이제 `snapshot.yml`의 실제 KST 슬롯(07:37 · 09:07~14:37 30분 · 15:07/15:47) 중 다음 시각을 쓰고, 상단 표시는 `장 시작 전 / 장중(다음 HH:MM) / 장 마감 / 주말 휴장`으로 구분합니다.
+- **일일 AI 브리핑 1회 제한 가시화**: `scripts/build_ai_brief.py`가 Actions 로그에 `ai_brief: skipped(already today)` / `ai_brief: generated`를 한 줄로 남겨 30분 스냅샷에도 브리프는 하루 1회임을 확인할 수 있게 했습니다.
+
 ## 🧩 Phase 8 — 프론트엔드 ES 모듈화 · 웹 `sim_config.json` 저장 · 주문 상한 가드
 
 - **프론트엔드 ES 모듈 분리 (`docs/app.js` + `docs/js/*.js`)**: ~4,900줄 단일 IIFE를 빌드 도구 없이 11개 순수 ES 모듈(`constants`, `state`, `utils`, `nav`, `charts`, `ai`, `watchlist`, `orders`, `market`, `stocks`, `sim`)로 분리해 유지보수성과 모듈 경계를 확보했습니다(순환 참조 0건).
