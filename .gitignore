@@ -13,7 +13,11 @@ venv/
 *.json
 !watchlist.json
 !sim_config.json
+!universe.json
 !docs/data/*.json
+!docs/data/detail/*.json
+!docs/data/charts/*.json
+!docs/data/bt/*.json
 !docs/backtest/*.json
 !docs/n8n/*.json
 !hub/config/*.json

@@ -28,10 +28,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from core.market import fetch_ohlcv, is_korean_ticker  # noqa: E402
+from core.market import fetch_ohlcv, fetch_ohlcv_batch, is_korean_ticker  # noqa: E402
 from core.snapshot import (  # noqa: E402
     SIM_DEFAULTS,
     load_sim_config,
+    load_universe,
     load_watchlist,
     now_kst_iso,
     sanitize_json,
@@ -498,19 +499,34 @@ def build_backtest_strategies(
     cache_dir: Optional[str] = "cache",
     ttl_sec: int = 3600,
     split: float = 0.6,
-) -> dict[str, Any]:
+    universe_path: Path = Path("universe.json"),
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """
     Phase 9.3: `bars` 전체 구간을 `split` 비율로 앞(학습)/뒤(검증)로 나눠
     두 블록의 승률을 함께 내고, 같은 검증 구간의 시장 지수 수익률(bench_pct)과
     초과수익(excess_pct)을 붙인다.
     """
     wl_doc = load_watchlist(watchlist_path)
-    universe = select_universe(wl_doc["watchlist"], max_tickers=max_tickers)
+    uni = load_universe(universe_path)
+    if uni and uni.get("max_tickers"):
+        if int(max_tickers) != int(uni["max_tickers"]):
+            logger.info(
+                "유니버스 상한: universe.json(%d종목) 우선 — 레거시 --max-tickers=%s 무시",
+                uni["max_tickers"], max_tickers,
+            )
+        max_tickers = int(uni["max_tickers"])
+    universe = select_universe(
+        wl_doc["watchlist"], max_tickers=max_tickers, universe_items=(uni or {}).get("tickers")
+    )
+    batch_dfs = fetch_ohlcv_batch(
+        [item["ticker"] for item in universe], period="1y", cache_dir=cache_dir, ttl_sec=ttl_sec
+    )
     sim_cfg = load_sim_config(sim_config_path)
     fee_policy = sim_cfg.get("fee_policy") or SIM_DEFAULTS["fee_policy"]
     split = min(0.9, max(0.3, float(split)))
 
     tickers_out: dict[str, Any] = {}
+    extra_files: dict[str, Any] = {}
     warnings: list[str] = []
     win_from = ""
     win_to = ""
@@ -523,7 +539,9 @@ def build_backtest_strategies(
         is_kr = is_korean_ticker(t)
         currency = item["currency"]
         try:
-            df = fetch_ohlcv(t, period="1y", cache_dir=cache_dir, ttl_sec=ttl_sec)
+            df = batch_dfs.get(t)
+            if df is None or df.empty:
+                df = fetch_ohlcv(t, period="1y", cache_dir=cache_dir, ttl_sec=ttl_sec)
             if df is None or df.empty or len(df) < 65:
                 warnings.append(f"{t}: 데이터 부족({0 if df is None else len(df)}봉)")
                 continue
@@ -617,6 +635,7 @@ def build_backtest_strategies(
                 "better": better,
                 "recommended": recommended,
             }
+            extra_files[f"bt/{item['code']}.json"] = tickers_out[t]
         except Exception as e:
             logger.warning("백테스트 실패 (%s): %s", t, e)
             warnings.append(f"{t}: {e}")
@@ -659,7 +678,7 @@ def build_backtest_strategies(
             sanitized["truncated"] = True
             encoded = json.dumps(sanitized, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
-    return sanitized
+    return sanitized, extra_files
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -672,6 +691,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로")
     parser.add_argument("--sim-config", default="sim_config.json", help="sim_config.json 경로")
     parser.add_argument("--cache-dir", default="cache", help="OHLCV 캐시 디렉터리")
+    parser.add_argument("--universe", default="universe.json", help="universe.json 경로 (있으면 종목 수·목록 우선)")
     parser.add_argument("--no-cache", action="store_true", help="캐시 비활성화")
     return parser.parse_args(argv)
 
@@ -681,7 +701,7 @@ def main(argv: list[str] | None = None) -> int:
     out_path = Path(args.out)
     cache_dir = None if args.no_cache else str(ROOT_DIR / args.cache_dir)
     try:
-        doc = build_backtest_strategies(
+        doc, extra_files = build_backtest_strategies(
             watchlist_path=Path(args.watchlist),
             sim_config_path=Path(args.sim_config),
             bars=max(10, args.bars),
@@ -689,6 +709,7 @@ def main(argv: list[str] | None = None) -> int:
             max_tickers=max(1, args.max_tickers),
             cache_dir=cache_dir,
             split=args.split,
+            universe_path=Path(args.universe),
         )
     except Exception as e:
         logger.error("전략 백테스트 중단 (직전 파일 보존): %s", e)
@@ -701,9 +722,22 @@ def main(argv: list[str] | None = None) -> int:
         text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out_path)
+    # 종목별 상세 카드용 파일(bt/<code>.json) — 상위 종목은 backtest_strategies.json에, 나머지는 지연 로딩
+    if extra_files:
+        for rel_path, payload in extra_files.items():
+            target = out_path.parent / rel_path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            tmp_item = target.with_suffix(".json.tmp")
+            tmp_item.write_text(
+                json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                encoding="utf-8",
+            )
+            tmp_item.replace(target)
+        logger.info("종목별 백테스트 파일 %d개 갱신 (bt/*.json)", len(extra_files))
     logger.info(
-        "backtest_strategies.json 생성 완료 (%d종목, %.1f KB, warnings=%d)",
+        "backtest_strategies.json 생성 완료 (지수 %d종목, 전체 %d종목, %.1f KB, warnings=%d)",
         len(doc.get("tickers", {})),
+        len(extra_files) or len(doc.get("tickers", {})),
         out_path.stat().st_size / 1024.0,
         len(doc.get("warnings", [])),
     )

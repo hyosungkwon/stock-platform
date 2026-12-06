@@ -120,10 +120,11 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
         errors.append("[signals.json] signals는 비어있지 않은 리스트여야 합니다.")
         signals = []
 
+    # 2026-12-07~ 목록 슬림화: 무거운 필드(tf_agreement·macd·bb·weekly·entry_plan·relative_strength·
+    # 상세 스냅샷·전체 근거문장)는 detail/<code>.json 으로 분리했다. 여기서는 목록 계약만 검사한다.
     required_sig_keys = (
         "ticker", "code", "name", "market", "currency", "price",
-        "status", "color", "final_score", "tf_agreement",
-        "rsi", "macd", "bb_upper", "bb_lower", "daily", "weekly", "signals",
+        "status", "color", "final_score", "rsi", "factors", "daily", "signals",
     )
     sig_codes: set[str] = set()
     for i, item in enumerate(signals):
@@ -135,7 +136,7 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
                 errors.append(f"[signals.json] signals[{i}] ({item.get('ticker', '?')}) 필수 키 누락: {k}")
         if not isinstance(item.get("final_score"), int):
             errors.append(f"[signals.json] signals[{i}].final_score는 int여야 합니다.")
-        if item.get("score_model"):
+        if item.get("composite") is not None:
             comp = item.get("composite")
             if not isinstance(comp, (int, float)) or not (0 <= comp <= 100):
                 errors.append(f"[signals.json] signals[{i}].composite는 0~100 숫자여야 합니다.")
@@ -146,10 +147,8 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
                 for fk in ("trend", "volume", "rs", "rr", "momentum", "risk"):
                     if fk not in factors:
                         errors.append(f"[signals.json] signals[{i}].factors.{fk} 누락")
-            if not isinstance(item.get("risk_reward"), dict):
-                errors.append(f"[signals.json] signals[{i}].risk_reward 누락")
-            if not isinstance(item.get("entry_plan"), dict):
-                errors.append(f"[signals.json] signals[{i}].entry_plan 누락")
+            if "risk_reward" in item and not isinstance(item.get("risk_reward"), dict):
+                errors.append(f"[signals.json] signals[{i}].risk_reward는 dict여야 합니다.")
         daily = item.get("daily", {})
         if not isinstance(daily, dict) or not isinstance(daily.get("snapshot"), dict):
             errors.append(f"[signals.json] signals[{i}].daily.snapshot 누락")
@@ -197,11 +196,29 @@ def _validate_market(doc: dict, errors: list[str]) -> None:
 
 
 def _validate_charts(doc: dict, errors: list[str]) -> None:
-    if doc.get("schema") != 1:
-        errors.append("[charts.json] schema는 1이어야 합니다.")
+    """
+    schema 1: tickers.{sym} = {d:[YYMMDD...], c:[종가...]}
+    schema 2(2026-12-07~): 매니페스트 — 공유 dates + tickers.{sym} = {points, last}.
+      실제 시계열은 같은 폴더의 charts/<code>.json 으로 분리(지연 로딩).
+    """
+    schema = doc.get("schema")
+    if schema not in (1, 2):
+        errors.append("[charts.json] schema는 1 또는 2여야 합니다.")
     tickers = doc.get("tickers")
     if not isinstance(tickers, dict) or len(tickers) == 0:
         errors.append("[charts.json] tickers는 비어있지 않은 dict여야 합니다.")
+        return
+    if schema == 2:
+        dates = doc.get("dates")
+        if not isinstance(dates, list) or len(dates) == 0:
+            errors.append("[charts.json] schema 2에는 dates(공유 날짜 배열)가 필요합니다.")
+        for sym, item in tickers.items():
+            if not isinstance(item, dict):
+                errors.append(f"[charts.json] tickers.{sym}은 dict여야 합니다.")
+                continue
+            pts = item.get("points")
+            if isinstance(pts, bool) or not isinstance(pts, int) or pts <= 0:
+                errors.append(f"[charts.json] tickers.{sym}.points는 1 이상의 정수여야 합니다.")
         return
     for sym, series in tickers.items():
         if not isinstance(series, dict):
@@ -394,6 +411,20 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             continue
         _check_recursive(doc, jpath.name, "", errors)
         loaded[jpath.name] = doc
+
+    # 지연 로딩 파일(detail/·charts/·bt/) — 작은 파일이어야 하고 JSON이어야 한다
+    for sub in ("detail", "charts", "bt"):
+        subdir = data_dir / sub
+        if not subdir.is_dir():
+            continue
+        for jpath in sorted(subdir.glob("*.json")):
+            size = jpath.stat().st_size
+            if size > 64 * 1024:
+                errors.append(f"[{sub}/{jpath.name}] 파일 크기 초과: {size / 1024:.1f}KB > 64KB")
+            try:
+                json.loads(jpath.read_text(encoding="utf-8"), parse_constant=_reject_nonstandard_json_constant)
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"[{sub}/{jpath.name}] JSON 파싱 실패: {e}")
 
     if "meta.json" in loaded:
         _validate_meta(loaded["meta.json"], errors)

@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from core.market import (
+    fetch_ohlcv_batch,
     US_SECTOR_ETFS,
     fetch_indices,
     fetch_ohlcv,
@@ -85,6 +86,34 @@ DEFAULT_UNIVERSE: list[str] = [
     # 미국 헬스케어 · 금융 · 소비재 · 에너지
     "LLY", "JPM", "V", "COST", "BRK-B", "XOM",
 ]
+
+
+UNIVERSE_PATH = "universe.json"
+
+
+def load_universe(path: str | Path = UNIVERSE_PATH) -> Optional[dict]:
+    """universe.json(분석 유니버스) 로드 — 없으면 None(레거시 DEFAULT_UNIVERSE 사용)."""
+    p = Path(path)
+    if not p.exists():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        logger.warning("universe.json 파싱 실패(무시): %s", e)
+        return None
+    items = [
+        {"symbol": str(t.get("symbol", "")).strip(), "name": str(t.get("name", "")).strip(),
+         "sector": str(t.get("sector", "")).strip()}
+        for t in (data.get("tickers") or [])
+        if isinstance(t, dict) and str(t.get("symbol", "")).strip()
+    ]
+    if not items:
+        return None
+    try:
+        cap = int(data.get("max_tickers") or len(items))
+    except Exception:  # noqa: BLE001
+        cap = len(items)
+    return {"max_tickers": max(1, cap), "tickers": items}
 
 
 def now_kst_iso() -> str:
@@ -164,7 +193,7 @@ def enrich_watchlist(
         code = str(raw_item.get("code", "")).strip()
         matched = signals_by_code.get(code)
         if matched:
-            snap = matched.get("daily", {}).get("snapshot", {})
+            snap = matched.get("daily", {}).get("snapshot", {}) if isinstance(matched.get("daily"), dict) else {}
             enriched.update({
                 "ticker": matched["ticker"],
                 "price": matched["price"],
@@ -173,9 +202,9 @@ def enrich_watchlist(
                 "color": matched["color"],
                 "final_score": matched["final_score"],
                 "rsi": matched["rsi"],
-                "bb_lower": matched["bb_lower"],
-                "bb_upper": matched["bb_upper"],
-                "breakout_52w": bool(snap.get("breakout_52w", False)),
+                "bb_lower": matched.get("bb_lower", (snap or {}).get("bb_lower")),
+                "bb_upper": matched.get("bb_upper", (snap or {}).get("bb_upper")),
+                "breakout_52w": bool(matched.get("breakout_52w", snap.get("breakout_52w", False))),
             })
             bt_item = (bt_tickers or {}).get(matched["ticker"])
             rec = (bt_item or {}).get("recommended") if isinstance(bt_item, dict) else None
@@ -195,14 +224,16 @@ def select_universe(
     watchlist_items: list[dict],
     max_tickers: int = 35,
     custom_codes: Optional[list[str]] = None,
+    universe_items: Optional[list[dict]] = None,
 ) -> list[dict]:
     """
     감시 종목을 최우선으로 두고 중복 없이 최대 max_tickers 종목 목록을 구성합니다.
+    `universe_items`(universe.json)가 있으면 DEFAULT_UNIVERSE 대신 그 순서를 사용합니다.
     """
     seen: set[str] = set()
     universe: list[dict] = []
 
-    def add_ticker(raw: str, name_override: str = "") -> None:
+    def add_ticker(raw: str, name_override: str = "", sector_override: str = "") -> None:
         if len(universe) >= max_tickers:
             return
         resolved = resolve_ticker(raw)
@@ -215,6 +246,7 @@ def select_universe(
             "name": get_stock_name(resolved, fallback=name_override),
             "market": ticker_market(resolved),
             "currency": ticker_currency(resolved),
+            "sector": sector_override or (get_ticker_sector(resolved) or ""),
         })
 
     # 1) custom_codes가 명시되면 watchlist + custom_codes만 사용
@@ -234,8 +266,12 @@ def select_universe(
         if code:
             add_ticker(code, name_override=str(item.get("name", "")).strip())
 
-    for sym in DEFAULT_UNIVERSE:
-        add_ticker(sym)
+    if universe_items:
+        for item in universe_items:
+            add_ticker(item.get("symbol", ""), str(item.get("name") or ""), str(item.get("sector") or ""))
+    else:
+        for sym in DEFAULT_UNIVERSE:
+            add_ticker(sym)
 
     return universe
 
@@ -980,12 +1016,13 @@ def _update_virtual_sim(
 def build_all_snapshots(
     out_dir: str | Path,
     watchlist_path: str | Path = "watchlist.json",
-    max_tickers: int = 35,
+    max_tickers: Optional[int] = None,
     custom_codes: Optional[list[str]] = None,
     cache_dir: Optional[str] = "cache",
     ttl_sec: int = 600,
     sim_config_path: str | Path = "sim_config.json",
     orders_path: Optional[str | Path] = "sim_orders.json",
+    universe_path: str | Path = UNIVERSE_PATH,
 ) -> tuple[dict[str, dict], Optional[dict]]:
     """
     모든 공개 스냅샷 페이로드(signals, charts, market, sim, meta)를 생성해 반환합니다.
@@ -993,6 +1030,19 @@ def build_all_snapshots(
     """
     out_path = Path(out_dir)
     generated_at = now_kst_iso()
+
+    # 유니버스 SSOT: universe.json이 있으면 종목 목록·상한 모두 그 파일이 결정한다.
+    uni = load_universe(universe_path)
+    if uni:
+        effective_cap = int(uni["max_tickers"])
+        if max_tickers is not None and int(max_tickers) != effective_cap:
+            logger.info(
+                "유니버스 상한: universe.json(%d종목) 우선 — 레거시 --max-tickers=%s 무시",
+                effective_cap, max_tickers,
+            )
+        max_tickers = effective_cap
+    else:
+        max_tickers = int(max_tickers or 35)
 
     prev_signals_doc = load_json_if_exists(out_path / "signals.json") or {}
     prev_charts_doc = load_json_if_exists(out_path / "charts.json") or {}
@@ -1023,7 +1073,10 @@ def build_all_snapshots(
         sectors = prev_market_doc["sectors"]
 
     # 2) 종목 유니버스 OHLCV 사전 조회 + 섹터별 20일 기준 수익률 집계
-    universe = select_universe(wl_items, max_tickers=max_tickers, custom_codes=custom_codes)
+    universe = select_universe(
+        wl_items, max_tickers=int(max_tickers), custom_codes=custom_codes,
+        universe_items=(uni or {}).get("tickers"),
+    )
 
     sector_ret_map: dict[str, tuple[str, float]] = {}
     for row in sectors.get("us", []):
@@ -1034,19 +1087,28 @@ def build_all_snapshots(
         if row.get("sector") and row.get("m1") is not None:
             kr_sec_buckets.setdefault(row["sector"], []).append(float(row["m1"]))
 
+    # 유니버스 OHLCV는 배치(yf.download 청크)로 한 번에 — 200종목도 수십 초.
     fetched_dfs: dict[str, pd.DataFrame] = {}
+    batch = fetch_ohlcv_batch(
+        [item["ticker"] for item in universe],
+        period="2y",
+        cache_dir=cache_dir,
+        ttl_sec=ttl_sec,
+    )
     for item in universe:
         t = item["ticker"]
         try:
-            df = fetch_ohlcv(t, period="2y", cache_dir=cache_dir, ttl_sec=ttl_sec)
-            if not df.empty and len(df) >= 60:
+            df = batch.get(t)
+            if df is not None and not df.empty and len(df) >= 60:
                 fetched_dfs[t] = df
-                sec_key = get_ticker_sector(t)
+                sec_key = item.get("sector") or get_ticker_sector(t)
                 if sec_key and is_korean_ticker(t) and len(df) >= 21:
                     c_now = float(df["Close"].iloc[-1])
                     c_20 = float(df["Close"].iloc[-21])
                     if c_20 > 0:
                         kr_sec_buckets.setdefault(sec_key, []).append((c_now / c_20 - 1.0) * 100.0)
+            else:
+                logger.warning("OHLCV 없음(%s) — 직전 스냅샷 유지", t)
         except Exception as e:
             logger.warning("OHLCV prefetch failed (%s): %s", t, e)
 
@@ -1056,6 +1118,7 @@ def build_all_snapshots(
 
     signals_list: list[dict] = []
     charts_map: dict[str, dict] = {}
+    detail_files: dict[str, dict] = {}
     fresh_count = 0
 
     for item in universe:
@@ -1109,32 +1172,53 @@ def build_all_snapshots(
                 "price_pct_1d": snap.get("price_pct_1d", 0.0),
                 "status": sig.get("status", "관망 (중립)"),
                 "color": sig.get("color", "gray"),
-                "score_model": sig.get("score_model", "mf_v1"),
                 "composite": sig.get("composite", 50.0),
                 "final_score": int(sig.get("final_score", 0)),
-                "final_score_legacy": int(sig.get("final_score_legacy", sig.get("final_score", 0))),
-                "factors": sig.get("factors", {}),
-                "risk_reward": sig.get("risk_reward", {}),
-                "relative_strength": sig.get("relative_strength", {}),
-                "entry_plan": sig.get("entry_plan", {}),
+                "risk_reward": {"rr": (sig.get("risk_reward") or {}).get("rr")},
+                "breakout_52w": bool(snap.get("breakout_52w", False)),
+                "factors": {
+                    k: {"score": v.get("score"), "weight": v.get("weight")}
+                    for k, v in (sig.get("factors") or {}).items()
+                    if isinstance(v, dict)
+                },
                 "flags": list(sig.get("flags", [])),
-                "tf_agreement": sig.get("tf_agreement", "N/A"),
                 "rsi": round(safe_number(sig.get("rsi")), 2),
-                "macd": round(safe_number(sig.get("macd")), 2),
-                "bb_upper": round(safe_number(sig.get("bb_upper")), price_dec) if price_dec > 0 else round(safe_number(sig.get("bb_upper"))),
-                "bb_lower": round(safe_number(sig.get("bb_lower")), price_dec) if price_dec > 0 else round(safe_number(sig.get("bb_lower"))),
+                # n8n 알림 노드가 읽는 최소 스냅샷(전체 스냅샷은 detail/*.json)
                 "daily": {
                     "score": int(daily.get("score", 0)),
                     "valid": bool(daily.get("valid", False)),
-                    "snapshot": snap,
+                    "snapshot": {
+                        k: snap.get(k)
+                        for k in (
+                            "rsi", "stoch_k", "bb_lower", "price", "vol_ratio",
+                            "breakout_52w", "bullish_align", "vol_surge", "atr_ratio", "bb_width",
+                        )
+                        if k in snap
+                    },
                 },
-                "weekly": {
-                    "valid": bool(weekly.get("valid", False)),
-                    "score": int(weekly.get("score", 0)),
-                },
-                "signals": list(sig.get("signals", [])),
+                "signals": list(sig.get("signals", []))[:1],
             }
             signals_list.append(entry)
+            detail_files[f"detail/{item['code']}.json"] = {
+                "ticker": t,
+                "code": item["code"],
+                "name": item["name"],
+                "generated_at": generated_at,
+                # 목록(signals.json)에 담지 않은 무거운 필드 — 상세 화면에서만 내려받는다.
+                "factors": sig.get("factors", {}),
+                "relative_strength": sig.get("relative_strength", {}),
+                "entry_plan": sig.get("entry_plan", {}),
+                "risk_reward": sig.get("risk_reward", {}),
+                "daily_snapshot": snap,
+                "signals": list(sig.get("signals", [])),
+                "score_model": sig.get("score_model", "mf_v1"),
+                "final_score_legacy": int(sig.get("final_score_legacy", sig.get("final_score", 0))),
+                "tf_agreement": sig.get("tf_agreement", "N/A"),
+                "macd": round(safe_number(sig.get("macd")), 2),
+                "bb_upper": round(safe_number(sig.get("bb_upper")), price_dec) if price_dec > 0 else round(safe_number(sig.get("bb_upper"))),
+                "bb_lower": round(safe_number(sig.get("bb_lower")), price_dec) if price_dec > 0 else round(safe_number(sig.get("bb_lower"))),
+                "weekly": {"valid": bool(weekly.get("valid", False)), "score": int(weekly.get("score", 0))},
+            }
             charts_map[t] = _compact_chart_series(df, is_kr=is_kr, max_days=252)
             fresh_count += 1
         except Exception as e:
@@ -1162,10 +1246,26 @@ def build_all_snapshots(
         "watchlist": watchlist_enriched,
     })
 
+    # charts.json 은 '매니페스트'(공유 날짜 + 종목별 요약)로 가볍게, 실제 시계열은
+    # charts/<code>.json 으로 쪼개 상세 화면에서만 내려받는다(초기 로딩 절감).
+    code_by_ticker = {item["ticker"]: item["code"] for item in universe}
+    shared_dates: list[str] = []
+    chart_manifest: dict[str, dict] = {}
+    extra_files: dict[str, dict] = {}
+    for t, series in charts_map.items():
+        closes = series.get("c") or []
+        dates = series.get("d") or []
+        if not shared_dates and dates:
+            shared_dates = dates
+        chart_manifest[t] = {"points": len(closes), "last": closes[-1] if closes else None}
+        code = code_by_ticker.get(t) or ticker_code(t)
+        extra_files[f"charts/{code}.json"] = {"ticker": t, "d": dates, "c": closes}
+
     charts_payload = sanitize_json({
-        "schema": SCHEMA_VERSION,
+        "schema": 2,
         "generated_at": generated_at,
-        "tickers": charts_map,
+        "dates": shared_dates,
+        "tickers": chart_manifest,
     })
 
     top_candidates = sorted(
@@ -1241,6 +1341,8 @@ def build_all_snapshots(
             "signals": len(signals_list),
             "watchlist": len(watchlist_enriched),
             "charts": len(charts_map),
+            "details": len(detail_files),
+            "universe": int(max_tickers),
             "indices": len(indices_summary),
             "us_sectors": len(sectors.get("us", [])),
             "kr_sectors": len(sectors.get("kr", [])),
@@ -1251,6 +1353,7 @@ def build_all_snapshots(
     })
 
     payloads: dict[str, dict] = {
+        "__extra_files__": {**extra_files, **detail_files},
         "signals.json": signals_payload,
         "charts.json": charts_payload,
         "market.json": market_payload,

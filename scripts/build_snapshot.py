@@ -45,7 +45,8 @@ def _write_json_atomic(path: Path, payload: dict, compact: bool = False) -> int:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build L1 public JSON snapshots for GitHub Pages.")
     parser.add_argument("--out", default="docs/data", help="출력 디렉터리 (기본: docs/data)")
-    parser.add_argument("--max-tickers", type=int, default=35, help="최대 분석 종목 수 (기본: 35)")
+    parser.add_argument("--max-tickers", type=int, default=None, help="최대 분석 종목 수 (미지정 시 universe.json의 max_tickers)")
+    parser.add_argument("--universe", default="universe.json", help="universe.json 경로 (없으면 레거시 DEFAULT_UNIVERSE)")
     parser.add_argument("--codes", default="", help="쉼표로 구분된 분석 종목 코드 (예: 005930,267260,NVDA)")
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로 (읽기 전용)")
     parser.add_argument("--sim-config", default="sim_config.json", help="모의투자 전략 설정 JSON 경로 (없으면 기본값)")
@@ -64,9 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     orders_path = None if args.no_orders else Path(args.orders)
 
     logger.info(
-        "스냅샷 빌드 시작 (out=%s, max_tickers=%d, custom_codes=%s, orders=%s)",
+        "스냅샷 빌드 시작 (out=%s, max_tickers=%s, universe=%s, custom_codes=%s, orders=%s)",
         out_dir,
-        args.max_tickers,
+        args.max_tickers if args.max_tickers is not None else "universe.json",
+        args.universe,
         custom_codes or "default",
         orders_path or "disabled",
     )
@@ -75,11 +77,12 @@ def main(argv: list[str] | None = None) -> int:
         payloads, orders_doc = build_all_snapshots(
             out_dir=out_dir,
             watchlist_path=watchlist_path,
-            max_tickers=max(1, args.max_tickers),
+            max_tickers=(max(1, args.max_tickers) if args.max_tickers is not None else None),
             custom_codes=custom_codes,
             cache_dir=cache_dir,
             sim_config_path=Path(args.sim_config),
             orders_path=orders_path,
+            universe_path=Path(args.universe),
         )
     except RuntimeError as e:
         logger.error("스냅샷 빌드 중단 (직전 파일 유지): %s", e)
@@ -88,9 +91,18 @@ def main(argv: list[str] | None = None) -> int:
         logger.exception("스냅샷 빌드 중 예기치 못한 오류: %s", e)
         return 1
 
+    extra_files = payloads.pop("__extra_files__", {}) or {}
+    written_extra = 0
+    for rel_path, data in extra_files.items():
+        target = out_dir / rel_path
+        _write_json_atomic(target, data, compact=True)
+        written_extra += 1
+    if written_extra:
+        logger.info("상세/차트 파일 %d개 갱신 (detail/*.json, charts/*.json)", written_extra)
+
     for filename, data in payloads.items():
-        # charts.json은 200KB 상한 여유 확보를 위해 콤팩트 포맷 사용
-        compact = filename == "charts.json"
+        # charts.json·signals.json은 200KB 상한 여유 확보를 위해 콤팩트 포맷 사용
+        compact = filename in ("charts.json", "signals.json")
         size = _write_json_atomic(out_dir / filename, data, compact=compact)
         # 혹시 다른 파일도 180KB를 넘으면 콤팩트 포맷으로 자동 전환
         if not compact and size > 180 * 1024:

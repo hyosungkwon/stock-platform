@@ -39,6 +39,7 @@ def _make_sample_env(tmp_path: Path) -> tuple[Path, Path]:
                 "price": 1258000, "status": "관망", "color": "gray", "final_score": 2, "tf_agreement": "혼조",
                 "rsi": 59.9, "macd": 100.0, "bb_upper": 1400000, "bb_lower": 1200000,
                 "daily": {"snapshot": {}}, "weekly": {"valid": True}, "signals": [],
+                "factors": {"trend": {"score": 60.0, "weight": 0.25}},
                 "relative_strength": {"rel_20": 5.2, "sector_rel_20": 14.0},
                 "risk_reward": {"rr": 1.8}, "flags": [],
             },
@@ -47,6 +48,7 @@ def _make_sample_env(tmp_path: Path) -> tuple[Path, Path]:
                 "price": 201000, "status": "매수 검토", "color": "orange", "final_score": 6, "tf_agreement": "일치",
                 "rsi": 44.2, "macd": 50.0, "bb_upper": 215000, "bb_lower": 185000,
                 "daily": {"snapshot": {}}, "weekly": {"valid": True}, "signals": [],
+                "factors": {"trend": {"score": 60.0, "weight": 0.25}},
                 "flags": ["pullback_in_uptrend"],
             },
             {
@@ -54,6 +56,7 @@ def _make_sample_env(tmp_path: Path) -> tuple[Path, Path]:
                 "price": 29500, "status": "매도 검토", "color": "blue", "final_score": -6, "tf_agreement": "일치",
                 "rsi": 28.5, "macd": -20.0, "bb_upper": 33000, "bb_lower": 29000,
                 "daily": {"snapshot": {}}, "weekly": {"valid": True}, "signals": [],
+                "factors": {"trend": {"score": 40.0, "weight": 0.25}},
                 "flags": ["falling_knife"],
             },
         ],

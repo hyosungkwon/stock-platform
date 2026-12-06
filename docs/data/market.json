@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T00:09:47+09:00",
-  "usdkrw": 1322.7,
+  "generated_at": "2026-12-07T01:33:27+09:00",
+  "usdkrw": 1318.08,
   "indices": [
     {
       "key": "KOSPI",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1322.7,
-      "change_pct_1d": 0.48,
-      "change_pct_1w": -0.66
+      "price": 1318.08,
+      "change_pct_1d": 0.13,
+      "change_pct_1w": -1.01
     },
     {
       "key": "VIX",
@@ -68,7 +68,7 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1322.7,
+    "usdkrw": 1318.08,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 52.9,
@@ -334,6 +334,97 @@
   },
   "top_candidates": [
     {
+      "ticker": "LLY",
+      "code": "LLY",
+      "name": "Eli Lilly",
+      "market": "US",
+      "currency": "USD",
+      "price": 1424.07,
+      "price_pct_1d": 2.38,
+      "final_score": 6,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 46.51
+    },
+    {
+      "ticker": "018260.KS",
+      "code": "018260",
+      "name": "삼성SDS",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 238000,
+      "price_pct_1d": 2.37,
+      "final_score": 6,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 53.67
+    },
+    {
+      "ticker": "COP",
+      "code": "COP",
+      "name": "ConocoPhillips",
+      "market": "US",
+      "currency": "USD",
+      "price": 137.33,
+      "price_pct_1d": -0.13,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 41.78
+    },
+    {
+      "ticker": "SCHD",
+      "code": "SCHD",
+      "name": "배당 ETF",
+      "market": "US",
+      "currency": "USD",
+      "price": 35.71,
+      "price_pct_1d": 0.34,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 45.59
+    },
+    {
+      "ticker": "028050.KS",
+      "code": "028050",
+      "name": "삼성E&A",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 66200,
+      "price_pct_1d": 0.76,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 46.38
+    },
+    {
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 204500,
+      "price_pct_1d": -3.31,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 48.51
+    },
+    {
+      "ticker": "326030.KS",
+      "code": "326030",
+      "name": "SK바이오팜",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 90300,
+      "price_pct_1d": -2.27,
+      "final_score": 5,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 52.6
+    },
+    {
       "ticker": "068270.KS",
       "code": "068270",
       "name": "셀트리온",
@@ -347,121 +438,30 @@
       "rsi": 53.15
     },
     {
-      "ticker": "AAPL",
-      "code": "AAPL",
-      "name": "Apple",
+      "ticker": "SBUX",
+      "code": "SBUX",
+      "name": "Starbucks",
       "market": "US",
       "currency": "USD",
-      "price": 345.87,
-      "price_pct_1d": -0.28,
-      "final_score": 3,
+      "price": 109.37,
+      "price_pct_1d": -0.03,
+      "final_score": 5,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 38.03
+      "rsi": 57.86
     },
     {
-      "ticker": "055550.KS",
-      "code": "055550",
-      "name": "신한지주",
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
       "market": "KR",
       "currency": "KRW",
-      "price": 87200,
-      "price_pct_1d": -0.8,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 41.78
-    },
-    {
-      "ticker": "META",
-      "code": "META",
-      "name": "Meta Platforms",
-      "market": "US",
-      "currency": "USD",
-      "price": 625.7,
-      "price_pct_1d": -0.29,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 46.12
-    },
-    {
-      "ticker": "042700.KS",
-      "code": "042700",
-      "name": "한미반도체",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 169100,
-      "price_pct_1d": -7.7,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 49.73
-    },
-    {
-      "ticker": "TSLA",
-      "code": "TSLA",
-      "name": "Tesla",
-      "market": "US",
-      "currency": "USD",
-      "price": 410.65,
-      "price_pct_1d": -3.32,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 56.55
-    },
-    {
-      "ticker": "000660.KS",
-      "code": "000660",
-      "name": "SK하이닉스",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 1253000,
-      "price_pct_1d": -6.28,
-      "final_score": 2,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 59.54
-    },
-    {
-      "ticker": "AVGO",
-      "code": "AVGO",
-      "name": "Broadcom",
-      "market": "US",
-      "currency": "USD",
-      "price": 317.18,
-      "price_pct_1d": -7.82,
-      "final_score": 1,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 41.66
-    },
-    {
-      "ticker": "000270.KS",
-      "code": "000270",
-      "name": "기아",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 97900,
-      "price_pct_1d": -1.11,
-      "final_score": 1,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 55.05
-    },
-    {
-      "ticker": "035720.KS",
-      "code": "035720",
-      "name": "카카오",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 30450,
-      "price_pct_1d": -4.09,
-      "final_score": 0,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 40.57
+      "price": 47700,
+      "price_pct_1d": -3.44,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 58.37
     }
   ]
 }

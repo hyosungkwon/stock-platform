@@ -339,6 +339,92 @@ def fetch_ohlcv(
         return pd.DataFrame()
 
 
+def _slice_batch_ohlcv(raw: pd.DataFrame, symbol: str) -> pd.DataFrame:
+    """배치 yf.download 결과에서 단일 종목 OHLCV 프레임을 추출한다."""
+    try:
+        if raw is None or raw.empty:
+            return pd.DataFrame()
+        if isinstance(raw.columns, pd.MultiIndex):
+            lvl1 = raw.columns.get_level_values(1)
+            lvl0 = raw.columns.get_level_values(0)
+            if symbol in lvl1:
+                df = raw.xs(symbol, axis=1, level=1)
+            elif symbol in lvl0:
+                df = raw[symbol]
+            else:
+                return pd.DataFrame()
+        else:
+            if "Close" not in raw.columns:
+                return pd.DataFrame()
+            df = raw
+        keep = [c for c in ("Open", "High", "Low", "Close", "Volume") if c in df.columns]
+        df = df[keep].dropna(subset=["Close"])
+        if isinstance(df.index, pd.DatetimeIndex) and df.index.tz is not None:
+            df.index = df.index.tz_localize(None)
+        return df.sort_index()
+    except Exception:
+        return pd.DataFrame()
+
+
+def fetch_ohlcv_batch(
+    tickers: list[str],
+    period: str = "2y",
+    cache_dir: Optional[str] = None,
+    ttl_sec: int = 600,
+    chunk_size: int = 40,
+) -> dict[str, pd.DataFrame]:
+    """여러 종목 OHLCV를 청크 단위 배치(yf.download)로 한 번에 가져온다.
+
+    종목당 HTTP 1회(단건 루프) 대비 40종목 = 1회로 줄어 200종목도 수십 초 안에 끝난다.
+    실패한 청크는 단건 조회로 1회만 폴백하고, 그래도 없으면 빈 DataFrame을 돌려준다.
+    캐시(cache_dir)는 기존 `fetch_ohlcv`와 같은 파일명 규칙을 공유한다.
+    """
+    out: dict[str, pd.DataFrame] = {}
+    targets: list[str] = []
+    for sym in tickers:
+        t = str(sym).upper().strip()
+        if not t or t in out or t in targets:
+            continue
+        cpath = _cache_path(cache_dir, f"ohlcv_{t}_{period}") if cache_dir else None
+        if cpath is not None and ttl_sec > 0:
+            cached = _read_cached_df(cpath, ttl_sec)
+            if cached is not None and not cached.empty:
+                out[t] = cached
+                continue
+        targets.append(t)
+
+    for i in range(0, len(targets), max(1, chunk_size)):
+        chunk = targets[i : i + max(1, chunk_size)]
+        try:
+            raw = yf.download(
+                chunk if len(chunk) > 1 else chunk[0],
+                period=period,
+                interval="1d",
+                progress=False,
+                auto_adjust=True,
+                threads=True,
+                group_by="column",
+            )
+        except Exception as e:  # noqa: BLE001
+            logger.warning("배치 OHLCV 실패(%d종목): %s", len(chunk), e)
+            raw = pd.DataFrame()
+
+        for sym in chunk:
+            df = _slice_batch_ohlcv(raw, sym)
+            if df.empty:
+                # 단건 폴백 1회
+                df = fetch_ohlcv(sym, period=period, cache_dir=None, ttl_sec=0)
+            if df is not None and not df.empty:
+                out[sym] = df
+                cpath = _cache_path(cache_dir, f"ohlcv_{sym}_{period}") if cache_dir else None
+                if cpath is not None and ttl_sec > 0:
+                    try:
+                        _write_cached_df(cpath, df)
+                    except Exception:  # noqa: BLE001
+                        pass
+    return out
+
+
 def _extract_batch_close(raw: pd.DataFrame, symbol: str) -> pd.Series:
     """배치 yf.download 결과에서 단일 종목 Close Series를 안전하게 추출."""
     if raw is None or raw.empty:
