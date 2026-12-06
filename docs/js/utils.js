@@ -31,7 +31,13 @@ export function fmtKrw(val) {
 export function fmtKrwCompact(val) {
   if (val === null || val === undefined || !Number.isFinite(Number(val))) return "—";
   const n = Number(val);
-  if (Math.abs(n) >= 10000) return `${fmtNum(Math.round(n / 10000), 0)}만`;
+  const abs = Math.abs(n);
+  if (abs >= 100000000) return `${(n / 100000000).toFixed(1)}억`;
+  if (abs >= 10000) {
+    const man = n / 10000;
+    // 1,000만 근처에서 축 눈금이 모두 같은 값으로 보이지 않도록 소수 1자리 유지
+    return `${man.toFixed(Math.abs(man) < 10000 ? 1 : 0)}만`;
+  }
   return fmtNum(Math.round(n), 0);
 }
 

@@ -253,7 +253,7 @@ export function renderSimCharts() {
       : `<strong>${positions.length}종목</strong><span>현금 ${fmtNum(sim.cash_weight_pct, 0)}%</span>`;
   }
   const allocBadge = document.getElementById("sim-alloc-badge");
-  if (allocBadge) allocBadge.textContent = isColdAlloc ? "보유 0종목" : `보유 ${positions.length}종목`;
+  if (allocBadge) allocBadge.textContent = isColdAlloc ? "보유 0종목" : "";
   const allocNote = document.getElementById("sim-alloc-note");
   if (allocNote) {
     allocNote.textContent = isColdAlloc

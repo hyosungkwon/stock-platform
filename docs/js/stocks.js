@@ -107,6 +107,11 @@ export function renderStockList() {
 
   if (!state.selectedTicker || !findSignal(state.selectedTicker)) {
     state.selectedTicker = items[0].ticker;
+  } else if (!items.some((s) => s.ticker === state.selectedTicker)) {
+    // 시장/조건 필터로 현재 상세 종목이 목록에서 빠지면 첫 종목으로 이동(상세가 따로 놀지 않게)
+    state.selectedTicker = items[0].ticker;
+    syncHash(false);
+    renderStockDetail();
   }
 
   const limit = Math.max(20, Number(state.listLimit) || 40);
