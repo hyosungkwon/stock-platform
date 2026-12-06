@@ -223,7 +223,7 @@ export function renderIndexCardHtml(idx) {
         <span class="${pctClass(idx.change_pct_1w)}">1W ${fmtPct(idx.change_pct_1w)}</span>
       </div>
       <div class="index-val">${fmtNum(idx.price, dec)}${unitSuffix}</div>
-      <div class="index-chg ${pctClass(idx.change_pct_1d)}">${fmtPct(idx.change_pct_1d)}</div>
+      <div class="index-chg ${pctClass(idx.change_pct_1d)}"><span class="index-chg-lbl">1D</span> ${fmtPct(idx.change_pct_1d)}</div>
     </div>`;
 }
 

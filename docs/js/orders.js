@@ -1,4 +1,4 @@
-import { GH_DISPATCH_API, GH_ORDERS_API, GH_ORDERS_LOG } from "./constants.js";
+import { GH_DISPATCH_API, GH_ORDERS_API, GH_ORDERS_LOG, DEFAULT_SIM_SETTINGS } from "./constants.js";
 import { appActions, findSignal, getStoredPat, state } from "./state.js";
 import { b64utf8, decodeB64Utf8, esc, fetchOptionalJson, fmtKrw, fmtNum, fmtPrice, nowKstIso, openSheet } from "./utils.js";
 
@@ -12,6 +12,35 @@ export const simOrderState = {
   action: "BUY",
   pollTimer: null,
 };
+
+// §9.5 주문 거절 코드 → 한 줄 안내 (원문 메시지는 그대로 함께 보여 준다)
+export const ORDER_REJECT_REASONS = {
+  INSUFFICIENT_CASH: "가용 현금이 부족합니다.",
+  QTY_EXCEEDS_POSITION: "보유 수량보다 많이 매도할 수 없습니다.",
+  PRICE_OUT_OF_RANGE: "지정가가 현재가 허용 범위를 벗어났습니다.",
+  ORDER_EXCEEDS_MAX: "1회 수동 주문 상한을 넘었습니다.",
+  EXPIRED: "지정가 주문이 24시간 안에 체결되지 않아 만료됐습니다.",
+};
+
+export function describeReject(code) {
+  return ORDER_REJECT_REASONS[String(code || "")] || "정산 엔진이 주문을 거절했습니다.";
+}
+
+/** 1회 수동 주문 상한 — sim.json(스냅샷 반영값) → 브라우저 설정 → 기본값 순서로 읽는다(하드코딩 금지). */
+export function getMaxOrderKrw() {
+  const fromSnapshot = Number(state.sim?.strategy?.max_order_krw);
+  if (Number.isFinite(fromSnapshot) && fromSnapshot > 0) return fromSnapshot;
+  const fromSettings = Number(state.simSettings?.max_order_krw);
+  if (Number.isFinite(fromSettings) && fromSettings > 0) return fromSettings;
+  return Number(DEFAULT_SIM_SETTINGS.max_order_krw || 3000000);
+}
+
+function syncOrderSubmitEnabled(overCap) {
+  const btn = document.getElementById("ord-submit-btn");
+  if (!btn) return;
+  btn.disabled = !getStoredPat() || Boolean(overCap);
+  btn.classList.toggle("is-capped", Boolean(overCap));
+}
 
 export function setSimOrderFeedback(msg, kind = "ok") {
   const el = document.getElementById("sim-order-feedback");
@@ -49,6 +78,7 @@ export function renderSimOrdersLog() {
       const isBuy = r.action === "BUY";
       const badgeCls = ok ? "badge-emerald" : "badge-up";
       const badgeTxt = ok ? "체결" : `거절(${r.reason_code || "ERR"})`;
+      const reasonTxt = ok ? "" : describeReject(r.reason_code);
       const tsTxt = r.ts ? String(r.ts).slice(5, 16).replace("T", " ") : "";
       const amtTxt = r.amount_krw ? fmtKrw(r.amount_krw) : "";
       return `
@@ -62,7 +92,7 @@ export function renderSimOrdersLog() {
               </div>
               <div class="trade-meta-line" style="margin-top:3px">
                 <span>${esc(tsTxt)}</span>
-                <span>· ${esc(r.message || "")}</span>
+                <span title="${esc(r.message || "")}">· ${esc(reasonTxt || r.message || "")}</span>
               </div>
             </div>
             <div class="row-right">
@@ -81,6 +111,7 @@ export function findSimPosition(ticker) {
 
 export function updateSimOrderPreview() {
   const prevEl = document.getElementById("sim-order-preview");
+  const capEl = document.getElementById("ord-cap-warn");
   if (!prevEl) return;
   const qtyRaw = Number(document.getElementById("ord-qty")?.value);
   const priceInput = document.getElementById("ord-price")?.value?.trim();
@@ -91,6 +122,8 @@ export function updateSimOrderPreview() {
     prevEl.textContent = simOrderState.action === "SELL" && !pos
       ? "보유 중인 포지션이 없습니다."
       : "수량과 가격을 입력하면 예상 금액·수수료가 표시됩니다.";
+    if (capEl) capEl.classList.add("hidden");
+    syncOrderSubmitEnabled(false);
     return;
   }
   const fx = simOrderState.currency === "KRW" ? 1 : Number(state.sim?.usdkrw || state.market?.usdkrw || 1400);
@@ -103,11 +136,17 @@ export function updateSimOrderPreview() {
     : 0;
   const tax = Math.floor((amountKrw * taxBps) / 10000);
   const taxTxt = tax > 0 ? ` · 예상 거래세 ${fmtKrw(tax)}` : "";
-  const maxOrderKrw = Number(state.sim?.strategy?.max_order_krw ?? state.simSettings?.max_order_krw ?? 3000000);
-  const capWarn = simOrderState.action === "BUY" && maxOrderKrw > 0 && amountKrw > maxOrderKrw
-    ? ` · ⚠ 1회 상한(${fmtKrw(maxOrderKrw)}) 초과`
-    : "";
-  prevEl.textContent = `예상 금액 ${fmtKrw(amountKrw)} · 예상 수수료 ${fmtKrw(fee)}${taxTxt}${capWarn}`;
+  const maxOrderKrw = getMaxOrderKrw();
+  const overCap = simOrderState.action === "BUY" && maxOrderKrw > 0 && amountKrw > maxOrderKrw;
+
+  prevEl.textContent = `예상 금액 ${fmtKrw(amountKrw)} · 예상 수수료 ${fmtKrw(fee)}${taxTxt}`;
+  if (capEl) {
+    capEl.classList.toggle("hidden", !overCap);
+    capEl.textContent = overCap
+      ? `⚠️ 1회 주문 상한 ${fmtKrw(maxOrderKrw)} 초과 — 예상 ${fmtKrw(amountKrw)}. 수량을 줄이거나 현금·비중을 확인하세요.`
+      : "";
+  }
+  syncOrderSubmitEnabled(overCap);
 }
 
 export function syncSimOrderActionUI() {
@@ -161,9 +200,8 @@ export function openSimOrderModal(ticker, defaultAction = "BUY", triggerEl = nul
 
   const hasPat = Boolean(getStoredPat());
   const patBtn = document.getElementById("ord-open-pat-btn");
-  const submitBtn = document.getElementById("ord-submit-btn");
   if (patBtn) patBtn.classList.toggle("hidden", hasPat);
-  if (submitBtn) submitBtn.disabled = !hasPat;
+  syncOrderSubmitEnabled(false);
   if (!hasPat) {
     setSimOrderFeedback("GitHub PAT가 설정되지 않았습니다. [PAT 연결하기]로 먼저 연결하세요.", "info");
   } else {
@@ -201,7 +239,7 @@ export function pollOrderResult(orderId) {
           if (hit.status === "FILLED") {
             setSimOrderFeedback(`✅ 체결 완료: ${hit.name} ${hit.qty}주 (${fmtKrw(hit.amount_krw)})`, "ok");
           } else {
-            setSimOrderFeedback(`⚠ 거절 (${hit.reason_code || "REJECTED"}): ${hit.message || ""}`, "error");
+            setSimOrderFeedback(`⚠ 거절 (${hit.reason_code || "REJECTED"}) — ${describeReject(hit.reason_code)}${hit.message ? ` · 엔진 원문: ${hit.message}` : ""}`, "error");
           }
           await appActions.loadAllData(true);
           return;
@@ -228,6 +266,17 @@ export async function submitSimOrder({ action, code, name, qty, price, note }) {
   const submitBtn = document.getElementById("ord-submit-btn");
   if (submitBtn) submitBtn.disabled = true;
   setSimOrderFeedback("sim_orders.json에 가상 주문 기록 중…", "info");
+
+  // §9.5 상한 사전 차단 — 서버(core/orders.py)도 ORDER_EXCEEDS_MAX 로 거절한다.
+  const fxPre = simOrderState.currency === "KRW" ? 1 : Number(state.sim?.usdkrw || state.market?.usdkrw || 1400);
+  const unitPre = Number(price) > 0 ? Number(price) : simOrderState.price;
+  const amountPre = Math.round(Number(qty) * Number(unitPre) * fxPre);
+  const maxOrderKrw = getMaxOrderKrw();
+  if (action === "BUY" && maxOrderKrw > 0 && amountPre > maxOrderKrw) {
+    setSimOrderFeedback(`⚠️ 1회 주문 상한 ${fmtKrw(maxOrderKrw)} 초과 (예상 ${fmtKrw(amountPre)}) — 수량을 줄여 다시 시도하세요.`, "error");
+    updateSimOrderPreview();
+    return false;
+  }
 
   const rand4 = Math.random().toString(16).slice(2, 6).padEnd(4, "0");
   const newOrder = {
@@ -321,6 +370,6 @@ export async function submitSimOrder({ action, code, name, qty, price, note }) {
     setSimOrderFeedback(err.message || "가상 주문 접수에 실패했습니다.", "error");
     return false;
   } finally {
-    if (submitBtn) submitBtn.disabled = false;
+    updateSimOrderPreview();
   }
 }

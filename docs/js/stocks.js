@@ -1,5 +1,5 @@
 import { findSignal, getWatchlistMap, state } from "./state.js";
-import { buildTpSlGaugeHtml, clampPct, esc, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
+import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker, pinPriority, syncHash } from "./nav.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
 import { renderDetailAiCard } from "./ai.js";
@@ -198,7 +198,7 @@ export function renderStockDetail() {
   const freshEl = document.getElementById("detail-freshness");
   if (freshEl) {
     const genIso = state.signalsDoc?.generated_at || state.meta?.generated_at;
-    freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtKstTimeOnly(genIso))}</strong></span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
+    freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtFreshStamp(genIso))}</strong></span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
   }
 
   renderPeriodReturnsAnd52W(sig);
@@ -210,7 +210,8 @@ export function renderStockDetail() {
   const wlBar = document.getElementById("detail-watchlist-bar");
   if (wlMatch) {
     const holdIcon = wlMatch.holding === true ? "💼 " : "";
-    const dist1 = sig.price && wlMatch.buy1 ? ` (${fmtPct((sig.price / wlMatch.buy1 - 1) * 100, 1)})` : "";
+    // 현재가 대비 매수선까지의 거리(음수 = 아래). 백테스트 카드의 (-7.2%) 와 같은 표기로 맞춘다.
+    const dist1 = sig.price && wlMatch.buy1 ? ` (${fmtPct((wlMatch.buy1 / sig.price - 1) * 100, 1)})` : "";
     const tpText = wlMatch.tpPrice ? `${fmtNum(wlMatch.tpPrice)}원` : wlMatch.tp_pct != null ? `+${wlMatch.tp_pct}%` : "—";
     const slText = wlMatch.slPrice ? `${fmtNum(wlMatch.slPrice)}원` : wlMatch.sl_pct != null ? `${wlMatch.sl_pct}%` : "—";
     wlBar.classList.remove("hidden");
@@ -622,6 +623,21 @@ export function renderDetailBacktestCard(sig, wlMatch) {
   const winTxt = win.from && win.to ? `${win.bars || 90}일 · ${String(win.from).slice(5)}~${String(win.to).slice(5)}` : `${win.bars || 90}일`;
   const isLowConf = rec.confidence === "낮음";
 
+  // Phase 9.3: 검증 구간 승률 + 지수 대비 초과수익 1줄(카드 높이 ≤190px 유지)
+  const chosenTest = (entry.better === "breakout" ? bo.test : pb.test) || null;
+  const testTrades = Number(chosenTest?.trades || 0);
+  const testFrom = win.test?.from ? String(win.test.from).slice(5) : "";
+  const testTo = win.test?.to ? String(win.test.to).slice(5) : "";
+  const testRange = testFrom && testTo ? `${testFrom}~${testTo}` : "검증 구간";
+  const testWinTxt = entry.test_win_rate_pct != null
+    ? `검증 승률 <strong>${fmtNum(entry.test_win_rate_pct, 0)}%</strong>(${testTrades}건)`
+    : "검증 표본 없음";
+  const benchKey = currency === "KRW" ? "KR" : "US";
+  const benchLabel = btDoc.benchmarks?.[benchKey] || (benchKey === "KR" ? "KOSPI" : "S&P 500");
+  const benchTxt = entry.bench_pct != null
+    ? ` · ${esc(benchLabel)} ${fmtPct(entry.bench_pct, 1)} 대비 <strong class="${pctClass(entry.excess_pct)}">${entry.excess_pct != null ? fmtPct(entry.excess_pct, 1) + "p" : "—"}</strong>`
+    : "";
+
   const stratLine = (label, st, isBetter) => `
     <div class="bt-strat-row">
       <span class="bt-strat-label">${label}</span>
@@ -640,6 +656,9 @@ export function renderDetailBacktestCard(sig, wlMatch) {
     <div class="bt-strat-rows">
       ${stratLine("눌림목", pb, entry.better === "pullback")}
       ${stratLine("돌파", bo, entry.better === "breakout")}
+    </div>
+    <div class="bt-test-line" title="앞 ${Math.round((win.split || 0.6) * 100)}%는 학습, 뒤는 검증 구간입니다.">
+      🧪 ${esc(testRange)} ${testWinTxt}${benchTxt}
     </div>
     <div class="bt-rec-box">
       <div>🎯 <strong>추천선</strong> 1차 <strong>${fmtPrice(rec.buy1, currency)}</strong>(${d1 !== null ? fmtPct(d1, 1) : "—"}) · 2차 <strong>${fmtPrice(rec.buy2, currency)}</strong>(${d2 !== null ? fmtPct(d2, 1) : "—"})</div>

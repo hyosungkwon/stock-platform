@@ -391,11 +391,16 @@
             </div>
             <div id="sim-pnl-split" class="sim-pnl-split"></div>
           </div>
-          <div class="card">
-            <h3 class="card-title">자산 구성 비중</h3>
-            <div class="chart-wrap sim-chart-wrap">
-              <canvas id="sim-alloc-chart"></canvas>
+          <div class="card" id="sim-alloc-card">
+            <div class="sim-eq-head">
+              <h3 class="card-title" style="margin-bottom:0">자산 구성 비중</h3>
+              <span class="hint" id="sim-alloc-badge"></span>
             </div>
+            <div class="chart-wrap sim-chart-wrap sim-alloc-wrap" id="sim-alloc-wrap">
+              <canvas id="sim-alloc-chart"></canvas>
+              <div class="sim-alloc-center" id="sim-alloc-center" aria-hidden="true"></div>
+            </div>
+            <div class="hint sim-alloc-note" id="sim-alloc-note"></div>
           </div>
         </div>
       </div>
@@ -679,6 +684,7 @@
             <input type="text" id="ord-note" maxlength="40" placeholder="예: 1차 분할 매수" />
           </label>
           <div class="wl-field-full sim-order-preview" id="sim-order-preview">예상 금액 계산 중…</div>
+          <div class="wl-field-full sim-order-cap-warn hidden" id="ord-cap-warn" role="alert"></div>
           <div class="wl-field-full wl-btn-row">
             <button type="submit" id="ord-submit-btn" class="btn-primary">가상 주문 접수</button>
             <button type="button" id="ord-sell-all-btn" class="btn-secondary hidden">전량 매도(0)</button>

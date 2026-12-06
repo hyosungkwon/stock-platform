@@ -82,32 +82,110 @@ export function fmtKstTimeOnly(iso) {
   }
 }
 
+// 스냅샷 파이프라인(.github/workflows/snapshot.yml)의 KST 정기 실행 시각.
+// 생성 시각 + 30분은 '다음 갱신'이 아니다 — 장 마감·주말·장전에는 그 값이 과거가 된다.
+const REFRESH_SLOTS = [
+  "07:37",
+  "09:07", "09:37", "10:07", "10:37", "11:07", "11:37",
+  "12:07", "12:37", "13:07", "13:37", "14:07", "14:37",
+  "15:07", "15:47",
+];
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DAY_MS = 86400000;
+
+function kstParts(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return { wd: map.weekday, minutes: Number(map.hour) * 60 + Number(map.minute) };
+}
+
+/** 장 상태: pre(장 시작 전) · live(장중) · closed(장 마감) · weekend(주말 휴장) */
+export function kstMarketPhase(now = new Date()) {
+  const { wd, minutes } = kstParts(now);
+  if (wd === "Sat" || wd === "Sun") return "weekend";
+  if (minutes < 9 * 60) return "pre";
+  if (minutes <= 15 * 60 + 30) return "live";
+  return "closed";
+}
+
+const PHASE_LABELS = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장" };
+
+export function fmtMarketPhase() {
+  return PHASE_LABELS[kstMarketPhase()] || "";
+}
+
+/**
+ * 지금 이후 가장 가까운 정기 실행 슬롯(평일 KST).
+ * 반환: { slot: "09:07", daysAhead: 0~7 }
+ */
+export function nextRefreshSlot(now = new Date()) {
+  const { wd, minutes } = kstParts(now);
+  const wdIndex = Math.max(0, WEEKDAYS.indexOf(wd));
+  const slotMins = REFRESH_SLOTS.map((s) => {
+    const [h, m] = s.split(":").map(Number);
+    return { label: s, minutes: h * 60 + m };
+  });
+  for (let d = 0; d <= 7; d += 1) {
+    const dayIdx = (wdIndex + d) % 7;
+    if (dayIdx === 5 || dayIdx === 6) continue; // 토·일 건너뜀
+    for (const s of slotMins) {
+      if (d === 0 && s.minutes <= minutes) continue;
+      return { slot: s.label, daysAhead: d };
+    }
+  }
+  return { slot: REFRESH_SLOTS[0], daysAhead: 1 };
+}
+
 export function fmtNextRefreshTimeOnly() {
-  const iso = state.meta?.generated_at || state.sim?.generated_at;
-  if (!iso) return "—";
   try {
-    return fmtKstTimeOnly(new Date(new Date(iso).getTime() + 30 * 60000).toISOString());
+    return nextRefreshSlot().slot;
   } catch {
     return "—";
   }
 }
 
 export function fmtNextRefreshKst() {
-  const iso = state.meta?.generated_at || state.sim?.generated_at;
-  if (!iso) return "다음 30분 정산";
   try {
-    const next = new Date(new Date(iso).getTime() + 30 * 60000);
-    return next.toLocaleString("ko-KR", {
+    const { slot, daysAhead } = nextRefreshSlot();
+    const target = new Date(Date.now() + daysAhead * DAY_MS);
+    const md = target.toLocaleString("ko-KR", {
       timeZone: "Asia/Seoul",
       month: "2-digit",
       day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    }) + " KST";
+    });
+    return `${md} ${slot} KST`;
   } catch {
     return "다음 30분 정산";
   }
+}
+
+/** 데이터 기준일 라벨(KST MM-DD) */
+export function fmtKstDateShort(iso) {
+  if (!iso) return "—";
+  try {
+    return new Date(iso).toLocaleString("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "2-digit",
+      day: "2-digit",
+    }).replace(/\s/g, "");
+  } catch {
+    return "—";
+  }
+}
+
+/** 며칠 지난 스냅샷도 헷갈리지 않도록: 오늘 것이면 "09:37", 아니면 "12.06 00:09" */
+export function fmtFreshStamp(iso) {
+  if (!iso) return "—";
+  const d = fmtKstDateShort(iso);
+  const today = fmtKstDateShort(new Date().toISOString());
+  const t = fmtKstTimeOnly(iso);
+  return d === today ? t : `${d} ${t}`;
 }
 
 export function fmtKstDateTime(iso, withRel = false) {

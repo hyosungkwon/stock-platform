@@ -1,6 +1,6 @@
 import { EXTRA_FILTER_LABELS } from "./constants.js";
 import { appActions, findSignal, state } from "./state.js";
-import { fmtKstDateTime, fmtKstTimeOnly, fmtNextRefreshTimeOnly, isKstMarketHours } from "./utils.js";
+import { fmtFreshStamp, fmtKstDateTime, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime, kstMarketPhase } from "./utils.js";
 
 export function updateTopbarHeightVar() {
   const topbar = document.querySelector(".topbar");
@@ -144,20 +144,25 @@ export function updateTopbarFreshness(iso) {
     el.textContent = "↻ 스냅샷 다시 불러오기";
     return;
   }
-  const base = fmtKstTimeOnly(iso);
-  const next = fmtNextRefreshTimeOnly();
-  if (!isKstMarketHours()) {
-    el.classList.remove("stale");
-    const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
-    el.textContent = `🕒 기준 ${baseDt} · 장 마감`;
+  const phase = kstMarketPhase();
+  const ageMin = (Date.now() - new Date(iso).getTime()) / 60000;
+  const rel = fmtRelativeTime(iso);
+  const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
+  el.title = `기준 ${baseDt} KST${rel ? ` · ${rel}` : ""} · 탭하여 최신 스냅샷 다시 불러오기`;
+
+  if (phase === "live") {
+    const isStale = Number.isFinite(ageMin) && ageMin > 40;
+    el.classList.toggle("stale", isStale);
+    el.textContent = isStale
+      ? `🕒 ${fmtFreshStamp(iso)} · 갱신 지연${rel ? ` (${rel})` : ""}`
+      : `🕒 ${fmtFreshStamp(iso)} · 다음 ${fmtNextRefreshTimeOnly()}`;
     return;
   }
-  const ageMin = (Date.now() - new Date(iso).getTime()) / 60000;
-  const isStale = Number.isFinite(ageMin) && ageMin > 40;
-  el.classList.toggle("stale", isStale);
-  el.textContent = isStale
-    ? `🕒 기준 ${base} · 다음 ${next} · 오래됨, 새로고침 권장`
-    : `🕒 기준 ${base} · 다음 ${next}`;
+
+  // 장외(장 시작 전·장 마감·주말): 마지막 정산 시각과 상태를 함께 보여 준다.
+  el.classList.remove("stale");
+  const ageTxt = rel && Number.isFinite(ageMin) && ageMin >= 180 ? ` · ${rel}` : "";
+  el.textContent = `🕒 ${baseDt} · ${fmtMarketPhase()}${ageTxt}`;
 }
 
 export function jumpToStockFilter(filterKey) {

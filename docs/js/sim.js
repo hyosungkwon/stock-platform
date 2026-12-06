@@ -1,6 +1,6 @@
 import { DEFAULT_SIM_SETTINGS, GH_SIM_CFG_API, REASON_META } from "./constants.js";
 import { findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
-import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
+import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateShort, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker } from "./nav.js";
 import { openSimOrderModal, renderSimOrdersLog } from "./orders.js";
 import { startSnapshotSyncPolling } from "./watchlist.js";
@@ -139,7 +139,7 @@ export function renderSimStats() {
   el.innerHTML = `
     <div class="stat-chip"><span>승률</span><strong>${winTxt}</strong></div>
     <div class="stat-chip"><span>평균 보유일</span><strong>${holdTxt}</strong></div>
-    <div class="stat-chip" title="${esc(realTitle)}"><span>실현손익 (항등식)</span><strong class="${realVal != null ? pctClass(realVal) : ""}">${realTxt}</strong></div>
+    <div class="stat-chip" title="${esc(realTitle)}"><span>실현손익 (확정)</span><strong class="${realVal != null ? pctClass(realVal) : ""}">${realTxt}</strong></div>
     <div class="stat-chip"><span>최대낙폭 (MDD)</span><strong class="${st && st.mdd_pct < 0 ? "text-down" : ""}">${mddTxt}</strong></div>
     <div class="stat-chip"><span>정산 엔진</span><strong>${engTxt}</strong></div>`;
 }
@@ -157,7 +157,9 @@ export function renderSimTrades() {
       : allTrades.filter((t) => t.action === state.simTradeFilter);
 
   if (!trades.length) {
-    trEl.innerHTML = `<div class="card hint">오늘(KST) 정산에서 체결 없음 · 다음 갱신 ${fmtNextRefreshKst()}</div>`;
+    const genDate = sim.generated_at ? fmtKstDateShort(sim.generated_at) : "";
+    const genDateTxt = genDate ? `${genDate} 정산 기준 체결 없음` : "아직 체결된 모의 거래가 없습니다";
+    trEl.innerHTML = `<div class="card hint">${genDateTxt} · 다음 갱신 ${fmtNextRefreshKst()}</div>`;
     if (moreWrap) moreWrap.classList.add("hidden");
     return;
   }
@@ -239,6 +241,24 @@ export function renderSimCharts() {
   const allocLabels = ["현금", ...positions.map((p) => p.name)];
   const allocVals = [sim.sim_cash_krw, ...positions.map((p) => p.eval_krw)];
   const palette = ["#475569", "#38bdf8", "#f87171", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"];
+  // 콜드 스타트(보유 0종목): 도넛 하나(전액 현금)만 남으니 크기를 줄이고 가운데에 요약을 쓴다.
+  const isColdAlloc = positions.length === 0;
+  const allocWrap = document.getElementById("sim-alloc-wrap");
+  if (allocWrap) allocWrap.classList.toggle("is-cold", isColdAlloc);
+  const centerEl = document.getElementById("sim-alloc-center");
+  if (centerEl) {
+    centerEl.innerHTML = isColdAlloc
+      ? `<strong>현금 100%</strong><span>${fmtKrwCompact(sim.sim_cash_krw)}</span>`
+      : `<strong>${positions.length}종목</strong><span>현금 ${fmtNum(sim.cash_weight_pct, 0)}%</span>`;
+  }
+  const allocBadge = document.getElementById("sim-alloc-badge");
+  if (allocBadge) allocBadge.textContent = isColdAlloc ? "보유 0종목" : `보유 ${positions.length}종목`;
+  const allocNote = document.getElementById("sim-alloc-note");
+  if (allocNote) {
+    allocNote.textContent = isColdAlloc
+      ? "아직 모의 포지션이 없습니다. 첫 자동 매수가 체결되면 종목별 비중이 여기에 나타납니다."
+      : "";
+  }
   state.charts.simAlloc = new Chart(document.getElementById("sim-alloc-chart"), {
     type: "doughnut",
     data: {
@@ -250,7 +270,7 @@ export function renderSimCharts() {
       maintainAspectRatio: false,
       cutout: "62%",
       plugins: {
-        legend: { position: "bottom", labels: { color: "#cbd5e1", boxWidth: 10, font: { size: 11 } } },
+        legend: { display: !isColdAlloc, position: "bottom", labels: { color: "#cbd5e1", boxWidth: 10, font: { size: 11 } } },
         tooltip: {
           callbacks: {
             label: (ctx) => {
@@ -301,9 +321,10 @@ export function renderSimCharts() {
     if (eqNote) {
       const curPt = rawCurve[0];
       eqNote.classList.remove("hidden");
-      eqNote.textContent = curPt
-        ? `📈 누적 자산 추이는 내일부터 표시됩니다 (${curPt.date} · 현재 ${fmtKrw(curPt.sim_total_krw)}, ${fmtPct(curPt.return_pct)})`
-        : "📈 누적 자산 추이는 내일부터 표시됩니다.";
+      eqNote.innerHTML = curPt
+        ? `📈 <strong>자산 곡선 대기 중</strong> — ${esc(curPt.date)} 기준 ${fmtKrw(curPt.sim_total_krw)}(${fmtPct(curPt.return_pct)})<br>`
+          + `<span class="text-muted">다음 정산(${esc(fmtNextRefreshKst())})에 두 번째 점이 기록되면 곡선이 그려집니다. 기준선은 초기 자본 ${fmtKrw(initCap)}입니다.</span>`
+        : "📈 자산 곡선은 정산이 2회 이상 쌓이면 표시됩니다.";
     }
     return;
   }

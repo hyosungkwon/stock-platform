@@ -393,6 +393,13 @@ button, input, select, textarea {
   margin-top: 2px;
 }
 
+.index-chg-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.65;
+  margin-right: 2px;
+}
+
 .regime-chips {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2540,4 +2547,86 @@ button, input, select, textarea {
   .topbar-inner, .container, .footer {
     max-width: 1440px;
   }
+}
+
+/* ── Phase 9.3·9.5 · 콜드 스타트/주문 안전장치 UI (2026-12-07) ─── */
+.bt-test-line {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bt-test-line strong { color: var(--text); font-weight: 700; }
+
+/* 모의투자 자산 구성 도넛: 카드가 늘어나도 차트 높이를 고정한다(빈 거대 링 방지) */
+.sim-charts-grid { align-items: start; }
+
+.sim-alloc-wrap {
+  position: relative;
+  height: 200px;
+  max-height: 220px;
+}
+
+.sim-alloc-wrap.is-cold { height: 150px; }
+
+.sim-alloc-center {
+  position: absolute;
+  inset: 0;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.sim-alloc-center strong {
+  font-size: var(--fs-15);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.sim-alloc-note {
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.sim-alloc-note:empty { display: none; }
+
+/* 1회 주문 상한 초과 사전 안내 */
+.sim-order-cap-warn {
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: var(--amber-bg);
+  color: var(--amber);
+  padding: 8px 10px;
+  font-size: var(--fs-12);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+#ord-submit-btn.is-capped {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
+
+/* 상단 기준 시각: 좁은 화면에서 한 줄 유지(넘치면 말줄임) */
+#updated-at {
+  max-width: 62vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  #updated-at { max-width: none; overflow: visible; text-overflow: clip; }
 }
