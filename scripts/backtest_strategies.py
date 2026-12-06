@@ -3,7 +3,12 @@
 scripts/backtest_strategies.py — 종목별 2전략(눌림목 vs 돌파) 백테스트 & 추천 매수선 생성기.
 
 사용 예시:
-    python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json --bars 90 --warmup 120 --max-tickers 35 --cache-dir cache
+    python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json \
+        --bars 180 --split 0.6 --warmup 120 --max-tickers 35 --cache-dir cache
+
+Phase 9.3: 전체 구간(bars)을 앞 60%(train)/뒤 40%(test)로 나눠 두 블록 승률을 함께 내고,
+같은 검증 구간의 시장 지수(KOSPI·S&P 500) 수익률 `bench_pct` 와
+초과수익 `excess_pct = 검증 구간 평균수익률 - bench_pct` 를 붙인다.
 """
 
 from __future__ import annotations
@@ -134,12 +139,17 @@ def run_strategy_backtest(
     bars: int = 90,
     is_kr: bool = True,
     fee_policy: Optional[dict[str, Any]] = None,
+    win_start: Optional[int] = None,
+    win_end: Optional[int] = None,
+    close_at_end: bool = False,
 ) -> dict[str, Any]:
     """
     단일 종목 · 단일 전략('pullback' 또는 'breakout') 백테스트.
     - 1회 1포지션(자본 100%)
     - 손절(-7%)·목표(+15%)는 당일 저가/고가 터치 기준 (동시 터치 시 손절 우선)
     - 종가 2봉 연속 MA20 하회 또는 보유 20거래일 초과 시 종가 청산
+    - `win_start`/`win_end` 를 주면 그 구간(인덱스, end 미포함)만 평가한다(학습/검증 분할용).
+      `close_at_end=True` 이면 구간 마지막 봉 종가로 미청산 포지션을 강제 청산해 표본에서 빼지 않는다.
     """
     fp = fee_policy or SIM_DEFAULTS["fee_policy"]
     buy_bps = float(fp.get("buy_bps", 1.5))
@@ -148,7 +158,8 @@ def run_strategy_backtest(
 
     work = _prepare_indicators(df)
     n = len(work)
-    start_idx = max(60, n - max(1, bars))
+    start_idx = max(60, n - max(1, bars)) if win_start is None else max(0, int(win_start))
+    end_idx = n if win_end is None else max(start_idx + 1, min(n, int(win_end)))
 
     closes = work["Close"].to_numpy()
     highs = work["High"].to_numpy()
@@ -172,7 +183,7 @@ def run_strategy_backtest(
     peak_eq = 1.0
     max_dd = 0.0
 
-    for i in range(start_idx, n):
+    for i in range(start_idx, end_idx):
         c = closes[i]
         h = highs[i]
         lo = lows[i]
@@ -261,7 +272,43 @@ def run_strategy_backtest(
             entry_price = c
             below_ma20_streak = 0
 
+    # 검증 구간 끝: 보유 중이면 마지막 봉 종가로 청산(표본 누락 방지)
+    if in_pos and close_at_end and end_idx - 1 >= 0:
+        exit_px = float(closes[end_idx - 1])
+        if math.isfinite(exit_px) and exit_px > 0 and entry_price > 0:
+            net_ret = (exit_px * (1.0 - (sell_bps + tax_bps) / 10000.0)) / (
+                entry_price * (1.0 + buy_bps / 10000.0)
+            ) - 1.0
+            trade_rets.append(net_ret)
+            hold_days_list.append(max(1, (end_idx - 1) - entry_idx))
+            equity *= (1.0 + net_ret)
+            if equity > peak_eq:
+                peak_eq = equity
+            dd_after = (equity / peak_eq) - 1.0 if peak_eq > 0 else 0.0
+            if dd_after < max_dd:
+                max_dd = dd_after
+
     return _summarize_trades(trade_rets, hold_days_list, max_dd)
+
+
+def _confidence_for(trades: int) -> str:
+    """Phase 9.3 고정 규칙: >=10 보통 · 5~9 낮음 · <5 표본 부족."""
+    cnt = int(trades)
+    if cnt >= 10:
+        return "보통"
+    if cnt >= 5:
+        return "낮음"
+    return "표본 부족"
+
+
+def _compact_block(summary: dict[str, Any]) -> dict[str, Any]:
+    """train/test 블록용 축약 요약(파일 크기 < 60KB 유지)."""
+    return {
+        "trades": int(summary.get("trades", 0) or 0),
+        "win_rate_pct": summary.get("win_rate_pct"),
+        "avg_ret_pct": summary.get("avg_ret_pct"),
+        "mdd_pct": summary.get("mdd_pct"),
+    }
 
 
 def _summarize_trades(trade_rets: list[float], hold_days: list[int], max_dd: float) -> dict[str, Any]:
@@ -280,7 +327,7 @@ def _summarize_trades(trade_rets: list[float], hold_days: list[int], max_dd: flo
             "best_pct": 0.0,
             "worst_pct": 0.0,
             "avg_hold_days": 0.0,
-            "confidence": "낮음",
+            "confidence": "표본 부족",
         }
 
     wins = [r for r in trade_rets if r > 0]
@@ -295,7 +342,7 @@ def _summarize_trades(trade_rets: list[float], hold_days: list[int], max_dd: flo
     payoff = (avg_win / abs(avg_loss)) if avg_loss < 0 else (avg_win * 100.0 if avg_win > 0 else 0.0)
     profit_factor = (sum_win / sum_loss) if sum_loss > 0 else (99.0 if sum_win > 0 else 0.0)
     expectancy = win_rate * avg_win + (1.0 - win_rate) * avg_loss
-    confidence = "낮음" if cnt < 3 else ("보통" if cnt < 6 else "높음")
+    confidence = _confidence_for(cnt)
 
     return {
         "trades": cnt,
@@ -366,6 +413,8 @@ def recommend_levels(
     tp_pct = round(_clamp(atr_p * 1.5, 3.0, 15.0), 1)
     sl_pct = round(-_clamp(atr_p * 1.0, 2.0, 7.0), 1)
 
+    # 전략 선택 게이트는 기존과 동일(3건 이상). 5건 미만은 confidence 로만 '표본 부족'을 표시하고
+    # 추천선 계산에는 그대로 쓴다(§9.3 규칙).
     pb_ok = int(pullback.get("trades", 0)) >= 3
     bo_ok = int(breakout.get("trades", 0)) >= 3
     if not pb_ok and not bo_ok:
@@ -380,9 +429,13 @@ def recommend_levels(
         else:
             better = "breakout"
         chosen = pullback if better == "pullback" else breakout
-        confidence = str(chosen.get("confidence") or "보통")
+        # 추천선 신뢰도는 '보통' 아니면 '낮음' 두 단계만 노출한다(표본 부족 표기는 전략 블록에서).
+        confidence = "보통" if str(chosen.get("confidence")) == "보통" else "낮음"
         lbl = STRATEGY_DEFS[better]["label"]
+        strategy_conf = str(chosen.get("confidence") or "낮음")
         strat_note = f"{lbl} 승률 {chosen.get('win_rate_pct', 0):.0f}%({chosen.get('trades', 0)}건)"
+        if strategy_conf == "표본 부족":
+            strat_note += " · 표본 부족"
 
     ma_txt = f"20일선({round(ma20):,})" if (ma20 is not None and math.isfinite(ma20) and currency == "KRW") else (
         f"20일선(${ma20:,.2f})" if (ma20 is not None and math.isfinite(ma20)) else "현재가 기준"
@@ -399,25 +452,71 @@ def recommend_levels(
     }
 
 
+BENCHMARKS: dict[str, dict[str, str]] = {
+    "KR": {"symbol": "^KS11", "label": "KOSPI"},
+    "US": {"symbol": "^GSPC", "label": "S&P 500"},
+}
+
+
+def _fetch_bench_close(market: str, cache_dir: Optional[str], ttl_sec: int) -> Optional[pd.Series]:
+    """시장 벤치마크 종가 시리즈(없으면 None — bench_pct 는 null 로 남는다)."""
+    meta = BENCHMARKS.get(market)
+    if not meta:
+        return None
+    try:
+        df = fetch_ohlcv(meta["symbol"], period="1y", cache_dir=cache_dir, ttl_sec=ttl_sec)
+        if df is None or df.empty or "Close" not in df.columns:
+            return None
+        return df["Close"].astype(float).dropna()
+    except Exception as e:  # noqa: BLE001
+        logger.warning("벤치마크 수집 실패 (%s): %s", meta["symbol"], e)
+        return None
+
+
+def _window_bench_pct(bench: Optional[pd.Series], dates: pd.Index, start_pos: int) -> Optional[float]:
+    """검증 구간(start_pos ~ 마지막 봉) 같은 날짜 기준 지수 수익률(% )."""
+    if bench is None or len(bench) == 0 or len(dates) == 0:
+        return None
+    try:
+        aligned = bench.reindex(dates).ffill()
+        b0 = float(aligned.iloc[start_pos])
+        b1 = float(aligned.iloc[-1])
+    except Exception:  # noqa: BLE001
+        return None
+    if not (math.isfinite(b0) and math.isfinite(b1)) or b0 <= 0:
+        return None
+    return round((b1 / b0 - 1.0) * 100.0, 2)
+
+
 def build_backtest_strategies(
     *,
     watchlist_path: Path = Path("watchlist.json"),
     sim_config_path: Path = Path("sim_config.json"),
-    bars: int = 90,
+    bars: int = 180,
     warmup: int = 120,
     max_tickers: int = 35,
     cache_dir: Optional[str] = "cache",
     ttl_sec: int = 3600,
+    split: float = 0.6,
 ) -> dict[str, Any]:
+    """
+    Phase 9.3: `bars` 전체 구간을 `split` 비율로 앞(학습)/뒤(검증)로 나눠
+    두 블록의 승률을 함께 내고, 같은 검증 구간의 시장 지수 수익률(bench_pct)과
+    초과수익(excess_pct)을 붙인다.
+    """
     wl_doc = load_watchlist(watchlist_path)
     universe = select_universe(wl_doc["watchlist"], max_tickers=max_tickers)
     sim_cfg = load_sim_config(sim_config_path)
     fee_policy = sim_cfg.get("fee_policy") or SIM_DEFAULTS["fee_policy"]
+    split = min(0.9, max(0.3, float(split)))
 
     tickers_out: dict[str, Any] = {}
     warnings: list[str] = []
     win_from = ""
     win_to = ""
+    train_from = train_to = test_from = test_to = ""
+    train_bars = test_bars = 0
+    bench_cache: dict[str, Optional[pd.Series]] = {}
 
     for item in universe:
         t = item["ticker"]
@@ -431,13 +530,39 @@ def build_backtest_strategies(
 
             # warmup + bars 기준 최소 길이 확보
             work = _prepare_indicators(df)
-            tail_bars = min(bars, max(1, len(work) - 60))
-            if not win_from and len(work) >= tail_bars:
-                win_from = work.index[-tail_bars].strftime("%Y-%m-%d")
+            n_work = len(work)
+            tail_bars = min(bars, max(1, n_work - 60))
+            win_start_pos = n_work - tail_bars
+            split_pos = win_start_pos + max(5, int(round(tail_bars * split)))
+            split_pos = min(split_pos, n_work - 1)
+            if not win_from:
+                win_from = work.index[win_start_pos].strftime("%Y-%m-%d")
                 win_to = work.index[-1].strftime("%Y-%m-%d")
+                train_from = work.index[win_start_pos].strftime("%Y-%m-%d")
+                train_to = work.index[split_pos - 1].strftime("%Y-%m-%d")
+                test_from = work.index[split_pos].strftime("%Y-%m-%d")
+                test_to = win_to
+                train_bars = split_pos - win_start_pos
+                test_bars = n_work - split_pos
 
             pb = run_strategy_backtest(df, "pullback", bars=bars, is_kr=is_kr, fee_policy=fee_policy)
             bo = run_strategy_backtest(df, "breakout", bars=bars, is_kr=is_kr, fee_policy=fee_policy)
+            pb_train = run_strategy_backtest(
+                df, "pullback", is_kr=is_kr, fee_policy=fee_policy,
+                win_start=win_start_pos, win_end=split_pos, close_at_end=True,
+            )
+            pb_test = run_strategy_backtest(
+                df, "pullback", is_kr=is_kr, fee_policy=fee_policy,
+                win_start=split_pos, win_end=n_work, close_at_end=True,
+            )
+            bo_train = run_strategy_backtest(
+                df, "breakout", is_kr=is_kr, fee_policy=fee_policy,
+                win_start=win_start_pos, win_end=split_pos, close_at_end=True,
+            )
+            bo_test = run_strategy_backtest(
+                df, "breakout", is_kr=is_kr, fee_policy=fee_policy,
+                win_start=split_pos, win_end=n_work, close_at_end=True,
+            )
 
             last_price = float(work["Close"].iloc[-1])
             ma20_val = float(work["ma20"].iloc[-1]) if pd.notna(work["ma20"].iloc[-1]) else None
@@ -455,14 +580,40 @@ def build_backtest_strategies(
                 breakout=bo,
             )
 
+            # 검증 구간 지표: 추천 전략의 test 블록(없 으면 거래가 많은 쪽)
+            if better == "pullback":
+                test_pick = pb_test
+            elif better == "breakout":
+                test_pick = bo_test
+            else:
+                test_pick = pb_test if pb_test["trades"] >= bo_test["trades"] else bo_test
+            test_trades = int(test_pick.get("trades", 0) or 0)
+            test_win = test_pick.get("win_rate_pct") if test_trades > 0 else None
+            test_avg = test_pick.get("avg_ret_pct") if test_trades > 0 else None
+
+            market = "KR" if is_kr else "US"
+            if market not in bench_cache:
+                bench_cache[market] = _fetch_bench_close(market, cache_dir, ttl_sec)
+                if bench_cache[market] is None:
+                    warnings.append(f"benchmark: {BENCHMARKS[market]['symbol']} 수집 실패 (bench_pct null)")
+            bench_pct = _window_bench_pct(bench_cache[market], work.index, split_pos)
+            excess_pct = (
+                round(float(test_avg) - float(bench_pct), 2)
+                if (test_avg is not None and bench_pct is not None)
+                else None
+            )
+
             tickers_out[t] = {
                 "code": item["code"],
                 "name": item["name"],
                 "currency": currency,
                 "price": round(last_price) if is_kr else round(last_price, 2),
                 "atr_pct": atr_pct,
-                "pullback": pb,
-                "breakout": bo,
+                "bench_pct": bench_pct,
+                "excess_pct": excess_pct,
+                "test_win_rate_pct": test_win,
+                "pullback": {**pb, "train": _compact_block(pb_train), "test": _compact_block(pb_test)},
+                "breakout": {**bo, "train": _compact_block(bo_train), "test": _compact_block(bo_test)},
                 "better": better,
                 "recommended": recommended,
             }
@@ -476,7 +627,15 @@ def build_backtest_strategies(
     payload: dict[str, Any] = {
         "schema": 1,
         "generated_at": now_kst_iso(),
-        "window": {"bars": bars, "from": win_from, "to": win_to},
+        "window": {
+            "bars": train_bars + test_bars,
+            "from": win_from,
+            "to": win_to,
+            "split": round(split, 2),
+            "train": {"bars": train_bars, "from": train_from, "to": train_to},
+            "test": {"bars": test_bars, "from": test_from, "to": test_to},
+        },
+        "benchmarks": {k: v["label"] for k, v in BENCHMARKS.items()},
         "fees": {
             "buy_bps": float(fee_policy.get("buy_bps", 1.5)),
             "sell_bps": float(fee_policy.get("sell_bps", 1.5)),
@@ -488,12 +647,13 @@ def build_backtest_strategies(
         "warnings": warnings,
     }
 
-    # 크기 상한(200KB) 보호: 초과 시 select_universe 순서 상위만 남기고 truncated=True
+    # 크기 상한(60KB) 보호: 초과 시 select_universe 순서 상위만 남기고 truncated=True
+    size_cap = 60 * 1024
     sanitized = sanitize_json(payload)
     encoded = json.dumps(sanitized, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    if len(encoded) > 190 * 1024:
+    if len(encoded) > size_cap:
         keys = list(sanitized["tickers"].keys())
-        while len(keys) > 1 and len(encoded) > 190 * 1024:
+        while len(keys) > 1 and len(encoded) > size_cap:
             keys.pop()
             sanitized["tickers"] = {k: sanitized["tickers"][k] for k in keys}
             sanitized["truncated"] = True
@@ -505,7 +665,8 @@ def build_backtest_strategies(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build per-stock pullback vs breakout backtest & recommended buy levels.")
     parser.add_argument("--out", default="docs/data/backtest_strategies.json", help="출력 파일 경로")
-    parser.add_argument("--bars", type=int, default=90, help="성과 산출 거래일 수 (기본: 90)")
+    parser.add_argument("--bars", type=int, default=180, help="성과 산출 거래일 수 (기본: 180)")
+    parser.add_argument("--split", type=float, default=0.6, help="학습/검증 분할 비율 (기본: 0.6 = 앞 60%% 학습 · 뒤 40%% 검증)")
     parser.add_argument("--warmup", type=int, default=120, help="지표 예열 봉 수 (기본: 120)")
     parser.add_argument("--max-tickers", type=int, default=35, help="최대 종목 수 (기본: 35)")
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로")
@@ -527,6 +688,7 @@ def main(argv: list[str] | None = None) -> int:
             warmup=max(60, args.warmup),
             max_tickers=max(1, args.max_tickers),
             cache_dir=cache_dir,
+            split=args.split,
         )
     except Exception as e:
         logger.error("전략 백테스트 중단 (직전 파일 보존): %s", e)
@@ -535,7 +697,7 @@ def main(argv: list[str] | None = None) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = out_path.with_suffix(".json.tmp")
     text = json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
-    if len(text.encode("utf-8")) > 180 * 1024:
+    if len(text.encode("utf-8")) > 58 * 1024:
         text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     tmp.write_text(text, encoding="utf-8")
     tmp.replace(out_path)

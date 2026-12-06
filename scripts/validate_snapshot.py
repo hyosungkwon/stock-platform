@@ -253,6 +253,12 @@ def _validate_backtest_strategies(doc: dict, errors: list[str]) -> None:
         errors.append("[backtest_strategies.json] schema는 1이어야 합니다.")
     if not isinstance(doc.get("window"), dict):
         errors.append("[backtest_strategies.json] window는 dict여야 합니다.")
+    else:
+        win = doc["window"]
+        for block_key in ("train", "test"):
+            block = win.get(block_key)
+            if block is not None and not isinstance(block, dict):
+                errors.append(f"[backtest_strategies.json] window.{block_key}는 dict여야 합니다.")
     tickers = doc.get("tickers")
     if not isinstance(tickers, dict):
         errors.append("[backtest_strategies.json] tickers는 dict여야 합니다.")
@@ -271,6 +277,24 @@ def _validate_backtest_strategies(doc: dict, errors: list[str]) -> None:
                 v = st.get(num_k)
                 if isinstance(v, bool) or not isinstance(v, (int, float)):
                     errors.append(f"{label}.{strat_key}.{num_k}는 숫자여야 합니다.")
+            # Phase 9.3: train/test 블록(선택) — 있으면 숫자 필드 검사
+            for block_key in ("train", "test"):
+                block = st.get(block_key)
+                if block is None:
+                    continue
+                if not isinstance(block, dict):
+                    errors.append(f"{label}.{strat_key}.{block_key}는 dict여야 합니다.")
+                    continue
+                for num_k in ("trades", "win_rate_pct", "avg_ret_pct", "mdd_pct"):
+                    v = block.get(num_k)
+                    if isinstance(v, bool) or not isinstance(v, (int, float)):
+                        errors.append(f"{label}.{strat_key}.{block_key}.{num_k}는 숫자여야 합니다.")
+        # Phase 9.3: 벤치마크·검증 구간 지표(선택) — null 허용
+        for opt_k in ("bench_pct", "excess_pct", "test_win_rate_pct"):
+            if opt_k in item:
+                v = item.get(opt_k)
+                if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float))):
+                    errors.append(f"{label}.{opt_k}는 숫자 또는 null이어야 합니다.")
         rec = item.get("recommended")
         if not isinstance(rec, dict):
             errors.append(f"{label}.recommended 누락")

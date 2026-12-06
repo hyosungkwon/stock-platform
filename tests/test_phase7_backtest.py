@@ -153,13 +153,14 @@ def test_metrics_math():
     assert m["expectancy_pct"] == 5.0
     assert m["mdd_pct"] == -6.2
     assert m["avg_hold_days"] == 5.0
-    assert m["confidence"] == "보통"
+    # Phase 9.3 고정 규칙: 5건 미만은 '표본 부족'
+    assert m["confidence"] == "표본 부족"
 
 
 def test_insufficient_sample_confidence():
     """7) 거래 2건 미만/이하 → confidence='낮음', better='none'."""
     m2 = _summarize_trades([0.05, -0.02], [4, 6], max_dd=-0.03)
-    assert m2["confidence"] == "낮음"
+    assert m2["confidence"] == "표본 부족"
     better, rec = recommend_levels(
         price=100_000, ma20=99_000, low_60d=92_000, atr_pct=4.0,
         currency="KRW", pullback=m2, breakout=m2,
