@@ -309,7 +309,7 @@ export function renderMySimTab() {
       ["내 가상 총자산", fmtKrw(valuation.total_krw), `시드 ${fmtKrw(valuation.initial_capital_krw)}`, ""],
       ["가용 현금", fmtKrw(valuation.cash_krw), `비중 ${fmtNum(valuation.cash_weight_pct, 1)}%`, ""],
       ["주식 평가액", fmtKrw(valuation.stock_krw), `보유 ${valuation.positions.length}종목`, ""],
-      ["누적 수익률", fmtPct(valuation.return_pct), `${valuation.pnl_krw >= 0 ? "+" : ""}${fmtKrw(valuation.pnl_krw)}`, pctClass(valuation.return_pct)],
+      ["누적 수익률", fmtPct(Math.abs(valuation.return_pct) < 0.005 ? 0 : valuation.return_pct), `${valuation.pnl_krw >= 0 ? "+" : ""}${fmtKrw(valuation.pnl_krw)}`, pctClass(valuation.return_pct)],
     ]
       .map(
         ([label, val, sub, cls]) => `
@@ -648,8 +648,18 @@ export async function testTelegramSend() {
   }
 }
 
+function botConfigForExport() {
+  const saved = state.botConfig || { token: "", chatId: "" };
+  const typedToken = String(byId("my-bot-token")?.value || "").trim();
+  const typedChat = String(byId("my-bot-chat")?.value || "").trim();
+  const token = typedToken || saved.token;
+  const chatId = typedChat || saved.chatId;
+  const check = validateBotConfig(token, chatId);
+  return check.ok && token && chatId ? { token, chatId } : saved;
+}
+
 function n8nWorkflow() {
-  const cfg = state.botConfig || { token: "", chatId: "" };
+  const cfg = botConfigForExport();
   return buildPersonalN8nWorkflow({
     items: currentWatchItemsForExport(),
     token: cfg.token,
