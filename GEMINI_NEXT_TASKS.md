@@ -2,11 +2,29 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-07 01:00 KST · 코드 `c0070a3`(main) · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **69 passed**(9개 파일) 기준.
-> **작업 순서**: **Phase 9(§9.0~§9.6)만** 한다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. **Phase 1~8은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
+> **작성 기준**: 2026-12-08 01:00 KST · 코드 `main`(Phase 11 반영) · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **90 passed**(11개 파일) 기준.
+> **작업 순서**: **Phase 11은 Pickle이 완료**했으니 다시 만들지 않는다. 아래 Phase 9의 남은 PC 작업(§9.0 확인 · `snapshot.yml` 백테스트 옵션)만 있다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. **Phase 1~11은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
 > **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 9(9.0→9.6)을 순서대로 구현하고 각 커밋마다 pytest·validate·node --check 통과를 확인해 push해줘`
 
 ---
+
+## 🙋 Phase 11 — 다중 사용자화(방식 A): 내 관심종목 · 내 모의투자 · 내 봇 · n8n JSON (2026-12-08 · ✅ Pickle 구현/배포)
+
+> **PC Gemini는 다시 만들지 않는다.** 프론트엔드만 바뀌었고 파이썬·스냅샷·`watchlist.json` 스키마는 그대로다.
+
+| 항목 | 구현 | 파일 |
+|---|---|---|
+| 내 관심종목 & 매수선(localStorage) | 관심 탭 `＋ 내 종목` 모달 · 200종목 검색 · 행별 1차/2차/보유 편집 · 최대 50 · 기본 시드는 `watchlist.json` 16종목 · `내 맞춤 목록 사용 중` 배지 + `기본 목록으로 초기화` | `docs/js/personal.js`, `docs/js/personal_core.js`, `docs/js/state.js`, `docs/index.html` |
+| 내 모의투자(localStorage 계좌) | 모의투자 탭 `🏆 공식 자동` / `🙋 내 모의투자` 토글 · 시드 자유 설정(기본 1,000만) · 현재가 매수/매도 · 평가손익·수익률·보유·거래이력 · 공식 수익률과 차이(%p) 비교 · 수수료 0.015%·국내 거래세 0.20%·`usdkrw` 환산 | `docs/js/personal.js`, `docs/js/personal_core.js`, `docs/index.html`, `docs/style.css` |
+| 내 텔레그램 봇 | `내 설정` 모달에서 토큰·Chat ID 저장(localStorage) · `테스트 알림 발송`(401/chat not found/403/429 원인별 한국어) | `docs/js/personal.js` |
+| n8n JSON 내보내기 | 내 관심종목·매수선 + 토큰/Chat ID 주입 · 다운로드/클립보드 · 8노드(Schedule → 내 관심종목 → IF 국내 → 네이버 현재가 → 매수선 판정 → IF 알림 → 텔레그램) · 토큰 없으면 자리표시자 | `docs/js/personal_core.js`, `docs/n8n/n8n-personal-buyline-sample.json` |
+| 백업/복원/초기화 | 관심종목 + 내 모의투자 + 봇 설정 JSON 내보내기·불러오기·전체 초기화 | `docs/js/personal.js` |
+| 검증 | `tests/test_phase11_personal.py` 7건(node로 `personal_core.js` 실행 + index.html id 정합성 + 샘플 워크플로 구조) · 전체 **90 passed** · `ES MODULE CHECK PASSED (15 modules, cycles 0)` | `tests/` |
+
+**주의(계약 불변)**
+- 개인 데이터는 **브라우저 localStorage 전용**. `watchlist.json`·`sim.json`·`signals.json`에 개인 값이 추가되지 않는다(공개 저장소 L1 유지).
+- 공식 모의투자(`sim.json`)와 서버 `watchlist.json` 커밋(PAT) 기능은 그대로다. 관리자 모달은 관심 탭 `고급: 서버`로 이름만 바꿨다.
+- n8n 워크플로는 **국내 6자리 코드만** 판정한다(미국은 네이버 실시간 API 대상 아님). `meta.usCount`로 제외 수를 남긴다.
 
 ## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 200종목) + 지연 로딩 분리 (2026-12-07 · ✅ Pickle 구현/배포)
 

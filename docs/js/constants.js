@@ -6,6 +6,15 @@ export const GH_PAT_KEY = "stock_platform_gh_pat_v1";
 
 export const GEMINI_KEY_STORAGE = "stock_platform_gemini_key_v1";
 
+// ── Phase 11: 방문자 개인화 (모두 이 브라우저 localStorage 에만 저장) ──
+export const PERSONAL_WL_KEY = "stock_platform_my_watchlist_v1";
+
+export const MY_SIM_KEY = "stock_platform_my_sim_v1";
+
+export const MY_BOT_KEY = "stock_platform_my_bot_v1";
+
+export const SIM_MODE_KEY = "stock_platform_sim_mode_v1";
+
 export const GEMINI_LIVE_MODEL = "gemini-3.6-flash";
 
 export const GH_REPO = "hyosungkwon/stock-platform";

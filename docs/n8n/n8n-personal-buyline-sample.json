@@ -1,0 +1,279 @@
+{
+  "name": "내 관심종목 매수선 알림 (16종목)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/10 9-15 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Schedule (10분 · 국내 장중)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -320,
+        300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "node-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 내 관심종목 · 매수선 (Stock Platform > 내 설정 > n8n 내보내기에서 생성)\nconst WATCHLIST = [{\"code\":\"000660\",\"name\":\"SK하이닉스\",\"buy1\":1231000,\"buy2\":1194000,\"holding\":false},{\"code\":\"005930\",\"name\":\"삼성전자\",\"buy1\":185000,\"buy2\":175500,\"holding\":false},{\"code\":\"267260\",\"name\":\"HD현대일렉트릭\",\"buy1\":522000,\"buy2\":515000,\"holding\":false},{\"code\":\"298040\",\"name\":\"효성중공업\",\"buy1\":2145000,\"buy2\":2105000,\"holding\":false},{\"code\":\"010120\",\"name\":\"LS ELECTRIC\",\"buy1\":154100,\"buy2\":144800,\"holding\":false},{\"code\":\"034020\",\"name\":\"두산에너빌리티\",\"buy1\":49650,\"buy2\":48100,\"holding\":false},{\"code\":\"012450\",\"name\":\"한화에어로스페이스\",\"buy1\":712000,\"buy2\":690000,\"holding\":false},{\"code\":\"064350\",\"name\":\"현대로템\",\"buy1\":69300,\"buy2\":64400,\"holding\":false},{\"code\":\"329180\",\"name\":\"HD현대중공업\",\"buy1\":248000,\"buy2\":235500,\"holding\":false},{\"code\":\"042660\",\"name\":\"한화오션\",\"buy1\":48600,\"buy2\":47100,\"holding\":false},{\"code\":\"068270\",\"name\":\"셀트리온\",\"buy1\":215000,\"buy2\":208000,\"holding\":false},{\"code\":\"035420\",\"name\":\"NAVER\",\"buy1\":158900,\"buy2\":150800,\"holding\":false},{\"code\":\"012330\",\"name\":\"현대모비스\",\"buy1\":336500,\"buy2\":319000,\"holding\":false},{\"code\":\"042700\",\"name\":\"한미반도체\",\"buy1\":165700,\"buy2\":157200,\"holding\":false},{\"code\":\"006400\",\"name\":\"삼성SDI\",\"buy1\":441500,\"buy2\":419000,\"holding\":false},{\"code\":\"035720\",\"name\":\"카카오\",\"buy1\":30400,\"buy2\":29800,\"holding\":false}];\nconst items = Array.isArray(WATCHLIST) ? WATCHLIST : [];\nconst kr = items.filter((w) => /^[0-9]{6}$/.test(String(w.code)));\nif (!items.length) {\n  throw new Error('내 관심종목이 비어 있습니다. Stock Platform > 내 관심종목에서 종목을 추가한 뒤 다시 내보내세요.');\n}\nreturn [{ json: { items, codesCsv: kr.map((w) => String(w.code)).join(','), hasKr: kr.length > 0, krCount: kr.length, usCount: items.length - kr.length } }];"
+      },
+      "id": "node-personal-watchlist",
+      "name": "Code: 내 관심종목",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "node-if-kr-c1",
+              "leftValue": "={{ $json.hasKr }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-kr",
+      "name": "IF: 국내 종목 있음",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        160,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://polling.finance.naver.com/api/realtime?query=SERVICE_ITEM:{{ $json.codesCsv }}",
+        "options": {
+          "headers": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ]
+          },
+          "timeout": 10000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "node-naver-realtime",
+      "name": "HTTP: 네이버 현재가",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// 매수선(1차·2차) 도달 판정 · 같은 날 중복 알림 방지\nconst wl = $('Code: 내 관심종목').first().json;\nconst items = wl.items || [];\nconst raw = $input.first().json;\nconst payload = typeof raw === 'string' ? JSON.parse(raw) : raw;\nconst areas = (payload && payload.result && payload.result.areas) || [];\nconst priceMap = {};\nfor (const area of areas) {\n  for (const d of (area.datas || [])) {\n    if (d && d.cd) priceMap[String(d.cd)] = d;\n  }\n}\nconst staticData = $getWorkflowStaticData('global');\nconst todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);\nif (staticData.day !== todayKst) { staticData.day = todayKst; staticData.sent = {}; }\nconst sent = staticData.sent || (staticData.sent = {});\nconst alerts = [];\nfor (const w of items) {\n  const code = String(w.code);\n  if (!/^[0-9]{6}$/.test(code)) continue;\n  const rt = priceMap[code];\n  if (!rt) continue;\n  const price = Number(rt.nv || 0);\n  if (!price) continue;\n  const ratio = Number(rt.cr || 0) * (rt.rf === '4' || rt.rf === '5' ? -1 : 1);\n  const levels = [\n    { key: '1', label: '1차 매수선', level: Number(w.buy1) },\n    { key: '2', label: '2차 매수선', level: Number(w.buy2) },\n  ];\n  for (const lv of levels) {\n    if (!(lv.level > 0) || price > lv.level) continue;\n    const key = code + ':' + lv.key;\n    if (sent[key]) continue;\n    sent[key] = true;\n    alerts.push('🎯 [' + lv.label + ' 도달] ' + w.name + ' (' + code + ')\\n현재가 ' + price.toLocaleString() + '원 ≤ ' + lv.label + ' ' + lv.level.toLocaleString() + '원 (' + (ratio >= 0 ? '+' : '') + ratio.toFixed(2) + '%)');\n  }\n}\nif (!alerts.length) return [{ json: { hasAlert: false, count: 0 } }];\nreturn [{ json: { hasAlert: true, count: alerts.length, text: alerts.join('\\n\\n') } }];"
+      },
+      "id": "node-evaluate-buyline",
+      "name": "Code: 매수선 판정",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "node-if-alert-c1",
+              "leftValue": "={{ $json.hasAlert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-alert",
+      "name": "IF: 알림 있음",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/sendMessage",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: 'YOUR_CHAT_ID', text: $json.text, disable_web_page_preview: true }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "node-telegram-send",
+      "name": "HTTP: 텔레그램 전송",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        380
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Schedule (10분 · 국내 장중)": {
+      "main": [
+        [
+          {
+            "node": "Code: 내 관심종목",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code: 내 관심종목",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: 내 관심종목": {
+      "main": [
+        [
+          {
+            "node": "IF: 국내 종목 있음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF: 국내 종목 있음": {
+      "main": [
+        [
+          {
+            "node": "HTTP: 네이버 현재가",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "HTTP: 네이버 현재가": {
+      "main": [
+        [
+          {
+            "node": "Code: 매수선 판정",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: 매수선 판정": {
+      "main": [
+        [
+          {
+            "node": "IF: 알림 있음",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF: 알림 있음": {
+      "main": [
+        [
+          {
+            "node": "HTTP: 텔레그램 전송",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "personal-sample-watchlist16",
+  "meta": {
+    "generatedBy": "Stock Platform Phase 11 — 내 설정 > n8n 내보내기",
+    "generatedAt": "2026-12-07T01:00:00+09:00",
+    "personalized": true,
+    "telegramConfigured": false,
+    "watchlistCount": 16,
+    "krCount": 16,
+    "usCount": 0,
+    "note": "국내(6자리 코드) 종목만 네이버 현재가로 판정합니다. 미국 종목은 장 시간대가 달라 이 워크플로에서 제외됩니다. 토큰을 넣지 않아 YOUR_TELEGRAM_BOT_TOKEN / YOUR_CHAT_ID 자리표시자로 생성했습니다."
+  },
+  "tags": [],
+  "pinData": {}
+}

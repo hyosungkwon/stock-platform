@@ -447,7 +447,8 @@ export async function dispatchSnapshotWorkflow() {
 }
 
 export function openWatchlistModal(triggerEl) {
-  const fallbackList = ((state.signalsDoc && state.signalsDoc.watchlist) || []).map(sanitizeWatchItem);
+  // Phase 11: 이 모달은 “서버 watchlist.json 공유 목록”용 고급 기능 → 기본 시드(서버 목록)를 사용한다.
+  const fallbackList = (state.defaultWatchlist || (state.signalsDoc && state.signalsDoc.watchlist) || []).map(sanitizeWatchItem);
   if (!wlEditor.connected) {
     wlEditor.orig = fallbackList.map((x) => ({ ...x }));
     wlEditor.draft = fallbackList.map((x) => ({ ...x }));
@@ -495,7 +496,7 @@ export function setSuggestFeedback(msg, kind = "ok") {
 
 export function openSuggestLevelsModal(tickersFilter = null, triggerEl = null) {
   const btTickers = state.backtestStrategies?.tickers || {};
-  const wlList = (state.signalsDoc && state.signalsDoc.watchlist) || [];
+  const wlList = state.defaultWatchlist || (state.signalsDoc && state.signalsDoc.watchlist) || [];
   const wlByCode = new Map(wlList.map((w) => [String(w.code), w]));
 
   const rows = [];

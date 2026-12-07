@@ -20,7 +20,11 @@
         </div>
       </div>
 
-      <nav class="app-links" aria-label="다른 앱 바로가기">
+      <nav class="app-links" aria-label="개인 설정 · 다른 앱 바로가기">
+        <button type="button" class="app-link app-link-btn" id="my-settings-btn" title="내 설정 — 내 관심종목 · 내 모의투자 · 텔레그램 봇 · n8n 내보내기" aria-haspopup="dialog">
+          <span class="app-link-ico" aria-hidden="true">🙋</span>
+          <span class="app-link-label">내 설정</span>
+        </button>
         <a class="app-link" href="https://hyosungkwon.github.io/sweethome/" target="_blank" rel="noopener" title="SweetHome — 부동산 실거래 분석">
           <span class="app-link-ico" aria-hidden="true">🏠</span>
           <span class="app-link-label">SweetHome</span>
@@ -97,8 +101,14 @@
         <h2>🎯 관심 종목 <span class="badge badge-muted" id="wl-count-badge">0</span></h2>
         <div class="wl-head-btns">
           <button type="button" id="wl-suggest-all-btn" class="btn-secondary btn-compact hidden">추천선 전체 적용</button>
-          <button type="button" id="wl-manage-btn" class="btn-primary">＋ 종목 관리</button>
+          <button type="button" id="my-watch-btn" class="btn-primary">＋ 내 종목</button>
+          <button type="button" id="wl-manage-btn" class="btn-secondary btn-compact" title="서버 watchlist.json 공유 편집(고급 · GitHub PAT 필요)">고급: 서버</button>
         </div>
+      </div>
+      <div class="personal-bar" id="wl-personal-bar">
+        <span class="badge badge-muted" id="wl-personal-badge">기본 목록 사용 중</span>
+        <span class="hint" id="wl-personal-note">—</span>
+        <button type="button" id="wl-personal-reset" class="btn-secondary btn-compact hidden">기본 목록으로 초기화</button>
       </div>
       <div class="wl-controls-row">
         <div class="chip-row" id="wl-filter-chips">
@@ -366,6 +376,15 @@
 
     <!-- ═══ TAB 3: 모의투자 ════════════════════════════════════════ -->
     <section id="tab-sim" class="tab-panel" aria-labelledby="tab-btn-sim">
+      <div class="sim-mode-bar">
+        <div class="seg-group" id="sim-mode-switch" role="tablist" aria-label="모의투자 계좌 선택">
+          <button type="button" class="seg-btn active" data-sim-mode="official" role="tab" aria-selected="true">🏆 공식 자동</button>
+          <button type="button" class="seg-btn" data-sim-mode="mine" role="tab" aria-selected="false">🙋 내 모의투자</button>
+        </div>
+        <span class="hint" id="sim-mode-note"></span>
+      </div>
+
+      <div id="sim-official-wrap">
       <div class="sim-subnav seg-group" id="sim-subnav" role="tablist" aria-label="모의투자 화면">
         <button type="button" class="seg-btn active" data-sim-sub="summary" role="tab" aria-selected="true">요약</button>
         <button type="button" class="seg-btn" data-sim-sub="trades" role="tab" aria-selected="false">보유·거래</button>
@@ -460,6 +479,52 @@
         <div class="card hidden" id="sim-bt-result"></div>
         <div class="card hidden" id="sim-exact-bt-card"></div>
       </div>
+      </div><!-- /#sim-official-wrap -->
+
+      <!-- ═══ 내 모의투자 (Phase 11 · localStorage 개인 계좌) ═════ -->
+      <div id="sim-mine-wrap" class="hidden">
+        <div class="card my-sim-hero">
+          <div class="sim-eq-head">
+            <h3 class="card-title" style="margin-bottom:0">🙋 내 모의투자 <span class="badge badge-emerald">가상</span></h3>
+            <span class="hint" id="my-sim-updated">아직 거래 없음</span>
+          </div>
+          <div id="my-sim-kpis" class="kpi-grid"></div>
+          <div id="my-sim-compare" class="my-sim-compare"></div>
+          <div class="my-sim-seed-row">
+            <label class="my-sim-seed-label">가상 시드(원)
+              <input type="number" id="my-sim-seed-input" min="100000" step="100000" value="10000000" inputmode="numeric" />
+            </label>
+            <button type="button" id="my-sim-seed-apply" class="btn-secondary btn-compact">시드 적용 (초기화)</button>
+            <span class="hint">기본 1,000만 원 · 자유 설정 · 공식 계좌와 별도 장부</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">가상 주문 <span class="hint">현재가 기준 · 수수료 0.015% · 국내 매도 거래세 0.20%</span></h3>
+          <div class="my-sim-order">
+            <input type="text" id="my-sim-stock-input" list="my-sim-stock-list" placeholder="종목명·코드 검색 (예: 삼성전자)" autocomplete="off" />
+            <datalist id="my-sim-stock-list"></datalist>
+            <input type="number" id="my-sim-qty" min="1" step="1" inputmode="numeric" placeholder="수량" />
+            <button type="button" id="my-sim-buy-btn" class="btn-primary">현재가 매수</button>
+            <button type="button" id="my-sim-sell-btn" class="btn-secondary">현재가 매도</button>
+          </div>
+          <div id="my-sim-order-info" class="hint my-sim-order-info"></div>
+          <div id="my-sim-feedback" class="wl-feedback hidden" role="status"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head compact">
+            <h3 class="card-title" style="margin-bottom:0">보유 종목</h3>
+            <span class="hint">탭하면 종목 상세로 이동하지 않고, [전량 매도]만 동작합니다</span>
+          </div>
+          <div id="my-sim-positions" class="my-sim-positions"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">내 거래 이력 <span class="hint">최근 30건 · 이 브라우저에만 저장</span></h3>
+          <div id="my-sim-trades" class="my-sim-trades"></div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -507,7 +572,7 @@
   <div id="wl-manage-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wl-manage-title">
     <div class="sheet-panel sheet-panel-lg">
       <div class="sheet-head">
-        <h3 id="wl-manage-title">🎯 관심종목 관리 (watchlist.json)</h3>
+        <h3 id="wl-manage-title">🔧 서버 감시 목록 편집 (watchlist.json · 고급)</h3>
         <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="wl-manage-modal" aria-label="닫기">✕</button>
       </div>
       <div class="wl-modal-body" id="wl-modal-body">
@@ -724,6 +789,110 @@
           발급: <a class="inline-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio (무료 티어 가능) ↗</a>
         </div>
         <div id="gemini-key-feedback" class="wl-feedback hidden" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Watchlist Modal (Phase 11 · localStorage 개인 관심종목) -->
+  <div id="my-watch-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="my-watch-title">
+    <div class="sheet-panel sheet-panel-lg">
+      <div class="sheet-head">
+        <h3 id="my-watch-title">🙋 내 관심종목 <span class="badge badge-muted" id="my-watch-count">0 / 50</span></h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="my-watch-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="wl-modal-body">
+        <div class="wl-warn-box">이 목록은 이 브라우저(localStorage)에만 저장됩니다. 로그인·토큰 없이 나만의 관심종목과 1차/2차 매수선을 관리하며, 관심 탭의 카드와 [내 모의투자]가 이 목록을 씁니다. 공용 PC에서는 쓰지 마세요.</div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head">
+            <strong>종목 추가 (200종목 검색)</strong>
+            <span class="hint">추가하면 제안 매수선으로 시작합니다</span>
+          </div>
+          <input type="search" id="my-watch-search" class="my-watch-search" placeholder="종목명 · 코드 · 티커 검색 (예: 삼성전자, 005930, NVDA)" autocomplete="off" />
+          <div id="my-watch-results" class="my-watch-results"></div>
+        </div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head">
+            <strong>내 관심종목 · 매수선</strong>
+            <span class="hint">값을 고치면 바로 저장됩니다</span>
+          </div>
+          <div id="my-watch-items" class="my-watch-items"></div>
+        </div>
+
+        <div id="my-watch-feedback" class="wl-feedback hidden" role="status"></div>
+
+        <div class="wl-btn-row">
+          <button type="button" id="my-watch-seed-btn" class="btn-secondary">기본 16종목 불러오기</button>
+          <button type="button" id="my-watch-clear-btn" class="btn-secondary">전체 비우기</button>
+          <button type="button" id="my-watch-settings-btn" class="btn-primary">🤖 봇·n8n 설정</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Settings Modal (Phase 11 · 봇 연결 · n8n 내보내기 · 백업) -->
+  <div id="my-settings-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="my-settings-title">
+    <div class="sheet-panel sheet-panel-lg">
+      <div class="sheet-head">
+        <h3 id="my-settings-title">🙋 내 설정 — 관심종목 · 봇 · 백업</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="my-settings-modal" aria-label="닫기">✕</button>
+      </div>
+      <div class="wl-modal-body">
+        <div class="wl-warn-box">이 화면의 값은 모두 이 브라우저(localStorage)에만 저장되며 서버로 보내지 않습니다. n8n JSON에는 봇 토큰이 포함되니 공유하지 마세요.</div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head"><strong>🎯 내 관심종목</strong><span class="badge badge-muted">나만의 목록</span></div>
+          <div id="my-set-watch-note" class="hint"></div>
+          <div class="wl-btn-row" style="margin-top:8px">
+            <button type="button" id="my-set-watch-manage" class="btn-secondary btn-compact">내 종목 · 매수선 관리</button>
+          </div>
+        </div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head"><strong>🤖 내 텔레그램 봇</strong><span class="hint">토큰·Chat ID는 이 브라우저에만</span></div>
+          <div id="my-bot-status" class="hint"></div>
+          <div class="wl-pat-row">
+            <input type="password" id="my-bot-token" placeholder="봇 토큰 (@BotFather)" autocomplete="off" />
+            <input type="text" id="my-bot-chat" placeholder="Chat ID (예: 123456789)" autocomplete="off" inputmode="numeric" />
+          </div>
+          <div class="wl-btn-row" style="margin-top:8px">
+            <button type="button" id="my-bot-save" class="btn-secondary btn-compact">저장</button>
+            <button type="button" id="my-bot-test" class="btn-primary btn-compact">테스트 알림 발송</button>
+            <button type="button" id="my-bot-clear" class="btn-secondary btn-compact hidden">연결 해제</button>
+          </div>
+          <details class="inline-fold">
+            <summary>봇 만들기 · Chat ID 확인 방법</summary>
+            <div class="inline-fold-body hint">
+              ① 텔레그램에서 <b>@BotFather</b> → <code>/newbot</code> → 이름·아이디 입력 → 받은 토큰을 위에 붙여넣기<br />
+              ② 봇에게 <b>아무 메시지나 한 번</b> 보낸 뒤 <b>@userinfobot</b> 에게 말을 걸면 내 Chat ID(숫자)를 알려 줍니다.<br />
+              ③ [테스트 알림 발송]으로 확인 → 성공하면 n8n 내보내기에도 같은 토큰·Chat ID가 들어갑니다.
+            </div>
+          </details>
+          <div id="my-bot-feedback" class="wl-feedback hidden" role="status"></div>
+        </div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head"><strong>🔁 n8n 워크플로 JSON 내보내기</strong><span class="badge badge-muted">내 매수선 맞춤</span></div>
+          <div class="hint">내 관심종목 1차/2차 매수선이 그대로 들어간 워크플로입니다. 국내(6자리 코드) 종목을 네이버 현재가로 10분마다 확인해 매수선 도달 시 텔레그램으로 알립니다. n8n → <b>Import from file / clipboard</b> 로 가져오세요.</div>
+          <div class="wl-btn-row" style="margin-top:8px">
+            <button type="button" id="my-n8n-download" class="btn-primary btn-compact">⬇ JSON 다운로드</button>
+            <button type="button" id="my-n8n-copy" class="btn-secondary btn-compact">📋 클립보드 복사</button>
+          </div>
+          <div id="my-n8n-feedback" class="wl-feedback hidden" role="status"></div>
+        </div>
+
+        <div class="wl-modal-section">
+          <div class="wl-modal-sec-head"><strong>💾 내 데이터 백업</strong><span class="hint">관심종목 + 내 모의투자 + 봇 설정</span></div>
+          <div class="hint">다른 브라우저·폰으로 옮기거나 초기화 전에 보관하세요. 불러오기는 내보낸 파일만 받습니다.</div>
+          <div class="wl-btn-row" style="margin-top:8px">
+            <button type="button" id="my-backup-export" class="btn-secondary btn-compact">⬇ 내보내기</button>
+            <button type="button" id="my-backup-import-btn" class="btn-secondary btn-compact">⬆ 불러오기</button>
+            <button type="button" id="my-backup-reset" class="btn-secondary btn-compact">전체 초기화</button>
+          </div>
+          <input type="file" id="my-backup-file" accept="application/json,.json" class="hidden" />
+          <div id="my-backup-feedback" class="wl-feedback hidden" role="status"></div>
+        </div>
       </div>
     </div>
   </div>

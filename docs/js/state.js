@@ -1,4 +1,5 @@
-import { DEFAULT_SIM_SETTINGS, FAV_KEY, GEMINI_KEY_STORAGE, GH_PAT_KEY, SIM_SETTINGS_KEY } from "./constants.js";
+import { createMySim, normalizeMySim, normalizePersonalItems } from "./personal_core.js";
+import { DEFAULT_SIM_SETTINGS, FAV_KEY, GEMINI_KEY_STORAGE, GH_PAT_KEY, MY_BOT_KEY, MY_SIM_KEY, PERSONAL_WL_KEY, SIM_MODE_KEY, SIM_SETTINGS_KEY } from "./constants.js";
 
 // 앱 전역 상태 및 콜백 레지스트리 (순환 import 방지용)
 export const appActions = {};
@@ -87,6 +88,12 @@ export const state = {
   showLevels: true,
   showLegend: false,
   simTradeFilter: "ALL",
+  // Phase 11 — 방문자 개인화
+  personalWatchlist: loadPersonalWatchlist(),
+  defaultWatchlist: null,
+  mySim: loadMySim(),
+  botConfig: loadBotConfig(),
+  simMode: loadSimMode(),
   favorites: loadFavorites(),
   charts: {
     price: null,
@@ -156,4 +163,89 @@ export function maskGeminiKey(key) {
   if (!key) return "";
   if (key.length <= 8) return "••••";
   return `${key.slice(0, 4)}••••${key.slice(-4)}`;
+}
+
+// ── Phase 11: 개인 관심종목 · 내 모의투자 · 봇 설정 (localStorage 전용) ──
+
+function readJson(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeJson(key, value) {
+  try {
+    if (value === null || value === undefined) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** null = 아직 맞춤 목록을 만들지 않음(서버 watchlist.json 기본 시드 사용). */
+export function loadPersonalWatchlist() {
+  const raw = readJson(PERSONAL_WL_KEY);
+  if (!raw) return null;
+  const items = normalizePersonalItems(Array.isArray(raw) ? raw : raw.items);
+  return items;
+}
+
+export function savePersonalWatchlist(items) {
+  const saved = writeJson(PERSONAL_WL_KEY, { updated_at: new Date().toISOString(), items: normalizePersonalItems(items) });
+  state.personalWatchlist = normalizePersonalItems(items);
+  return saved;
+}
+
+export function clearPersonalWatchlist() {
+  try {
+    localStorage.removeItem(PERSONAL_WL_KEY);
+  } catch {
+    /* ignore */
+  }
+  state.personalWatchlist = null;
+}
+
+export function loadMySim() {
+  const raw = readJson(MY_SIM_KEY);
+  return raw ? normalizeMySim(raw) : createMySim();
+}
+
+export function saveMySim(account) {
+  const saved = writeJson(MY_SIM_KEY, normalizeMySim(account));
+  state.mySim = normalizeMySim(account);
+  return saved;
+}
+
+export function loadBotConfig() {
+  const raw = readJson(MY_BOT_KEY);
+  if (!raw || typeof raw !== "object") return { token: "", chatId: "" };
+  return { token: String(raw.token || ""), chatId: String(raw.chatId || raw.chat_id || "") };
+}
+
+export function saveBotConfig(cfg) {
+  const next = { token: String(cfg?.token || "").trim(), chatId: String(cfg?.chatId || "").trim() };
+  writeJson(MY_BOT_KEY, next.token || next.chatId ? next : null);
+  state.botConfig = next;
+  return next;
+}
+
+export function loadSimMode() {
+  try {
+    return localStorage.getItem(SIM_MODE_KEY) === "mine" ? "mine" : "official";
+  } catch {
+    return "official";
+  }
+}
+
+export function saveSimMode(mode) {
+  try {
+    localStorage.setItem(SIM_MODE_KEY, mode === "mine" ? "mine" : "official");
+  } catch {
+    /* ignore */
+  }
+  state.simMode = mode === "mine" ? "mine" : "official";
 }

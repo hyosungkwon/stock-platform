@@ -10,14 +10,32 @@ import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, 
 import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
 import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock, syncMarketSeg } from "./js/stocks.js";
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
+import {
+  applyPersonalWatchlist,
+  bindMySettingsEvents,
+  bindMySimEvents,
+  bindMyWatchModalEvents,
+  fillMySimStockList,
+  openMySettingsModal,
+  openMyWatchModal,
+  renderMySimTab,
+  renderPersonalWatchBar,
+  resetToDefaultWatchlist,
+} from "./js/personal.js";
 
 // 모듈 간 콜백 레지스트리 연결
 Object.assign(appActions, {
   getFilteredSignals,
   renderStockDetail,
   renderStockList,
-  renderWatchTab,
-  renderSimTab,
+  renderWatchTab: () => {
+    renderWatchTab();
+    renderPersonalWatchBar();
+  },
+  renderSimTab: () => {
+    renderSimTab();
+    renderMySimTab();
+  },
   loadAllData,
 });
 
@@ -62,6 +80,18 @@ function bindEvents() {
   document.getElementById("picks-open-stocks")?.addEventListener("click", () => {
     jumpToStockFilter("all");
   });
+
+  // Phase 11: 개인화 — 내 설정 · 내 관심종목 · 내 모의투자 · 봇/n8n/백업
+  document.getElementById("my-settings-btn")?.addEventListener("click", (e) => {
+    openMySettingsModal(e.currentTarget);
+  });
+  document.getElementById("my-watch-btn")?.addEventListener("click", (e) => {
+    openMyWatchModal(e.currentTarget);
+  });
+  document.getElementById("wl-personal-reset")?.addEventListener("click", () => resetToDefaultWatchlist());
+  bindMyWatchModalEvents();
+  bindMySimEvents();
+  bindMySettingsEvents();
 
   // Phase 6.4: 관심종목 웹 편집 모달 바인딩
   document.getElementById("wl-manage-btn")?.addEventListener("click", (e) => {
@@ -560,6 +590,11 @@ async function loadAllData(forceBust = false) {
     syncPinFavButtons();
     syncStockFilterChips();
 
+    // Phase 11: 서버 목록을 기본 시드로 보관하고, 내 맞춤 목록이 있으면 그것으로 교체
+    state.defaultWatchlist = null;
+    applyPersonalWatchlist();
+    fillMySimStockList();
+
     if (!state.selectedTicker || !findSignal(state.selectedTicker)) {
       const firstWl = signalsDoc.watchlist?.[0]?.ticker;
       state.selectedTicker = firstWl || signalsDoc.signals?.[0]?.ticker || null;
@@ -572,6 +607,8 @@ async function loadAllData(forceBust = false) {
     renderStockList();
     renderStockDetail();
     renderSimTab();
+    renderPersonalWatchBar();
+    renderMySimTab();
 
     if (!forceBust) applyHashFromLocation();
   } catch (err) {

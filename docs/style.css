@@ -2688,3 +2688,217 @@ button, input, select, textarea {
   .market-clock { font-size: var(--fs-10); gap: 6px; }
   .mkt-chip { padding: 3px 6px; }
 }
+
+/* ── Phase 11: 방문자 개인화 (내 관심종목 · 내 모의투자 · 봇 · 백업) ─── */
+
+.app-link-btn {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.personal-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.personal-bar .hint { font-size: var(--fs-11); }
+
+.my-watch-search {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: var(--fs-12);
+}
+
+.my-watch-search:focus { outline: none; border-color: var(--accent); }
+
+.my-watch-results { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+
+.my-watch-result,
+.my-watch-row,
+.my-pos-row,
+.my-trade-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.my-watch-result { justify-content: space-between; }
+
+.my-watch-items { display: flex; flex-direction: column; gap: 6px; }
+
+.my-watch-row { flex-wrap: wrap; }
+
+.my-watch-id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 160px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.my-watch-id strong { font-size: var(--fs-12); }
+.my-watch-id .hint { font-size: var(--fs-10); }
+
+.my-watch-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-10);
+  color: var(--text-muted);
+}
+
+.my-watch-num input {
+  width: 92px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-size: var(--fs-11);
+}
+
+.my-watch-num input:focus { outline: none; border-color: var(--accent); }
+
+.my-watch-hold { font-size: var(--fs-10); color: var(--text-muted); white-space: nowrap; }
+
+/* 내 모의투자 */
+.sim-mode-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sim-mode-bar .hint { font-size: var(--fs-11); }
+
+.my-sim-hero .kpi-grid { margin-bottom: 10px; }
+
+.my-sim-compare {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.my-sim-seed-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+.my-sim-seed-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.my-sim-seed-label input {
+  width: 130px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: var(--fs-12);
+}
+
+.my-sim-order {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.my-sim-order input {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: var(--fs-12);
+}
+
+.my-sim-order input:focus { outline: none; border-color: var(--accent); }
+
+.my-sim-order .btn-primary,
+.my-sim-order .btn-secondary { white-space: nowrap; min-height: 40px; }
+
+.my-sim-order-info { margin-top: 6px; font-size: var(--fs-11); }
+
+.my-sim-positions,
+.my-sim-trades { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+.my-pos-id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.my-pos-num {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.my-pos-num .hint { font-size: var(--fs-10); }
+
+.my-trade-row { flex-wrap: wrap; font-size: var(--fs-11); }
+.my-trade-name { font-weight: 600; }
+.my-trade-when { margin-left: auto; color: var(--text-dim); }
+
+@media (max-width: 767px) {
+  .my-sim-order { grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); }
+  .my-sim-order .btn-primary,
+  .my-sim-order .btn-secondary { width: 100%; }
+  .my-pos-row { flex-wrap: wrap; }
+  .my-pos-num { align-items: flex-start; text-align: left; }
+  .my-trade-when { margin-left: 0; width: 100%; }
+  .my-watch-num input { width: 76px; }
+}
+
+/* 내 관심종목 헤더 버튼: 390px에서 3개가 겹치지 않게 줄바꿈 허용 */
+.section-head .wl-head-btns {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 4px;
+}
+
+@media (max-width: 600px) {
+  .wl-head-btns .btn-compact,
+  .wl-head-btns .btn-primary {
+    padding: 6px 9px;
+    font-size: var(--fs-11);
+    white-space: nowrap;
+  }
+}

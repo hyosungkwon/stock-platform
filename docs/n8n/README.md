@@ -125,3 +125,24 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 > ⚠️ 현재 `n8n-sim-trade-alert.json`은 **체결(`sim.json` `trades[]`)** 만 발송합니다. 거절 알림을 받으려면 PC에서 같은 워크플로에 `HTTP: sim_orders_log.json` 조회 노드(실패 시 `continueRegularOutput`)를 추가하고 재Import 하세요.
 
 
+
+# 🙋 방문자 개인화 워크플로 (`n8n-personal-buyline-sample.json`) — Phase 11
+
+웹 **내 설정 → n8n 워크플로 JSON 내보내기**가 브라우저에서 즉석 생성하는 파일입니다.
+`n8n-personal-buyline-sample.json`은 저장소 `watchlist.json` 16종목으로 만든 **예시**(토큰 자리표시자)이고,
+방문자는 자기 관심종목·매수선·봇 토큰·Chat ID가 주입된 자기 JSON을 내려받습니다.
+
+| 노드 | 역할 |
+|---|---|
+| `Schedule (10분 · 국내 장중)` | cron `*/10 9-15 * * 1-5` (KST 장중 10분) |
+| `Manual Test Trigger` | 수동 1회 테스트 |
+| `Code: 내 관심종목` | 내보낼 때 주입된 `{code,name,buy1,buy2}` 배열을 그대로 반환(외부 파일 의존 없음) |
+| `IF: 국내 종목 있음` | 6자리 코드가 하나도 없으면(미국 전용) 여기서 멈춤 |
+| `HTTP: 네이버 현재가` | `polling.finance.naver.com` 일괄 1회 조회 |
+| `Code: 매수선 판정` | `price <= buy1`(1차) / `price <= buy2`(2차), Static Data 로 **당일 종목·단계별 1회**만 |
+| `IF: 알림 있음` | 보낼 메시지가 있을 때만 |
+| `HTTP: 텔레그램 전송` | `https://api.telegram.org/bot{TOKEN}/sendMessage` (토큰이 URL에 주입됨) |
+
+- **미국 종목은 이 워크플로에서 판정하지 않습니다**(네이버 실시간 API가 KRX 코드 기준). `meta.usCount`에 제외 종목 수가 남습니다.
+- 토큰을 입력하지 않고 내보내면 `YOUR_TELEGRAM_BOT_TOKEN` / `YOUR_CHAT_ID` 자리표시자로 생성됩니다.
+- ⚠️ 토큰이 들어간 JSON은 **공유 금지**. 이 저장소에는 토큰이 들어간 파일을 커밋하지 않습니다(예시 파일은 자리표시자).
