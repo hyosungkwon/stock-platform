@@ -2902,3 +2902,14 @@ button, input, select, textarea {
     white-space: nowrap;
   }
 }
+
+/* 390·360px: 상단 바 + 내 설정 아이콘 3개가 가로로 넘치지 않게 (Phase 11) */
+@media (max-width: 600px) {
+  .topbar-inner { padding: 10px 10px; gap: 8px; }
+  .brand { gap: 6px; min-width: 0; }
+  .brand-title { font-size: var(--fs-13); }
+  .brand-sub { font-size: var(--fs-10); }
+  .app-links { gap: 6px; }
+  .app-link { min-width: 40px; padding: 0 6px; }
+  .app-link-ico { font-size: var(--fs-13); }
+}
