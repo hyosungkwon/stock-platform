@@ -35,6 +35,10 @@ import { closeSheet, esc, fmtKrw, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, nowK
 
 const myOrder = { signal: null };
 
+// 모달에서만 쓰는 편집 초안. null 이면 저장된 개인 목록(또는 기본 시드)을 그대로 보여 준다.
+// 이렇게 해야 “관리 모달을 열기만 한 것”이 ‘내 맞춤 목록 사용 중’으로 저장되지 않는다.
+let myWatchDraft = null;
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -101,6 +105,19 @@ export function renderPersonalWatchBar() {
   if (resetBtn) resetBtn.classList.toggle("hidden", !custom);
 }
 
+function watchItemsForModal() {
+  if (state.personalWatchlist !== null) return state.personalWatchlist;
+  if (myWatchDraft === null) myWatchDraft = seedPersonalItems(state.defaultWatchlist || []);
+  return myWatchDraft;
+}
+
+/** 모달 편집을 처음으로 실제 저장(이 순간부터 ‘내 맞춤 목록’이 된다). */
+function commitDraft(items, message) {
+  myWatchDraft = normalizePersonalItems(items);
+  state.personalWatchlist = myWatchDraft;
+  afterPersonalWatchChange(message);
+}
+
 function afterPersonalWatchChange(message) {
   savePersonalWatchlist(state.personalWatchlist || []);
   applyPersonalWatchlist();
@@ -113,17 +130,8 @@ function afterPersonalWatchChange(message) {
   if (message) setFeedback("my-watch-feedback", message, "ok");
 }
 
-/** 현재 목록(맞춤 또는 기본 시드)을 편집 가능한 초안으로 만든다. */
-function ensureEditableDraft() {
-  if (state.personalWatchlist !== null) return;
-  const seed = seedPersonalItems(state.defaultWatchlist || []);
-  state.personalWatchlist = seed;
-  savePersonalWatchlist(seed);
-}
-
 export function openMyWatchModal(triggerEl = null) {
-  ensureEditableDraft();
-  applyPersonalWatchlist();
+  myWatchDraft = null;
   renderPersonalWatchBar();
   const searchEl = byId("my-watch-search");
   if (searchEl) searchEl.value = "";
@@ -136,7 +144,7 @@ export function openMyWatchModal(triggerEl = null) {
 export function renderMyWatchModal() {
   const listEl = byId("my-watch-items");
   const countEl = byId("my-watch-count");
-  const items = state.personalWatchlist || [];
+  const items = watchItemsForModal();
   if (countEl) {
     countEl.textContent = `${items.length} / ${PERSONAL_WATCH_CAP}`;
     countEl.className = `badge ${items.length >= PERSONAL_WATCH_CAP ? "badge-up" : items.length > 40 ? "badge-amber" : "badge-muted"}`;
@@ -179,7 +187,7 @@ export function renderMyWatchResults(query) {
     el.innerHTML = `<div class="hint">검색 결과가 없습니다.</div>`;
     return;
   }
-  const owned = new Set((state.personalWatchlist || []).map((x) => x.code));
+  const owned = new Set(watchItemsForModal().map((x) => x.code));
   el.innerHTML = found
     .map((s) => {
       const have = owned.has(String(s.code));
@@ -197,7 +205,7 @@ export function renderMyWatchResults(query) {
 }
 
 export function addPersonalStock(code) {
-  const items = state.personalWatchlist || [];
+  const items = watchItemsForModal();
   if (items.length >= PERSONAL_WATCH_CAP) {
     setFeedback("my-watch-feedback", `내 관심종목은 최대 ${PERSONAL_WATCH_CAP}개까지 저장할 수 있습니다.`, "error");
     return;
@@ -209,37 +217,36 @@ export function addPersonalStock(code) {
     return;
   }
   const levels = defaultBuyLevels(sig);
-  state.personalWatchlist = normalizePersonalItems([
-    ...items,
-    {
-      code: sig.code,
-      name: sig.name,
-      buy1: levels.buy1,
-      buy2: levels.buy2,
-      tp_pct: 2.5,
-      sl_pct: -2,
-    },
-  ]);
-  afterPersonalWatchChange(`✅ ${sig.name} 추가 — 매수선을 눌러 바로 고칠 수 있습니다.`);
+  commitDraft(
+    [
+      ...items,
+      {
+        code: sig.code,
+        name: sig.name,
+        buy1: levels.buy1,
+        buy2: levels.buy2,
+        tp_pct: 2.5,
+        sl_pct: -2,
+      },
+    ],
+    `✅ ${sig.name} 추가 — 매수선을 눌러 바로 고칠 수 있습니다.`
+  );
   renderMyWatchResults(byId("my-watch-search")?.value || "");
 }
 
 export function updatePersonalStock(code, patch, message = "") {
-  const items = state.personalWatchlist || [];
+  const items = watchItemsForModal();
   const idx = items.findIndex((x) => x.code === String(code));
   if (idx < 0) return;
   const merged = { ...items[idx], ...patch };
-  state.personalWatchlist = normalizePersonalItems([
-    ...items.slice(0, idx),
-    merged,
-    ...items.slice(idx + 1),
-  ]);
-  afterPersonalWatchChange(message);
+  commitDraft([...items.slice(0, idx), merged, ...items.slice(idx + 1)], message);
 }
 
 export function removePersonalStock(code) {
-  state.personalWatchlist = (state.personalWatchlist || []).filter((x) => x.code !== String(code));
-  afterPersonalWatchChange("종목을 삭제했습니다.");
+  commitDraft(
+    watchItemsForModal().filter((x) => x.code !== String(code)),
+    "종목을 삭제했습니다."
+  );
   renderMyWatchResults(byId("my-watch-search")?.value || "");
 }
 
@@ -249,13 +256,11 @@ export function loadDefaultSeedIntoPersonal() {
     setFeedback("my-watch-feedback", "기본 목록을 아직 불러오지 못했습니다. 새로고침 후 다시 시도하세요.", "error");
     return;
   }
-  state.personalWatchlist = seed;
-  afterPersonalWatchChange(`기본 watchlist.json ${seed.length}종목을 내 목록으로 불러왔습니다.`);
+  commitDraft(seed, `기본 watchlist.json ${seed.length}종목을 내 목록으로 불러왔습니다.`);
 }
 
 export function clearPersonalList() {
-  state.personalWatchlist = [];
-  afterPersonalWatchChange("내 관심종목을 모두 비웠습니다.");
+  commitDraft([], "내 관심종목을 모두 비웠습니다.");
 }
 
 /** 기본 목록으로 초기화 = 개인 목록 삭제 → 서버 watchlist.json 시드로 복귀. */
@@ -264,6 +269,7 @@ export function resetToDefaultWatchlist(skipConfirm = false) {
     if (!window.confirm("내 관심종목·매수선을 지우고 기본 목록(서버 watchlist.json)으로 돌아갈까요?")) return;
   }
   clearPersonalWatchlist();
+  myWatchDraft = null;
   applyPersonalWatchlist();
   renderPersonalWatchBar();
   renderMyWatchModal();
@@ -563,6 +569,7 @@ function renderBotStatus() {
 }
 
 export function openMySettingsModal(triggerEl = null) {
+  myWatchDraft = null;
   renderMySettingsSummary();
   setFeedback("my-bot-feedback", "");
   setFeedback("my-n8n-feedback", "");
