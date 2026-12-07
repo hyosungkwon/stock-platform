@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-07T09:09:29+09:00",
+  "generated_at": "2026-12-07T12:47:36+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1316.98,
+  "usdkrw": 1314.48,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 0,
     "best_pct": null,
     "worst_pct": null,
-    "mdd_pct": -0.03
+    "mdd_pct": 0.0
   },
   "queue": {
     "pending": 0,
@@ -73,12 +73,12 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 9997385,
+  "sim_total_krw": 10287374,
   "sim_cash_krw": 1530522,
-  "sim_stock_krw": 8466863,
-  "sim_pnl_krw": -2615,
-  "return_pct": -0.03,
-  "cash_weight_pct": 15.3,
+  "sim_stock_krw": 8756852,
+  "sim_pnl_krw": 287374,
+  "return_pct": 2.87,
+  "cash_weight_pct": 14.9,
   "positions": [
     {
       "ticker": "028050.KS",
@@ -88,32 +88,14 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 66200.0,
-      "eval_krw": 1787400,
-      "sim_pnl_krw": 0,
-      "return_pct": 0.0,
+      "current_price": 69100.0,
+      "eval_krw": 1865700,
+      "sim_pnl_krw": 78300,
+      "return_pct": 4.38,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.9,
-      "peak_price": 66200.0,
+      "weight_pct": 18.1,
+      "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 0
-    },
-    {
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 37,
-      "avg_price": 47700.0,
-      "current_price": 47700.0,
-      "eval_krw": 1764900,
-      "sim_pnl_krw": 0,
-      "return_pct": 0.0,
-      "entry_date": "2026-12-07",
-      "weight_pct": 17.7,
-      "peak_price": 47700.0,
-      "entry_fee_krw": 264,
       "hold_days": 0
     },
     {
@@ -124,14 +106,32 @@
       "currency": "KRW",
       "shares": 7,
       "avg_price": 238000.0,
-      "current_price": 238000.0,
-      "eval_krw": 1666000,
-      "sim_pnl_krw": 0,
-      "return_pct": 0.0,
+      "current_price": 263750.0,
+      "eval_krw": 1846250,
+      "sim_pnl_krw": 180250,
+      "return_pct": 10.82,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.7,
-      "peak_price": 238000.0,
+      "weight_pct": 17.9,
+      "peak_price": 263750.0,
       "entry_fee_krw": 249,
+      "hold_days": 0
+    },
+    {
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 37,
+      "avg_price": 47700.0,
+      "current_price": 48200.0,
+      "eval_krw": 1783400,
+      "sim_pnl_krw": 18500,
+      "return_pct": 1.05,
+      "entry_date": "2026-12-07",
+      "weight_pct": 17.3,
+      "peak_price": 48200.0,
+      "entry_fee_krw": 264,
       "hold_days": 0
     },
     {
@@ -142,13 +142,13 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 204500.0,
-      "current_price": 204500.0,
-      "eval_krw": 1636000,
-      "sim_pnl_krw": 0,
-      "return_pct": 0.0,
+      "current_price": 206500.0,
+      "eval_krw": 1652000,
+      "sim_pnl_krw": 16000,
+      "return_pct": 0.98,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.4,
-      "peak_price": 204500.0,
+      "weight_pct": 16.1,
+      "peak_price": 206500.0,
       "entry_fee_krw": 245,
       "hold_days": 0
     },
@@ -161,11 +161,11 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 174.92,
-      "eval_krw": 1612563,
+      "eval_krw": 1609502,
       "sim_pnl_krw": 0,
       "return_pct": 0.0,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.1,
+      "weight_pct": 15.6,
       "peak_price": 174.92,
       "entry_fee_krw": 242,
       "hold_days": 0
@@ -301,8 +301,8 @@
     },
     {
       "date": "2026-12-07",
-      "sim_total_krw": 9997385,
-      "return_pct": -0.03
+      "sim_total_krw": 10287374,
+      "return_pct": 2.87
     }
   ]
 }
