@@ -123,7 +123,7 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 | `ORDER_EXCEEDS_MAX` | 1회 수동 주문 상한을 넘었습니다. |
 | `EXPIRED` | 지정가 주문이 24시간 안에 체결되지 않아 만료됐습니다. |
 
-> ⚠️ 현재 `n8n-sim-trade-alert.json`은 **체결(`sim.json` `trades[]`)** 만 발송합니다. 거절 알림을 받으려면 PC에서 같은 워크플로에 `HTTP: sim_orders_log.json` 조회 노드(실패 시 `continueRegularOutput`)를 추가하고 재Import 하세요.
+> ✅ `n8n-sim-trade-alert.json`에 `HTTP: Fetch sim_orders_log.json`(`onError: continueRegularOutput`, `neverError: true`) + `Code: Diff Rejected Orders` 노드가 반영되었습니다(Phase 9.5). NAS n8n에서 워크플로를 재Import하면 체결 알림과 함께 거절 5종 문구가 웹과 동일하게 텔레그램으로 발송됩니다.
 
 
 
