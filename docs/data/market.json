@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T16:52:46+09:00",
-  "usdkrw": 1320.99,
+  "generated_at": "2026-12-08T19:47:41+09:00",
+  "usdkrw": 1320.33,
   "indices": [
     {
       "key": "KOSPI",
@@ -44,18 +44,18 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1320.99,
-      "change_pct_1d": 0.39,
-      "change_pct_1w": -0.23
+      "price": 1320.33,
+      "change_pct_1d": 0.34,
+      "change_pct_1w": -0.28
     },
     {
       "key": "VIX",
       "symbol": "^VIX",
       "name": "VIX",
       "unit": "pt",
-      "price": 23.26,
-      "change_pct_1d": 7.34,
-      "change_pct_1w": 5.92
+      "price": 22.35,
+      "change_pct_1d": -3.91,
+      "change_pct_1w": 16.04
     },
     {
       "key": "US10Y",
@@ -68,7 +68,7 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1320.99,
+    "usdkrw": 1320.33,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 55.6,
