@@ -10,6 +10,7 @@ import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, 
 import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
 import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock, syncMarketSeg } from "./js/stocks.js";
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
+import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
   applyPersonalWatchlist,
   bindMySettingsEvents,
@@ -28,6 +29,8 @@ Object.assign(appActions, {
   getFilteredSignals,
   renderStockDetail,
   renderStockList,
+  renderPortfolioDiagnostics,
+  syncDetailCompareBtn,
   renderWatchTab: () => {
     renderWatchTab();
     renderPersonalWatchBar();
@@ -545,6 +548,22 @@ function bindEvents() {
       stepSelectedStock(-1);
     }
   });
+
+  // Phase 13-3: 종목 비교 바 · 모달 이벤트
+  document.getElementById("detail-compare-btn")?.addEventListener("click", () => {
+    if (state.selectedTicker) toggleCompareTicker(state.selectedTicker);
+  });
+  document.getElementById("compare-open-btn")?.addEventListener("click", (e) => {
+    openCompareModal(e.currentTarget);
+  });
+  document.getElementById("compare-clear-btn")?.addEventListener("click", () => {
+    clearCompareTickers();
+  });
+  document.getElementById("compare-close-btn")?.addEventListener("click", () => closeSheet("compare-modal"));
+  document.getElementById("compare-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "compare-modal") closeSheet("compare-modal");
+  });
+  renderCompareBar();
 }
 
 async function loadAllData(forceBust = false) {

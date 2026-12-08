@@ -3026,3 +3026,158 @@ textarea::placeholder {
   flex-shrink: 0;
   font-weight: 700;
 }
+
+/* ── Phase 13-3: 종목 나란히 비교 · 포트폴리오 진단 ─────────────── */
+.compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.compare-bar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.compare-pill {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: var(--fs-11);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compare-bar-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#detail-compare-btn.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.compare-sheet-panel {
+  max-width: 720px;
+}
+
+.compare-chart-wrap {
+  height: 210px;
+  margin-bottom: 10px;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-12);
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.compare-table th:first-child {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.compare-table thead th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cmp-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.diag-card {
+  margin-top: 12px;
+}
+
+.diag-warns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.diag-market-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  margin: 8px 0;
+}
+
+.diag-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(96, 165, 250, 0.35);
+  overflow: hidden;
+}
+
+.diag-bar-kr {
+  height: 100%;
+  background: var(--up);
+}
+
+.diag-sector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.diag-chip {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.diag-pairs {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diag-pair-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-12);
+  gap: 8px;
+}

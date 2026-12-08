@@ -344,6 +344,7 @@ export function renderMySimTab() {
   if (seedInput && document.activeElement !== seedInput) seedInput.value = String(valuation.initial_capital_krw);
 
   renderMySimPositions(valuation, account);
+  appActions.renderPortfolioDiagnostics?.("my-sim-diag-card", valuation.positions || []);
   renderMySimTrades(account);
   updateMyOrderInfo();
 }

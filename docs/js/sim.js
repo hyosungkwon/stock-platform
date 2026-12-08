@@ -1,5 +1,5 @@
 import { DEFAULT_SIM_SETTINGS, GH_SIM_CFG_API, REASON_META } from "./constants.js";
-import { findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
+import { appActions, findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
 import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateShort, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker } from "./nav.js";
 import { ensureChartsFor } from "./lazy.js";
@@ -493,6 +493,7 @@ export function renderSimTab() {
   renderSimOrdersLog();
   renderSimTrades();
   renderSimCharts();
+  appActions.renderPortfolioDiagnostics?.("sim-diag-card", sim.positions || []);
   renderSimSettingsUI();
   renderExactBacktestCard();
 }

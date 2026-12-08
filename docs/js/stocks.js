@@ -1,4 +1,4 @@
-import { findSignal, getWatchlistMap, state } from "./state.js";
+import { appActions, findSignal, getWatchlistMap, state } from "./state.js";
 import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker, pinPriority, syncHash } from "./nav.js";
 import { ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
@@ -256,6 +256,7 @@ export async function renderStockDetail() {
   const isFav = state.favorites.has(sig.ticker);
   favBtn.textContent = isFav ? "★" : "☆";
   favBtn.classList.toggle("active", isFav);
+  appActions.syncDetailCompareBtn?.(sig.ticker);
 
   // Phase 5.7/6.2: 점수 신선도 표시 (간결 1줄)
   const freshEl = document.getElementById("detail-freshness");
