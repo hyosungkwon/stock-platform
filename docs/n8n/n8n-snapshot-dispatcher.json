@@ -1,0 +1,266 @@
+{
+  "name": "Snapshot Dispatcher (NAS 30m -> GitHub Actions)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "7,37 7 * * 1-5"
+            },
+            {
+              "field": "cronExpression",
+              "expression": "7,37 9-15 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "node-disp-schedule",
+      "name": "Schedule (KST Pre + Market 30m)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 220]
+    },
+    {
+      "parameters": {},
+      "id": "node-disp-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [160, 420]
+    },
+    {
+      "parameters": {
+        "jsCode": "const isManual = ($input.first()?.json?.timestamp === undefined && $execution.mode === 'manual');\nconst now = new Date();\nconst parts = new Intl.DateTimeFormat('en-US', {\n  timeZone: 'Asia/Seoul',\n  weekday: 'short',\n  hour: '2-digit',\n  minute: '2-digit',\n  hour12: false,\n}).formatToParts(now);\nconst map = Object.fromEntries(parts.map((p) => [p.type, p.value]));\nconst isWeekday = !['Sat', 'Sun'].includes(map.weekday);\nconst mins = Number(map.hour) * 60 + Number(map.minute);\nconst inPre = mins >= 425 && mins <= 475;     // 07:05~07:55 KST\nconst inLive = mins >= 540 && mins <= 945;    // 09:00~15:45 KST\nconst shouldRun = isManual || (isWeekday && (inPre || inLive));\nconst kstStamp = `${map.weekday} ${map.hour}:${map.minute} KST`;\nreturn [{ json: { isManual, shouldRun, kstStamp } }];"
+      },
+      "id": "node-disp-gate",
+      "name": "Code: KST Market Gate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [400, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.shouldRun }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-disp-if-gate",
+      "name": "IF: In Market Window?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [620, 320]
+    },
+    {
+      "parameters": {
+        "url": "https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/runs?per_page=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.GITHUB_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "node-disp-check-run",
+      "name": "HTTP: Check Latest Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [860, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const gate = $('Code: KST Market Gate').first().json;\nconst res = $input.first()?.json || {};\nconst runs = Array.isArray(res.workflow_runs) ? res.workflow_runs : [];\nconst latest = runs[0] || null;\nconst status = String(latest?.status || '');\nconst isBusy = status === 'in_progress' || status === 'queued' || status === 'waiting';\nreturn [{\n  json: {\n    isManual: !!gate.isManual,\n    kstStamp: gate.kstStamp,\n    canDispatch: !isBusy,\n    latestStatus: status || 'none',\n    latestRunId: latest?.id || null,\n  },\n}];"
+      },
+      "id": "node-disp-eval-run",
+      "name": "Code: Skip If In Progress",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1100, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.canDispatch }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-disp-if-idle",
+      "name": "IF: Idle (Not Running)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1320, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/dispatches",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.GITHUB_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"ref\":\"main\"}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "node-disp-post",
+      "name": "HTTP: Dispatch snapshot.yml",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [1560, 320]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ctx = $('Code: Skip If In Progress').first().json;\nconst res = $input.first()?.json || {};\nconst code = Number(res.statusCode ?? res.status ?? 0);\nconst ok = code === 204;\nconst reason =\n  code === 403\n    ? 'PAT에 Actions: Read and write 권한이 없습니다 (403)'\n    : code === 404\n    ? 'snapshot.yml 워크플로 또는 저장소 접근 권한을 확인하세요 (404)'\n    : code === 422\n    ? 'ref(main) 오류 (422)'\n    : `HTTP ${code || 'ERR'}`;\n\nif (ok && !ctx.isManual) {\n  return [];\n}\n\nconst msg = ok\n  ? `✅ [NAS 스냅샷 트리거 수동 테스트 성공]\\nsnapshot.yml workflow_dispatch 접수 (HTTP 204)\\n${ctx.kstStamp}`\n  : `⚠️ [NAS 스냅샷 트리거 실패]\\n${reason}\\n시각: ${ctx.kstStamp}\\n조치: NAS n8n GITHUB_TOKEN 권한(Actions: RW) 및 만료 여부 확인`;\n\nreturn [{ json: { ok, statusCode: code, message: msg } }];"
+      },
+      "id": "node-disp-result",
+      "name": "Code: Verify 204 & Format Alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1800, 320]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.message }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "id": "node-disp-if-alert",
+      "name": "IF: Send Telegram Alert?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [2020, 320]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || 'REPLACE_WITH_CHAT_ID' }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "node-disp-telegram",
+      "name": "Telegram (@Stock_Kwonbot)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2260, 320]
+    }
+  ],
+  "connections": {
+    "Schedule (KST Pre + Market 30m)": {
+      "main": [
+        [{ "node": "Code: KST Market Gate", "type": "main", "index": 0 }]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [{ "node": "Code: KST Market Gate", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: KST Market Gate": {
+      "main": [
+        [{ "node": "IF: In Market Window?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: In Market Window?": {
+      "main": [
+        [{ "node": "HTTP: Check Latest Run", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Check Latest Run": {
+      "main": [
+        [{ "node": "Code: Skip If In Progress", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Skip If In Progress": {
+      "main": [
+        [{ "node": "IF: Idle (Not Running)?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: Idle (Not Running)?": {
+      "main": [
+        [{ "node": "HTTP: Dispatch snapshot.yml", "type": "main", "index": 0 }]
+      ]
+    },
+    "HTTP: Dispatch snapshot.yml": {
+      "main": [
+        [{ "node": "Code: Verify 204 & Format Alert", "type": "main", "index": 0 }]
+      ]
+    },
+    "Code: Verify 204 & Format Alert": {
+      "main": [
+        [{ "node": "IF: Send Telegram Alert?", "type": "main", "index": 0 }]
+      ]
+    },
+    "IF: Send Telegram Alert?": {
+      "main": [
+        [{ "node": "Telegram (@Stock_Kwonbot)", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Seoul",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
