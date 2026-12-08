@@ -82,10 +82,11 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 - **필수 스키마**: `{schema: 1, updated_at, orders: [{id, ts, action, code, name, qty, price, source: "telegram", note, processed: false}]}` (최대 200건, `processed==true` 오래된 순 절삭).
 - **역할 분리**: n8n 챗봇은 주문 접수·거절 응답과 `sim_orders.json` 커밋 + `workflow_dispatch` 호출만 담당하며, 실제 체결 정산은 `core/orders.py`(GitHub Actions) 단일 원천이 수행합니다. 체결 알림은 기존 `n8n-sim-trade-alert.json`이 `sim.json` `trades[]` diff로 발송합니다(중복 금지).
 
-## 2. 정각 스냅샷 트리거 (`workflow_dispatch`)
+## 2. 정각 스냅샷 트리거 (`workflow_dispatch` · Phase 12-1 정본)
+- **배경**: GitHub 무료 티어 `schedule` 크론은 실측 하루 2~3회로 지연·누락되므로, 장중 정각 신뢰성은 **NAS n8n의 `workflow_dispatch`가 정본**이고 `snapshot.yml`(크론 2줄 + KST 장중 게이트)이 보조 역할을 합니다.
 - **엔드포인트**: `POST https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/dispatches` (`{"ref":"main"}`)
 - **헤더**: `Authorization: Bearer {{$env.GITHUB_TOKEN}}` (`Actions: Read and write` 필요), `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`
-- **권장 스케줄 (`Asia/Seoul`)**: `37 7 * * 1-5` · `7,37 9-15 * * 1-5` · `47 15 * * 1-5` (호출 전 `GET .../runs?per_page=1`로 `in_progress`면 건너뜀).
+- **권장 흐름 (`Asia/Seoul`)**: `Schedule Trigger (30분 · 7,37 7,9-15 * * 1-5)` → `IF (KST 07:05~07:55 또는 09:00~15:45)` → `GET .../actions/workflows/snapshot.yml/runs?per_page=1` (`status == in_progress`면 건너뜀) → `POST .../dispatches` → **HTTP 204 확인**. (세부 노드 설정은 `GEMINI_NEXT_TASKS.md` §7.4.2·§12-1 참고)
 
 ## 3. 호환성 유지
 - `watchlist.json` · `signals.json` · `sim.json` 기존 키와 타입은 변경되지 않았으며, 신규 필드(`watchlist[].suggested_*`, `sim.queue`, `trades[].order_id/order_source`)와 신규 선택 파일(`sim_history.json`, `sim_orders_log.json`, `backtest_strategies.json`)만 추가되었습니다.

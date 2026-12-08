@@ -298,6 +298,7 @@ jobs:
   ```
   (기존 `*.json` 규칙 아래에 두면 예외로 동작)
 - 스케줄 cron은 **UTC**다. 위 주석의 KST와 9시간 차이를 헷갈리지 말 것.
+- **Phase 12-1 운영 갱신(2026-12-08)**: GitHub 무료 티어 `schedule` 크론의 지연·누락 때문에 실제 `.github/workflows/snapshot.yml`은 2줄 크론(`7,37 22 * * 0-4`, `7,37 0-6 * * 1-5`) + KST 장전/장중 `gate` job(장외 지연 실행 스킵)으로 운영하며, 장중 정각 신뢰성 정본은 **NAS n8n의 30분 `workflow_dispatch` 호출**(`POST .../actions/workflows/snapshot.yml/dispatches`, `{"ref":"main"}`, 204 확인 — 상세 규격은 `GEMINI_NEXT_TASKS.md` §7.4.2·§12-1 및 `docs/n8n/README.md` §2)로 둡니다.
 
 ### 3.5 Pages 켜는 방법 (한 번만, 5분)
 

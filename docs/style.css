@@ -2681,6 +2681,12 @@ button, input, select, textarea {
 }
 
 .mkt-chip b { font-weight: 700; color: var(--text); }
+.mkt-freshness { color: var(--text-muted); font-weight: 600; }
+.mkt-freshness.is-stale {
+  color: var(--amber);
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.12);
+}
 .mkt-sep { color: var(--text-dim); }
 
 @media (max-width: 600px) {

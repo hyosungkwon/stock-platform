@@ -2,9 +2,8 @@ name: Snapshot for Pages
 
 on:
   schedule:
-    - cron: "37 22 * * 0-4"     # 07:37 KST (평일 장전 · 전일 미국장 반영)
-    - cron: "7,37 0-5 * * 1-5"  # 09:07~14:37 KST (평일 장중 30분 간격)
-    - cron: "7,47 6 * * 1-5"    # 15:07 · 15:47 KST (평일 마감 전후)
+    - cron: "7,37 22 * * 0-4"    # 07:07·07:37 KST 평일 아침(전일 미국장 반영)
+    - cron: "7,37 0-6 * * 1-5"   # 09:07~15:37 KST 장중 30분 간격
   push:
     branches: [main]
     paths:
@@ -20,7 +19,25 @@ permissions:
   contents: write
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "skip=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dow=$(TZ=Asia/Seoul date +%u)
+          hm=$(TZ=Asia/Seoul date +%H%M); h=$((10#${hm:0:2})); m=$((10#${hm:2:2})); t=$((h*60+m))
+          if [ "$dow" -le 5 ] && { { [ $t -ge 425 ] && [ $t -le 475 ]; } || { [ $t -ge 540 ] && [ $t -le 945 ]; }; }; then
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "장외 $hm — 스냅샷 생략"
+          fi
+
   snapshot:
+    needs: gate
+    if: needs.gate.outputs.skip == '0'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,7 +49,7 @@ jobs:
       - name: Install snapshot dependencies
         run: pip install -r requirements-snapshot.txt
       - name: Build per-stock strategy backtest & recommended levels
-        run: python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json --bars 90 --warmup 120 --max-tickers 35 --cache-dir cache
+        run: python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json --bars 180 --split 0.6 --warmup 120 --max-tickers 35 --cache-dir cache
       - name: Build public JSON snapshots
         run: python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache --orders sim_orders.json
       - name: Validate orders queue

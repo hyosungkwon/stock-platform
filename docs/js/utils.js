@@ -91,10 +91,10 @@ export function fmtKstTimeOnly(iso) {
 // 스냅샷 파이프라인(.github/workflows/snapshot.yml)의 KST 정기 실행 시각.
 // 생성 시각 + 30분은 '다음 갱신'이 아니다 — 장 마감·주말·장전에는 그 값이 과거가 된다.
 const REFRESH_SLOTS = [
-  "07:37",
+  "07:07", "07:37",
   "09:07", "09:37", "10:07", "10:37", "11:07", "11:37",
   "12:07", "12:37", "13:07", "13:37", "14:07", "14:37",
-  "15:07", "15:47",
+  "15:07", "15:37",
 ];
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DAY_MS = 86400000;
@@ -169,6 +169,35 @@ export function usSessionKstLabel(now = new Date()) {
 
 export function fmtMarketPhase() {
   return PHASE_LABELS[kstMarketPhase()] || "";
+}
+
+/**
+ * 스냅샷 신선도 판정 (Phase 12-1):
+ * - 장중(09:00~15:30 KST) 40분 초과 → "장중 갱신 지연 N분"
+ * - 마감 후(15:30 이후 평일, 또는 당일 15:30 이후 생성) → "마감 후 갱신"
+ */
+export function evaluateFreshness(iso, now = new Date()) {
+  const phase = kstMarketPhase(now);
+  if (!iso) {
+    return { phase, ageMin: NaN, isStaleLive: false, isAfterClose: false, label: "" };
+  }
+  const ts = new Date(iso).getTime();
+  const ageMin = Number.isFinite(ts) ? (now.getTime() - ts) / 60000 : NaN;
+  if (phase === "live" && Number.isFinite(ageMin) && ageMin > 40) {
+    const mins = Math.max(41, Math.floor(ageMin));
+    return { phase, ageMin, isStaleLive: true, isAfterClose: false, label: `장중 갱신 지연 ${mins}분` };
+  }
+  let genAfterClose = false;
+  if (Number.isFinite(ts)) {
+    const gen = kstParts(new Date(ts));
+    if (gen.wd !== "Sat" && gen.wd !== "Sun" && gen.minutes >= 15 * 60 + 30) {
+      genAfterClose = true;
+    }
+  }
+  if (phase === "closed" || (phase !== "live" && genAfterClose)) {
+    return { phase, ageMin, isStaleLive: false, isAfterClose: true, label: "마감 후 갱신" };
+  }
+  return { phase, ageMin, isStaleLive: false, isAfterClose: false, label: "" };
 }
 
 /**

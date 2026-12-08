@@ -69,7 +69,7 @@ def collect_modules(docs_dir: Path = DOCS_DIR) -> dict[str, Path]:
     js_dir = docs_dir / "js"
     if js_dir.is_dir():
         for p in sorted(js_dir.glob("*.js")):
-            mods[str(p.relative_to(docs_dir))] = p
+            mods[p.relative_to(docs_dir).as_posix()] = p
     return mods
 
 
@@ -196,7 +196,8 @@ def check_syntax_with_node(mods: dict[str, Path]) -> tuple[list[str], str | None
     errors: list[str] = []
     with tempfile.TemporaryDirectory(prefix="escheck-") as tmp:
         for rel, path in mods.items():
-            target = Path(tmp) / (rel.replace("/", "__") + ".mjs")
+            safe_name = rel.replace("\\", "__").replace("/", "__") + ".mjs"
+            target = Path(tmp) / safe_name
             target.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
             proc = subprocess.run(
                 [node, "--check", str(target)],

@@ -1,6 +1,6 @@
 import { EXTRA_FILTER_LABELS } from "./constants.js";
 import { appActions, findSignal, state } from "./state.js";
-import { fmtFreshStamp, fmtKstDateTime, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime, kstMarketPhase } from "./utils.js";
+import { evaluateFreshness, fmtFreshStamp, fmtKstDateTime, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime } from "./utils.js";
 
 export function updateTopbarHeightVar() {
   const topbar = document.querySelector(".topbar");
@@ -144,23 +144,26 @@ export function updateTopbarFreshness(iso) {
     el.textContent = "↻ 스냅샷 다시 불러오기";
     return;
   }
-  const phase = kstMarketPhase();
-  const ageMin = (Date.now() - new Date(iso).getTime()) / 60000;
+  const fresh = evaluateFreshness(iso);
+  const { phase, ageMin, isStaleLive, isAfterClose } = fresh;
   const rel = fmtRelativeTime(iso);
   const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
   el.title = `기준 ${baseDt} KST${rel ? ` · ${rel}` : ""} · 탭하여 최신 스냅샷 다시 불러오기`;
 
   if (phase === "live") {
-    const isStale = Number.isFinite(ageMin) && ageMin > 40;
-    el.classList.toggle("stale", isStale);
-    el.textContent = isStale
-      ? `🕒 ${fmtFreshStamp(iso)} · 갱신 지연${rel ? ` (${rel})` : ""}`
+    el.classList.toggle("stale", isStaleLive);
+    el.textContent = isStaleLive
+      ? `🕒 ${fmtFreshStamp(iso)} · ${fresh.label}`
       : `🕒 ${fmtFreshStamp(iso)} · 다음 ${fmtNextRefreshTimeOnly()}`;
     return;
   }
 
-  // 장외(장 시작 전·장 마감·주말): 마지막 정산 시각과 상태를 함께 보여 준다.
+  // 장외(장 시작 전·장 마감·주말): 마감 후 갱신 또는 마지막 정산 시각과 상태를 함께 보여 준다.
   el.classList.remove("stale");
+  if (isAfterClose) {
+    el.textContent = `🕒 ${fmtFreshStamp(iso)} · ${fresh.label}`;
+    return;
+  }
   const ageTxt = rel && Number.isFinite(ageMin) && ageMin >= 180 ? ` · ${rel}` : "";
   el.textContent = `🕒 ${baseDt} · ${fmtMarketPhase()}${ageTxt}`;
 }

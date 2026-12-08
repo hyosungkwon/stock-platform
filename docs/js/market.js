@@ -1,6 +1,6 @@
 import { WL_DEFAULT_LIMIT } from "./constants.js";
 import { findSignal, state } from "./state.js";
-import { clampPct, esc, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
+import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 
 export function computeMarketSummary() {
@@ -274,10 +274,15 @@ export function renderMarketClock() {
   const KR_TXT = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장" };
   const US_TXT = { pre: "개장 전", live: "장중", closed: "마감", weekend: "주말 휴장" };
   const dot = (phase) => (phase === "live" ? "🟢" : phase === "weekend" ? "⚪" : "⚫");
+  const fresh = evaluateFreshness(state.meta?.generated_at || state.signalsDoc?.generated_at);
+  const freshBadge = fresh.label
+    ? `<span class="mkt-chip mkt-freshness${fresh.isStaleLive ? " is-stale" : ""}" id="market-freshness-badge">${esc(fresh.label)}</span>`
+    : "";
   el.innerHTML = `
     <span class="mkt-chip"><b>${dot(krPhase)} 🇰🇷 국내</b> ${esc(KR_TXT[krPhase] || "")} <span class="text-dim">· 09:00~15:30</span></span>
-    <span class="mkt-sep">|</span>
-    <span class="mkt-chip"><b>${dot(usPhase)} 🇺🇸 미국</b> ${esc(US_TXT[usPhase] || "")} <span class="text-dim">· ${esc(usSessionKstLabel())} (KST)</span></span>`;
+    <span class="mkt-sep" aria-hidden="true">|</span>
+    <span class="mkt-chip"><b>${dot(usPhase)} 🇺🇸 미국</b> ${esc(US_TXT[usPhase] || "")} <span class="text-dim">· ${esc(usSessionKstLabel())} (KST)</span></span>
+    ${freshBadge}`;
 }
 
 function usMarketPhaseSafe() {
