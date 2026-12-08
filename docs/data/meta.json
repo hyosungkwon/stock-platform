@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T19:47:41+09:00",
+  "generated_at": "2026-12-09T06:48:15+09:00",
   "watchlist_updated_at": "2026-12-08T09:10:23+09:00",
   "counts": {
     "signals": 200,
@@ -22,7 +22,7 @@
     "sim.json",
     "sim_history.json",
     "score_model.json",
-    "backtest_strategies.json",
-    "signal_performance.json"
+    "signal_performance.json",
+    "backtest_strategies.json"
   ]
 }

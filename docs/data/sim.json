@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-08T19:47:41+09:00",
+  "generated_at": "2026-12-09T06:48:15+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1320.33,
+  "usdkrw": 1318.29,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": 0.0
+    "mdd_pct": -0.3
   },
   "queue": {
     "pending": 0,
@@ -73,11 +73,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10380306,
+  "sim_total_krw": 10349200,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8657348,
-  "sim_pnl_krw": 380306,
-  "return_pct": 3.8,
+  "sim_stock_krw": 8626242,
+  "sim_pnl_krw": 349200,
+  "return_pct": 3.49,
   "cash_weight_pct": 16.6,
   "positions": [
     {
@@ -96,7 +96,7 @@
       "weight_pct": 17.9,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 1
+      "hold_days": 2
     },
     {
       "ticker": "035900.KQ",
@@ -111,10 +111,10 @@
       "sim_pnl_krw": -7400,
       "return_pct": -0.42,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.9,
+      "weight_pct": 17.0,
       "peak_price": 48200.0,
       "entry_fee_krw": 264,
-      "hold_days": 1
+      "hold_days": 2
     },
     {
       "ticker": "SBUX",
@@ -124,15 +124,15 @@
       "currency": "USD",
       "shares": 12,
       "avg_price": 109.24,
-      "current_price": 109.24,
-      "eval_krw": 1730794,
-      "sim_pnl_krw": 0,
-      "return_pct": 0.0,
+      "current_price": 108.55,
+      "eval_krw": 1717205,
+      "sim_pnl_krw": -10915,
+      "return_pct": -0.63,
       "entry_date": "2026-12-08",
-      "weight_pct": 16.7,
+      "weight_pct": 16.6,
       "peak_price": 109.24,
       "entry_fee_krw": 259,
-      "hold_days": 0
+      "hold_days": 1
     },
     {
       "ticker": "086280.KS",
@@ -150,7 +150,7 @@
       "weight_pct": 16.5,
       "peak_price": 214000.0,
       "entry_fee_krw": 245,
-      "hold_days": 1
+      "hold_days": 2
     },
     {
       "ticker": "GILD",
@@ -160,15 +160,15 @@
       "currency": "USD",
       "shares": 7,
       "avg_price": 174.92,
-      "current_price": 173.35,
-      "eval_krw": 1602154,
-      "sim_pnl_krw": -14510,
-      "return_pct": -0.9,
+      "current_price": 171.72,
+      "eval_krw": 1584637,
+      "sim_pnl_krw": -29530,
+      "return_pct": -1.83,
       "entry_date": "2026-12-07",
-      "weight_pct": 15.4,
+      "weight_pct": 15.3,
       "peak_price": 174.92,
       "entry_fee_krw": 242,
-      "hold_days": 1
+      "hold_days": 2
     }
   ],
   "trades": [
@@ -356,6 +356,11 @@
       "date": "2026-12-08",
       "sim_total_krw": 10380306,
       "return_pct": 3.8
+    },
+    {
+      "date": "2026-12-09",
+      "sim_total_krw": 10349200,
+      "return_pct": 3.49
     }
   ]
 }
