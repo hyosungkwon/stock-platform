@@ -2,8 +2,15 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-09 01:05 KST · `main` = Phase 12·13 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **101 passed**(16개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~13 PC 구현 완료**. 남은 항목은 사용자/NAS 측 수동 적용·검증(아래 §Phase 13 요약 및 §사용자 확인 필요)과 12-09~12-11 장중 크론 실측 추적입니다.
+> **작성 기준**: 2026-12-09 06:50 KST · `main` = Phase 12·13·14 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **103 passed**(17개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~14 PC 구현 완료**. 남은 항목은 `snapshot.yml` 첫 실전 검증, NAS n8n 워크플로 적용, 12-09~12-11 장중 크론 실측 추적입니다.
+
+---
+
+## 📊 Phase 14 — `signals.json` 실제 섹터 연동 · 금요일 주간 성과 리포트 (2026-12-09 · ✅ PC 구현 완료)
+
+- `core/snapshot.py`: `signals[]` 항목에 `universe.json` 기준 `sector` 필드를 경량 포함(+4.0KB, 200KB 상한 여유)해 포트폴리오 진단 카드의 실제 섹터 편중 경고를 활성화.
+- `docs/n8n/n8n-weekly-performance-report.json`: 매주 금요일 18:30 KST `signal_performance.json` + `sim.json` 요약 텔레그램 발송 워크플로 추가 (`tests/test_phase14_sector_and_weekly.py`).
 
 ---
 

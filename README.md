@@ -107,6 +107,11 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 📊 Phase 14 — 섹터 편중 실데이터 연동 · 금요일 주간 성과 자동 리포트 (2026-12-09)
+
+- **`signals.json` 섹터 필드 포함 (`core/snapshot.py`)**: `universe.json`·`get_ticker_sector()`의 실제 섹터명(`반도체`, `바이오`, `방산`, `빅테크` 등)을 각 종목에 경량 포함해 모의투자 포트폴리오 진단 카드에서 실제 섹터별 비중과 50% 초과 편중 경고가 동작합니다.
+- **금요일 18:30 주간 성과 리포트 (`docs/n8n/n8n-weekly-performance-report.json`)**: 매주 금요일 `signal_performance.json`과 `sim.json`을 읽어 5·10·20거래일 신호 적중률·벤치마크 초과수익·모의투자 총자산/보유 현황을 `@Stock_Kwonbot`으로 자동 발송합니다.
+
 ## 🚀 Phase 13 — NAS 정각 디스패처 · 신호 적중률 성적표 · 종목 비교/진단 · 액션 피드/뉴스 · PWA (2026-12-09)
 
 - **① NAS n8n 정각 스냅샷 트리거 (`docs/n8n/n8n-snapshot-dispatcher.json`)**: 평일 장전(07:07·07:37)·장중(09:07~15:37) 30분 주기로 `GET runs?per_page=1` 실행 중 여부를 확인한 뒤 `snapshot.yml` `workflow_dispatch`를 호출(정기 204는 무음, 실패/수동 테스트만 `@Stock_Kwonbot` 알림).

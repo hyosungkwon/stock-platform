@@ -148,3 +148,12 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 - **미국 종목은 이 워크플로에서 판정하지 않습니다**(네이버 실시간 API가 KRX 코드 기준). `meta.usCount`에 제외 종목 수가 남습니다.
 - 토큰을 입력하지 않고 내보내면 `YOUR_TELEGRAM_BOT_TOKEN` / `YOUR_CHAT_ID` 자리표시자로 생성됩니다.
 - ⚠️ 토큰이 들어간 JSON은 **공유 금지**. 이 저장소에는 토큰이 들어간 파일을 커밋하지 않습니다(예시 파일은 자리표시자).
+
+---
+
+# 📊 금요일 주간 신호 · 모의투자 성과 리포트 (`n8n-weekly-performance-report.json`) — Phase 14
+
+매주 금요일 **18:30 KST**(`30 18 * * 5`)에 `docs/data/signal_performance.json`과 `docs/data/sim.json`을 읽어 5·10·20거래일 신호 적중률·지수 대비 초과수익·최근 채점 표본·공식 모의투자 총자산/보유 현황을 `@Stock_Kwonbot`으로 자동 발송합니다.
+
+- **적용**: NAS n8n → **Workflows → Import from File** → [`docs/n8n/n8n-weekly-performance-report.json`](n8n-weekly-performance-report.json) → Telegram Credential 연결 → **Test workflow** 1회 확인 후 **Active**.
+- **L2 보안**: 공개 가상 모의투자(`sim.json`)와 신호 성적표(`signal_performance.json`)만 읽으며 실제 계좌 정보는 포함하지 않습니다.

@@ -1164,12 +1164,14 @@ def build_all_snapshots(
             if price_val is None:
                 price_val = round(float(prices.iloc[-1]), price_dec) if price_dec > 0 else round(float(prices.iloc[-1]))
 
+            sector_val = str(item.get("sector") or sec_label or "").strip()
             entry = {
                 "ticker": t,
                 "code": item["code"],
                 "name": item["name"],
                 "market": item["market"],
                 "currency": item["currency"],
+                **({"sector": sector_val} if sector_val else {}),
                 "price": price_val,
                 "price_pct_1d": snap.get("price_pct_1d", 0.0),
                 "status": sig.get("status", "관망 (중립)"),
