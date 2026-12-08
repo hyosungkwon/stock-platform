@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "orders": [
+    {
+      "id": "ord_1796767464523",
+      "ts": "2026-12-08T22:04:24.523Z",
+      "action": "BUY",
+      "code": "005930",
+      "name": "삼성전자",
+      "qty": 10,
+      "price": 186200,
+      "fee_est": 279,
+      "processed": false,
+      "source": "telegram"
+    }
+  ]
+}
