@@ -65,8 +65,10 @@
 3. **정본 트리거는 NAS n8n으로 옮긴다**: n8n `Schedule Trigger(30분)` → IF(KST 09:00~15:30) → HTTP Request `POST https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/dispatches` (`Authorization: Bearer <PAT>` · body `{"ref":"main"}`) → 204 확인. **NAS 세팅은 사용자 몫**이고 Pickle은 NAS에 접근하지 못한다. PC는 이 규격을 `ROADMAP_NAS_WEB.md` §7.4.2와 일치하게 문서에 남긴다.
 4. **UI에 지연을 정직하게 표시**(작은 변경): `meta.generated_at`이 **장중 40분 초과**면 요약 탭 신선도 배지에 `장중 갱신 지연 N분`을, 마감 후면 `마감 후 갱신`을 띄운다(현재는 15:07/15:47 실행 전제).
 
-**수용 기준**
-- [ ] 워크플로 실행 요약에 `장외 HHMM — 스냅샷 생략`가 보이고 그 실행 소요 < 10초
+**수용 기준** (2026-12-08 22:55 KST · PC 구현 완료 `a26d4e3` — 장중 크론 실측은 12-09~12-11 추적)
+- [x] 워크플로 2줄 크론 + KST 장전/장중 `gate` job + `--bars 180 --split 0.6` 반영 완료 (`.github/workflows/snapshot.yml`)
+- [x] UI 신선도 배지 정직화: 장중 40분 초과 시 `장중 갱신 지연 N분`, 마감 후 `마감 후 갱신` 표시 (`docs/js/utils.js`·`nav.js`·`market.js`)
+- [ ] 워크플로 실행 요약에 `장외 HHMM — 스냅샷 생략`가 보이고 그 실행 소요 < 10초 (다음 장외 schedule 트리거에서 확인)
 - [ ] 평일 장중 `meta.generated_at`이 40분 이내인 시간대가 하루 6회 이상(또는 같은 수의 NAS dispatch 실행 기록)
 - [ ] 12-09~12-11 사흘 뒤 `gh run list --event schedule --limit 20`으로 위 표를 다시 채워 장중 실행 ≥ 6회/일 확인
 - [ ] 3일 연속 안 되면 이 문서에 "무료 cron 미신뢰 → NAS dispatch 정본" 결론과 실제 실행 횟수를 **숫자로** 적는다(추정으로 넘어가지 않는다)
@@ -100,12 +102,25 @@ npx impeccable detect --report-unused-ignores docs/          # 더 이상 안 �
 ```
 - 규칙이 브랜드·도메인상 맞지 않으면 `--reason`에 이유를 적어 남긴다(이유 없는 전역 예외 금지). 새 디자인 시스템 문서(`DESIGN.md`)는 **이번에 만들지 않는다**.
 
-**수용 기준**
-- [ ] `npx impeccable detect docs/` 재실행에서 primary finding **0**(또는 남긴 예외마다 `--reason` 기록) · exit code `0`
-- [ ] `--viewport 390x844` URL 스캔에서 대비·터치 타깃 위반 0 · 390/360px 넘침 0 · 콘솔 에러 0
-- [ ] 모의투자 탭: 거래 0건일 때 빈 상태가 보이고(현재는 실제 5종목이라 일부러 초기화하지 않는다 — `localStorage` 내 모의투자만 비워 확인), 데이터 로딩 중 0원 깜빡임 0
-- [ ] 개선 전/후 스크린샷 3장(요약 · 관심 · 모의투자, 390px)을 커밋 메시지에 경로로 남긴다
-- [ ] `python -m pytest -q` **90 passed** · `python scripts/check_es_modules.py` PASS 유지(UI 변경이 로직을 깨지 않았는지)
+**실측 baseline → 개선 후 (2026-12-08 PC 실측 · `npx impeccable detect`)**
+
+| 대상 | Baseline (primary) | 규칙별 건수 (Baseline) | 개선 후 | Exit |
+|---|---|---|---|---|
+| `docs/` (소스) | **26** | `tiny-text`: 19, `undersized-ui-text`: 3, `low-contrast`: 2, `dark-glow`: 1, `side-tab`: 1 | **0** | `0` |
+| `390x844` 요약(`#market`) | **13** | `undersized-ui-text`: 12, `low-contrast`: 1 | **0** | `0` |
+| `1440x900` 요약(`#market`) | **6** | `undersized-ui-text`: 4, `line-length`: 1, `low-contrast`: 1 | **0** | `0` |
+| `390x844` 관심(`#watch`) | **11** | `tiny-text`: 5, `dark-glow`: 4, `undersized-ui-text`: 1, `low-contrast`: 1 | **0** | `0` |
+| `390x844` 종목(`#stocks`) | **7** | `undersized-ui-text`: 4, `low-contrast`: 3 | **0** | `0` |
+| `390x844` 모의투자(`#sim`) | **5** | `tiny-text`: 2, `undersized-ui-text`: 1, `low-contrast`: 1, `nested-cards`: 1 | **0** | `0` |
+
+- 주요 개선: `--text-dim` `#64748b` → `#8598b0`(WCAG AA ≥ 4.96:1) + placeholder 대비 확보, `--fs-10` 11px 하한 및 본문/힌트 12px 상향, `.ai-brief-card`/`.detail-ai-card` 보라 그라디언트 제거 및 `max-width: 72ch`, `.wl-gauge-marker`/`.range52-dot` zero-offset 글로우 제거, `.reasons-list li` `side-tab` 제거, `.pnl-split-item` 중첩 카드 평탄화, `transition: all`/레이아웃 속성 전환 제거, `#stock-detail.is-loading` 로딩 상태 + 빈 상태 문구 정리, `meta.files` 기반 optional fetch로 404 콘솔 에러 0 달성(예외 등록 0건).
+
+**수용 기준** (2026-12-08 PC 완료)
+- [x] `npx impeccable detect docs/` 재실행에서 primary finding **0** · exit code `0` (예외 0건)
+- [x] `--viewport 390x844`·`1440x900` URL 스캔(요약·관심·종목·모의투자 전 탭) primary finding 0 · 390/360px 가로 넘침 0 · 콘솔 에러 0
+- [x] 모의투자 탭: `localStorage` 내 모의투자 거래 0건일 때 빈 상태(`아직 거래 없음 — 위에서 종목·수량을 넣고 [현재가 매수]로 시작하세요.`) 확인, 종목 상세 지연 로딩 중 `#stock-detail.is-loading` 적용
+- [x] 개선 전/후 스크린샷 3장(요약 · 관심 · 모의투자, 390px) 커밋 메시지에 경로 기록
+- [x] `python -m pytest -q` **90 passed** · `python scripts/check_es_modules.py` PASS 유지
 
 ---
 

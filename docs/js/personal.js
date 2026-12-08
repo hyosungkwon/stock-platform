@@ -382,7 +382,7 @@ function renderMySimTrades(account) {
   if (!el) return;
   const trades = (account.trades || []).slice(0, 30);
   if (!trades.length) {
-    el.innerHTML = `<div class="hint">거래 이력이 없습니다.</div>`;
+    el.innerHTML = `<div class="hint">아직 거래 없음 — 위에서 종목·수량을 넣고 [현재가 매수]로 시작하세요.</div>`;
     return;
   }
   el.innerHTML = trades

@@ -226,8 +226,20 @@ export async function renderStockDetail() {
 
   // 목록에는 가벼운 필드만 있으므로, 상세(요인·근거·전체 스냅샷)·차트·백테스트는
   // 필요할 때 한 번만 받아 sig/state에 병합한다(200종목 초기 로딩 절감).
+  const detailWrap = document.getElementById("stock-detail");
   if (!sig.__detailLoaded) {
-    await Promise.all([ensureTickerDetail(sig), ensureChart(sig.ticker), ensureBacktest(sig.ticker)]);
+    if (detailWrap) {
+      detailWrap.classList.add("is-loading");
+      detailWrap.setAttribute("aria-busy", "true");
+    }
+    try {
+      await Promise.all([ensureTickerDetail(sig), ensureChart(sig.ticker), ensureBacktest(sig.ticker)]);
+    } finally {
+      if (detailWrap) {
+        detailWrap.classList.remove("is-loading");
+        detailWrap.removeAttribute("aria-busy");
+      }
+    }
     if (state.selectedTicker !== sig.ticker) return; // 그새 다른 종목을 열었으면 중단
   }
 

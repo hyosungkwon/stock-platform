@@ -159,8 +159,8 @@ export function renderSimTrades() {
 
   if (!trades.length) {
     const genDate = sim.generated_at ? fmtKstDateShort(sim.generated_at) : "";
-    const genDateTxt = genDate ? `${genDate} 정산 기준 체결 없음` : "아직 체결된 모의 거래가 없습니다";
-    trEl.innerHTML = `<div class="card hint">${genDateTxt} · 다음 갱신 ${fmtNextRefreshKst()}</div>`;
+    const genDateTxt = genDate ? `${genDate} 정산 기준 아직 거래 없음` : "아직 거래 없음";
+    trEl.innerHTML = `<div class="card hint">${genDateTxt} — 종목 상세에서 [모의 매수]로 시작하거나 다음 갱신(${fmtNextRefreshKst()})을 기다려 주세요.</div>`;
     if (moreWrap) moreWrap.classList.add("hidden");
     return;
   }

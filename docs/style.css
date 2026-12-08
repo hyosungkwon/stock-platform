@@ -6,7 +6,7 @@
   --border: #233047;
   --text: #f1f5f9;
   --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-dim: #8598b0;
 
   /* 한국 증시 컨벤션: 상승 빨강 / 하락 파랑 */
   --up: #f87171;
@@ -26,8 +26,8 @@
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
   --bottom-nav-h: 64px;
 
-  /* 폰트 7단계만 쓴다 */
-  --fs-10: 10px;
+  /* 폰트 7단계만 쓴다 (기능 텍스트 11px 하한 준수) */
+  --fs-10: 11px;
   --fs-11: 11px;
   --fs-12: 12px;
   --fs-13: 13px;
@@ -62,6 +62,12 @@ html, body {
 button, input, select, textarea {
   font-family: inherit;
   font-size: var(--fs-12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
 }
 
 .hidden { display: none !important; }
@@ -143,7 +149,7 @@ button, input, select, textarea {
   padding: 7px 16px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .nav-pill:hover { color: var(--text); }
@@ -255,14 +261,14 @@ button, input, select, textarea {
 .btn-link:hover { text-decoration: underline; }
 
 .hint {
-  font-size: 11px;
+  font-size: var(--fs-12);
   color: var(--text-muted);
 }
 
 /* ── AI Brief Card ───────────────────────────────────────────── */
 .ai-brief-card {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), var(--surface) 65%);
-  border-color: rgba(167, 139, 250, 0.3);
+  background: var(--surface);
+  border-color: rgba(56, 189, 248, 0.28);
   padding: 12px;
   margin-bottom: 0;
 }
@@ -271,6 +277,7 @@ button, input, select, textarea {
   font-size: 13px;
   color: #e2e8f0;
   line-height: 1.55;
+  max-width: 72ch;
   white-space: pre-line;
 }
 
@@ -394,9 +401,9 @@ button, input, select, textarea {
 }
 
 .index-chg-lbl {
-  font-size: 10px;
+  font-size: var(--fs-11);
   font-weight: 700;
-  opacity: 0.65;
+  opacity: 0.78;
   margin-right: 2px;
 }
 
@@ -540,7 +547,7 @@ button, input, select, textarea {
   color: var(--amber);
   border-radius: var(--radius-sm);
   padding: 8px 10px;
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
 }
 
 .wl-warn-box.is-danger {
@@ -832,7 +839,7 @@ button, input, select, textarea {
 }
 
 .wl-ai-line {
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -914,7 +921,7 @@ button, input, select, textarea {
   border-radius: 50%;
   background: #f8fafc;
   border: 2px solid var(--accent);
-  box-shadow: 0 0 6px rgba(56, 189, 248, 0.65);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .wl-gauge-tick {
@@ -959,7 +966,7 @@ button, input, select, textarea {
 
 .breadth-seg {
   height: 100%;
-  transition: width 0.35s ease;
+  transition: opacity 0.2s ease;
 }
 
 .breadth-seg-buy { background: linear-gradient(90deg, #f87171, #ef4444); }
@@ -1299,7 +1306,7 @@ button, input, select, textarea {
 
 .ret-pill span {
   display: block;
-  font-size: 10px;
+  font-size: var(--fs-11);
   color: var(--text-muted);
 }
 
@@ -1345,7 +1352,7 @@ button, input, select, textarea {
   border-radius: 50%;
   background: #f8fafc;
   border: 2px solid var(--accent);
-  box-shadow: 0 0 6px rgba(56, 189, 248, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .range52-foot {
@@ -1510,8 +1517,8 @@ button, input, select, textarea {
 
 /* ── Detail Per-Stock AI Card (Phase 6.5) ───────────────────── */
 .detail-ai-card {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.09), var(--surface) 65%);
-  border-color: rgba(167, 139, 250, 0.28);
+  background: var(--surface);
+  border-color: rgba(56, 189, 248, 0.26);
   padding: 10px 12px;
 }
 
@@ -1543,7 +1550,7 @@ button, input, select, textarea {
 
 .ai-cost-note {
   margin-top: 4px;
-  font-size: var(--fs-10);
+  font-size: var(--fs-12);
   color: var(--text-dim);
 }
 
@@ -1775,7 +1782,7 @@ button, input, select, textarea {
 }
 
 .mf-scale-note {
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   color: var(--text-muted);
   margin-bottom: 8px;
 }
@@ -1829,7 +1836,7 @@ button, input, select, textarea {
 .mf-bar-fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 .mf-bar-val {
@@ -1872,7 +1879,7 @@ button, input, select, textarea {
 
 .reasons-list li {
   background: var(--surface-2);
-  border-left: 3px solid var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.32);
   border-radius: 6px;
   padding: 7px 10px;
   font-size: var(--fs-12);
@@ -2080,7 +2087,7 @@ button, input, select, textarea {
   border: 1px dashed var(--border);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   color: var(--text-muted);
 }
 
@@ -2144,23 +2151,35 @@ button, input, select, textarea {
 }
 
 .sim-eq-controls .seg-btn {
-  padding: 4px 7px;
+  min-height: 36px;
+  padding: 4px 8px;
   font-size: var(--fs-11);
 }
 
 .sim-pnl-split {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
 }
 
 .pnl-split-item {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-radius: 0;
+  padding: 4px 6px;
   text-align: center;
+}
+
+.pnl-split-item:last-child {
+  border-right: none;
+}
+
+#stock-detail.is-loading {
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
 }
 
 .pnl-split-item span {
@@ -2715,7 +2734,7 @@ button, input, select, textarea {
   background: var(--surface);
 }
 
-.personal-bar .hint { font-size: var(--fs-11); }
+.personal-bar .hint { font-size: var(--fs-12); }
 
 .my-watch-search {
   width: 100%;
@@ -2793,7 +2812,7 @@ button, input, select, textarea {
   margin-bottom: 12px;
 }
 
-.sim-mode-bar .hint { font-size: var(--fs-11); }
+.sim-mode-bar .hint { font-size: var(--fs-12); }
 
 .my-sim-hero .kpi-grid { margin-bottom: 10px; }
 
