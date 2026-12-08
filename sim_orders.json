@@ -12,6 +12,18 @@
       "fee_est": 279,
       "processed": false,
       "source": "telegram"
+    },
+    {
+      "id": "ord_1796767959565",
+      "ts": "2026-12-08T22:12:39.565Z",
+      "action": "BUY",
+      "code": "005930",
+      "name": "삼성전자",
+      "qty": 10,
+      "price": 186200,
+      "fee_est": 279,
+      "processed": false,
+      "source": "telegram"
     }
   ]
 }
