@@ -560,8 +560,9 @@ async function loadAllData(forceBust = false) {
     const metaFiles = Array.isArray(meta?.files) ? new Set(meta.files) : null;
     const hasOrdersLog = !metaFiles || metaFiles.has("sim_orders_log.json");
     const hasPickle = Boolean(meta?.pickle_public) || Boolean(metaFiles && metaFiles.has("sim_pickle.json"));
+    const hasSignalPerf = !metaFiles || metaFiles.has("signal_performance.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -574,6 +575,7 @@ async function loadAllData(forceBust = false) {
       fetchOptionalJson("data/backtest_strategies.json", forceBust),
       fetchOptionalJson("data/score_model.json", forceBust),
       hasOrdersLog ? fetchOptionalJson(GH_ORDERS_LOG, forceBust) : Promise.resolve(null),
+      hasSignalPerf ? fetchOptionalJson("data/signal_performance.json", forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -588,6 +590,7 @@ async function loadAllData(forceBust = false) {
     state.backtestStrategies = backtestStrategies;
     state.scoreModel = scoreModel;
     state.simOrdersLog = simOrdersLog;
+    state.signalPerf = signalPerf;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);

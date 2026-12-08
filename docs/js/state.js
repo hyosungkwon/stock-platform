@@ -56,6 +56,8 @@ export const state = {
   sim: null,
   simHistory: null,
   simPickle: null,
+  signalPerf: null,
+  compareTickers: [],
   activeTab: "market",
   simSubTab: "summary",
   simEqDays: 65,

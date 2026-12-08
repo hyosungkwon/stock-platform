@@ -2938,3 +2938,91 @@ textarea::placeholder {
   .app-link { min-width: 40px; padding: 0 6px; }
   .app-link-ico { font-size: var(--fs-13); }
 }
+
+/* ── Phase 13-2: 신호·매수선 사후 적중률 성적표 ────────────────── */
+.signal-perf-card {
+  padding: 12px;
+}
+
+.signal-perf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.signal-perf-col {
+  text-align: center;
+  padding: 4px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.signal-perf-col:last-child {
+  border-right: none;
+}
+
+.signal-perf-lbl {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.signal-perf-hit {
+  font-size: var(--fs-15);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.signal-perf-sub {
+  font-size: var(--fs-11);
+  font-weight: 600;
+}
+
+.signal-perf-recent {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.signal-perf-recent:empty {
+  display: none;
+}
+
+.signal-perf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: var(--fs-12);
+  cursor: pointer;
+  text-align: left;
+}
+
+.signal-perf-row:hover {
+  background: var(--surface-2);
+}
+
+.signal-perf-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.signal-perf-val {
+  flex-shrink: 0;
+  font-weight: 700;
+}

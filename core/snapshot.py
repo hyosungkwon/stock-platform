@@ -37,6 +37,7 @@ from core.market import (
 )
 from core.factors import load_score_model
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
+from core.signal_perf import build_signal_performance
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
 
@@ -1326,8 +1327,27 @@ def build_all_snapshots(
     )
 
     score_model_payload = sanitize_json(load_score_model())
+    prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
+    signal_perf_payload = sanitize_json(
+        build_signal_performance(
+            signals_list=signals_list,
+            watchlist=watchlist_enriched,
+            charts_map=charts_map,
+            generated_at=generated_at,
+            prev_doc=prev_sig_perf,
+        )
+    )
 
-    files_list = ["meta.json", "market.json", "signals.json", "charts.json", "sim.json", "sim_history.json", "score_model.json"]
+    files_list = [
+        "meta.json",
+        "market.json",
+        "signals.json",
+        "charts.json",
+        "sim.json",
+        "sim_history.json",
+        "score_model.json",
+        "signal_performance.json",
+    ]
     if orders_out.get("orders_log") is not None:
         files_list.append("sim_orders_log.json")
     if (out_path / "backtest_strategies.json").exists():
@@ -1360,6 +1380,7 @@ def build_all_snapshots(
         "sim.json": sim_payload,
         "sim_history.json": sim_history_payload,
         "score_model.json": score_model_payload,
+        "signal_performance.json": signal_perf_payload,
         "meta.json": meta_payload,
     }
     if orders_out.get("orders_log") is not None:

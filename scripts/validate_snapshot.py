@@ -382,6 +382,21 @@ def _validate_stock_ai_briefs(doc: dict, errors: list[str]) -> None:
             errors.append(f"{label}.stance는 buy|watch|reduce 중 하나여야 합니다.")
 
 
+def _validate_signal_performance(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[signal_performance.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("summary"), dict):
+        errors.append("[signal_performance.json] summary는 dict여야 합니다.")
+    else:
+        for h in ("5d", "10d", "20d"):
+            if h not in doc["summary"] or not isinstance(doc["summary"][h], dict):
+                errors.append(f"[signal_performance.json] summary.{h} 누락")
+    if not isinstance(doc.get("journal"), list):
+        errors.append("[signal_performance.json] journal은 리스트여야 합니다.")
+    if not isinstance(doc.get("recent"), list):
+        errors.append("[signal_performance.json] recent는 리스트여야 합니다.")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -448,6 +463,8 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         _validate_sim_history(loaded["sim_history.json"], errors)
     if "backtest_strategies.json" in loaded:
         _validate_backtest_strategies(loaded["backtest_strategies.json"], errors)
+    if "signal_performance.json" in loaded:
+        _validate_signal_performance(loaded["signal_performance.json"], errors)
 
     return errors
 

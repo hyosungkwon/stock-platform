@@ -340,6 +340,75 @@ export function renderBriefTab() {
 
   // ④ 매수 후보 3행
   renderTopCandidates(document.getElementById("top-candidates"), summary.tops, 3);
+
+  // ⑤ 신호·매수선 사후 적중률 성적표 (Phase 13-2)
+  renderSignalPerformanceCard();
+}
+
+export function renderSignalPerformanceCard() {
+  const sec = document.getElementById("signal-perf-section");
+  const modeEl = document.getElementById("signal-perf-mode");
+  const gridEl = document.getElementById("signal-perf-grid");
+  const recEl = document.getElementById("signal-perf-recent");
+  const doc = state.signalPerf;
+  if (!sec || !gridEl) return;
+
+  const s5 = doc?.summary?.["5d"];
+  const s10 = doc?.summary?.["10d"];
+  const s20 = doc?.summary?.["20d"];
+  if (!doc || (!s5?.count && !s10?.count && !s20?.count)) {
+    sec.classList.add("hidden");
+    return;
+  }
+
+  sec.classList.remove("hidden");
+  if (modeEl) {
+    const liveN = Number(doc.live_summary?.tracked || 0);
+    modeEl.textContent = doc.mode === "live"
+      ? `실전 누적 · ${doc.live_summary?.evaluated_5d || 0}건 채점`
+      : `최근 60일 검증 · 실전 ${liveN}건 추적 중`;
+  }
+
+  const horizons = [
+    ["5거래일", s5],
+    ["10거래일", s10],
+    ["20거래일", s20],
+  ];
+  gridEl.innerHTML = horizons
+    .map(([label, h]) => {
+      const cnt = Number(h?.count || 0);
+      const hitTxt = h?.hit_rate_pct != null ? `${fmtNum(h.hit_rate_pct, 1)}%` : "—";
+      const retTxt = h?.avg_ret_pct != null ? fmtPct(h.avg_ret_pct, 1) : "—";
+      const excTxt = h?.avg_excess_pct != null ? `지수 ${fmtPct(h.avg_excess_pct, 1)}p` : "";
+      return `
+        <div class="signal-perf-col">
+          <span class="signal-perf-lbl">${label} (${cnt}건)</span>
+          <strong class="signal-perf-hit">${hitTxt}</strong>
+          <span class="signal-perf-sub ${pctClass(h?.avg_ret_pct)}">평균 ${retTxt}${excTxt ? ` · ${excTxt}` : ""}</span>
+        </div>`;
+    })
+    .join("");
+
+  if (recEl) {
+    const recent = (doc.recent || []).slice(0, 3);
+    if (!recent.length) {
+      recEl.innerHTML = "";
+    } else {
+      recEl.innerHTML = recent
+        .map((r) => {
+          const srcTag = r.source === "buyline_hit" ? "매수선" : "신호";
+          return `
+            <button type="button" class="signal-perf-row" data-open-ticker="${esc(r.ticker)}">
+              <span class="signal-perf-name">${esc(r.name)} <span class="text-dim">${esc(String(r.date || "").slice(5))} · ${srcTag}</span></span>
+              <span class="signal-perf-val ${pctClass(r.ret_5d)}">5D ${fmtPct(r.ret_5d, 1)}${r.excess_5d != null ? ` <span class="text-dim">(${fmtPct(r.excess_5d, 1)}p)</span>` : ""}</span>
+            </button>`;
+        })
+        .join("");
+      recEl.querySelectorAll("[data-open-ticker]").forEach((btn) => {
+        btn.addEventListener("click", () => openTicker(btn.dataset.openTicker));
+      });
+    }
+  }
 }
 
 export function renderWatchTab() {

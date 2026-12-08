@@ -22,6 +22,7 @@
     "sim.json",
     "sim_history.json",
     "score_model.json",
-    "backtest_strategies.json"
+    "backtest_strategies.json",
+    "signal_performance.json"
   ]
 }
