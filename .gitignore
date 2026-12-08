@@ -20,6 +20,7 @@ venv/
 !docs/data/bt/*.json
 !docs/backtest/*.json
 !docs/n8n/*.json
+!docs/manifest.json
 !hub/config/*.json
 *.xlsx
 *.db

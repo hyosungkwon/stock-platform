@@ -662,6 +662,11 @@ async function init() {
       /* ignore */
     }
   }, 60000);
+
+  // Phase 13-5: PWA Service Worker 등록 (오프라인 스냅샷 캐시 + 앱 셸 즉시 로딩)
+  if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 }
 
 if (document.readyState === "loading") {
