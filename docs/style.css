@@ -3181,3 +3181,113 @@ textarea::placeholder {
   font-size: var(--fs-12);
   gap: 8px;
 }
+
+/* ── Phase 13-4: 오늘 확인할 액션 피드 · 종목별 최신 뉴스 ────────── */
+.action-feed-card {
+  padding: 12px;
+}
+
+.action-feed-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+}
+
+.action-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.action-feed-row:last-child {
+  border-bottom: none;
+}
+
+.action-feed-row:hover {
+  background: var(--surface-2);
+}
+
+.action-feed-left {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.action-feed-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.action-feed-name {
+  font-size: var(--fs-13);
+  font-weight: 700;
+}
+
+.action-feed-sub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.action-feed-arrow {
+  color: var(--text-dim);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.detail-news-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-news-list li {
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-news-list li:last-child {
+  border-bottom: none;
+}
+
+.detail-news-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 2px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.detail-news-link:hover .detail-news-title {
+  color: var(--accent);
+}
+
+.detail-news-title {
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.detail-news-meta {
+  font-size: var(--fs-11);
+  color: var(--text-dim);
+}

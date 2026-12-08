@@ -1,6 +1,6 @@
 import { WL_DEFAULT_LIMIT } from "./constants.js";
-import { findSignal, state } from "./state.js";
-import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
+import { findSignal, loadMySim, state } from "./state.js";
+import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 
 export function computeMarketSummary() {
@@ -343,6 +343,137 @@ export function renderBriefTab() {
 
   // ⑤ 신호·매수선 사후 적중률 성적표 (Phase 13-2)
   renderSignalPerformanceCard();
+
+  // ⑥ 오늘 확인할 액션 피드 (Phase 13-4)
+  renderActionFeed();
+}
+
+export function renderActionFeed() {
+  const sec = document.getElementById("action-feed-section");
+  const listEl = document.getElementById("action-feed-list");
+  const cntEl = document.getElementById("action-feed-count");
+  if (!sec || !listEl) return;
+
+  const actions = [];
+  const seen = new Set();
+  const addItem = (item) => {
+    if (!item?.ticker || seen.has(item.ticker)) return;
+    seen.add(item.ticker);
+    actions.push(item);
+  };
+
+  // 1) 관심종목 중 매수선 도달 또는 ±2.5% 근접
+  const wl = state.signalsDoc?.watchlist || [];
+  for (const w of wl) {
+    const p = Number(w.price);
+    const b1 = Number(w.buy1);
+    const b2 = Number(w.buy2);
+    if (!Number.isFinite(p) || p <= 0 || !Number.isFinite(b1) || b1 <= 0) continue;
+    const ticker = w.ticker || `${w.code}.KS`;
+    const dist1 = ((p / b1) - 1) * 100;
+    if (b2 > 0 && p <= b2) {
+      addItem({
+        priority: 1,
+        ticker,
+        name: w.name,
+        badge: `<span class="badge badge-emerald">2차 매수권</span>`,
+        detail: `${fmtPrice(p, w.currency || "KRW")} · 2차선 ${fmtNum(b2)} (${fmtPct(((p / b2) - 1) * 100, 1)})`,
+      });
+    } else if (p <= b1) {
+      addItem({
+        priority: 2,
+        ticker,
+        name: w.name,
+        badge: `<span class="badge badge-emerald">1차 매수 진입</span>`,
+        detail: `${fmtPrice(p, w.currency || "KRW")} · 1차선 ${fmtNum(b1)} (${fmtPct(dist1, 1)})`,
+      });
+    } else if (dist1 <= 2.5) {
+      addItem({
+        priority: 3,
+        ticker,
+        name: w.name,
+        badge: `<span class="badge badge-amber">매수선 근접</span>`,
+        detail: `${fmtPrice(p, w.currency || "KRW")} · 1차선까지 -${dist1.toFixed(1)}%`,
+      });
+    }
+  }
+
+  // 2) 공식 / 내 모의투자 보유 중 익절·손절 근접(±3% 이내)
+  const { slPct, tpPct } = getSimStrategyExitBounds();
+  const allPositions = [
+    ...(state.sim?.positions || []).map((p) => ({ ...p, _src: "공식" })),
+    ...((loadMySim()?.positions || []).map((p) => ({ ...p, _src: "내 계좌" }))),
+  ];
+  for (const pos of allPositions) {
+    const sig = findSignal(pos.ticker);
+    const cur = Number(sig?.price ?? pos.current_price);
+    const avg = Number(pos.avg_price);
+    if (!Number.isFinite(cur) || !Number.isFinite(avg) || avg <= 0) continue;
+    const ret = ((cur / avg) - 1) * 100;
+    if (ret >= tpPct - 3) {
+      addItem({
+        priority: 2,
+        ticker: pos.ticker,
+        name: pos.name || sig?.name || pos.ticker,
+        badge: `<span class="badge badge-up">익절 근접 · ${pos._src}</span>`,
+        detail: `수익 ${fmtPct(ret, 1)} (목표 +${tpPct}%)`,
+      });
+    } else if (ret <= slPct + 3) {
+      addItem({
+        priority: 1,
+        ticker: pos.ticker,
+        name: pos.name || sig?.name || pos.ticker,
+        badge: `<span class="badge badge-down">손절 주의 · ${pos._src}</span>`,
+        detail: `손익 ${fmtPct(ret, 1)} (손절 ${slPct}%)`,
+      });
+    }
+  }
+
+  // 3) 강세 신호(≥6점) + 52주 신고가 / 거래량 급등
+  const signals = state.signalsDoc?.signals || [];
+  const hot = signals
+    .filter((s) => (s.final_score ?? 0) >= 6 && (s.daily?.snapshot?.breakout_52w || s.daily?.snapshot?.vol_surge))
+    .sort((a, b) => (b.final_score ?? 0) - (a.final_score ?? 0));
+  for (const s of hot.slice(0, 3)) {
+    const tag = s.daily?.snapshot?.breakout_52w ? "52주 돌파" : "거래량 급등";
+    addItem({
+      priority: 4,
+      ticker: s.ticker,
+      name: s.name,
+      badge: `<span class="badge badge-up">${tag} · +${s.final_score}점</span>`,
+      detail: `${fmtPrice(s.price, s.currency)} (${fmtPct(s.price_pct_1d, 1)}) · RSI ${fmtNum(s.rsi, 1)}`,
+    });
+  }
+
+  actions.sort((a, b) => a.priority - b.priority);
+  const top = actions.slice(0, 5);
+  if (!top.length) {
+    sec.classList.add("hidden");
+    listEl.innerHTML = "";
+    return;
+  }
+
+  sec.classList.remove("hidden");
+  if (cntEl) cntEl.textContent = `${top.length}건`;
+  listEl.innerHTML = top
+    .map(
+      (item) => `
+      <button type="button" class="action-feed-row" data-open-ticker="${esc(item.ticker)}">
+        <div class="action-feed-left">
+          <div class="action-feed-top">
+            <strong class="action-feed-name">${esc(item.name)}</strong>
+            ${item.badge}
+          </div>
+          <div class="action-feed-sub">${esc(item.detail)}</div>
+        </div>
+        <span class="action-feed-arrow" aria-hidden="true">→</span>
+      </button>`
+    )
+    .join("");
+
+  listEl.querySelectorAll("[data-open-ticker]").forEach((btn) => {
+    btn.addEventListener("click", () => openTicker(btn.dataset.openTicker));
+  });
 }
 
 export function renderSignalPerformanceCard() {

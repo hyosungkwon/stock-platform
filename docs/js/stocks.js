@@ -329,6 +329,9 @@ export async function renderStockDetail() {
   // Strategy Backtest & Recommended Buy Levels (§7.3.4)
   renderDetailBacktestCard(sig, wlMatch);
 
+  // Per-Stock Public News Headlines (Phase 13-4)
+  renderDetailNewsCard(sig);
+
   // Metrics grid: 핵심 4개 노출 + 나머지 4개 <details>
   const coreMetrics = [
     ["RSI", fmtNum(snap.rsi, 1)],
@@ -739,4 +742,34 @@ export function renderDetailBacktestCard(sig, wlMatch) {
   card.querySelector("#bt-sim-buy-btn")?.addEventListener("click", (e) => {
     openSimOrderModal(sig.ticker, "BUY", e.currentTarget);
   });
+}
+
+export function renderDetailNewsCard(sig) {
+  const card = document.getElementById("detail-news-card");
+  if (!card || !sig) return;
+  const items = Array.isArray(sig.news) ? sig.news.slice(0, 3) : [];
+  if (!items.length) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div class="section-head compact">
+      <h3 class="card-title" style="margin-bottom:0">📰 최신 관련 뉴스</h3>
+      <span class="hint">${items.length}건</span>
+    </div>
+    <ul class="detail-news-list">
+      ${items
+        .map(
+          (n) => `
+        <li>
+          <a class="detail-news-link" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="detail-news-title">${esc(n.title)}</span>
+            <span class="detail-news-meta">${esc([n.source, n.published].filter(Boolean).join(" · "))}</span>
+          </a>
+        </li>`
+        )
+        .join("")}
+    </ul>`;
 }

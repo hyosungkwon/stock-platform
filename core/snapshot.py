@@ -36,6 +36,7 @@ from core.market import (
     ticker_market,
 )
 from core.factors import load_score_model
+from core.news import enrich_details_with_news
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
 from core.signal_perf import build_signal_performance
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
@@ -1274,6 +1275,23 @@ def build_all_snapshots(
         key=lambda s: (s.get("final_score", 0), -(s.get("rsi") or 50)),
         reverse=True,
     )[:10]
+
+    # Phase 13-4: 우선 종목(감시 + 상위 10 후보) detail/<코드>.json에 최신 뉴스 3건 경량 첨부 (6시간 캐시)
+    try:
+        priority_news_codes = [str(w.get("code")) for w in watchlist_enriched if w.get("code")] + [
+            str(s.get("code")) for s in top_candidates if s.get("code")
+        ]
+        enrich_details_with_news(
+            detail_files=detail_files,
+            priority_codes=priority_news_codes,
+            sig_by_code=sig_by_code,
+            prev_details_dir=out_path / "detail",
+            generated_at=generated_at,
+            max_fetch=25,
+            timeout=2.5,
+        )
+    except Exception as e:
+        logger.warning("News enrichment skipped: %s", e)
     top_compact = [
         {
             "ticker": s["ticker"],
