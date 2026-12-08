@@ -107,6 +107,19 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🚀 Phase 13 — NAS 정각 디스패처 · 신호 적중률 성적표 · 종목 비교/진단 · 액션 피드/뉴스 · PWA (2026-12-09)
+
+- **① NAS n8n 정각 스냅샷 트리거 (`docs/n8n/n8n-snapshot-dispatcher.json`)**: 평일 장전(07:07·07:37)·장중(09:07~15:37) 30분 주기로 `GET runs?per_page=1` 실행 중 여부를 확인한 뒤 `snapshot.yml` `workflow_dispatch`를 호출(정기 204는 무음, 실패/수동 테스트만 `@Stock_Kwonbot` 알림).
+- **② 신호·추천 매수선 사후 적중률 성적표 (`core/signal_perf.py` · `docs/data/signal_performance.json`)**: 매 스냅샷마다 상위 매수신호(≥5점)·매수선 도달 종목을 누적 기록해 5·10·20거래일 사후 수익률과 벤치마크 대비 초과수익을 자동 채점하고 요약 탭 성적표 카드로 표시합니다(초기에는 최근 60거래일 리플레이 시드로 빈 화면 없이 시작).
+- **③ 2~3종목 나란히 비교 & 포트폴리오 편중·상관관계 진단 (`docs/js/compare.js` · `compare_core.js`)**: 종목 상세 `[⚖ 비교]`로 최대 3종목을 담아 1년 정규화 수익률(0% 출발) 차트·핵심 지표 비교표를 확인하고, 공식/내 모의투자 탭에서 KR/US 비중·섹터 편중·보유 종목 1년 상관계수 상위를 진단합니다.
+- **④ 오늘 확인할 액션 피드 & 종목별 최신 뉴스 (`core/news.py`)**: 요약 탭 상단에 매수선 도달/근접·보유 익절/손절 근접·강세 돌파를 최대 5건 자동 큐레이션하며, 우선 종목의 `detail/<코드>.json`에 6시간 TTL 캐시로 공개 뉴스 헤드라인 3건을 경량 첨부합니다.
+- **⑤ PWA 홈 화면 앱 설치 & 오프라인 캐시 (`docs/manifest.json` · `docs/sw.js` · `docs/icons/`)**: 앱 셸은 Stale-While-Revalidate, `docs/data/*.json`은 Network-First + 오프라인 폴백, 외부 API(GitHub/Telegram/Gemini)는 Network-Only로 분리했습니다.
+
+## 🔍 Phase 12 — 장중 크론 게이트 · `--bars 180` · Impeccable UI 다듬기 (2026-12-08)
+
+- **장중 크론 2줄 축소 + KST `gate` job (`.github/workflows/snapshot.yml`)**: 평일 장전/장중 외 지연 실행을 10초 내 스킵하고, 백테스트 스텝을 `--bars 180 --split 0.6`으로 확대했습니다. 요약 탭·상단 바는 장중 40분 초과 시 `장중 갱신 지연 N분`, 마감 후에는 `마감 후 갱신`을 정직하게 표시합니다.
+- **Impeccable UI 68→0 (`npx impeccable detect`)**: `--text-dim` WCAG AA 대비 상향(`#8598b0`), 기능 텍스트 11px·본문/힌트 12px 하한, AI 카드 보라 그라디언트·게이지 글로우·`side-tab`·중첩 카드·`transition: all` 제거, 404 콘솔 에러 0을 달성했습니다.
+
 ## 🙋 Phase 11 — 다중 사용자화: 내 관심종목 · 내 모의투자 · 내 텔레그램 봇 · n8n JSON 내보내기 (2026-12-08)
 
 로그인·GitHub 토큰 없이 **방문자마다 자기 것**을 쓰는 방식(방식 A)입니다. 모든 개인 데이터는 그 사람 브라우저의 `localStorage`에만 저장되고 서버·공개 JSON으로 가지 않습니다.

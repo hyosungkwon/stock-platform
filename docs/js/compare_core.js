@@ -122,7 +122,8 @@ export function analyzePortfolioDiagnostics(positions, signalsByTicker, chartsBy
     }))
     .sort((a, b) => b.weightPct - a.weightPct);
 
-  const topSector = sectors[0] || null;
+  const namedSectors = sectors.filter((s) => s.sector !== "국내 기타" && s.sector !== "미국 기타");
+  const topSector = namedSectors[0] || null;
   const sectorWarn = Boolean(list.length >= 2 && topSector && topSector.weightPct >= 50);
 
   // 쌍별 상관계수

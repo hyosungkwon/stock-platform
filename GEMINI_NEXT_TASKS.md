@@ -2,13 +2,26 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-08 22:40 KST · `main` = `b4bf7f3` · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **90 passed**(11개 파일) · 실측 `sim.json` 보유 5종목·거래 7건·총자산 10,380,306원(+3.80%)·`sim_history` 3점. (직전 판 2026-12-08 01:00 기준 → 이번에 §9.0·§9.1 결론과 Phase 12를 추가했다)
-> **작업 순서**: **Phase 12(장중 크론 신뢰성 → Impeccable UI) → Phase 9 잔여**. **Phase 1~11은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증(`pytest` · `check_es_modules.py` · `node --check` · UI를 바꿨으면 `npx impeccable detect`) → 커밋 → `git push origin main`.
-> **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 12를 순서대로 구현해줘 — 12-1(snapshot.yml 크론 2줄 축소 + KST 장중 게이트 + --bars 180)는 워크플로 파일이라 PC만 가능하고, 12-2는 npx impeccable detect baseline을 먼저 기록한 뒤 UI를 다듬고, 각 커밋마다 pytest 90 통과와 detect exit 0을 확인해 push해줘`
+> **작성 기준**: 2026-12-09 01:05 KST · `main` = Phase 12·13 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **101 passed**(16개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~13 PC 구현 완료**. 남은 항목은 사용자/NAS 측 수동 적용·검증(아래 §Phase 13 요약 및 §사용자 확인 필요)과 12-09~12-11 장중 크론 실측 추적입니다.
 
 ---
 
-## 🔍 Phase 12 — 장중 갱신 신뢰성 + Impeccable UI 다듬기 (2026-12-08 신규 · **지금 할 작업**)
+## 🚀 Phase 13 — NAS 디스패처 · 신호 적중률 성적표 · 종목 비교/진단 · 액션 피드/뉴스 · PWA (2026-12-09 · ✅ PC 구현/배포 완료)
+
+| 항목 | 커밋 | 구현 내용 |
+|---|---|---|
+| 13-1 NAS 정각 트리거 JSON | `ec0f716` | `docs/n8n/n8n-snapshot-dispatcher.json` (KST 장전/장중 게이트 + `in_progress` 스킵 + 204 확인/실패 경고) + `tests/test_phase13_n8n_dispatcher.py` |
+| 13-2 신호·매수선 성적표 | `453e8d6` | `core/signal_perf.py` · `docs/data/signal_performance.json`(5/10/20D 적중률·지수 대비 초과수익) · 요약 탭 `#signal-perf-section` + `tests/test_phase13_signal_perf.py` |
+| 13-3 종목 비교 + 포트폴리오 진단 | `deceab0` | `docs/js/compare_core.js` · `docs/js/compare.js`(2~3종목 정규화 차트·비교표 + KR/US 비중·섹터 편중·1년 상관계수) + `tests/test_phase13_compare.py` |
+| 13-4 오늘 액션 피드 + 최신 뉴스 | `b1fc633` | 요약 탭 `#action-feed-section`(매수선·익절/손절 근접·돌파 자동 선별) + `core/news.py`(우선 종목 6h 캐시 RSS 3건 → `detail/<코드>.json`) + `tests/test_phase13_news_and_feed.py` |
+| 13-5 PWA 설치 + 오프라인 캐시 | `aa8bb29` | `docs/manifest.json` · `docs/icons/icon-{192,512}.png` · `docs/sw.js`(SWR 앱 셸 · Network-First 스냅샷 · 외부 API 우회) + `tests/test_phase13_pwa.py` |
+
+- **검증(2026-12-09)**: `pytest -q` **101 passed** · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `VALIDATION PASSED` · `npx impeccable detect` 6대상(`docs/` · 390×844 4탭 · 1440×900) 전부 **exit 0** · 390/360px 가로 넘침 0 · 콘솔 에러 0 · 2종목 비교 모달 E2E 8행 확인.
+
+---
+
+## 🔍 Phase 12 — 장중 갱신 신뢰성 + Impeccable UI 다듬기 (2026-12-08 · ✅ PC 구현 완료, 장중 크론 실측 대기)
 
 > **왜 이 순서인가**: 폰에서 보는 숫자가 장중에 갱신되지 않으면(§12-1) 화면을 다듬어도 쓸 수 없고, 갱신이 되기 시작하면 그때 카드·표·빈 상태 문제가 드러난다(§12-2). 그래서 **12-1 → 12-2**다.
 > **Pickle이 이미 한 것**: §9.1 모의투자 재가동 검증(12-07 첫 체결 → 12-08 첫 익절) · §9.0 크론 실측 · Phase 11 다중 사용자화. **Pickle은 `.github/workflows/*.yml`을 푸시할 수 없다(403)** — 12-1의 코드 변경분은 전부 PC 작업자 몫이다.

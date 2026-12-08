@@ -247,7 +247,8 @@ export async function renderPortfolioDiagnostics(containerId, positions) {
     warns.push(`<span class="badge badge-emerald">분산 양호</span>`);
   }
 
-  const sectorTags = diag.sectors
+  const namedSectors = diag.sectors.filter((s) => s.sector !== "국내 기타" && s.sector !== "미국 기타");
+  const sectorTags = namedSectors
     .slice(0, 4)
     .map((s) => `<span class="diag-chip">${esc(s.sector)} <strong>${s.weightPct}%</strong></span>`)
     .join("");
