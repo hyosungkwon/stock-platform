@@ -2,9 +2,110 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-08 01:00 KST · 코드 `main`(Phase 11 반영) · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **90 passed**(11개 파일) 기준.
-> **작업 순서**: **Phase 11은 Pickle이 완료**했으니 다시 만들지 않는다. 아래 Phase 9의 남은 PC 작업(§9.0 확인 · `snapshot.yml` 백테스트 옵션)만 있다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증 → 커밋 → `git push origin main`. **Phase 1~11은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다.
-> **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 9(9.0→9.6)을 순서대로 구현하고 각 커밋마다 pytest·validate·node --check 통과를 확인해 push해줘`
+> **작성 기준**: 2026-12-08 22:40 KST · `main` = `b4bf7f3` · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **90 passed**(11개 파일) · 실측 `sim.json` 보유 5종목·거래 7건·총자산 10,380,306원(+3.80%)·`sim_history` 3점. (직전 판 2026-12-08 01:00 기준 → 이번에 §9.0·§9.1 결론과 Phase 12를 추가했다)
+> **작업 순서**: **Phase 12(장중 크론 신뢰성 → Impeccable UI) → Phase 9 잔여**. **Phase 1~11은 완료됨**(맨 아래 §완료된 것) — 다시 만들지 않는다. 한 커밋 = 한 항목, 매 커밋마다 `git pull --rebase` → 검증(`pytest` · `check_es_modules.py` · `node --check` · UI를 바꿨으면 `npx impeccable detect`) → 커밋 → `git push origin main`.
+> **PC에서 붙여넣을 한 줄**: `E:\project\2027\stock-platform 폴더에서 git pull origin main 후 GEMINI_NEXT_TASKS.md의 Phase 12를 순서대로 구현해줘 — 12-1(snapshot.yml 크론 2줄 축소 + KST 장중 게이트 + --bars 180)는 워크플로 파일이라 PC만 가능하고, 12-2는 npx impeccable detect baseline을 먼저 기록한 뒤 UI를 다듬고, 각 커밋마다 pytest 90 통과와 detect exit 0을 확인해 push해줘`
+
+---
+
+## 🔍 Phase 12 — 장중 갱신 신뢰성 + Impeccable UI 다듬기 (2026-12-08 신규 · **지금 할 작업**)
+
+> **왜 이 순서인가**: 폰에서 보는 숫자가 장중에 갱신되지 않으면(§12-1) 화면을 다듬어도 쓸 수 없고, 갱신이 되기 시작하면 그때 카드·표·빈 상태 문제가 드러난다(§12-2). 그래서 **12-1 → 12-2**다.
+> **Pickle이 이미 한 것**: §9.1 모의투자 재가동 검증(12-07 첫 체결 → 12-08 첫 익절) · §9.0 크론 실측 · Phase 11 다중 사용자화. **Pickle은 `.github/workflows/*.yml`을 푸시할 수 없다(403)** — 12-1의 코드 변경분은 전부 PC 작업자 몫이다.
+
+### 12-1. [P0] `snapshot.yml` 장중 크론이 실제로 하루 2~3회만 도는 문제 (2026-12-08 실측)
+
+**실측(2026-12-08 22:30 KST · `gh run list --event schedule`)** — 선언은 하루 15회인데 실제는 2~3회다.
+
+| 날짜(KST) | 선언된 실행 | 실제 `event=schedule` | 장중(09:00~15:30) |
+|---|---|---|---|
+| 12-04(목) | 15회 | 2건 — 22:45 · 23:40 | **0** |
+| 12-05(금) | 15회 | **0건** | **0** |
+| 12-06(토) | 0회 | 0건 | — |
+| 12-07(월) | 15회 | 3건 — 12:47 · 16:49 · (12-08 04:03) | 1건(12:47) |
+| 12-08(화) | 15회 | 2건 — 16:52 · 19:47 | **0** |
+
+- 그 결과 **지금 라이브 `meta.json`의 `generated_at`은 `2026-12-08T19:47:41+09:00`(마감 15:30 이후)** 이다. 장중에 폰을 열면 전일 종가 기준 숫자를 보게 된다.
+- 원인 후보: ① GitHub 무료 티어 스케줄은 부하 시 지연·누락(공식 문서 명시, 재시도 없음) ② cron 엔트리 3줄(하루 15회)이 서로 밀어낸다 ③ cron 요일 표기(UTC `0-4` = 일~목) ④ **NAS n8n 정각 `workflow_dispatch`도 실제로는 안 돌고 있다** — 최근 5일 `workflow_dispatch` 실행은 2건(12-05 23:09 · 12-06 01:40 KST)뿐이다.
+
+**할 일(PC만 — Pickle은 워크플로 파일 403)**
+1. **크론을 2줄로 줄이고, 장중 여부는 워크플로 안 게이트로 판단한다**(엔트리를 줄이면 GitHub가 덜 밀어낸다).
+   ```yaml
+   on:
+     schedule:
+       - cron: "7,37 22 * * 0-4"    # 07:07·07:37 KST 평일 아침(전일 미국장 반영)
+       - cron: "7,37 0-6 * * 1-5"   # 09:07~15:37 KST 장중 30분 간격
+     push:
+       branches: [main]
+       paths: ["watchlist.json", "sim_config.json"]
+     workflow_dispatch:
+
+   jobs:
+     gate:
+       runs-on: ubuntu-latest
+       outputs:
+         skip: ${{ steps.g.outputs.skip }}
+       steps:
+         - id: g
+           run: |
+             if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "skip=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+             hm=$(TZ=Asia/Seoul date +%H%M); h=$((10#${hm:0:2})); m=$((10#${hm:2:2})); t=$((h*60+m))
+             if { [ $t -ge 445 ] && [ $t -le 475 ]; } || { [ $t -ge 540 ] && [ $t -le 930 ]; }; then
+               echo "skip=0" >> "$GITHUB_OUTPUT"
+             else
+               echo "skip=1" >> "$GITHUB_OUTPUT"; echo "장외 $hm — 스냅샷 생략"
+             fi
+     snapshot:
+       needs: gate
+       if: needs.gate.outputs.skip == '0'
+       # …기존 steps 그대로 (timeout-minutes: 15 유지)
+   ```
+   지연 실행이 장외 시각에 떠도 gate가 job을 통째로 건너뛰므로 커밋·AI 브리프(LLM 호출) 낭비가 없어진다.
+2. **같은 커밋에서 §9.3의 마지막 한 줄을 끝낸다** — 백테스트 스텝 `--bars 90` → `--bars 180 --split 0.6`(검증 표본 108/72봉).
+3. **정본 트리거는 NAS n8n으로 옮긴다**: n8n `Schedule Trigger(30분)` → IF(KST 09:00~15:30) → HTTP Request `POST https://api.github.com/repos/hyosungkwon/stock-platform/actions/workflows/snapshot.yml/dispatches` (`Authorization: Bearer <PAT>` · body `{"ref":"main"}`) → 204 확인. **NAS 세팅은 사용자 몫**이고 Pickle은 NAS에 접근하지 못한다. PC는 이 규격을 `ROADMAP_NAS_WEB.md` §7.4.2와 일치하게 문서에 남긴다.
+4. **UI에 지연을 정직하게 표시**(작은 변경): `meta.generated_at`이 **장중 40분 초과**면 요약 탭 신선도 배지에 `장중 갱신 지연 N분`을, 마감 후면 `마감 후 갱신`을 띄운다(현재는 15:07/15:47 실행 전제).
+
+**수용 기준**
+- [ ] 워크플로 실행 요약에 `장외 HHMM — 스냅샷 생략`가 보이고 그 실행 소요 < 10초
+- [ ] 평일 장중 `meta.generated_at`이 40분 이내인 시간대가 하루 6회 이상(또는 같은 수의 NAS dispatch 실행 기록)
+- [ ] 12-09~12-11 사흘 뒤 `gh run list --event schedule --limit 20`으로 위 표를 다시 채워 장중 실행 ≥ 6회/일 확인
+- [ ] 3일 연속 안 되면 이 문서에 "무료 cron 미신뢰 → NAS dispatch 정본" 결론과 실제 실행 횟수를 **숫자로** 적는다(추정으로 넘어가지 않는다)
+
+### 12-2. [P1] `npx impeccable detect`로 AI 티·접근성·모바일 문제 걷어내기
+
+**무엇** — `impeccable`은 AI가 만든 UI의 상투 패턴(보라·파랑 그라디언트, 글자 그라디언트, 둥근 아이콘 타일, 카드 속 카드, 전부 가운데 정렬)과 품질·접근성 문제(대비 부족, 10px 본문, 좁은 패딩, 터치 타깃 44px 미만, 넘치는 글자)를 **결정적 62규칙**으로 잡는 CLI다. LLM 호출이 없어 사용량을 쓰지 않는다. Node **18.19+** 필요(`node --check`를 이미 쓰므로 충족).
+
+**① baseline을 먼저 기록한다(코드 수정 전 — 이 숫자가 개선의 기준선이다)**
+```bash
+python -m http.server -d docs 8000          # 터미널 1 (유지)
+npx impeccable detect docs/                                      # 소스(HTML+CSS+JS) 스캔
+npx impeccable detect --viewport 390x844 http://localhost:8000   # 렌더된 모바일 화면
+npx impeccable detect --viewport 1440x900 http://localhost:8000  # 렌더된 데스크톱
+npx impeccable detect --json docs/ > baseline.json               # JSON 배열로 저장 — 규칙 id별 건수만 세면 된다
+```
+- 종료 코드: `0` 위반 없음 · `2` primary finding 있음 · `1` 스캔 실패(대상 못 열었음 — 이건 고쳐야 한다).
+- **baseline 결과(규칙 id별 건수)를 이 문서에 붙인다.** 개선 후 같은 명령으로 다시 재서 줄어든 수치를 적는다.
+
+**② 고칠 것(우선순위)** — 이미 있는 디자인 토큰(`docs/style.css` `:root` · 7단계 `--fs-*` · `--gap-*` · `--radius`)을 **그대로 쓰고 새 팔레트를 만들지 않는다**.
+1. **넘침·가독성**: 390/360px에서 `scrollWidth == clientWidth`, 카드 안 숫자·종목명 잘림 0. 현재 눈에 띄는 후보: `--fs-10`/`--fs-11`(10~11px) 라벨의 최소 11px 상향, 표 셀 줄바꿈.
+2. **로딩·빈 상태**: 관심·종목 상세·모의투자가 처음 열릴 때 스켈레톤 → 빈 상태 문구(`아직 거래 없음 — [모의 매수]로 시작`)까지 상태 3종(로딩/빈/오류)을 카드마다 맞춘다. `detail/<코드>.json` 지연 로딩 중 카드가 0으로 깜빡이지 않게 한다.
+3. **터치·대비**: 하단 탭바·기간칩·토글 최소 44px, `--text-dim`(#64748b) on `--surface`(#111827) 같은 조합이 WCAG AA(4.5:1) 미달이면 `--text-muted`로 올린다.
+4. **AI 티 제거**: `rgba(167,139,250,…)` 보라 그라디언트 카드(대략 `style.css:264`)와 글자 그라디언트가 잡히면 **브랜드 의도인지 판단해** 고치거나 예외로 남긴다. **증시 컨벤션 색(상승 빨강 `--up` / 하락 파랑 `--down`)은 의도된 선택이므로 예외로 등록**한다.
+5. **모션**: `transition: all`·레이아웃 속성 전환·bounce 이징이 잡히면 `transform`/`opacity`로 바꾼다(모바일 스크롤 끊김 원인).
+
+**③ 예외는 좁게 남긴다(디자인을 갈아엎지 않는다)**
+```bash
+npx impeccable ignores add-value overused-font Inter --reason "본문 시스템 폰트"
+npx impeccable detect --report-unused-ignores docs/          # 더 이상 안 먹는 예외가 없는지 확인
+```
+- 규칙이 브랜드·도메인상 맞지 않으면 `--reason`에 이유를 적어 남긴다(이유 없는 전역 예외 금지). 새 디자인 시스템 문서(`DESIGN.md`)는 **이번에 만들지 않는다**.
+
+**수용 기준**
+- [ ] `npx impeccable detect docs/` 재실행에서 primary finding **0**(또는 남긴 예외마다 `--reason` 기록) · exit code `0`
+- [ ] `--viewport 390x844` URL 스캔에서 대비·터치 타깃 위반 0 · 390/360px 넘침 0 · 콘솔 에러 0
+- [ ] 모의투자 탭: 거래 0건일 때 빈 상태가 보이고(현재는 실제 5종목이라 일부러 초기화하지 않는다 — `localStorage` 내 모의투자만 비워 확인), 데이터 로딩 중 0원 깜빡임 0
+- [ ] 개선 전/후 스크린샷 3장(요약 · 관심 · 모의투자, 390px)을 커밋 메시지에 경로로 남긴다
+- [ ] `python -m pytest -q` **90 passed** · `python scripts/check_es_modules.py` PASS 유지(UI 변경이 로직을 깨지 않았는지)
 
 ---
 
@@ -65,8 +166,9 @@
 > | 9.4 ES 모듈 점검 | **완료** | `scripts/check_es_modules.py` 신규(문법·순환 0·export 누락 0·index.html 자산 존재) + `tests/test_phase9_modules.py` 7건. 실행 결과 `ES MODULE CHECK PASSED (12 modules, cycles 0)` — `module=12`은 `app.js` 포함 수치다 |
 > | 9.5 주문 안전장치 | **웹 완료 / 텔레그램 남음** | 모달 사전 차단(`#ord-cap-warn`·`[가상 주문 접수]` 비활성)·거절 5종 코드→한국어 1줄 매핑(`ORDER_REJECT_REASONS`) 반영. **텔레그램 거절 알림은 n8n 재Import가 필요해 남겨 둠** — `docs/n8n/n8n-sim-trade-alert.json`에 `sim_orders_log.json` 조회 노드를 PC에서 추가할 것 |
 > | 9.6 알림·문서 | **완료** | `build_ai_brief.py`가 `ai_brief: skipped(already today)` / `generated` 한 줄 출력, README Phase 9 절·`docs/n8n/README.md` 계약(§Phase 8 변경분) 추가 |
-> | 9.0 정기 실행 | **여전히 미확인** | 12-07 07:37 이후 `gh run list --event schedule` 로 확인 |
-> | 9.1 재가동 · 9.2 DoD 3건 | **사용자 손 필요** | 그대로 남음 |
+> | 9.0 정기 실행 | **결론: 무료 cron 미신뢰** | 하루 15회 선언 → 실제 2~3회, 12-08 장중 0건. 대응은 **Phase 12-1**(워크플로 2줄 축소 + KST 게이트 + NAS dispatch 정본) |
+> | 9.1 재가동 | **✅ 완료(12-08)** | 12-07 5종목 자동매수 → 12-08 삼성SDS +15.76% 익절 · 총자산 10,380,306원(+3.80%) · `sim_history` 3점 |
+> | 9.2 DoD 3건 | **사용자 손 필요(3번은 완료)** | 텔레그램 `/매수`·웹 주문은 아직 안 넣어 `sim_orders.json` 0건 — 실제로 눌러야 검증된다 |
 >
 > **PC에서 남은 단 한 줄**: `.github/workflows/snapshot.yml`의 백테스트 스텝을
 > `python scripts/backtest_strategies.py --bars 180 --split 0.6 ...` 로 바꾸면 검증 표본이 2배(108/72봉)가 됩니다(Pickle은 `workflows` 권한 403으로 수정 불가).
@@ -85,7 +187,7 @@
 > | 정기 실행 | `event=schedule` 최근 실행 **12-04 22:45 · 23:40 KST 두 건뿐**(둘 다 장외 시각) · **12-05(금) 장중 09:07~14:37 실행 0건** | `gh run list --event schedule` |
 > | 데이터 신선도 | `generated_at 2026-12-06T00:09`(금요일 마감 후 push 트리거) — 주말 공백은 설계상 정상, **월 07:37 첫 실행이 이번 주 첫 신선도 시험** | `docs/data/meta.json` |
 
-### 9.0 [P0·확인만] 정기 실행이 실제로 도는지 — 장중 신선도 (2026-12-07 월요일이 시험대)
+### 9.0 [P0·확인만] 정기 실행이 실제로 도는지 — 장중 신선도 (✅ 2026-12-08 결론: **무료 cron 미신뢰** → 대응은 Phase 12-1)
 
 **문제** — `snapshot.yml` cron은 선언상 KST 07:37 · 장중 09:07~14:37(30분) · 15:07/15:47인데, 최근 **`event=schedule` 실행은 12-04 22:45·23:40 KST 두 건**뿐이고 **금요일(12-05) 장중 실행은 0건**이었다. 그날 데이터는 23:58 KST `watchlist.json` push가 만든 것이다. 즉 **장중 자동 갱신이 실제로 안 돌고 있을 가능성**이 남아 있다.
 
@@ -103,7 +205,21 @@
 - [ ] 장중 `generated_at`이 30분 이내로 유지(또는 NAS dispatch 실행 기록 존재)
 - [ ] 둘 다 아니면 이 문서에 "무료 cron 미신뢰" 결론을 적고 사용자에게 NAS 트리거 점검을 요청한 기록을 남긴다
 
-### 9.1 [P0] 모의투자 재가동 검증 — 콜드 스타트 후 첫 체결
+> ### ✅ 결론(2026-12-08 22:30 KST 실측) — **무료 cron은 미신뢰. 대응은 Phase 12-1로 넘겼다.**
+> - 요일 표기·워크플로 `state`·60일 무활동은 **원인 아님**: 12-07(월)·12-08(화) 모두 `event=schedule` 실행이 있다(07:49Z·03:47Z·07:52Z·10:47Z).
+> - 그러나 **횟수와 시각이 선언과 전혀 맞지 않는다** — 하루 15회 선언에 실제 2~3회, 12-05는 0건, 12-08 장중(09:00~15:30)은 0건. 12-08 16:52·19:47 KST처럼 마감 뒤에 몰려 돈다.
+> - 즉 **"도는가"는 예(부분적으로), "장중 30분마다 도는가"는 아니오**다. 원인은 GitHub 무료 티어 스케줄의 지연·누락(cron 엔트리 3줄이 서로 밀어내는 것 포함)으로 판정했고, NAS dispatch도 실제로는 5일간 2건뿐이었다.
+> - 대응: cron 2줄 축소 + KST 장중 게이트 워크플로 안으로(PC만 가능) · NAS n8n 30분 dispatch 정본화 · UI 신선도 40분 임계 표시 — **`Phase 12-1`**.
+> - 9.1은 별개로 **되어 있었다** — 아래 참조.
+
+### 9.1 [P0] 모의투자 재가동 검증 — 콜드 스타트 후 첫 체결 (**✅ 2026-12-08 완료**) 
+
+> **실측 결과(12-08 19:47 스냅샷 · `docs/data/sim.json`)**
+> - 12-07 01:31 자동매수 **5종목 체결**(삼성E&A 27주·JYP Ent. 37주·현대글로비스 8주·SBUX 12주·GILD 7주 · 전부 `ENTRY_SCORE` 종합 5~6점 · RR 1.2~5.1).
+> - 12-08 16:52 **첫 익절**(삼성SDS 7주 · +15.76% · `EXIT_TAKE` · 순익 **258,105원** — 수수료 289·거래세 3,857 차감).
+> - `sim_history` **3점**(12-06 10,000,000 → 12-07 10,227,938 → 12-08 **10,380,306원 · +3.80%**) · 항등식 검산: 실현 259,995 + 평가 120,311 = 380,306 = 총자산 − 원금 ✅
+> - 즉 §9.1의 수용 기준 3건은 모두 충족됐고, **조건을 임의로 낮춘 적이 없다**(summary: 5점 이상·cold_start 경로만).
+> - 남은 것: 9.2의 1·2(텔레그램·웹 주문 1건) — `sim_orders.json`이 아직 저장소에 생기지 않았다(= 실제 주문을 아직 안 넣었다는 뜻).
 
 **왜** — Phase 8에서 `reset_token`으로 장부를 v2 콜드 스타트했다(0종목·1,000만원). 이후 **자동매수가 한 번도 체결되지 않았다**. 이게 안 되면 모의투자 탭 전체(자산 곡선·손익·게이지)가 빈 화면으로 남는다.
 
@@ -113,9 +229,9 @@
 3. 체결이 0건이면 **왜 0건인지**를 남긴다: 신호 점수 분포(`signals[].score`)가 threshold 미달인지, 현금/`max_positions` 제약인지, `cold_start_buy_score` 경로가 안 타는지. **조건을 임의로 낮추지 않는다**(사용자 결정 항목).
 
 **수용 기준**
-- [ ] `positions` ≥ 1 또는 "0건인 이유"가 문서·커밋 메시지에 수치로 기록됨
-- [ ] `sim_history.points` ≥ 2 · 검증기 PASS
-- [ ] 매수 체결 시 `n8n-sim-trade-alert` 알림 1통(텔레그램) 확인
+- [x] `positions` ≥ 1 또는 "0건인 이유"가 문서·커밋 메시지에 수치로 기록됨 — **5종목 · 7거래 · 1청산(12-08)**
+- [x] `sim_history.points` ≥ 2 · 검증기 PASS — **3점**
+- [ ] 매수 체결 시 `n8n-sim-trade-alert` 알림 1통(텔레그램) 확인 — **미확인**(엔진 체결은 확인, 텔레그램 수신은 사용자가 본인 폰에서 확인해야 한다)
 
 ### 9.2 [P0] Phase 7 DoD 잔여 3건 실사용 확인 (대부분 사용자 손이 필요)
 
@@ -818,9 +934,12 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 | 8.C | `a395fc4` | 현재가 위에 있던 **14종목 `buy1`/`buy2`를 추천 매수선으로 갱신**(16/16 현재가 아래 확임) + `sim_config.json` `reset_token`으로 가상 장부 v2 콜드 스타트 |
 | 8.D | `f92d55d` | **웹 → `sim_config.json` 저장**(전략·`max_order_krw`, 기존 `reset_token` 보존·409 재시도·스냅샷 트리거) + 웹 2단계 확인 **재설정 토큰 발급** |
 | 8.E | `c0070a3` | README에 Phase 8(ES 모듈·`max_order_krw`·웹 `sim_config` 저장) 문서화 |
+| 9.A~9.C | `4941127` · `3adf931` · `e51eda5` | 백테스트 검증구간·벤치마크·confidence 고정(9.3) · ES 모듈 정합성 자동 점검(9.4) · 주문 상한·거절 5종 웹 문구 + 콜드스타트·신선도·검증구간 카드(9.5 웹·9.6) |
+| 10 | `83b3156` · `bb3c8ee` · `4d27ca3` · `0ed49bb` | **유니버스 200종목**(국내 101·미국 99) + 배치 시세 수집(200종목 11.9초) + `signals/charts/detail/bt` 파일 분할·지연 로딩 · Actions 실측 **3m37s** |
+| 11 | `1818dac` · `10facfa` · `9953169` · `63f9afd` · `18c20b8` | **다중 사용자화(방식 A)** — 내 관심종목·내 모의투자·내 텔레그램 봇(localStorage 전용) · 맞춤 n8n JSON 내보내기 · 백업/복원 · 390px 검증 · 테스트 90 passed |
 
 - Phase 8의 상세 구현 지시는 **git 이력**에 있다: `git show c0070a3:GEMINI_NEXT_TASKS.md`.
-- **지금 실제로 있는 것(2026-12-07 실측)**: 4탭 웹(11개 ES 모듈) · `docs/app.js`+`docs/js/*` · `signals.json`(35종목) · `charts.json`(35종목) · `backtest_strategies.json`(35종목) · `sim.json`(v2 · 0종목 · 1,000만원 콜드 스타트) · `sim_history.json`(1점) · `sim_config.json`(저장소에 있음) · `watchlist.json`(16종목 · `buy1` 전부 현재가 아래) · 테스트 **69 passed**
+- **지금 실제로 있는 것(2026-12-08 22:30 KST 실측)**: 4탭 웹(15개 ES 모듈 — `app.js` + `docs/js/*`) · `signals.json`(200종목) · `charts/`·`detail/`·`bt/` 200개씩 · `backtest_strategies.json`(지수 52종목) · **`sim.json` v2 · 보유 5종목 · 거래 7건 · 총자산 10,380,306원(+3.80%)** · `sim_history.json` **3점** · `sim_config.json`(`max_order_krw` 3,000,000) · `watchlist.json` 16종목(**12-08 09:10 매수선 재세팅** — `buy1` 전부 현재가 아래) · 테스트 **90 passed**(11파일) · `meta.generated_at 2026-12-08T19:47:41+09:00`(마감 후 갱신 = 장중 공백, §12-1)
 
 - Phase 6의 상세 구현 지시(측정값·CSS 규격·라인 번호)는 **git 이력**에 있다: `git show 552b4ee:GEMINI_NEXT_TASKS.md`. 현재 코드에 이미 반영돼 있으니 **다시 읽고 재구현하지 않는다**.
 - **지금 실제로 있는 것**: 4탭 웹 · `docs/app.js`(3,960줄) · `style.css`(2,254줄) · `index.html`(640줄) · `signals.json`(35종목·133.6KB) · `charts.json`(138KB) · `sim.json`(5종목) · `stock_ai_briefs.json` · `score_model.json`(`mf_v1`) · `watchlist.json`(16종목) · `GEMINI_API_KEY` Secret·`GEMINI_MODEL` Variable 등록됨
@@ -837,12 +956,12 @@ python -m http.server -d docs 8000                             # 390 / 1440 눈 
 | 하루 주문 총액 상한 | 없음 | 사용자 — 필요하면 만든다(§9.5에서 임의로 만들지 않음) |
 | `sim_config.json` 저장소 편입 | 안 함(기본값 사용) | 사용자 |
 | 추천 매수선 **자동 적용**(클릭 없이) | 금지(1클릭 확인) | 사용자 — 원하면 자동으로 바꾼다 |
-| `watchlist.json` `buy1/buy2` 16종목 일괄 갱신 | 대기(현재 14종목이 현재가 위) | 사용자 — `[전체 적용]` 1회 |
-| 백테스트 기간 | **90거래일**(Phase 9에서 `--bars 180 --split 0.6` 옵션을 추가할 예정) | 사용자 — 기본값을 180으로 바꿀지 |
+| `watchlist.json` `buy1/buy2` 16종목 일괄 갱신 | **완료** — 12-08 09:10 `d5e7fc1` 매수선 재세팅(16/16 현재가 아래) | 완료 |
+| 백테스트 기간 | **90거래일** — Phase 12-1에서 `--bars 180 --split 0.6`으로 바꾸는 것이 남았다 | PC 작업(12-08 지시) |
 | 모의투자 초기화 시점 | **2026-12-05 23:58 `reset_token`으로 v2 콜드 스타트 완료** | 완료 |
 | PAT 종류 | Contents: RW (+ Actions: RW 필요) | 사용자 |
 | 챗봇 v9 적용·Active 전환 | **미적용** (텔레그램 `/매수`가 이에 달려 있음) | 사용자 |
-| NAS n8n 정각 `workflow_dispatch` | **동작 여부 미확인** — 금요일(12-05) 장중 `schedule` 실행 0건 | 사용자(§9.0) |
+| NAS n8n 정각 `workflow_dispatch` | **동작하지 않는다** — 최근 5일 `workflow_dispatch` 2건뿐(12-05·12-06) | 사용자(NAS n8n 30분 트리거 설정 · §12-1-3) |
 
 ---
 
@@ -878,16 +997,23 @@ python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json -
 python scripts/validate_snapshot.py --dir docs/data            # VALIDATION PASSED
 
 # 1-1) 전체 테스트
-python -m pytest -q                                            # 46 + 신규
+python -m pytest -q                                            # 90 passed (11파일)
+python scripts/check_es_modules.py                             # ES MODULE CHECK PASSED
 
 # 1-2) 웹 JS 문법
 node --check docs/app.js
+
+# 1-3) UI 다듬기 점검 (Phase 12-2) — exit 0 이면 primary finding 0
+npx impeccable detect docs/
+npx impeccable detect --viewport 390x844 http://localhost:8000
+npx impeccable detect --viewport 1440x900 http://localhost:8000
 
 # 2) 로컬 화면 (DevTools 390px / 1440px)
 python -m http.server -d docs 8000
 
 # 3) Actions
 gh run list -R hyosungkwon/stock-platform --limit 5
+gh run list -R hyosungkwon/stock-platform --event schedule --limit 20   # 장중 실행 횟수 세기(Phase 12-1)
 gh workflow run snapshot.yml -R hyosungkwon/stock-platform --ref main
 gh run view <run_id> -R hyosungkwon/stock-platform --log
 
@@ -908,4 +1034,4 @@ grep -o '"\(quantity\|value_krw\|cost_krw\|account\)"' docs/data/*.json | sort -
 git add -A && git commit -m "feat(sim): …" && git push origin main
 ```
 
-*기준 코드 `c0070a3` · 2026-12-07 01:00 KST · 실측: pytest 69 passed / `sim` v2 콜드 스타트(0종목·1,000만원, 12-06 00:09) / `watchlist` buy1 현재가 위 0건 / schedule 최근 12-04 22:45·23:40(장외) · 다음 확인: Phase 9-0(월요일 장중 자동 실행) → 9.1(첫 자동매수) → 9.2(사용자 실주문)*
+*기준 코드 `b4bf7f3` · 2026-12-08 22:40 KST · 실측: pytest **90 passed** / `sim` 보유 5종목·7거래·10,380,306원(+3.80%)·`sim_history` 3점 / `watchlist` buy1 현재가 위 0건 / schedule 12-07 3건·12-08 2건(장중 0건) · 다음: **Phase 12-1(크론→PC) → 12-2(Impeccable)** → 9.2(사용자 실주문 1건)*
