@@ -329,6 +329,9 @@ export async function renderStockDetail() {
   // Strategy Backtest & Recommended Buy Levels (§7.3.4)
   renderDetailBacktestCard(sig, wlMatch);
 
+  // Per-Stock Buyline Walk-Forward Validation (Phase 15-1)
+  renderDetailBuylineCard(sig);
+
   // Per-Stock Public News Headlines (Phase 13-4)
   renderDetailNewsCard(sig);
 
@@ -742,6 +745,41 @@ export function renderDetailBacktestCard(sig, wlMatch) {
   card.querySelector("#bt-sim-buy-btn")?.addEventListener("click", (e) => {
     openSimOrderModal(sig.ticker, "BUY", e.currentTarget);
   });
+}
+
+export function renderDetailBuylineCard(sig) {
+  const card = document.getElementById("detail-buyline-card");
+  if (!card || !sig) return;
+  const doc = state.buylineBacktest;
+  const entry = doc?.tickers?.[String(sig.code)] || doc?.tickers?.[sig.ticker];
+  if (!entry || (!entry.buy1 && !entry.buy2)) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+
+  const fmtRow = (label, blk) => {
+    const ent = Number(blk?.entries || 0);
+    const wr = blk?.win_rate_pct != null ? `${fmtNum(blk.win_rate_pct, 0)}%` : "—";
+    const exp = blk?.expectancy_pct != null ? fmtPct(blk.expectancy_pct, 1) : "—";
+    const conf = blk?.confidence || "낮음";
+    return `
+      <div class="detail-buyline-row">
+        <span class="detail-buyline-lbl">${label}</span>
+        <span class="detail-buyline-val">진입 <strong>${ent}건</strong> · 승률 <strong>${wr}</strong> · 기대 <strong class="${pctClass(blk?.expectancy_pct)}">${exp}</strong> · 신뢰도 ${esc(conf)}</span>
+      </div>`;
+  };
+
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div class="section-head compact">
+      <h3 class="card-title" style="margin-bottom:0">🎯 매수선 규칙 검증</h3>
+      <span class="hint">최근 ${Number(doc.window?.eval_bars || 240)}봉</span>
+    </div>
+    <div class="detail-buyline-rows">
+      ${fmtRow("1차선", entry.buy1)}
+      ${fmtRow("2차선", entry.buy2)}
+    </div>`;
 }
 
 export function renderDetailNewsCard(sig) {

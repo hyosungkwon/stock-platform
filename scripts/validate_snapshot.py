@@ -382,6 +382,92 @@ def _validate_stock_ai_briefs(doc: dict, errors: list[str]) -> None:
             errors.append(f"{label}.stance는 buy|watch|reduce 중 하나여야 합니다.")
 
 
+def _is_num_or_null(val: Any) -> bool:
+    return val is None or (isinstance(val, (int, float)) and not isinstance(val, bool))
+
+
+def _validate_buyline_backtest(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[buyline_backtest.json] schema는 1이어야 합니다.")
+    win = doc.get("window")
+    if not isinstance(win, dict):
+        errors.append("[buyline_backtest.json] window는 dict여야 합니다.")
+    else:
+        bars = win.get("bars")
+        eval_bars = win.get("eval_bars")
+        if isinstance(bars, bool) or not isinstance(bars, int) or bars < 240:
+            errors.append(f"[buyline_backtest.json] window.bars는 240 이상 정수여야 합니다 (현재: {bars!r}).")
+        if isinstance(eval_bars, bool) or not isinstance(eval_bars, int) or eval_bars < 120:
+            errors.append(f"[buyline_backtest.json] window.eval_bars는 120 이상 정수여야 합니다 (현재: {eval_bars!r}).")
+
+    summary = doc.get("summary")
+    if not isinstance(summary, dict):
+        errors.append("[buyline_backtest.json] summary는 dict여야 합니다.")
+    else:
+        metric_keys = (
+            "entries", "win_rate_pct", "avg_ret_pct", "avg_win_pct", "avg_loss_pct",
+            "payoff", "profit_factor", "expectancy_pct", "mdd_pct", "avg_hold_days",
+            "bench_pct", "excess_pct",
+        )
+        for lvl in ("buy1", "buy2"):
+            blk = summary.get(lvl)
+            if not isinstance(blk, dict):
+                errors.append(f"[buyline_backtest.json] summary.{lvl} 누락")
+                continue
+            for part in ("all", "train", "test"):
+                sub = blk.get(part)
+                if not isinstance(sub, dict):
+                    errors.append(f"[buyline_backtest.json] summary.{lvl}.{part} 누락")
+                    continue
+                for mk in metric_keys:
+                    if mk in sub and not _is_num_or_null(sub.get(mk)):
+                        errors.append(f"[buyline_backtest.json] summary.{lvl}.{part}.{mk}는 숫자 또는 null이어야 합니다.")
+
+    sens = doc.get("sensitivity")
+    combo_set: set[tuple[int, float, int]] = set()
+    if not isinstance(sens, list) or len(sens) != 12:
+        errors.append(f"[buyline_backtest.json] sensitivity는 12행 리스트여야 합니다 (현재: {len(sens) if isinstance(sens, list) else type(sens).__name__}).")
+    else:
+        for i, row in enumerate(sens):
+            if not isinstance(row, dict):
+                errors.append(f"[buyline_backtest.json] sensitivity[{i}]는 dict여야 합니다.")
+                continue
+            mw = row.get("ma_window")
+            am = row.get("atr_mult")
+            ms = row.get("min_score")
+            if isinstance(mw, bool) or not isinstance(mw, int):
+                errors.append(f"[buyline_backtest.json] sensitivity[{i}].ma_window 오류")
+            if isinstance(am, bool) or not isinstance(am, (int, float)):
+                errors.append(f"[buyline_backtest.json] sensitivity[{i}].atr_mult 오류")
+            if isinstance(ms, bool) or not isinstance(ms, int):
+                errors.append(f"[buyline_backtest.json] sensitivity[{i}].min_score 오류")
+            if isinstance(mw, int) and not isinstance(mw, bool) and isinstance(am, (int, float)) and not isinstance(am, bool) and isinstance(ms, int) and not isinstance(ms, bool):
+                combo_set.add((int(mw), float(am), int(ms)))
+            for part in ("train", "test"):
+                sub = row.get(part)
+                if not isinstance(sub, dict):
+                    errors.append(f"[buyline_backtest.json] sensitivity[{i}].{part} 누락")
+                    continue
+                for mk in ("entries", "expectancy_pct"):
+                    if not _is_num_or_null(sub.get(mk)):
+                        errors.append(f"[buyline_backtest.json] sensitivity[{i}].{part}.{mk}는 숫자 또는 null이어야 합니다.")
+
+    chosen = doc.get("chosen")
+    if not isinstance(chosen, dict):
+        errors.append("[buyline_backtest.json] chosen 누락")
+    else:
+        cmw = chosen.get("ma_window")
+        cam = chosen.get("atr_mult")
+        cms = chosen.get("min_score")
+        if (
+            isinstance(cmw, bool) or not isinstance(cmw, int)
+            or isinstance(cam, bool) or not isinstance(cam, (int, float))
+            or isinstance(cms, bool) or not isinstance(cms, int)
+            or (int(cmw), float(cam), int(cms)) not in combo_set
+        ):
+            errors.append(f"[buyline_backtest.json] chosen 조합({cmw}, {cam}, {cms})이 sensitivity 12조합에 없습니다.")
+
+
 def _validate_signal_performance(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
         errors.append("[signal_performance.json] schema는 1이어야 합니다.")
@@ -465,6 +551,11 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         _validate_backtest_strategies(loaded["backtest_strategies.json"], errors)
     if "signal_performance.json" in loaded:
         _validate_signal_performance(loaded["signal_performance.json"], errors)
+    if "buyline_backtest.json" in loaded:
+        bl_size = (data_dir / "buyline_backtest.json").stat().st_size
+        if bl_size > 120 * 1024:
+            errors.append(f"[buyline_backtest.json] 파일 크기 초과: {bl_size / 1024:.1f}KB > 120KB")
+        _validate_buyline_backtest(loaded["buyline_backtest.json"], errors)
 
     return errors
 

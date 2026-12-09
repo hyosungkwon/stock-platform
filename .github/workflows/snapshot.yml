@@ -50,6 +50,8 @@ jobs:
         run: pip install -r requirements-snapshot.txt
       - name: Build per-stock strategy backtest & recommended levels
         run: python scripts/backtest_strategies.py --out docs/data/backtest_strategies.json --bars 180 --split 0.6 --warmup 120 --max-tickers 35 --cache-dir cache
+      - name: Buyline walk-forward backtest
+        run: python scripts/backtest_buyline.py --out docs/data/buyline_backtest.json --bars 360 --split 0.6 --max-tickers 60 --cache-dir cache
       - name: Build public JSON snapshots
         run: python scripts/build_snapshot.py --out docs/data --max-tickers 35 --no-cache --orders sim_orders.json
       - name: Validate orders queue

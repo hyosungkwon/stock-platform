@@ -3291,3 +3291,126 @@ textarea::placeholder {
   font-size: var(--fs-11);
   color: var(--text-dim);
 }
+
+/* ── Phase 15-1: 매수선 규칙 워크포워드 검증 ─────────────────────── */
+.buyline-bt-card {
+  padding: 12px;
+}
+
+.buyline-bt-card .section-head {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.buyline-bt-card .section-head h2 {
+  font-size: var(--fs-13);
+  line-height: 1.35;
+}
+
+.buyline-bt-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.buyline-bt-row,
+.detail-buyline-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  flex-wrap: wrap;
+}
+
+.buyline-bt-lbl,
+.detail-buyline-lbl {
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 38px;
+}
+
+.buyline-bt-stat,
+.detail-buyline-val {
+  color: var(--text-muted);
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.buyline-bt-stat strong,
+.detail-buyline-val strong {
+  color: var(--text);
+}
+
+.buyline-bt-footnote {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-12);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+.detail-buyline-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.buyline-sens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.buyline-sens-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.buyline-sens-item.is-chosen {
+  border-color: var(--emerald);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.buyline-sens-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: var(--fs-12);
+}
+
+.buyline-sens-param {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buyline-sens-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: var(--fs-11);
+  color: var(--text-dim);
+}
+
+.buyline-sens-metric strong {
+  font-size: var(--fs-12);
+}

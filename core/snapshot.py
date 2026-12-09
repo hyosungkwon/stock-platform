@@ -1372,6 +1372,8 @@ def build_all_snapshots(
         files_list.append("sim_orders_log.json")
     if (out_path / "backtest_strategies.json").exists():
         files_list.append("backtest_strategies.json")
+    if (out_path / "buyline_backtest.json").exists():
+        files_list.append("buyline_backtest.json")
 
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,

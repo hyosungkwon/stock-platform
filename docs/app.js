@@ -549,6 +549,11 @@ function bindEvents() {
     }
   });
 
+  // Phase 15-1: 매수선 민감도 모달
+  document.getElementById("buyline-sens-open-btn")?.addEventListener("click", (e) => {
+    openSheet("buyline-sens-modal", e.currentTarget);
+  });
+
   // Phase 13-3: 종목 비교 바 · 모달 이벤트
   document.getElementById("detail-compare-btn")?.addEventListener("click", () => {
     if (state.selectedTicker) toggleCompareTicker(state.selectedTicker);
@@ -580,8 +585,9 @@ async function loadAllData(forceBust = false) {
     const hasOrdersLog = !metaFiles || metaFiles.has("sim_orders_log.json");
     const hasPickle = Boolean(meta?.pickle_public) || Boolean(metaFiles && metaFiles.has("sim_pickle.json"));
     const hasSignalPerf = !metaFiles || metaFiles.has("signal_performance.json");
+    const hasBuylineBt = !metaFiles || metaFiles.has("buyline_backtest.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -595,6 +601,7 @@ async function loadAllData(forceBust = false) {
       fetchOptionalJson("data/score_model.json", forceBust),
       hasOrdersLog ? fetchOptionalJson(GH_ORDERS_LOG, forceBust) : Promise.resolve(null),
       hasSignalPerf ? fetchOptionalJson("data/signal_performance.json", forceBust) : Promise.resolve(null),
+      hasBuylineBt ? fetchOptionalJson("data/buyline_backtest.json", forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -610,6 +617,7 @@ async function loadAllData(forceBust = false) {
     state.scoreModel = scoreModel;
     state.simOrdersLog = simOrdersLog;
     state.signalPerf = signalPerf;
+    state.buylineBacktest = buylineBt;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);

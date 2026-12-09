@@ -66,6 +66,7 @@ export const state = {
   simSettings: loadSimSettings(),
   exactBacktest: null,
   backtestStrategies: null,
+  buylineBacktest: null,
   scoreModel: null,
   stockAiBriefs: null,
   simOrdersLog: null,

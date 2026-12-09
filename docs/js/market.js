@@ -346,6 +346,9 @@ export function renderBriefTab() {
 
   // ⑥ 오늘 확인할 액션 피드 (Phase 13-4)
   renderActionFeed();
+
+  // ⑦ 매수선 규칙 워크포워드 검증 (Phase 15-1)
+  renderBuylineBacktestCard();
 }
 
 export function renderActionFeed() {
@@ -539,6 +542,85 @@ export function renderSignalPerformanceCard() {
         btn.addEventListener("click", () => openTicker(btn.dataset.openTicker));
       });
     }
+  }
+}
+
+export function renderBuylineBacktestCard() {
+  const sec = document.getElementById("buyline-backtest-section");
+  const titleEl = document.getElementById("buyline-bt-title");
+  const linesEl = document.getElementById("buyline-bt-lines");
+  const footEl = document.getElementById("buyline-bt-footnote");
+  const sensMeta = document.getElementById("buyline-sens-meta");
+  const sensGrid = document.getElementById("buyline-sens-grid");
+  const doc = state.buylineBacktest;
+  if (!sec || !linesEl) return;
+
+  const b1 = doc?.summary?.buy1;
+  const b2 = doc?.summary?.buy2;
+  if (!doc || !b1 || !b2 || (!b1.all?.entries && !b2.all?.entries)) {
+    sec.classList.add("hidden");
+    return;
+  }
+
+  sec.classList.remove("hidden");
+  const win = doc.window || {};
+  const bars = Number(win.bars || 360);
+  const evalBars = Number(win.eval_bars || Math.max(0, bars - Number(win.warmup || 120)));
+  const trainPct = Math.round(Number(win.split || 0.6) * 100);
+  const testPct = Math.max(0, 100 - trainPct);
+
+  if (titleEl) {
+    titleEl.textContent = `🎯 매수선 규칙 검증 (최근 ${bars}봉(검증 ${evalBars}봉) · 학습 ${trainPct}/검증 ${testPct})`;
+  }
+
+  const fmtLine = (label, blk) => {
+    const all = blk?.all || {};
+    const test = blk?.test || {};
+    const ent = Number(all.entries || 0);
+    const wrTxt = all.win_rate_pct != null ? `${fmtNum(all.win_rate_pct, 0)}%` : "—";
+    const expTxt = all.expectancy_pct != null ? `${fmtPct(all.expectancy_pct, 1)}/건` : "—";
+    const teExpTxt = test.expectancy_pct != null ? fmtPct(test.expectancy_pct, 1) : "—";
+    return `
+      <div class="buyline-bt-row">
+        <span class="buyline-bt-lbl">${label}</span>
+        <span class="buyline-bt-stat">진입 <strong>${ent}건</strong> · 승률 <strong>${wrTxt}</strong> · 기대 <strong class="${pctClass(all.expectancy_pct)}">${expTxt}</strong> · 검증 구간 기대 <strong class="${pctClass(test.expectancy_pct)}">${teExpTxt}</strong></span>
+      </div>`;
+  };
+
+  linesEl.innerHTML = `${fmtLine("1차선", b1)}${fmtLine("2차선", b2)}`;
+
+  if (footEl) {
+    const ex = b1.all?.excess_pct ?? b1.test?.excess_pct;
+    const exTxt = ex != null ? ` · 지수 대비 ${fmtPct(ex, 1)}p` : "";
+    footEl.textContent = `진입 = 다음 봉 저가가 매수선 터치 · 손절 우선 · 수수료·세금 반영${exTxt}`;
+  }
+
+  const chosen = doc.chosen || {};
+  if (sensMeta) {
+    sensMeta.textContent = `선택 조합: MA${chosen.ma_window ?? 20} · ATR×${chosen.atr_mult ?? 1.5} · 점수≥${chosen.min_score ?? 5} (${chosen.basis || "train 기준"})`;
+  }
+  if (sensGrid) {
+    const rows = Array.isArray(doc.sensitivity) ? doc.sensitivity : [];
+    sensGrid.innerHTML = rows
+      .map((r) => {
+        const isChosen =
+          Number(r.ma_window) === Number(chosen.ma_window) &&
+          Number(r.atr_mult) === Number(chosen.atr_mult) &&
+          Number(r.min_score) === Number(chosen.min_score);
+        const trExp = r.train?.expectancy_pct;
+        const teExp = r.test?.expectancy_pct;
+        return `
+          <div class="buyline-sens-item${isChosen ? " is-chosen" : ""}">
+            <div class="buyline-sens-head">
+              <strong>MA${r.ma_window}</strong>
+              ${isChosen ? `<span class="badge badge-emerald">선택</span>` : ""}
+            </div>
+            <div class="buyline-sens-param">ATR×${r.atr_mult} · ≥${r.min_score}점</div>
+            <div class="buyline-sens-metric"><span>학습</span><strong class="${pctClass(trExp)}">${trExp != null ? fmtPct(trExp, 1) : "—"}</strong></div>
+            <div class="buyline-sens-metric"><span>검증</span><strong class="${pctClass(teExp)}">${teExp != null ? fmtPct(teExp, 1) : "—"}</strong></div>
+          </div>`;
+      })
+      .join("");
   }
 }
 

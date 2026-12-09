@@ -78,6 +78,18 @@
         </div>
       </section>
 
+      <!-- ①-c 매수선 규칙 워크포워드 검증 (Phase 15-1) -->
+      <section id="buyline-backtest-section" class="section hidden">
+        <div class="card buyline-bt-card">
+          <div class="section-head compact">
+            <h2 id="buyline-bt-title">🎯 매수선 규칙 검증</h2>
+            <button type="button" id="buyline-sens-open-btn" class="btn-secondary btn-compact" aria-haspopup="dialog">민감도 보기</button>
+          </div>
+          <div id="buyline-bt-lines" class="buyline-bt-lines"></div>
+          <div id="buyline-bt-footnote" class="buyline-bt-footnote"></div>
+        </div>
+      </section>
+
       <!-- ② 핵심 4지표 (7개 → 4개 노출, 나머지는 시트) -->
       <section class="section">
         <div class="section-head compact">
@@ -364,6 +376,9 @@
 
           <!-- 종목별 전략 백테스트 + 추천 매수선 (Phase 7.3.4) -->
           <div class="card detail-bt-card hidden" id="detail-backtest-card"></div>
+
+          <!-- 종목별 매수선 규칙 검증 (Phase 15-1) -->
+          <div class="card detail-buyline-card hidden" id="detail-buyline-card"></div>
 
           <!-- 종목별 최신 공개 뉴스 헤드라인 3건 (Phase 13-4) -->
           <div class="card detail-news-card hidden" id="detail-news-card"></div>
@@ -951,6 +966,18 @@
         <canvas id="compare-chart"></canvas>
       </div>
       <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Buyline Sensitivity Modal (Phase 15-1) -->
+  <div id="buyline-sens-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="buyline-sens-title">
+    <div class="sheet-panel sheet-panel-lg">
+      <div class="sheet-head">
+        <h3 id="buyline-sens-title">🔬 매수선 파라미터 민감도 (12조합)</h3>
+        <button type="button" class="icon-btn sheet-close-btn" data-close-sheet="buyline-sens-modal" aria-label="닫기">✕</button>
+      </div>
+      <div id="buyline-sens-meta" class="hint" style="margin-bottom:10px"></div>
+      <div id="buyline-sens-grid" class="buyline-sens-grid"></div>
     </div>
   </div>
 
