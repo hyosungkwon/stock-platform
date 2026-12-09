@@ -2,8 +2,174 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-09 21:35 KST · `main` = Phase 12·13·14·15 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **115 passed**(19개 파일) · `ES MODULE CHECK PASSED (18 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~15 PC 구현 완료**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
+> **작성 기준**: 2026-12-10 06:20 KST · `main` = Phase 12·13·14·15 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **115 passed**(19개 파일) · `ES MODULE CHECK PASSED (18 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~15 PC 구현 완료 → 지금은 Phase 16(16-A → 16-B)**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
+> **Phase 16은 큐에서 2건으로 나눠 실행됩니다**(`16-A` · `16-B`). 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있습니다. 한 건이 끝나면 커밋·푸시하고, 다음 건은 새로 `git pull`한 뒤 시작합니다.
+
+---
+
+## 🧭 Phase 16 — 리스크·리밸런싱 대시보드 · 신호 신뢰도 캘리브레이션 (2026-12-10 신설 · **P0 · 지금 할 작업**)
+
+> **왜 이 순서인가**: 지금 화면은 "무엇을 살까"(신호·매수선·백테스트·매매일지)에는 답하는데, **"지금 내 가상 포트폴리오가 한 곳에 몰려 있지는 않은가 · 얼마나 흔들리면 손절인가 · 다음에 무엇을 줄이고 늘려야 하는가"**에는 답하지 않는다. 보유 5종·총자산 10,383,438원·청산 1건까지 쌓였고 `sim.json`에는 이미 `weight_pct`·`market`·`currency`가 있다. 그리고 `signal_performance.json`에는 신호 표본이 쌓였지만 **"종합점수 6점이면 실제로 몇 % 맞았나"**를 점수 구간별로 보여 주는 표가 없어, `buyline_backtest.json`의 "신뢰도 낮음"만 보인다. 그래서 **16-A(리스크·리밸런싱) → 16-B(점수 캘리브레이션)** 순서다.
+>
+> **시간 상한(반드시 지킬 것)**: 16-A·16-B는 **각각 10~20분** 안에 끝나야 한다(pc-runner 제한 30분). 시간이 모자라면 **웹 UI 카드 수를 먼저 줄이고**(계산·JSON·검증·문서는 유지) 남긴 항목을 이 문서 §16-남은 일에 적고 커밋한다. **테스트와 검증은 줄이지 않는다.**
+
+### 16-0. 이미 있는 것과 겹치지 않게 하는 경계 (먼저 읽고 시작)
+
+| 이미 있는 것 | 이번 Phase에서 **하지 않는 것** |
+|---|---|
+| `#sim-journal-section` · `sim_journal.json` (Phase 15-2, FIFO 매매일지·월별 집계) | 라운드트립·승률·월별 집계를 **다시 계산하지 않는다**. 필요하면 `sim_journal.json`을 읽는다 |
+| 포트폴리오 진단 카드(섹터 편중 경고, Phase 13) | 진단 카드의 문구·임계값·계산을 건드리지 않는다. `risk.json`은 별도 파일이다 |
+| `signal_performance.json` (Phase 13-2, 신호 사후 채점) | **신호 이벤트를 새로 쌓지 않는다.** 기존 키(`summary`·`by_source`·`recent`·`journal`·`live_summary`)의 **의미와 스키마를 바꾸지 않는다**(추가만 허용) |
+| `buyline_backtest.json` (Phase 15-1, 규칙 워크포워드) | 규칙 백테스트를 다시 돌리지 않는다. `recommend_levels()`를 복제하지 않는다 |
+| 목표가·손절가 게이지 · 모의 주문 큐(`sim_orders.json`) | **자동 주문을 만들지 않는다.** 리밸런싱은 "제안 문장"만. `sim.json`·`sim_orders.json`에 **쓰지 않는다**(읽기 전용) |
+
+**역할 분담(그대로)**: 웹·파이썬·테스트·`docs/data` 생성 = PC Gemini · **`.github/workflows/*.yml` 수정 금지** → 새 산출물은 `scripts/build_snapshot.py` 안에서 만든다(워크플로가 이미 그 스크립트를 돌린다) · Pickle은 실행 확인·문서·JSON 계약 점검.
+
+---
+
+### 16-A. [P0] 리스크·리밸런싱 대시보드 — `core/risk.py` · `docs/data/risk.json` · `#risk-section`
+
+**목표 한 줄**: "내 가상 포트폴리오가 지금 어디에 얼마나 몰려 있고, 하루에 몇 % 흔들리며, 무엇을 줄이고 늘여야 하는가"를 **숫자 3줄 + 경고 3줄 + 제안 3줄**로 보여 준다.
+
+**엔진 `core/risk.py` (신규 · 순수 함수 · 네트워크 신규 호출 0)**
+```python
+build_risk_report(
+    sim_doc: dict, signals_doc: dict, *, usdkrw: float | None = None,
+    details: dict[str, dict] | None = None,        # {ticker: detail/*.json 내용}
+    series: dict[str, list[float]] | None = None,   # {ticker: 최근 60종가} — 없으면 null 처리
+    now=None, risk_budget_pct: float = 2.0,
+    max_single_pct: float = 25.0, sector_max_pct: float = 40.0,
+    target_cash_pct: float = 20.0,
+) -> dict
+```
+1. **노출**: `sim_doc`의 `sim_total_krw`·`sim_cash_krw`·`positions[]`(`eval_krw`·`weight_pct`·`market`·`currency`)로 현금/주식 비중, 통화 비중(USD는 `usdkrw`로 KRW 환산 — `usdkrw` 없으면 `sim_doc.usdkrw`), 시장 비중(KR/US)을 계산한다. `weight_pct`가 없거나 합이 100±0.5를 벗어나면 `eval_krw`/`sim_total_krw`로 다시 계산한다(**둘 중 하나만 쓴다 — 두 값을 섞지 않는다**).
+2. **섹터**: `signals_doc['signals']`의 `ticker → sector`를 쓴다. 없으면 `"미분류"`. `hhi_sector = Σ(w_i²)` (0~1, 1에 가까울수록 집중).
+3. **경고 `warnings[]`** (최대 5건, 심각도 순 `warn` → `info`):
+   - 단일 종목 `weight_pct ≥ max_single_pct` → `{code:"SINGLE", level:"warn", text:"삼성E&A 17.6% — 단일 종목 25% 이하 권장"}`
+   - 섹터 비중 `≥ sector_max_pct` → `SECTOR`, 통화 비중 `≥ 70` → `CURRENCY`, 현금 비중 `< 5` → `CASH_LOW`(info)
+   - 경고가 없으면 `[]` (빈 카드 금지 — 웹은 "특이 집중 없음" 1줄로 대체)
+4. **변동성**: 종목별 `series`(최근 60종가)의 일간수익률 표준편차 × √252 × 100 = 연율 변동성(%). `series`가 없으면 `null`(추정 금지). 포트폴리오 변동성 = `√(wᵀΣw)` — 보유 종목의 **공통 30거래일 이상** 구간에서 60일 공분산, 표본이 모자라면 `null`.
+5. **상관**: 보유 2~8종의 60일 피어슨 상관 상위 3쌍 중 `|ρ| ≥ 0.7`만 `pairs[]`에 `{a, b, rho, text}`로. 없으면 `[]`.
+6. **손절 이격**: `details[ticker].entry_plan.stop`(없으면 `risk_reward.support`)이 있으면 `stop_price`, `stop_distance_pct = (현재가 − stop_price)/현재가×100`. 없으면 `null`.
+7. **리스크 예산**: 1회 허용 손실 = `sim_total_krw × risk_budget_pct/100`. 종목별 `allowed_shares = floor(허용손실 / max(1, 현재가 − stop_price))`, 현재 `shares`와 비교해 `over`/`room`(`{ticker, name, allowed_shares, shares, diff_shares, verdict:"over"|"room"|"unknown"}`). `stop_price`가 없으면 `unknown`.
+8. **리밸런싱 제안 `rebalance[]`**: 목표 = 현금 `target_cash_pct`% + 보유 종목 **동일가중**으로 나머지. `delta_krw = 목표금액 − 현재금액`, `|delta_krw| ≥ sim_total_krw × 3/100`인 것만, **최대 3건**, `{ticker, name, action:"축소"|"확대", current_pct, target_pct, delta_krw, text:"삼성E&A 17.6% → 14.0% (축소 37만원)"}`. 현금도 한 줄로 넣되 `ticker:"CASH"`. **주문을 만들지 않는다.**
+9. `summary_lines[]`: 웹 카드에 그대로 쓰는 3줄(노출·변동성·상관/경고 요약). 숫자가 없으면 그 자리에 `—`(추정값 금지).
+
+**출력 스키마 `docs/data/risk.json` (< 40KB)**
+```json
+{"schema":1,"generated_at":"2026-12-10T07:40:00+09:00",
+ "as_of":{"sim_generated_at":"…","signals_generated_at":"…"},
+ "totals":{"sim_total_krw":10383438,"cash_krw":1278000,"cash_pct":12.3,"stock_pct":87.7,"usdkrw":1470.5},
+ "exposure":{"by_market":{"KR":78.4,"US":21.6},"by_currency":{"KRW":78.4,"USD":21.6},
+             "by_sector":{"반도체":41.2,"건설":18.1},"hhi_sector":0.31,"sector_top":"반도체"},
+ "warnings":[{"code":"SECTOR","level":"warn","text":"반도체 41.2% — 섹터 40% 이하 권장"}],
+ "volatility":{"portfolio_annual_pct":24.1,"positions":{"028050.KS":31.2}},
+ "correlations":[{"a":"028050.KS","b":"018260.KS","rho":0.82,"text":"삼성E&A·삼성SDS 0.82 — 같은 업종 동시 하락 위험"}],
+ "risk_budget":{"budget_pct":2.0,"budget_krw":207669,"positions":[{"ticker":"028050.KS","name":"삼성E&A","stop_price":64100,"allowed_shares":62,"shares":27,"diff_shares":35,"verdict":"room"}]},
+ "rebalance":[{"ticker":"028050.KS","name":"삼성E&A","action":"축소","current_pct":17.6,"target_pct":14.0,"delta_krw":-374000,"text":"삼성E&A 17.6% → 14.0% (축소 37만원)"}],
+ "summary_lines":["현금 12.3% · 국내 78% · 반도체 41% (집중)","포트폴리오 변동성 24.1%/년","상위 상관 삼성E&A·삼성SDS 0.82"],
+ "warnings_meta":[]}
+```
+- **검증기 확장**(`scripts/validate_snapshot.py`): `_validate_risk(doc, errors)` — `schema==1` · `totals.cash_pct + stock_pct ≈ 100(±0.5)` · `exposure.by_market`·`by_currency`·`by_sector` 합 100(±0.5, 각각) · `warnings` ≤ 5 · `rebalance` ≤ 3 · 모든 수치 `null` 또는 숫자 · `summary_lines` 길이 3.
+- **파일이 없어도 기존 화면은 정상**이어야 한다(optional fetch).
+
+**배선 (워크플로 수정 금지)**
+- `scripts/build_snapshot.py`: `sim_journal.json` 생성 **직후** `risk.json`을 만든다. 입력은 같은 실행에서 만든 `sim`·`signals`·`detail/*`·`charts/*`(종가 시계열)이며, **없으면 `series=None`으로 두고 네트워크 신규 호출은 하지 않는다**(스냅샷 소요 시간 보호). `meta.json`의 `files[]`에 `"risk.json"`을 추가한다.
+- `scripts/backtest_buyline.py`·`core/risk.py`는 서로 import하지 않는다.
+
+**웹 UI — 모의투자 탭 summary 패널, `#sim-journal-section` 바로 위**
+- `<section class="card risk-section hidden" id="risk-section">` 1장:
+  - 제목 `🧭 리스크 점검 — 집중도·변동성·리밸런싱`
+  - `summary_lines` 3줄(둘째·셋째 줄은 2칸 지표 그리드: 모바일 1열 → 480px 이상 2열)
+  - 경고 3줄(없으면 `특이 집중 없음`), 색: `warn` 주황 / `info` 회색
+  - 리밸런싱 3줄(`축소` 파랑 · `확대` 빨강 · `CASH` 회색), 각 44px 터치(누를 때 그 종목 상세로 이동)
+  - 각주 1줄: `제안일 뿐이며 자동 주문은 발생하지 않습니다 · 기준 <sim_generated_at>`
+- 파일 404/없음 → 섹션 숨김(콘솔 에러 0). 로딩은 기존 `fetchOptionalJson` 패턴을 따른다.
+- 390/360px 가로 넘침 0 · 표 없음(카드 문장만) · `npx impeccable detect` exit 0.
+
+**테스트 `tests/test_phase16_risk.py` (신규)**
+- 통화 환산: KRW 1,000,000 + USD 1,000(`usdkrw=1,400`) + 현금 → `by_currency` KRW 78.4/USD 21.6 검산
+- `hhi_sector`: 2종 50/50 → 0.5 · 단일 100% → 1.0
+- 단일 30% → `SINGLE` 경고 1건 · 경고 5건 상한
+- `series=None` → `volatility.portfolio_annual_pct is None`·`correlations == []`
+- `stop_price` 없음 → `risk_budget.positions[*].verdict == "unknown"`
+- `rebalance` 3건 상한 + `delta_krw` 부호(축소 음수/확대 양수)
+- 검증기 PASS · 기존 `sim.json`·`signals.json`·`signal_performance.json` **키 diff 0**
+
+**수용 기준**
+- [ ] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache` 후 `risk.json` 생성 · `VALIDATION PASSED` · **< 40KB**
+- [ ] `pytest -q` 전건(기존 115 + 신규 ≥7)
+- [ ] `python scripts/check_es_modules.py` cycles 0(신규 모듈 추가 시 개수 갱신) · `node --check docs/app.js`
+- [ ] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0
+- [ ] `risk.json` 삭제 후 화면 정상(섹션 숨김, 콘솔 0)
+
+**하지 말 것(16-A)**
+- 자동 주문 생성·`sim_orders.json` 쓰기·`sim.json` 쓰기 — **이 파일은 읽기 전용이다**
+- `series`가 없는데 변동성·상관을 추정해 채우기
+- `.github/workflows/*.yml` 수정(생성은 `build_snapshot.py` 안에서)
+- 포트폴리오 진단 카드(섹터 편중)를 `risk.json`으로 갈아엎기
+
+---
+
+### 16-B. [P0] 신호 점수 캘리브레이션 — “6점은 실제로 몇 % 맞았나” · 종목 신뢰 등급
+
+**목표 한 줄**: `signal_performance.json`이 이미 채점한 표본을 **점수 구간(5 · 6 · 7 · 8+) × 기간(5/10/20일)** 으로 접어, "점수가 높을수록 실제로 더 맞았는가"를 표로 보여 준다.
+
+**엔진 — `core/signal_perf.py` 확장(추가만, 기존 키 불변)**
+1. `_aggregate_records()`가 만드는 집계 옆에 **`calibration`** 개념의 두 키를 `build_signal_performance()` 결과에 추가한다:
+   ```json
+   "by_score": {"5":{"count":41,"hit_rate_5d_pct":48.8,"avg_ret_5d_pct":-0.62,"avg_excess_5d_pct":0.11,
+                      "hit_rate_10d_pct":…,"avg_ret_10d_pct":…,"hit_rate_20d_pct":…,"avg_ret_20d_pct":…},
+               "6":{…},"7":{…},"8":{…}},
+   "by_ticker": {"005930":{"name":"삼성전자","market":"KR","count":7,"evaluated_5d":6,
+                           "hit_rate_5d_pct":66.7,"avg_ret_5d_pct":1.24,"grade":"B"}}
+   ```
+   - 점수 버킷: `5`, `6`, `7`, `8+`(score ≥ 8은 `8`). `count` = 그 버킷의 채점 대상 수, `evaluated_*` = 해당 기간 `ret_*d`가 있는 수.
+   - **표본 < 5건**이면 비율 필드는 `null`(0%로 표시 금지).
+   - `by_ticker`는 **count 상위 40종목**만. `grade`: `evaluated_5d ≥ 5` & `hit_rate_5d_pct ≥ 60` → `A`, `≥ 50` → `B`, 그 외 `C`, `evaluated_5d < 5` → `null`.
+   - `calibration_meta`: `{"mode":"live|replay_seed","min_n":5,"monotonic":true|false,"note":"…"}` — `monotonic` = 5점→8+ 버킷의 `avg_ret_5d_pct`(표본 있는 버킷만)가 **비감소**인지.
+2. 기존 `summary`·`by_source`·`recent`·`journal`·`live_summary`의 **키·의미·정렬을 바꾸지 않는다**(추가만).
+3. `scripts/validate_snapshot.py`의 `_validate_signal_performance`에 **`by_score`·`by_ticker`가 있을 때만** 구조 검사(없으면 통과 — 하위 호환).
+
+**웹 UI**
+- 요약 탭(대시보드) `#calibration-section` 카드 1장 — `#buyline-backtest-section` **아래**:
+  - 제목 `📊 신호 점수 캘리브레이션 — 점수가 높으면 실제로 더 맞았나`
+  - 3열 카드형(390px 세로 1열): `5점` / `6점` / `7점` / `8점+` 각 카드에 `5일 적중 48.8% · 평균 −0.62% (41건)` + 표본 부족이면 `표본 부족(3건)`
+  - 1줄 판정: `점수가 높을수록 5일 기대수익이 높습니다` / `점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다`( `calibration_meta.monotonic` )
+  - `[10일·20일]` 토글(로컬 상태만)
+- 종목 상세 `#detail-reliability-badge`: `by_ticker`에 있으면 `신뢰 B · 5일 적중 66.7% (6건)`, 없으면 표시하지 않는다.
+- 데이터 없으면 섹션·배지 숨김(콘솔 0).
+
+**n8n 주간 리포트 1줄(선택이지만 이번에 넣는다)**
+- `docs/n8n/n8n-weekly-performance-report.json`의 본문 생성 코드에 **1줄** 추가: `· 점수 6 vs 5 (5일) 기대 +0.4%p (표본 41/38)` — `by_score`가 없으면 그 줄을 빼고 `—`로 채우지 않는다. **노드 수·cron·자리표시자 형식은 그대로**.
+
+**테스트(기존 `tests/test_phase13_signal_perf.py`에 추가)**
+- 4버킷(5·6·7·8+) 분리 · `count` 합 = 채점 대상 수
+- `evaluated_5d < 5` → 비율 `null`
+- `grade` 경계값(A 60/B 50/C) 3건
+- `monotonic` 판정 2케이스(증가·비단조)
+- 기존 키 스키마 diff 0(추가만 확인) · 검증기 PASS
+
+**수용 기준**
+- [ ] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache`로 `signal_performance.json` 재생성 → `by_score` 4버킷·`by_ticker` ≤ 40 · `VALIDATION PASSED`
+- [ ] `pytest -q` 전건(기존 + 신규 ≥5) · `check_es_modules.py` cycles 0 · `node --check docs/app.js`
+- [ ] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0 · 카드 3열이 390px에서 **가로 스크롤 없이 1열**
+- [ ] `README.md`에 Phase 16 절 추가 · `ROADMAP_NAS_WEB.md` §7 체크리스트에 `Phase 16-A`·`Phase 16-B` 행 추가
+- [ ] 커밋 분할: ①`feat(risk): 포트폴리오 리스크·리밸런싱 대시보드` ②`feat(perf): 신호 점수 캘리브레이션·종목 신뢰 등급` ③`docs: Phase 16 반영`
+
+**하지 말 것(16-B)**
+- 점수 산식(`score_model.json`)·신호 생성 규칙 변경 — 이번 작업은 **보여 주기만** 한다
+- 표본 부족을 0%·50% 같은 기본값으로 채우기
+- `by_score`·`by_ticker`를 만들려고 신호 이벤트를 다시 replay하지 않기(이미 채점된 `journal`을 접는다)
+
+---
+
+### 16-남은 일 (다음 작업 후보 · 이번 큐에 넣지 않았다)
+- 현금/예수금·세금(거래세·양도세) 반영한 **세후 리밸런싱 시뮬레이션**
+- 변동성 기반 **포지션 사이징을 주문 모달에 연결**(자동 아님 · 제안값 미리 채우기)
+- 캘리브레이션을 **종목군(반도체·바이오)·시장(KR/US)별**로 확장
+- 장중 크론 실측(Phase 12-1 잔여)은 사용자/NAS 확인 항목이다
 
 ---
 
