@@ -70,6 +70,58 @@ console.log('WEEKLY_REPORT_OK');
     proc = subprocess.run([node_exe, "-e", script], capture_output=True, text=True, check=True)
     assert "WEEKLY_REPORT_OK" in proc.stdout
 
+    # Phase 16-B: by_score 없을 때는 캘리브레이션 줄 생략(—로 채우지 않음), 있을 때는 1줄 포함
+    cal_script = f"""
+const fn = new Function('$', '$input', {json.dumps(code)});
+const runWith = (byScore) => {{
+  const perf = {{
+    generated_at: '2026-12-10T07:07:00+09:00',
+    mode: 'replay_seed',
+    live_summary: {{ tracked: 12, evaluated_5d: 0 }},
+    summary: {{
+      '5d': {{ count: 120, hit_rate_pct: 55.8, avg_ret_pct: 1.2, avg_excess_pct: 0.4 }},
+      '10d': {{ count: 95, hit_rate_pct: 52.0, avg_ret_pct: 2.1, avg_excess_pct: 0.9 }},
+      '20d': {{ count: 63, hit_rate_pct: 58.0, avg_ret_pct: 4.5, avg_excess_pct: 1.8 }},
+    }},
+    recent: [],
+    ...(byScore ? {{ by_score: byScore }} : {{}}),
+  }};
+  const sim = {{
+    generated_at: '2026-12-10T07:07:00+09:00',
+    sim_total_krw: 10380306,
+    sim_cash_krw: 1722958,
+    return_pct: 3.8,
+    positions: [],
+  }};
+  const $ = (name) => {{
+    if (name === 'Build Context') return {{ first: () => ({{ json: {{ isManual: false }} }}) }};
+    if (name === 'HTTP: Fetch signal_performance.json') return {{ first: () => ({{ json: perf }}) }};
+    throw new Error('unexpected node ' + name);
+  }};
+  return fn($, {{ first: () => ({{ json: sim }}) }})[0].json.message;
+}};
+
+const msgNoCal = runWith(null);
+if (msgNoCal.includes('점수 6 vs 5')) throw new Error('should omit when no by_score: ' + msgNoCal);
+
+const msgNullCal = runWith({{
+  '5': {{ count: 2, evaluated_5d: 2, avg_ret_5d_pct: null }},
+  '6': {{ count: 10, evaluated_5d: 10, avg_ret_5d_pct: 1.2 }},
+}});
+if (msgNullCal.includes('점수 6 vs 5')) throw new Error('should omit when null: ' + msgNullCal);
+
+const msgWithCal = runWith({{
+  '5': {{ count: 38, evaluated_5d: 38, avg_ret_5d_pct: 0.8 }},
+  '6': {{ count: 41, evaluated_5d: 41, avg_ret_5d_pct: 1.2 }},
+}});
+if (!msgWithCal.includes('· 점수 6 vs 5 (5일) 기대 +0.4%p (표본 41/38)')) {{
+  throw new Error('missing calibration line: ' + msgWithCal);
+}}
+console.log('WEEKLY_CAL_OK');
+"""
+    proc2 = subprocess.run([node_exe, "-e", cal_script], capture_output=True, text=True, check=True)
+    assert "WEEKLY_CAL_OK" in proc2.stdout
+
 
 def test_select_universe_populates_sector_from_universe_json():
     from core.snapshot import load_universe, select_universe
