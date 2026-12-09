@@ -157,3 +157,12 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 
 - **적용**: NAS n8n → **Workflows → Import from File** → [`docs/n8n/n8n-weekly-performance-report.json`](n8n-weekly-performance-report.json) → Telegram Credential 연결 → **Test workflow** 1회 확인 후 **Active**.
 - **L2 보안**: 공개 가상 모의투자(`sim.json`)와 신호 성적표(`signal_performance.json`)만 읽으며 실제 계좌 정보는 포함하지 않습니다.
+
+---
+
+# 🗓️ 월간 모의투자 손익 리포트 (`n8n-sim-monthly-report.json`) — Phase 15-3
+
+매월 1일 **08:30 KST**(`30 8 1 * *`)에 `docs/data/sim_journal.json`만 읽어 직전 월 청산 건수·승률·세후 손익·월 수익률·최고/최저 종목·누적 자산(지수 대비 있으면 포함)을 `SweethomeK/Stock_K`로 발송하며, 청산 0건인 달은 발송을 생략합니다.
+
+- **적용(사용자 몫)**: NAS n8n → **Workflows → Import from File** → [`docs/n8n/n8n-sim-monthly-report.json`](n8n-sim-monthly-report.json) → `Telegram: SweethomeK/Stock_K` 노드의 Credential·`TELEGRAM_CHAT_ID` 확인 후 **Active**.
+- **단일 원천**: `sim.json`을 재계산하지 않고 파생 완료된 `sim_journal.json`만 읽습니다(토큰 자리표시자만 포함).

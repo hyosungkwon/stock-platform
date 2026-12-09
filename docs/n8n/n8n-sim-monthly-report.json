@@ -1,0 +1,149 @@
+{
+  "name": "Monthly Sim Report (1st 08:30 KST -> SweethomeK/Stock_K)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 1 * *"
+            }
+          ]
+        }
+      },
+      "id": "node-mo-schedule",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "url": "=https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/docs/data/sim_journal.json?t={{ $now.toMillis() }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "neverError": true
+            }
+          },
+          "timeout": 12000
+        }
+      },
+      "id": "node-mo-fetch",
+      "name": "HTTP Request: sim_journal.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first()?.json;\nconst doc = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch { return {}; } })() : (raw || {});\n\n// KST 기준 직전 월 계산 (YYYY-MM)\nconst now = new Date();\nconst kst = new Date(now.getTime() + 9 * 3600 * 1000);\nlet yr = kst.getUTCFullYear();\nlet mo = kst.getUTCMonth(); // 0-indexed -> 0이면 직전년 12월\nif (mo === 0) { yr -= 1; mo = 12; }\nconst prevMonth = `${yr}-${String(mo).padStart(2, '0')}`;\nconst targetMonth = (typeof doc._targetMonth === 'string' && /^\\d{4}-\\d{2}$/.test(doc._targetMonth)) ? doc._targetMonth : prevMonth;\n\nconst months = Array.isArray(doc.months) ? doc.months : [];\nconst m = months.find((x) => x && x.month === targetMonth) || null;\nconst closed = Number(m?.closed_trades || 0);\n\nif (!m || closed <= 0) {\n  return [{\n    json: {\n      month: targetMonth,\n      closed_trades: 0,\n      summary: '지난달 청산 거래 0건 — 발송 생략',\n      message: '',\n    },\n  }];\n}\n\nconst fmtKrw = (n) => `${Number(n) > 0 ? '+' : Number(n) < 0 ? '-' : ''}${Math.abs(Math.round(Number(n || 0))).toLocaleString('ko-KR')}원`;\nconst fmtPlainKrw = (n) => `${Math.round(Number(n || 0)).toLocaleString('ko-KR')}원`;\nconst fmtPct = (n, dec = 2) => `${Number(n) > 0 ? '+' : ''}${Number(n).toFixed(dec)}%`;\n\nconst wins = Number(m.wins || 0);\nconst losses = Number(m.losses || 0);\nconst wr = m.win_rate_pct != null ? `${Math.round(Number(m.win_rate_pct))}%` : '0%';\nconst holdStr = m.avg_hold_days != null ? ` · 평균 보유 ${Number(m.avg_hold_days).toFixed(1)}일` : '';\nconst monthRetStr = m.month_return_pct != null ? `· 월 수익률 ${fmtPct(m.month_return_pct, 2)} (전월 말 대비)${holdStr}` : (holdStr ? `· ${holdStr.replace(/^ · /, '')}` : '');\n\nconst lines = [\n  `[웹] ${targetMonth} 모의투자 결산`,\n  `· 청산 ${closed}건 · 승률 ${wr} (${wins}승 ${losses}패) · 세후 ${fmtKrw(m.realized_pnl_krw)}`,\n];\nif (monthRetStr) lines.push(monthRetStr);\nif (m.best && m.best.name) {\n  lines.push(`· 최고 ${m.best.name} ${fmtPct(m.best.return_pct, 1)} (${fmtKrw(m.best.net_pnl_krw)})`);\n}\nif (m.worst && m.worst.name) {\n  lines.push(`· 최저 ${m.worst.name} ${fmtPct(m.worst.return_pct, 1)} (${fmtKrw(m.worst.net_pnl_krw)})`);\n}\n\nconst sum = doc.summary || {};\nconst totalKrw = m.sim_total_krw_end ?? sum.sim_total_krw;\nconst totalRet = sum.total_return_pct ?? m.month_return_pct;\nconst excessPart = (m.excess_pct != null && Number.isFinite(Number(m.excess_pct))) ? ` · 지수 대비 ${fmtPct(m.excess_pct, 1)}p` : '';\nif (totalKrw != null && totalRet != null) {\n  lines.push(`· 누적 ${fmtPct(totalRet, 2)} (${fmtPlainKrw(totalKrw)})${excessPart}`);\n} else if (excessPart) {\n  lines.push(`· ${excessPart.replace(/^ · /, '')}`);\n}\n\nlet message = lines.join('\\n');\nif (message.length > 3500) {\n  message = message.slice(0, 3497) + '...';\n}\n\nreturn [{\n  json: {\n    month: targetMonth,\n    closed_trades: closed,\n    summary: `${targetMonth} 결산 발송 (${closed}건)`,\n    message,\n  },\n}];"
+      },
+      "id": "node-mo-code",
+      "name": "Code: Build Monthly Text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-closed-gt-zero",
+              "leftValue": "={{ $json.closed_trades }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-mo-if",
+      "name": "IF closed_trades > 0",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID || 'REPLACE_WITH_CHAT_ID' }}",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "node-mo-telegram",
+      "name": "Telegram: SweethomeK/Stock_K",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1180, 260]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: sim_journal.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request: sim_journal.json": {
+      "main": [
+        [
+          {
+            "node": "Code: Build Monthly Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Build Monthly Text": {
+      "main": [
+        [
+          {
+            "node": "IF closed_trades > 0",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF closed_trades > 0": {
+      "main": [
+        [
+          {
+            "node": "Telegram: SweethomeK/Stock_K",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Seoul",
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

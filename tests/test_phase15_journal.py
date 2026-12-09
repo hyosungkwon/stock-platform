@@ -283,3 +283,119 @@ console.log('JOURNAL_CSV_OK');
 """
     proc = subprocess.run([node_exe, "-e", script], capture_output=True, text=True, check=True)
     assert "JOURNAL_CSV_OK" in proc.stdout
+
+
+def test_monthly_n8n_workflow_structure_and_branches():
+    """Phase 15-3: 월간 손익 리포트 n8n 워크플로 구조(5노드·cron·자리표시자·0건 스킵·3500자 상한) 검증."""
+    import re
+
+    wf_path = ROOT / "docs" / "n8n" / "n8n-sim-monthly-report.json"
+    raw = wf_path.read_text(encoding="utf-8")
+
+    # 시크릿/실제 토큰 금지
+    assert "ghp_" not in raw
+    assert "github_pat_" not in raw
+    assert not re.search(r"\b\d{8,10}:[A-Za-z0-9_-]{30,}\b", raw)
+    assert "REPLACE_WITH_CHAT_ID" in raw
+
+    wf = json.loads(raw)
+    assert isinstance(wf.get("name"), str) and wf["name"]
+    assert wf.get("settings", {}).get("timezone") == "Asia/Seoul"
+    assert len(wf["nodes"]) == 5
+
+    nodes = {n["name"]: n for n in wf["nodes"]}
+    assert "Schedule Trigger" in nodes
+    assert "HTTP Request: sim_journal.json" in nodes
+    assert "Code: Build Monthly Text" in nodes
+    assert "IF closed_trades > 0" in nodes
+    assert "Telegram: SweethomeK/Stock_K" in nodes
+
+    # cron 매월 1일 08:30 KST
+    cron_expr = nodes["Schedule Trigger"]["parameters"]["rule"]["interval"][0]["expression"]
+    assert cron_expr == "30 8 1 * *"
+
+    # sim_journal.json 만 읽는다 (sim.json 재계산 금지)
+    fetch_url = nodes["HTTP Request: sim_journal.json"]["parameters"]["url"]
+    assert "sim_journal.json" in fetch_url
+    assert "$now.toMillis()" in fetch_url
+    assert "sim.json" not in raw
+
+    # connections 정합성 + IF true 분기만 Telegram 연결, false 분기는 비어있음
+    for src, conn in wf["connections"].items():
+        assert src in nodes
+        for branch in conn.get("main", []):
+            for edge in branch:
+                assert edge["node"] in nodes
+    if_branches = wf["connections"]["IF closed_trades > 0"]["main"]
+    assert len(if_branches[0]) == 1 and if_branches[0][0]["node"] == "Telegram: SweethomeK/Stock_K"
+    assert if_branches[1] == []
+
+    node_exe = shutil.which("node")
+    if not node_exe:
+        pytest.skip("node not installed")
+
+    js_code = nodes["Code: Build Monthly Text"]["parameters"]["jsCode"]
+    test_script = f"""
+const fn = new Function('$input', {json.dumps(js_code)});
+
+// 1) 정상 발송 (지수 대비 있음)
+const res1 = fn({{
+  first: () => ({{
+    json: {{
+      _targetMonth: '2026-11',
+      summary: {{ sim_total_krw: 10412300, total_return_pct: 4.12 }},
+      months: [{{
+        month: '2026-11', closed_trades: 3, wins: 2, losses: 1, win_rate_pct: 66.7,
+        realized_pnl_krw: 412300, month_return_pct: 4.12, avg_hold_days: 2.3,
+        sim_total_krw_end: 10412300, excess_pct: 1.8,
+        best: {{ name: '삼성SDS', return_pct: 15.8, net_pnl_krw: 258105 }},
+        worst: {{ name: '카카오', return_pct: -3.2, net_pnl_krw: -41200 }},
+      }}],
+    }},
+  }}),
+}})[0].json;
+if (res1.closed_trades !== 3) throw new Error('expected 3');
+const lines1 = res1.message.split('\\n');
+if (lines1.length < 3 || res1.message.length > 3500) throw new Error('bad msg len');
+if (!res1.message.includes('[웹] 2026-11 모의투자 결산') || !res1.message.includes('지수 대비 +1.8%p')) {{
+  throw new Error('missing expected text: ' + res1.message);
+}}
+
+// 2) 지수 대비 null -> 해당 문구 생략 ('—'로 채우지 않음)
+const res2 = fn({{
+  first: () => ({{
+    json: {{
+      _targetMonth: '2026-11',
+      summary: {{ sim_total_krw: 10200000, total_return_pct: 2.0 }},
+      months: [{{
+        month: '2026-11', closed_trades: 1, wins: 1, losses: 0, win_rate_pct: 100,
+        realized_pnl_krw: 200000, month_return_pct: 2.0, avg_hold_days: 1.0,
+        sim_total_krw_end: 10200000, excess_pct: null,
+        best: {{ name: '삼성SDS', return_pct: 15.5, net_pnl_krw: 200000 }},
+        worst: {{ name: '삼성SDS', return_pct: 15.5, net_pnl_krw: 200000 }},
+      }}],
+    }},
+  }}),
+}})[0].json;
+if (res2.message.includes('지수 대비') || res2.message.includes('—')) {{
+  throw new Error('null excess should be omitted: ' + res2.message);
+}}
+
+// 3) 청산 0건 -> 발송 생략 분기
+const res3 = fn({{
+  first: () => ({{
+    json: {{
+      _targetMonth: '2026-10',
+      summary: {{ sim_total_krw: 10000000, total_return_pct: 0.0 }},
+      months: [{{ month: '2026-10', closed_trades: 0 }}],
+    }},
+  }}),
+}})[0].json;
+if (res3.closed_trades !== 0 || !res3.summary.includes('지난달 청산 거래 0건 — 발송 생략') || res3.message !== '') {{
+  throw new Error('zero-trade skip failed: ' + JSON.stringify(res3));
+}}
+console.log('MONTHLY_N8N_OK');
+"""
+    proc = subprocess.run([node_exe, "-e", test_script], capture_output=True, text=True, check=True)
+    assert "MONTHLY_N8N_OK" in proc.stdout
+
