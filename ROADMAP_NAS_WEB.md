@@ -636,6 +636,7 @@ requirements-nas.txt        # streamlit pandas numpy plotly yfinance requests fa
 | Phase 12~14 | ✅ 완료 | `snapshot.yml` 2줄 크론+KST `gate` · Impeccable UI 0위반 · NAS 정각 디스패처 · 신호 적중률 성적표 · 종목 비교/진단 · 액션 피드/뉴스 · PWA · 섹터 편중 실데이터 · 주간 성과 리포트 |
 | **Phase 15** | ✅ 완료 (2026-12-09) | ① 매수선 규칙 워크포워드 백테스트(`scripts/backtest_buyline.py` → `buyline_backtest.json`, look-ahead 0 · 12조합 민감도 · `snapshot.yml` 배선) ② 모의투자 FIFO 매매일지/월별 리포트(`core/journal.py` → `sim_journal.json` · `docs/js/journal.js` · CSV) ③ 월간 손익 텔레그램(`docs/n8n/n8n-sim-monthly-report.json`, NAS Import·Active는 사용자 몫) |
 | **Phase 16-A** | ✅ 완료 (2026-12-10) | 포트폴리오 리스크·리밸런싱 대시보드(`core/risk.py` → `docs/data/risk.json` 2.7KB · `_validate_risk` · `docs/js/risk.js` `#risk-section`, 노출/HHI·경고 5건·변동성/상관 추정 금지·손절 이격/리스크 예산·리밸런싱 3건 제안 전용) |
+| **Phase 16-B** | ✅ 완료 (2026-12-10) | 신호 점수 캘리브레이션·종목 신뢰 등급(`core/signal_perf.py` `by_score` 4버킷·`by_ticker` ≤40·`calibration_meta`, 표본<5 `null` · `_validate_signal_performance` 하위 호환 검사 · `docs/js/calibration.js` `#calibration-section`/`#detail-reliability-badge` · `docs/n8n/n8n-weekly-performance-report.json` 6 vs 5 1줄) |
 
 ---
 

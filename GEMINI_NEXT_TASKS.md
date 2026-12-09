@@ -2,8 +2,8 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-10 06:30 KST · `main` = Phase 12·13·14·15 + **Phase 16-A 구현 완료** · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **122 passed**(20개 파일) · `ES MODULE CHECK PASSED (19 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~15 + 16-A PC 구현 완료 → 지금은 Phase 16-B**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
+> **작성 기준**: 2026-12-10 06:40 KST · `main` = Phase 12·13·14·15 + **Phase 16-A·16-B 구현 완료** · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **127 passed**(20개 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~16 PC 구현 완료**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 다음 후보는 아래 §16-남은 일 참고.
 > **Phase 16은 큐에서 2건으로 나눠 실행됩니다**(`16-A` · `16-B`). 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있습니다. 한 건이 끝나면 커밋·푸시하고, 다음 건은 새로 `git pull`한 뒤 시작합니다.
 
 ---
@@ -112,7 +112,7 @@ build_risk_report(
 
 ---
 
-### 16-B. [P0] 신호 점수 캘리브레이션 — “6점은 실제로 몇 % 맞았나” · 종목 신뢰 등급
+### 16-B. [P0] 신호 점수 캘리브레이션 — “6점은 실제로 몇 % 맞았나” · 종목 신뢰 등급 (✅ 2026-12-10 PC 구현 완료)
 
 **목표 한 줄**: `signal_performance.json`이 이미 채점한 표본을 **점수 구간(5 · 6 · 7 · 8+) × 기간(5/10/20일)** 으로 접어, "점수가 높을수록 실제로 더 맞았는가"를 표로 보여 준다.
 
@@ -151,12 +151,12 @@ build_risk_report(
 - `monotonic` 판정 2케이스(증가·비단조)
 - 기존 키 스키마 diff 0(추가만 확인) · 검증기 PASS
 
-**수용 기준**
-- [ ] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache`로 `signal_performance.json` 재생성 → `by_score` 4버킷·`by_ticker` ≤ 40 · `VALIDATION PASSED`
-- [ ] `pytest -q` 전건(기존 + 신규 ≥5) · `check_es_modules.py` cycles 0 · `node --check docs/app.js`
-- [ ] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0 · 카드 3열이 390px에서 **가로 스크롤 없이 1열**
-- [ ] `README.md`에 Phase 16 절 추가 · `ROADMAP_NAS_WEB.md` §7 체크리스트에 `Phase 16-A`·`Phase 16-B` 행 추가
-- [ ] 커밋 분할: ①`feat(risk): 포트폴리오 리스크·리밸런싱 대시보드` ②`feat(perf): 신호 점수 캘리브레이션·종목 신뢰 등급` ③`docs: Phase 16 반영`
+**수용 기준 (✅ 2026-12-10 실측 완료)**
+- [x] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache`로 `signal_performance.json`(24.8 KB) 재생성 → `by_score` 4버킷(5점 20건 +1.32% · 6점 7건 +2.57% · 7점 1건 null · 8+ 0건 null · `monotonic: true`)·`by_ticker` 40종목 · `VALIDATION PASSED`
+- [x] `pytest -q` 전건(기존 122 + 신규 5 = **127 passed**) · `check_es_modules.py` cycles 0(**20 modules**) · `node --check docs/app.js`
+- [x] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0 · 4버킷 카드 390/360px에서 **가로 스크롤 없이 1열** · `[5일·10일·20일]` 토글·`#detail-reliability-badge`·데이터 부재 폴백 E2E 확인
+- [x] `README.md`에 Phase 16 절 추가 · `ROADMAP_NAS_WEB.md` §7 체크리스트에 `Phase 16-A`·`Phase 16-B` 행 추가
+- [x] 커밋 분할: ①`feat(perf): 신호 점수 캘리브레이션·종목 신뢰 등급` ②`feat(n8n): 주간 리포트 캘리브레이션 1줄` ③`docs: Phase 16-B 반영`
 
 **하지 말 것(16-B)**
 - 점수 산식(`score_model.json`)·신호 생성 규칙 변경 — 이번 작업은 **보여 주기만** 한다

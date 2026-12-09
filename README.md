@@ -107,10 +107,11 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
-## 🧭 Phase 16 — 포트폴리오 리스크·리밸런싱 대시보드 (16-A 완료 · 2026-12-10)
+## 🧭 Phase 16 — 포트폴리오 리스크·리밸런싱 · 신호 점수 캘리브레이션 (16-A·16-B 완료 · 2026-12-10)
 
 - **① 리스크·리밸런싱 대시보드 (`core/risk.py` · `docs/data/risk.json` · `docs/js/risk.js`)**: `sim.json`·`signals.json`·`detail/*.json`·`charts/*.json`을 읽기 전용으로 소비해 현금/주식·시장(KR/US)·통화(KRW/USD 환산)·섹터 비중과 HHI 집중도, 집중 경고(최대 5건: `SINGLE`/`SECTOR`/`CURRENCY`/`CASH_LOW`), 최근 60종가 연율 변동성·공통 30거래일 공분산 기반 포트폴리오 변동성(`series` 없으면 `null`, 추정 금지), 60일 피어슨 고상관(`|ρ| ≥ 0.7`, 상위 3쌍), 손절 이격·1회 리스크 예산(허용 수량 `room`/`over`/`unknown`), 동일가중 리밸런싱 제안(현금 줄 포함, 3% 이상 괴리 최대 3건, 자동 주문 생성 금지)을 산출합니다.
-- **배선·검증·웹 UI**: `core/snapshot.py`가 `sim_journal.json` 직후 신규 네트워크 호출 없이 `risk.json`(2.7 KB < 40 KB)을 생성하고 `meta.json` `files[]`에 등록하며, `scripts/validate_snapshot.py`의 `_validate_risk()`가 비중 합 100(±0.5)·상한·타입을 검증합니다. 모의투자 요약 탭 `#sim-journal-section` 바로 위의 `#risk-section`에 3줄 요약(390px 1열 → 480px+ 2열)·경고·리밸런싱 제안(44px 터치, 종목 클릭 시 상세 이동)을 표시하며 파일 부재 시 콘솔 에러 0으로 섹션을 숨깁니다.
+- **② 신호 점수 캘리브레이션·종목 신뢰 등급 (`core/signal_perf.py` · `docs/js/calibration.js` · `docs/n8n/n8n-weekly-performance-report.json`)**: 이미 채점된 `signal_performance.json` 레코드를 replay 재실행 없이 접어 `by_score`(5/6/7/8+ 버킷 × 5/10/20일 적중률·평균수익·초과수익, 표본 5건 미만 `null`), `by_ticker`(count 상위 40종목·5일 신뢰 등급 `A`/`B`/`C`/`null`), `calibration_meta`(단조 증가 `monotonic` 판정)를 기존 키 불변으로 추가합니다. 요약 탭 `#buyline-backtest-section` 아래 `#calibration-section`(4버킷 카드 390px 1열·5/10/20일 로컬 토글·1줄 판정)과 종목 상세 `#detail-reliability-badge`에 표시하며, 주간 성과 리포트 n8n 본문에 점수 6 vs 5 비교 1줄을 추가했습니다(`by_score` 부재 시 생략).
+- **배선·검증·웹 UI**: `core/snapshot.py`가 `sim_journal.json` 직후 신규 네트워크 호출 없이 `risk.json`(2.7 KB < 40 KB)을 생성하고 `meta.json` `files[]`에 등록하며, `scripts/validate_snapshot.py`의 `_validate_risk()`·`_validate_signal_performance()`(신규 키 선택 검사, 하위 호환)가 구조·비중 합·표본 부족 `null` 불변식을 검증합니다. 모의투자 요약 탭 `#risk-section`·요약 탭 `#calibration-section`·종목 상세 `#detail-reliability-badge` 모두 데이터 부재 시 콘솔 에러 0으로 숨깁니다.
 
 ## 🔬 Phase 15 — 매수선 규칙 워크포워드 백테스트 · 모의투자 FIFO 매매일지/월별 리포트 (2026-12-09)
 
