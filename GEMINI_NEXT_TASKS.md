@@ -2,8 +2,192 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-09 06:50 KST · `main` = Phase 12·13·14 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **103 passed**(17개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~14 PC 구현 완료**. 남은 항목은 `snapshot.yml` 첫 실전 검증, NAS n8n 워크플로 적용, 12-09~12-11 장중 크론 실측 추적입니다.
+> **작성 기준**: 2026-12-09 21:10 KST · `main` = Phase 12·13·14 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **103 passed**(17개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~14 PC 구현 완료** → **지금 할 작업: Phase 15 (15-1 → 15-2 → 15-3 → 15-4)**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 적용은 병행 확인 항목입니다.
+
+---
+
+## 🔬 Phase 15 — 매수선 규칙 워크포워드 검증 · 모의투자 매매일지/월별 리포트 (2026-12-09 신설 · **지금 할 작업**)
+
+> **왜 이 순서인가**: 지금 화면에는 "신호가 뜬 뒤 5/10/20일 수익률"(`signal_performance.json`)과 "고정 2전략 백테스트"(`backtest_strategies.json`·`bt/<코드>.json`)는 있지만, **사용자가 실제로 매수 판단에 쓰는 추천 매수선(buy1/buy2) 규칙 자체가 과거에 통했는지**를 검증한 숫자는 없다. 그리고 모의투자는 체결 7건·청산 1건까지 쌓였는데 **매매일지·월별 손익/승률 화면이 없어** `stats` 한 줄(승률 100%·1건)만 보인다. 그래서 **15-1(규칙 검증) → 15-2(일지·월별 리포트) → 15-3(월간 알림) → 15-4(검증 마감)** 순서다.
+
+### 15-0. 이미 있는 것과 겹치지 않게 하는 경계 (먼저 읽고 시작)
+
+| 이미 있는 것 | 무엇을 하는가 | Phase 15에서 **하지 않는 것** |
+|---|---|---|
+| `core/signal_perf.py` · `docs/data/signal_performance.json` (Phase 13-2) | 매 스냅샷의 **신호 이벤트**(종합 ≥5점·매수선 도달)를 live journal에 쌓고 5/10/20거래일 뒤 수익률을 채점. 표본 <10이면 최근 60일 replay seed | 신호 이벤트 사후 채점을 **다시 만들지 않는다**. `signal_performance.json` 스키마를 바꾸지 않는다 |
+| `scripts/backtest_strategies.py` · `backtest_strategies.json` · `bt/<코드>.json` (Phase 7·9) | 고정 2전략(눌림목·돌파)을 최근 180봉에서 손절·목표·수수료 포함으로 돌린 성과 + `recommend_levels()` | 전략 2종의 정의·`train`/`test` 규칙을 바꾸지 않는다. `recommend_levels()`를 복사하지 않고 **import해서 쓴다** |
+| `sim.json` `trades[]` · `sim_history.json` (Phase 7) | 가상 체결 원장과 일별 총자산·실현/평가손익 | `sim.json`·`sim_history.json`의 기존 키를 바꾸지 않는다(**파생 파일만 추가**) |
+
+**역할 분담(그대로)**: 웹·파이썬·테스트·`docs/data` 생성 = PC Gemini · `.github/workflows/*.yml` = **PC만**(Pickle 403) · Pickle은 실행 확인·문서·JSON 계약 점검.
+
+---
+
+### 15-1. [P0] 매수선 규칙 워크포워드 백테스트 — `scripts/backtest_buyline.py`
+
+**목표 한 줄**: "그날의 데이터로 계산한 buy1/buy2에 실제로 가격이 닿았을 때 사고, 그날의 tp/sl로 팔았다면 180~240봉에서 기대수익이 플러스였나?"를 **look-ahead 0**으로 측정한다.
+
+**방법(그대로 구현 — 해석 금지)**
+1. 데이터: `core/market.py: fetch_ohlcv_batch(tickers, period="2y", cache_dir="cache")` (OHLCV). 실패 종목은 `warnings`에 남기고 건너뛴다(전체 실패 시에만 exit 1, 기존 파일 보존).
+2. 대상: `select_universe(load_watchlist(), max_tickers=…)` → 기본 `--max-tickers 60`(우선순위 상위). 200종목 전체는 파일 상한 때문에 하지 않는다.
+3. 매 거래일 `i`(워밍업 120봉 이후)마다 **그날까지의 종가만**으로 다음을 계산한다:
+   - `ma20`·`ma60`·`atr14`·`low_60d`(당일 포함) — `_prepare_indicators()`의 결과를 **`iloc[:i+1]`로 잘라** 사용한다(미래 봉 참조 금지).
+   - `recommend_levels(price=close[i], ma20=…, low_60d=…, atr_pct=…, currency=…)` — **`scripts/backtest_strategies.py`에서 import**한다(중복 구현 금지).
+4. 진입: 다음 봉 `i+1`부터 `low <= buy1`이면 **지정가 buy1 체결**(그 봉 시가가 buy1보다 낮으면 시가 체결 — 유리한 가격으로 사지 않는다는 기존 원칙 유지). `buy2` 블록도 같은 방식으로 따로 측정한다. 진입 직후 `tp/sl`은 **진입일의 `recommended.tp_pct`·`sl_pct`**를 고정한다.
+5. 청산: 손절·목표가 같은 봉에서 동시 터치면 **손절 우선**(보수적). 그 외 ① `tp` 도달 ② `sl` 도달 ③ **20거래일 시간청산**(그날 종가) 중 먼저 오는 것. 수수료·세금은 `SIM_DEFAULTS["fee_policy"]`(매수 1.5bps·매도 1.5bps·국내 세금 20bps·미국 0) 그대로.
+6. 성과 지표(전략별·전체): `entries` · `win_rate_pct` · `avg_ret_pct` · `avg_win_pct` · `avg_loss_pct` · `payoff` · `profit_factor` · `expectancy_pct` · `mdd_pct`(단일 포지션 자산곡선) · `avg_hold_days` · `bench_pct`(같은 구간 KOSPI 또는 S&P500) · `excess_pct`. `entries < 5`면 `confidence="낮음"`.
+7. **워크포워드(과최적화 방지)**: `--bars 360 --split 0.6` → 앞 60% `train`, 뒤 40% `test`. 파라미터 조합은 **train에서만** 고르고, 고른 1개를 test에 그대로 적용한 값을 `summary.test`에 싣는다. test에서 다시 고르지 않는다.
+8. **민감도 표(핵심)**: 아래 12조합을 `sensitivity[]`에 넣는다(조합당 집계 1행, 종목별 아님).
+   - `ma_window`: `20` · `60` (buy1 기준선을 `min(price*0.98, MA)`로 쓸 때 어느 MA인가)
+   - `atr_mult`: `1.0` · `1.5` · `2.0` (tp = `atr_pct × mult`, sl = `atr_pct × 1.0`)
+   - `min_score`: `5` · `6` (그날 종합점수가 이 값 이상일 때만 진입 후보)
+   - 각 행: `{ma_window, atr_mult, min_score, train:{entries,expectancy_pct}, test:{entries,expectancy_pct}}`
+9. 파일 크기: per-ticker 60종목 × 약 400B ≈ 24KB + 민감도 12행 ≈ 2KB → **상한 120KB**. 넘으면 `tickers`를 상위 40종목으로 자르고 `truncated:true`.
+
+**출력 스키마** `docs/data/buyline_backtest.json`
+```json
+{"schema":1,"generated_at":"2026-12-10T07:40:00+09:00",
+ "window":{"bars":360,"warmup":120,"eval_bars":240,"split":0.6,"from":"2025-12-01","to":"2026-12-09"},
+ "fees":{"buy_bps":1.5,"sell_bps":1.5,"tax_bps_kr":20,"tax_bps_us":0},
+ "method":{"entry":"다음 봉 low <= buy1 → buy1 체결(시가가 더 낮으면 시가)",
+           "exit":"tp/sl 동시 터치 시 손절 우선 · 20거래일 시간청산","size":"1회 1포지션 100%"},
+ "summary":{"buy1":{"all":{},"train":{},"test":{}},"buy2":{"all":{},"train":{},"test":{}}},
+ "sensitivity":[{"ma_window":20,"atr_mult":1.5,"min_score":5,"train":{},"test":{}}],
+ "chosen":{"ma_window":20,"atr_mult":1.5,"min_score":5,"basis":"train 기대수익 최고 · 동률이면 entries 많은 쪽"},
+ "tickers":{"005930":{"name":"삼성전자","buy1":{"entries":6,"win_rate_pct":50.0,"expectancy_pct":0.8,"mdd_pct":-6.1,"confidence":"낮음"},"buy2":{},"warnings":[]}},
+ "truncated":false,"warnings":[]}
+```
+- 검증기 확장(`scripts/validate_snapshot.py`): `_validate_buyline_backtest(doc, errors)` — `schema==1` · `window.bars>=240` · `window.eval_bars>=120` · `summary.buy1/buy2` 존재 · `sensitivity` 12행 · 각 지표 숫자 또는 `null` · `chosen`의 세 값이 `sensitivity`에 존재.
+- **파일이 없어도 기존 화면은 정상**이어야 한다(optional fetch).
+
+**웹 UI**
+- 요약 탭 `#buyline-backtest-section`(액션 피드 아래, **카드 1장**):
+  - 제목 `🎯 매수선 규칙 검증 (최근 360봉(검증 240봉) · 학습 60/검증 40)`
+  - 2줄 요약: `1차선 진입 6건 · 승률 50% · 기대 +0.8%/건 · 검증 구간 기대 +0.3%` / `2차선 진입 3건 · …`
+  - 1줄 각주: `진입 = 다음 봉 저가가 매수선 터치 · 손절 우선 · 수수료·세금 반영 · 지수 대비 +x.x%p`
+  - `[민감도 보기]` → 모달: 12조합 표(MA·ATR배수·최소점수·train 기대·test 기대), 선택된 조합 강조. 표는 390px에서 가로 스크롤이 아니라 **3열 카드형**.
+  - 데이터 없으면 카드 자체를 숨긴다(빈 카드 금지).
+- 종목 상세 `#detail-buyline-card`: 그 종목 `buy1`/`buy2` 두 줄만(`진입 6건 · 승률 50% · 기대 +0.8%·신뢰도 낮음`), 없으면 숨김.
+
+**수용 기준**
+- [ ] `python scripts/backtest_buyline.py --bars 360 --split 0.6 --max-tickers 60` 실행 **< 180초** · 결과 **< 120KB** · `VALIDATION PASSED`
+- [ ] **look-ahead 0 테스트**: 합성 데이터에서 `i`번째 날 계산에 `i+1` 이후 봉이 쓰이면 실패하는 테스트 통과
+- [ ] 합성 케이스 검산: buy1 터치 → 다음 봉 종가 +5% → `tp_pct` 미달이면 시간청산 수익률이 수수료·세금 차감 후 정확
+- [ ] `summary.buy1.test`와 `summary.buy2.test`가 있고 `null`이 아닌 종목이 1개 이상(데이터가 모자라면 사유를 `warnings`에 기록)
+- [ ] 민감도 12조합 전부 존재 · `chosen`이 train 기준으로만 선택됨(테스트로 고정)
+- [ ] 390/360px 가로 넘침 0 · 모달 3열 카드형 · `npx impeccable detect` exit 0
+
+---
+
+### 15-2. [P0] 모의투자 매매일지 · 월별 손익/승률 리포트 — `core/journal.py` · `docs/data/sim_journal.json`
+
+**목표 한 줄**: `sim.json`의 체결 원장을 **FIFO 라운드트립**으로 짝지어, "이번 달 몇 번 사고팔아 얼마 벌었고 승률은 몇 %인가"를 월별로 보여 준다.
+
+**엔진 `core/journal.py` (신규, 순수 함수 · 네트워크 0)**
+```python
+build_sim_journal(sim_doc: dict, history_doc: dict | None = None, *, now=None) -> dict
+```
+1. `trades[]`를 `at` 오름차순으로 정렬(원본은 최신순). `BUY`는 FIFO 큐에 `{shares, price, fee_krw, date}`로 넣고, `SELL`은 큐에서 같은 `ticker`를 앞에서부터 소진해 **라운드트립**을 만든다(부분매도 지원 · 남은 수량은 `open`으로 남긴다).
+2. 라운드트립 1건: `{id, ticker, name, currency, entry_date, entry_price, exit_date, exit_price, shares, hold_days, return_pct, gross_pnl_krw, fee_krw, tax_krw, net_pnl_krw, reason_code, reason, source:"auto|manual"}`. `source`는 `order_source`/`order_id`가 있으면 `manual`, 없으면 `auto`. `return_pct`는 **세후**로 다시 계산한다(기존 `trades[].return_pct`는 세전일 수 있으므로 라운드트립은 `net_pnl_krw / (entry_price*shares*usdkrw)`로 통일 — 환율은 `sim_doc.usdkrw`).
+3. 월별 집계(`months[]`, 최신월 먼저): `month`(YYYY-MM) · `closed_trades` · `wins` · `losses` · `win_rate_pct` · `realized_pnl_krw`(세후 합) · `avg_return_pct` · `payoff` · `profit_factor` · `avg_hold_days` · `fees_krw` · `taxes_krw` · `best`·`worst`(`{ticker,name,return_pct,net_pnl_krw}`) · `sim_total_krw_end` · `month_return_pct`.
+   - `month_return_pct`은 `sim_history.points`에서 그 달 **마지막 점의 `return_pct`** 와 직전 달 마지막 점의 `return_pct` 차이(%p)로 계산한다. 첫 달이면 `initial_capital_krw` 대비.
+   - `bench_pct`·`excess_pct`는 **지수 시계열이 있을 때만** 채운다(`backtest_strategies._fetch_bench_close("KOSPI", cache_dir)` 사용, 실패 시 `null`). **추정으로 채우지 않는다.**
+4. `summary`(전체): `closed_trades` · `wins` · `losses` · `win_rate_pct` · `realized_pnl_krw` · `avg_return_pct` · `payoff` · `profit_factor` · `avg_hold_days` · `best` · `worst` · `open_positions`(현재 `positions.length`) · `open_unrealized_pnl_krw`(`sim_pnl_krw`−실현합).
+5. `round_trips[]`는 **최근 200건**만(오래된 것부터 자름). `schema:1` · `generated_at`.
+
+**파생 파일이라 `sim.json`은 읽기만 한다.** `scripts/build_snapshot.py`에서 `_update_virtual_sim` 뒤에 `sim_journal.json`을 생성한다(스냅샷 1회당 1파일).
+
+**검증기**: `_validate_sim_journal(doc, errors)` — `schema==1` · `months` 리스트·`month` 정규식 `^\d{4}-\d{2}$`·중복 없음·최신순 · `round_trips<=200` · 금지 L2 키(`quantity`·`avg_price`·`cost_krw`·`value_krw`·`cash`) 0건 · 200KB 이하.
+
+**웹 UI — 모의투자 탭 `#sim-journal-section`**
+- 상단 4 KPI 칩: `이번 달 손익`(색: +빨강/−파랑) · `이번 달 승률` · `청산 거래` · `평균 보유일`. 각 칩 아래 1줄 `전월 대비 ±x.x%p`(데이터 없으면 `—`).
+- 월 칩 `최근 6개월`(기본 이번 달, `전체` 포함). 칩을 누르면 아래 목록·KPI가 그 달로 바뀐다(로컬 상태만).
+- 라운드트립 목록: 2줄 카드(390px) — ① `종목명 · +12.3% · +258,105원` ② `12-07 매수 47,700 → 12-08 매도 55,200 · 1일 · EXIT_TAKE` + 사유 1줄. 50건 표시 + `더 보기`.
+- 필터: `전체 / 이익 / 손실` · 정렬: `최근 / 수익률`. 44px 터치.
+- `[CSV 내보내기]`: 브라우저에서 생성(BOM 포함 UTF-8, 컬럼 `종목,코드,진입일,진입가,청산일,청산가,수량,수익률,세후손익,사유`) — 서버 없음, localStorage 저장 없음.
+- 빈 상태: `아직 청산한 거래가 없습니다 — 자동 매도(익절·손절·신호 청산)가 발생하면 여기에 일지가 쌓입니다.` (현재 청산 1건이라 바로 보인다)
+- `sim_journal.json`이 없거나 404면 섹션을 숨긴다(콘솔 에러 0 — `meta.files` optional fetch 규칙).
+
+**수용 기준**
+- [ ] FIFO 부분매도 테스트: 10주 매수 → 4주 매도 → 6주 매도 시 라운드트립 2건 · 수량·손익 합이 원장과 일치
+- [ ] 월별 집계 검산: 12-08 청산 1건(삼성SDS +258,105원)이 `2026-12` `closed_trades=1`·`wins=1`·`win_rate_pct=100.0`로 나온다
+- [ ] `sim_history` 4점에서 `2026-12` `month_return_pct`가 `+3.81`(초기 자본 대비)로 계산된다
+- [ ] 보유 중 포지션은 `summary.open_positions=5`로 잡히고 청산 승률에 섞이지 않는다
+- [ ] `sim_journal.json` < 200KB · 검증기 PASS · 기존 `sim.json` 키 diff 0(추가 없음)
+- [ ] 390/360px 넘침 0 · 빈 상태 문구·CSV 다운로드 동작 · 콘솔 에러 0
+
+---
+
+### 15-3. [P1] 월간 손익 리포트 텔레그램 — `docs/n8n/n8n-sim-monthly-report.json`
+
+> 주간 리포트(Phase 14, 금 18:30)는 그대로 둔다. **월간은 별도 워크플로**다(같은 알림을 두 번 만들지 않는다).
+
+1. 노드: `Schedule Trigger`(n8n Timezone `Asia/Seoul`, cron `30 8 1 * *` = 매월 1일 08:30 KST) → `HTTP Request: sim_journal.json`(캐시 방지 `?t={{$now.toMillis()}}`) → `Code: Build Monthly Text` → `IF closed_trades > 0` → `Telegram: SweethomeK/Stock_K`.
+2. 본문(≤3500자, 5건 상한 규칙과 무관):
+```text
+[웹] 2026-11 모의투자 결산
+· 청산 3건 · 승률 67% (2승 1패) · 세후 +412,300원
+· 월 수익률 +4.12% (전월 말 대비) · 평균 보유 2.3일
+· 최고 삼성SDS +15.8% (+258,105원)
+· 최저 카카오 −3.2% (−41,200원)
+· 누적 +4.12% (10,412,300원) · 지수 대비 +1.8%p
+```
+   - 지수 대비가 `null`이면 그 줄을 빼고 `—`로 채우지 않는다.
+   - 청산 0건이면 **발송하지 않고** 실행 요약에 `지난달 청산 거래 0건 — 발송 생략`을 남긴다.
+3. `tests/test_phase15_journal.py`에 워크플로 구조 테스트(노드 5개·cron·토큰 자리표시자·문구 3줄 이상·3500자 상한)를 넣는다. **토큰은 절대 넣지 않는다**(자리표시자만).
+4. NAS n8n Import·Active는 **사용자 몫**이다. 문서에 절차를 2줄로 적어 둔다.
+
+**수용 기준**
+- [ ] JSON이 n8n Import 가능한 형식이고 `name`·`nodes`·`connections`·`settings.timezone`이 있다
+- [ ] 청산 0건 경로에서 발송하지 않는 분기가 테스트로 고정됨
+- [ ] 본문 생성 코드가 `sim_journal.json`만 읽는다(`sim.json`을 다시 계산하지 않는다 — 계산 단일 소스 유지)
+
+---
+
+### 15-4. [P0] 검증 · 배선 · 문서 마감
+
+**배선(PC만)**
+- `.github/workflows/snapshot.yml`의 백테스트 스텝 **뒤에** 한 줄 추가:
+  ```yaml
+  - name: Buyline walk-forward backtest
+    run: python scripts/backtest_buyline.py --out docs/data/buyline_backtest.json --bars 360 --split 0.6 --max-tickers 60 --cache-dir cache
+  ```
+  `snapshot` 스텝의 `git add` 대상에 `docs/data/buyline_backtest.json`·`docs/data/sim_journal.json`이 포함되는지 확인한다(현재 `git add docs/data`면 그대로).
+- `scripts/build_snapshot.py`: `sim_journal.json` 생성 1줄 추가(마지막 또는 `_update_virtual_sim` 직후).
+
+**검증 치트시트(커밋마다)**
+```bash
+git pull --rebase
+python scripts/backtest_buyline.py --out docs/data/buyline_backtest.json --bars 360 --split 0.6 --max-tickers 60 --cache-dir cache
+python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache
+python scripts/validate_snapshot.py --dir docs/data          # VALIDATION PASSED
+python -m pytest -q                                          # 103 + 신규
+python scripts/check_es_modules.py                           # 18 modules (journal.js 추가) cycles 0
+node --check docs/app.js
+npx impeccable detect docs/                                  # exit 0
+npx impeccable detect --viewport 390x844 http://localhost:8000
+npx impeccable detect --viewport 1440x900 http://localhost:8000
+python -m http.server -d docs 8000
+gh workflow run snapshot.yml -R hyosungkwon/stock-platform --ref main
+gh run view <run_id> -R hyosungkwon/stock-platform --log
+curl -s https://hyosungkwon.github.io/stock-platform/data/buyline_backtest.json | head -c 300
+curl -s https://hyosungkwon.github.io/stock-platform/data/sim_journal.json | head -c 300
+```
+
+**수용 기준(Phase 15 완료)**
+- [ ] `pytest` **전건**(기존 103 + 신규 ≥12) · `ES MODULE CHECK PASSED` · `VALIDATION PASSED`
+- [ ] `npx impeccable detect` 6대상(소스·390 4탭·1440) 전부 exit 0 · 390/360px 가로 넘침 0 · 콘솔 에러 0
+- [ ] 라이브에서 `buyline_backtest.json`·`sim_journal.json`이 200으로 열리고 `generated_at`이 당일
+- [ ] 요약 탭 매수선 검증 카드·모의투자 탭 매매일지 섹션이 390px에서 보이고, 데이터 없을 때 숨김/빈 상태가 동작
+- [ ] `README.md`에 Phase 15 절 추가 · `ROADMAP_NAS_WEB.md` §7 Phase 체크리스트에 `Phase 15` 행 추가
+- [ ] 커밋 분할: ①`feat(bt): 매수선 워크포워드 백테스트` ②`feat(sim): FIFO 매매일지·월별 리포트` ③`feat(n8n): 월간 손익 리포트` ④`docs: Phase 15 반영`
+
+**하지 말 것(Phase 15 특유)**
+- `recommend_levels()`·`krx_tick_size()`를 복사하지 않는다(단일 소스 유지 — import).
+- `signal_performance.json`·`backtest_strategies.json`의 스키마를 바꾸지 않는다.
+- **미래 봉을 참조하지 않는다** — `iloc[:i+1]`, 진입은 `i+1` 봉부터. 이걸 어기면 백테스트가 전부 거짓이 된다.
+- 청산 0건인 달을 "승률 0%"로 표시하지 않는다(`null` + `청산 없음`).
+- `sim.json` `trades[]`를 손으로 고쳐 일지를 맞추지 않는다(파생은 스크립트만).
 
 ---
 
