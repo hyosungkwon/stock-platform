@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-09T15:39:43+09:00",
+  "generated_at": "2026-12-09T18:19:25+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1320.08,
+  "usdkrw": 1320.18,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -0.11
+    "mdd_pct": 0.0
   },
   "queue": {
     "pending": 0,
@@ -73,11 +73,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10369083,
+  "sim_total_krw": 10380833,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8646125,
-  "sim_pnl_krw": 369083,
-  "return_pct": 3.69,
+  "sim_stock_krw": 8657875,
+  "sim_pnl_krw": 380833,
+  "return_pct": 3.81,
   "cash_weight_pct": 16.6,
   "positions": [
     {
@@ -88,12 +88,12 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 67300.0,
-      "eval_krw": 1817100,
-      "sim_pnl_krw": 29700,
-      "return_pct": 1.66,
+      "current_price": 67600.0,
+      "eval_krw": 1825200,
+      "sim_pnl_krw": 37800,
+      "return_pct": 2.11,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.5,
+      "weight_pct": 17.6,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
       "hold_days": 2
@@ -106,12 +106,12 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 204500.0,
-      "current_price": 222500.0,
-      "eval_krw": 1780000,
-      "sim_pnl_krw": 144000,
-      "return_pct": 8.8,
+      "current_price": 222000.0,
+      "eval_krw": 1776000,
+      "sim_pnl_krw": 140000,
+      "return_pct": 8.56,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.2,
+      "weight_pct": 17.1,
       "peak_price": 222500.0,
       "entry_fee_krw": 245,
       "hold_days": 2
@@ -124,12 +124,12 @@
       "currency": "KRW",
       "shares": 37,
       "avg_price": 47700.0,
-      "current_price": 47100.0,
-      "eval_krw": 1742700,
-      "sim_pnl_krw": -22200,
-      "return_pct": -1.26,
+      "current_price": 47300.0,
+      "eval_krw": 1750100,
+      "sim_pnl_krw": -14800,
+      "return_pct": -0.84,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.8,
+      "weight_pct": 16.9,
       "peak_price": 48200.0,
       "entry_fee_krw": 264,
       "hold_days": 2
@@ -143,8 +143,8 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 108.55,
-      "eval_krw": 1719536,
-      "sim_pnl_krw": -10930,
+      "eval_krw": 1719666,
+      "sim_pnl_krw": -10931,
       "return_pct": -0.63,
       "entry_date": "2026-12-08",
       "weight_pct": 16.6,
@@ -161,8 +161,8 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 171.72,
-      "eval_krw": 1586789,
-      "sim_pnl_krw": -29570,
+      "eval_krw": 1586909,
+      "sim_pnl_krw": -29572,
       "return_pct": -1.83,
       "entry_date": "2026-12-07",
       "weight_pct": 15.3,
@@ -359,8 +359,8 @@
     },
     {
       "date": "2026-12-09",
-      "sim_total_krw": 10369083,
-      "return_pct": 3.69
+      "sim_total_krw": 10380833,
+      "return_pct": 3.81
     }
   ]
 }
