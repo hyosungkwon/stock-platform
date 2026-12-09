@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-09T09:14:45+09:00",
+  "generated_at": "2026-12-09T15:39:43+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1321.27,
+  "usdkrw": 1320.08,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -0.23
+    "mdd_pct": -0.11
   },
   "queue": {
     "pending": 0,
@@ -73,11 +73,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10356663,
+  "sim_total_krw": 10369083,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8633705,
-  "sim_pnl_krw": 356663,
-  "return_pct": 3.57,
+  "sim_stock_krw": 8646125,
+  "sim_pnl_krw": 369083,
+  "return_pct": 3.69,
   "cash_weight_pct": 16.6,
   "positions": [
     {
@@ -88,14 +88,32 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 68700.0,
-      "eval_krw": 1854900,
-      "sim_pnl_krw": 67500,
-      "return_pct": 3.78,
+      "current_price": 67300.0,
+      "eval_krw": 1817100,
+      "sim_pnl_krw": 29700,
+      "return_pct": 1.66,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.9,
+      "weight_pct": 17.5,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
+      "hold_days": 2
+    },
+    {
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 8,
+      "avg_price": 204500.0,
+      "current_price": 222500.0,
+      "eval_krw": 1780000,
+      "sim_pnl_krw": 144000,
+      "return_pct": 8.8,
+      "entry_date": "2026-12-07",
+      "weight_pct": 17.2,
+      "peak_price": 222500.0,
+      "entry_fee_krw": 245,
       "hold_days": 2
     },
     {
@@ -106,12 +124,12 @@
       "currency": "KRW",
       "shares": 37,
       "avg_price": 47700.0,
-      "current_price": 47500.0,
-      "eval_krw": 1757500,
-      "sim_pnl_krw": -7400,
-      "return_pct": -0.42,
+      "current_price": 47100.0,
+      "eval_krw": 1742700,
+      "sim_pnl_krw": -22200,
+      "return_pct": -1.26,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.0,
+      "weight_pct": 16.8,
       "peak_price": 48200.0,
       "entry_fee_krw": 264,
       "hold_days": 2
@@ -125,32 +143,14 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 108.55,
-      "eval_krw": 1721086,
-      "sim_pnl_krw": -10940,
+      "eval_krw": 1719536,
+      "sim_pnl_krw": -10930,
       "return_pct": -0.63,
       "entry_date": "2026-12-08",
       "weight_pct": 16.6,
       "peak_price": 109.24,
       "entry_fee_krw": 259,
       "hold_days": 1
-    },
-    {
-      "ticker": "086280.KS",
-      "code": "086280",
-      "name": "현대글로비스",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 8,
-      "avg_price": 204500.0,
-      "current_price": 214000.0,
-      "eval_krw": 1712000,
-      "sim_pnl_krw": 76000,
-      "return_pct": 4.65,
-      "entry_date": "2026-12-07",
-      "weight_pct": 16.5,
-      "peak_price": 214000.0,
-      "entry_fee_krw": 245,
-      "hold_days": 2
     },
     {
       "ticker": "GILD",
@@ -161,8 +161,8 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 171.72,
-      "eval_krw": 1588219,
-      "sim_pnl_krw": -29596,
+      "eval_krw": 1586789,
+      "sim_pnl_krw": -29570,
       "return_pct": -1.83,
       "entry_date": "2026-12-07",
       "weight_pct": 15.3,
@@ -359,8 +359,8 @@
     },
     {
       "date": "2026-12-09",
-      "sim_total_krw": 10356663,
-      "return_pct": 3.57
+      "sim_total_krw": 10369083,
+      "return_pct": 3.69
     }
   ]
 }

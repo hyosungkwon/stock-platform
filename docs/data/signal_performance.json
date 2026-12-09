@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T09:14:45+09:00",
+  "generated_at": "2026-12-09T15:39:43+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -20,11 +20,11 @@
       "avg_excess_pct": 0.28
     },
     "10d": {
-      "count": 98,
-      "hit_rate_pct": 49.0,
-      "avg_ret_pct": -1.78,
-      "avg_bench_pct": -1.82,
-      "avg_excess_pct": 0.04
+      "count": 102,
+      "hit_rate_pct": 50.0,
+      "avg_ret_pct": -1.61,
+      "avg_bench_pct": -1.41,
+      "avg_excess_pct": -0.21
     },
     "20d": {
       "count": 65,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 20,
+    "tracked": 23,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -185,10 +185,10 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 170700.0,
-      "score": 5,
+      "score": -2,
       "ret_5d": 14.53,
       "excess_5d": 6.75,
-      "ret_10d": null,
+      "ret_10d": 6.74,
       "ret_20d": null,
       "origin": "replay"
     },
@@ -218,7 +218,7 @@
       "score": 2,
       "ret_5d": -4.97,
       "excess_5d": -12.75,
-      "ret_10d": null,
+      "ret_10d": 4.05,
       "ret_20d": null,
       "origin": "replay"
     },
@@ -245,10 +245,10 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 89500.0,
-      "score": 4,
+      "score": 5,
       "ret_5d": 3.46,
       "excess_5d": -4.32,
-      "ret_10d": null,
+      "ret_10d": 0.78,
       "ret_20d": null,
       "origin": "replay"
     },
@@ -260,10 +260,10 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 40200.0,
-      "score": 1,
+      "score": 3,
       "ret_5d": -2.99,
       "excess_5d": -10.77,
-      "ret_10d": null,
+      "ret_10d": -2.11,
       "ret_20d": null,
       "origin": "replay"
     },
@@ -284,6 +284,17 @@
     }
   ],
   "journal": [
+    {
+      "date": "2026-12-09",
+      "ticker": "011200.KS",
+      "code": "011200",
+      "name": "HMM",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 24900.0,
+      "score": 7,
+      "origin": "live"
+    },
     {
       "date": "2026-12-09",
       "ticker": "IBM",
@@ -363,6 +374,17 @@
     },
     {
       "date": "2026-12-09",
+      "ticker": "012750.KS",
+      "code": "012750",
+      "name": "에스원",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 108100.0,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
       "ticker": "035900.KQ",
       "code": "035900",
       "name": "JYP Ent.",
@@ -391,6 +413,17 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 136.75,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
+      "ticker": "326030.KS",
+      "code": "326030",
+      "name": "SK바이오팜",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 90200.0,
       "score": 5,
       "origin": "live"
     },
