@@ -115,8 +115,22 @@ def test_real_sim_and_history_monthly_and_open_positions():
     assert m_dec["wins"] == 1
     assert m_dec["win_rate_pct"] == 100.0
     assert m_dec["realized_pnl_krw"] == 258_105
-    # sim_history 4점에서 첫 달 month_return_pct = +3.81 (초기 자본 대비)
-    assert m_dec["month_return_pct"] == pytest.approx(3.81, abs=0.01)
+    # 첫 달 month_return_pct는 sim_history 마지막 점 return_pct(초기 자본 대비)와 일치
+    expected_last_ret = hist_doc["points"][-1]["return_pct"]
+    assert m_dec["month_return_pct"] == pytest.approx(expected_last_ret, abs=0.01)
+
+    # 고정 4점 시뮬레이션에서 +3.81 검산
+    fixed_hist = {
+        "initial_capital_krw": 10_000_000,
+        "points": [
+            {"date": "2026-12-06", "sim_total_krw": 10_000_000, "return_pct": 0.0},
+            {"date": "2026-12-07", "sim_total_krw": 10_227_938, "return_pct": 2.28},
+            {"date": "2026-12-08", "sim_total_krw": 10_380_306, "return_pct": 3.8},
+            {"date": "2026-12-09", "sim_total_krw": 10_380_833, "return_pct": 3.81},
+        ],
+    }
+    doc_fixed = build_sim_journal(sim_doc, fixed_hist)
+    assert doc_fixed["months"][0]["month_return_pct"] == 3.81
 
     # 보유 중 5종목은 open_positions=5로 잡히고 청산 승률에 섞이지 않음
     assert doc["summary"]["open_positions"] == 5

@@ -107,6 +107,12 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🔬 Phase 15 — 매수선 규칙 워크포워드 백테스트 · 모의투자 FIFO 매매일지/월별 리포트 (2026-12-09)
+
+- **① 매수선 규칙 워크포워드 백테스트 (`scripts/backtest_buyline.py` · `docs/data/buyline_backtest.json`)**: 상위 60종목 360봉(워밍업 120 · 검증 240 · 학습 60/검증 40)에서 매 거래일 `iloc[:i+1]`만으로 `recommend_levels()`(import 단일 원천)와 `mf_v1` 점수를 산출해 look-ahead 0으로 1·2차 매수선 지정가 진입·손절 우선·20거래일 시간청산·수수료/세금 성과를 측정합니다. 12조합(`MA 20/60 × ATR 1.0/1.5/2.0 × 최소점수 5/6`) 민감도 표에서 `train` 기준으로만 선택해 `test`에 적용하며, 요약 탭 `#buyline-backtest-section`(3열 카드형 민감도 모달 포함)과 종목 상세 `#detail-buyline-card`에 표시합니다.
+- **② 모의투자 FIFO 매매일지 · 월별 손익/승률 리포트 (`core/journal.py` · `docs/data/sim_journal.json` · `docs/js/journal.js`)**: `sim.json` 체결 원장을 읽기 전용으로 FIFO 라운드트립 매칭(부분매도·세후 수익률·보유/청산 분리)해 월별 손익·승률·전월 대비 월 수익률(%p)·KOSPI 대비 초과수익을 생성하고, 모의투자 탭 `#sim-journal-section`에서 4 KPI·최근 6개월 칩·손익 필터/정렬·UTF-8 BOM CSV 내보내기를 제공합니다.
+- **③ 월간 손익 텔레그램 리포트 (`docs/n8n/n8n-sim-monthly-report.json`)**: 매월 1일 08:30 KST(`30 8 1 * *`)에 `sim_journal.json`만 읽어 지난달 결산 요약을 발송하며, 청산 0건인 달은 발송을 생략합니다(NAS n8n Import·Active는 사용자 몫).
+
 ## 📊 Phase 14 — 섹터 편중 실데이터 연동 · 금요일 주간 성과 자동 리포트 (2026-12-09)
 
 - **`signals.json` 섹터 필드 포함 (`core/snapshot.py`)**: `universe.json`·`get_ticker_sector()`의 실제 섹터명(`반도체`, `바이오`, `방산`, `빅테크` 등)을 각 종목에 경량 포함해 모의투자 포트폴리오 진단 카드에서 실제 섹터별 비중과 50% 초과 편중 경고가 동작합니다.

@@ -628,6 +628,14 @@ requirements-nas.txt        # streamlit pandas numpy plotly yfinance requests fa
 4. NAS `.env`에 `LLM_PROVIDER=gemini`, `GEMINI_API_KEY`, `GEMINI_MODEL` 추가 (n8n과 별도 파일)
 5. `docs/data/ai_brief.json` 생성 + 웹 상단 카드
 
+### Phase 5~15 확장 이력 (체크리스트 요약)
+
+| Phase | 상태 | 핵심 구현 |
+|---|---|---|
+| Phase 5~11 | ✅ 완료 | `mf_v1` 6요인 · 4탭 UI · 수동 주문 큐(`sim_orders.json`) · 전략 백테스트 · ES 모듈화 · 200종목 지연 로딩 · 방문자 개인화(`localStorage`) |
+| Phase 12~14 | ✅ 완료 | `snapshot.yml` 2줄 크론+KST `gate` · Impeccable UI 0위반 · NAS 정각 디스패처 · 신호 적중률 성적표 · 종목 비교/진단 · 액션 피드/뉴스 · PWA · 섹터 편중 실데이터 · 주간 성과 리포트 |
+| **Phase 15** | ✅ 완료 (2026-12-09) | ① 매수선 규칙 워크포워드 백테스트(`scripts/backtest_buyline.py` → `buyline_backtest.json`, look-ahead 0 · 12조합 민감도 · `snapshot.yml` 배선) ② 모의투자 FIFO 매매일지/월별 리포트(`core/journal.py` → `sim_journal.json` · `docs/js/journal.js` · CSV) ③ 월간 손익 텔레그램(`docs/n8n/n8n-sim-monthly-report.json`, NAS Import·Active는 사용자 몫) |
+
 ---
 
 ## 8. 위험과 대응

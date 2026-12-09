@@ -2,12 +2,12 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-09 21:10 KST · `main` = Phase 12·13·14 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **103 passed**(17개 파일) · `ES MODULE CHECK PASSED (17 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~14 PC 구현 완료** → **지금 할 작업: Phase 15 (15-1 → 15-2 → 15-3 → 15-4)**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 적용은 병행 확인 항목입니다.
+> **작성 기준**: 2026-12-09 21:35 KST · `main` = Phase 12·13·14·15 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **115 passed**(19개 파일) · `ES MODULE CHECK PASSED (18 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~15 PC 구현 완료**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
 
 ---
 
-## 🔬 Phase 15 — 매수선 규칙 워크포워드 검증 · 모의투자 매매일지/월별 리포트 (2026-12-09 신설 · **지금 할 작업**)
+## 🔬 Phase 15 — 매수선 규칙 워크포워드 검증 · 모의투자 매매일지/월별 리포트 (2026-12-09 · ✅ PC 구현 완료)
 
 > **왜 이 순서인가**: 지금 화면에는 "신호가 뜬 뒤 5/10/20일 수익률"(`signal_performance.json`)과 "고정 2전략 백테스트"(`backtest_strategies.json`·`bt/<코드>.json`)는 있지만, **사용자가 실제로 매수 판단에 쓰는 추천 매수선(buy1/buy2) 규칙 자체가 과거에 통했는지**를 검증한 숫자는 없다. 그리고 모의투자는 체결 7건·청산 1건까지 쌓였는데 **매매일지·월별 손익/승률 화면이 없어** `stats` 한 줄(승률 100%·1건)만 보인다. 그래서 **15-1(규칙 검증) → 15-2(일지·월별 리포트) → 15-3(월간 알림) → 15-4(검증 마감)** 순서다.
 
@@ -174,13 +174,13 @@ curl -s https://hyosungkwon.github.io/stock-platform/data/buyline_backtest.json 
 curl -s https://hyosungkwon.github.io/stock-platform/data/sim_journal.json | head -c 300
 ```
 
-**수용 기준(Phase 15 완료)**
-- [ ] `pytest` **전건**(기존 103 + 신규 ≥12) · `ES MODULE CHECK PASSED` · `VALIDATION PASSED`
-- [ ] `npx impeccable detect` 6대상(소스·390 4탭·1440) 전부 exit 0 · 390/360px 가로 넘침 0 · 콘솔 에러 0
-- [ ] 라이브에서 `buyline_backtest.json`·`sim_journal.json`이 200으로 열리고 `generated_at`이 당일
-- [ ] 요약 탭 매수선 검증 카드·모의투자 탭 매매일지 섹션이 390px에서 보이고, 데이터 없을 때 숨김/빈 상태가 동작
-- [ ] `README.md`에 Phase 15 절 추가 · `ROADMAP_NAS_WEB.md` §7 Phase 체크리스트에 `Phase 15` 행 추가
-- [ ] 커밋 분할: ①`feat(bt): 매수선 워크포워드 백테스트` ②`feat(sim): FIFO 매매일지·월별 리포트` ③`feat(n8n): 월간 손익 리포트` ④`docs: Phase 15 반영`
+**수용 기준(Phase 15 완료 — 2026-12-09 PC 실측)**
+- [x] `pytest` **전건**(기존 103 + 신규 12 = **115 passed**) · `ES MODULE CHECK PASSED (18 modules, cycles 0)` · `VALIDATION PASSED`
+- [x] `npx impeccable detect` 6대상(소스·390 4탭·1440) 전부 exit 0 · 390/360px 가로 넘침 0 · 콘솔 에러 0
+- [x] 요약 탭 매수선 검증 카드(`50.6 KB` · 60종목 · 36.8s · `buy1` 49건 기대 +2.09% / 검증 34건 +1.27%)·모의투자 탭 매매일지 섹션(`2.1 KB`)이 390px에서 보이고, 데이터 없을 때 숨김/빈 상태·CSV 다운로드 동작 확인
+- [x] `README.md`에 Phase 15 절 추가 · `ROADMAP_NAS_WEB.md` §7 Phase 체크리스트에 `Phase 15` 행 추가
+- [x] 커밋 분할: ①`feat(bt): 매수선 워크포워드 백테스트` ②`feat(sim): FIFO 매매일지·월별 리포트` ③`feat(n8n): 월간 손익 리포트` ④`docs: Phase 15 반영`
+- [ ] 라이브 Pages 반영 후 `buyline_backtest.json`·`sim_journal.json` 200 응답 확인 (푸시 직후 점검)
 
 **하지 말 것(Phase 15 특유)**
 - `recommend_levels()`·`krx_tick_size()`를 복사하지 않는다(단일 소스 유지 — import).
