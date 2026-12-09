@@ -39,6 +39,7 @@ from core.factors import load_score_model
 from core.journal import build_sim_journal
 from core.news import enrich_details_with_news
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
+from core.risk import build_risk_report
 from core.signal_perf import build_signal_performance
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
@@ -1355,6 +1356,40 @@ def build_all_snapshots(
         )
     )
 
+    # Phase 16-A: 가상 포트폴리오 리스크·리밸런싱 리포트 (신규 네트워크 호출 0)
+    risk_details: dict[str, dict] = {}
+    risk_series: dict[str, list[float]] = {}
+    for pos in sim_payload.get("positions") or []:
+        if not isinstance(pos, dict):
+            continue
+        tk = str(pos.get("ticker") or "").strip()
+        if not tk:
+            continue
+        cd = str(pos.get("code") or code_by_ticker.get(tk) or ticker_code(tk)).strip()
+        det = detail_files.get(f"detail/{cd}.json")
+        if det is None:
+            det = load_json_if_exists(out_path / "detail" / f"{cd}.json")
+        if isinstance(det, dict):
+            risk_details[tk] = det
+        ch = charts_map.get(tk)
+        if isinstance(ch, dict) and isinstance(ch.get("c"), list) and ch["c"]:
+            risk_series[tk] = ch["c"][-60:]
+        else:
+            ch_disk = load_json_if_exists(out_path / "charts" / f"{cd}.json")
+            if isinstance(ch_disk, dict) and isinstance(ch_disk.get("c"), list) and ch_disk["c"]:
+                risk_series[tk] = ch_disk["c"][-60:]
+
+    risk_payload = sanitize_json(
+        build_risk_report(
+            sim_payload,
+            signals_payload,
+            usdkrw=usdkrw,
+            details=risk_details or None,
+            series=risk_series or None,
+            now=generated_at,
+        )
+    )
+
     score_model_payload = sanitize_json(load_score_model())
     prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
     signal_perf_payload = sanitize_json(
@@ -1375,6 +1410,7 @@ def build_all_snapshots(
         "sim.json",
         "sim_history.json",
         "sim_journal.json",
+        "risk.json",
         "score_model.json",
         "signal_performance.json",
     ]
@@ -1412,6 +1448,7 @@ def build_all_snapshots(
         "sim.json": sim_payload,
         "sim_history.json": sim_history_payload,
         "sim_journal.json": sim_journal_payload,
+        "risk.json": risk_payload,
         "score_model.json": score_model_payload,
         "signal_performance.json": signal_perf_payload,
         "meta.json": meta_payload,

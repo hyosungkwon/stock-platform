@@ -539,6 +539,122 @@ def _validate_signal_performance(doc: dict, errors: list[str]) -> None:
         errors.append("[signal_performance.json] recent는 리스트여야 합니다.")
 
 
+def _validate_risk(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[risk.json] schema는 1이어야 합니다.")
+
+    totals = doc.get("totals")
+    stock_pct_val: float | None = None
+    if not isinstance(totals, dict):
+        errors.append("[risk.json] totals는 dict여야 합니다.")
+    else:
+        for k in ("sim_total_krw", "cash_krw", "usdkrw"):
+            if not _is_num_or_null(totals.get(k)):
+                errors.append(f"[risk.json] totals.{k}는 숫자 또는 null이어야 합니다.")
+        cp = totals.get("cash_pct")
+        sp = totals.get("stock_pct")
+        if isinstance(cp, bool) or not isinstance(cp, (int, float)):
+            errors.append("[risk.json] totals.cash_pct는 숫자여야 합니다.")
+        if isinstance(sp, bool) or not isinstance(sp, (int, float)):
+            errors.append("[risk.json] totals.stock_pct는 숫자여야 합니다.")
+        if (
+            not isinstance(cp, bool) and isinstance(cp, (int, float))
+            and not isinstance(sp, bool) and isinstance(sp, (int, float))
+        ):
+            stock_pct_val = float(sp)
+            if abs((float(cp) + float(sp)) - 100.0) > 0.5:
+                errors.append(f"[risk.json] totals.cash_pct + stock_pct 합 오류: {cp} + {sp} != 100(±0.5)")
+
+    exposure = doc.get("exposure")
+    if not isinstance(exposure, dict):
+        errors.append("[risk.json] exposure는 dict여야 합니다.")
+    else:
+        if not _is_num_or_null(exposure.get("hhi_sector")):
+            errors.append("[risk.json] exposure.hhi_sector는 숫자 또는 null이어야 합니다.")
+        for key in ("by_market", "by_currency", "by_sector"):
+            bucket = exposure.get(key)
+            if not isinstance(bucket, dict):
+                errors.append(f"[risk.json] exposure.{key}는 dict여야 합니다.")
+                continue
+            vals_ok = True
+            total_b = 0.0
+            for bk, bv in bucket.items():
+                if isinstance(bv, bool) or not isinstance(bv, (int, float)):
+                    errors.append(f"[risk.json] exposure.{key}.{bk}는 숫자여야 합니다.")
+                    vals_ok = False
+                else:
+                    total_b += float(bv)
+            if vals_ok:
+                must_sum = (key == "by_currency") or bool(bucket) or (stock_pct_val is not None and stock_pct_val > 0)
+                if must_sum and abs(total_b - 100.0) > 0.5:
+                    errors.append(f"[risk.json] exposure.{key} 합 오류: {total_b:.2f} != 100(±0.5)")
+
+    warnings = doc.get("warnings")
+    if not isinstance(warnings, list):
+        errors.append("[risk.json] warnings는 list여야 합니다.")
+    elif len(warnings) > 5:
+        errors.append(f"[risk.json] warnings 개수 초과: {len(warnings)} > 5")
+
+    vol = doc.get("volatility")
+    if not isinstance(vol, dict):
+        errors.append("[risk.json] volatility는 dict여야 합니다.")
+    else:
+        if not _is_num_or_null(vol.get("portfolio_annual_pct")):
+            errors.append("[risk.json] volatility.portfolio_annual_pct는 숫자 또는 null이어야 합니다.")
+        vpos = vol.get("positions")
+        if not isinstance(vpos, dict):
+            errors.append("[risk.json] volatility.positions는 dict여야 합니다.")
+        else:
+            for tk, vv in vpos.items():
+                if not _is_num_or_null(vv):
+                    errors.append(f"[risk.json] volatility.positions.{tk}는 숫자 또는 null이어야 합니다.")
+
+    corrs = doc.get("correlations")
+    if not isinstance(corrs, list):
+        errors.append("[risk.json] correlations는 list여야 합니다.")
+    else:
+        for i, c in enumerate(corrs):
+            if not isinstance(c, dict) or not _is_num_or_null(c.get("rho")):
+                errors.append(f"[risk.json] correlations[{i}].rho는 숫자 또는 null이어야 합니다.")
+
+    rb = doc.get("risk_budget")
+    if not isinstance(rb, dict):
+        errors.append("[risk.json] risk_budget은 dict여야 합니다.")
+    else:
+        for k in ("budget_pct", "budget_krw"):
+            if not _is_num_or_null(rb.get(k)):
+                errors.append(f"[risk.json] risk_budget.{k}는 숫자 또는 null이어야 합니다.")
+        rb_pos = rb.get("positions")
+        if not isinstance(rb_pos, list):
+            errors.append("[risk.json] risk_budget.positions는 list여야 합니다.")
+        else:
+            for i, p in enumerate(rb_pos):
+                if not isinstance(p, dict):
+                    errors.append(f"[risk.json] risk_budget.positions[{i}]는 dict여야 합니다.")
+                    continue
+                for nk in ("stop_price", "stop_distance_pct", "allowed_shares", "shares", "diff_shares"):
+                    if nk in p and not _is_num_or_null(p.get(nk)):
+                        errors.append(f"[risk.json] risk_budget.positions[{i}].{nk}는 숫자 또는 null이어야 합니다.")
+
+    rebalance = doc.get("rebalance")
+    if not isinstance(rebalance, list):
+        errors.append("[risk.json] rebalance는 list여야 합니다.")
+    else:
+        if len(rebalance) > 3:
+            errors.append(f"[risk.json] rebalance 개수 초과: {len(rebalance)} > 3")
+        for i, item in enumerate(rebalance):
+            if not isinstance(item, dict):
+                errors.append(f"[risk.json] rebalance[{i}]는 dict여야 합니다.")
+                continue
+            for nk in ("current_pct", "target_pct", "delta_krw"):
+                if not _is_num_or_null(item.get(nk)):
+                    errors.append(f"[risk.json] rebalance[{i}].{nk}는 숫자 또는 null이어야 합니다.")
+
+    slines = doc.get("summary_lines")
+    if not isinstance(slines, list) or len(slines) != 3 or not all(isinstance(s, str) and s.strip() for s in slines):
+        errors.append("[risk.json] summary_lines는 비어있지 않은 문자열 3개 리스트여야 합니다.")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -614,6 +730,11 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         _validate_buyline_backtest(loaded["buyline_backtest.json"], errors)
     if "sim_journal.json" in loaded:
         _validate_sim_journal(loaded["sim_journal.json"], errors)
+    if "risk.json" in loaded:
+        rk_size = (data_dir / "risk.json").stat().st_size
+        if rk_size > 40 * 1024:
+            errors.append(f"[risk.json] 파일 크기 초과: {rk_size / 1024:.1f}KB > 40KB")
+        _validate_risk(loaded["risk.json"], errors)
 
     return errors
 

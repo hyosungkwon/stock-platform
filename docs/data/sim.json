@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-09T21:27:48+09:00",
+  "generated_at": "2026-12-10T06:22:38+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1321.22,
+  "usdkrw": 1318.28,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": 0.0
+    "mdd_pct": -0.41
   },
   "queue": {
     "pending": 0,
@@ -73,12 +73,12 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10383438,
+  "sim_total_krw": 10340355,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8660480,
-  "sim_pnl_krw": 383438,
-  "return_pct": 3.83,
-  "cash_weight_pct": 16.6,
+  "sim_stock_krw": 8617397,
+  "sim_pnl_krw": 340355,
+  "return_pct": 3.4,
+  "cash_weight_pct": 16.7,
   "positions": [
     {
       "ticker": "028050.KS",
@@ -88,33 +88,15 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 67600.0,
-      "eval_krw": 1825200,
-      "sim_pnl_krw": 37800,
-      "return_pct": 2.11,
+      "current_price": 68700.0,
+      "eval_krw": 1854900,
+      "sim_pnl_krw": 67500,
+      "return_pct": 3.78,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.6,
+      "weight_pct": 17.9,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 2
-    },
-    {
-      "ticker": "086280.KS",
-      "code": "086280",
-      "name": "현대글로비스",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 8,
-      "avg_price": 204500.0,
-      "current_price": 222000.0,
-      "eval_krw": 1776000,
-      "sim_pnl_krw": 140000,
-      "return_pct": 8.56,
-      "entry_date": "2026-12-07",
-      "weight_pct": 17.1,
-      "peak_price": 222500.0,
-      "entry_fee_krw": 245,
-      "hold_days": 2
+      "hold_days": 3
     },
     {
       "ticker": "035900.KQ",
@@ -124,15 +106,33 @@
       "currency": "KRW",
       "shares": 37,
       "avg_price": 47700.0,
-      "current_price": 47300.0,
-      "eval_krw": 1750100,
-      "sim_pnl_krw": -14800,
-      "return_pct": -0.84,
+      "current_price": 47500.0,
+      "eval_krw": 1757500,
+      "sim_pnl_krw": -7400,
+      "return_pct": -0.42,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.9,
+      "weight_pct": 17.0,
       "peak_price": 48200.0,
       "entry_fee_krw": 264,
-      "hold_days": 2
+      "hold_days": 3
+    },
+    {
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 8,
+      "avg_price": 204500.0,
+      "current_price": 214000.0,
+      "eval_krw": 1712000,
+      "sim_pnl_krw": 76000,
+      "return_pct": 4.65,
+      "entry_date": "2026-12-07",
+      "weight_pct": 16.6,
+      "peak_price": 222500.0,
+      "entry_fee_krw": 245,
+      "hold_days": 3
     },
     {
       "ticker": "SBUX",
@@ -142,15 +142,15 @@
       "currency": "USD",
       "shares": 12,
       "avg_price": 109.24,
-      "current_price": 108.55,
-      "eval_krw": 1721021,
-      "sim_pnl_krw": -10940,
-      "return_pct": -0.63,
+      "current_price": 108.08,
+      "eval_krw": 1709756,
+      "sim_pnl_krw": -18350,
+      "return_pct": -1.06,
       "entry_date": "2026-12-08",
-      "weight_pct": 16.6,
+      "weight_pct": 16.5,
       "peak_price": 109.24,
       "entry_fee_krw": 259,
-      "hold_days": 1
+      "hold_days": 2
     },
     {
       "ticker": "GILD",
@@ -160,15 +160,15 @@
       "currency": "USD",
       "shares": 7,
       "avg_price": 174.92,
-      "current_price": 171.72,
-      "eval_krw": 1588159,
-      "sim_pnl_krw": -29595,
-      "return_pct": -1.83,
+      "current_price": 171.57,
+      "eval_krw": 1583241,
+      "sim_pnl_krw": -30914,
+      "return_pct": -1.92,
       "entry_date": "2026-12-07",
       "weight_pct": 15.3,
       "peak_price": 174.92,
       "entry_fee_krw": 242,
-      "hold_days": 2
+      "hold_days": 3
     }
   ],
   "trades": [
@@ -361,6 +361,11 @@
       "date": "2026-12-09",
       "sim_total_krw": 10383438,
       "return_pct": 3.83
+    },
+    {
+      "date": "2026-12-10",
+      "sim_total_krw": 10340355,
+      "return_pct": 3.4
     }
   ]
 }

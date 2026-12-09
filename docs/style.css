@@ -3594,3 +3594,212 @@ textarea::placeholder {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ── Phase 16-A: 포트폴리오 리스크 · 리밸런싱 대시보드 ─────────── */
+.risk-section {
+  margin-top: 12px;
+}
+
+.risk-summary {
+  margin-top: 8px;
+}
+
+.risk-lead-line {
+  font-size: var(--fs-13);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+  padding-bottom: 8px;
+  word-break: keep-all;
+}
+
+.risk-metrics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.risk-metric-cell {
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.risk-metric-cell:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 480px) {
+  .risk-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .risk-metric-cell {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    padding: 8px 10px 8px 4px;
+  }
+  .risk-metric-cell:last-child {
+    border-right: none;
+    padding: 8px 4px 8px 10px;
+  }
+}
+
+.risk-metric-lbl {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.risk-metric-val {
+  font-size: var(--fs-12);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.risk-warnings {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.risk-warn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  padding: 7px 2px;
+  border-top: 1px solid var(--border);
+  word-break: keep-all;
+}
+
+.risk-warn-row:first-child {
+  border-top: none;
+}
+
+.risk-warn-row.is-ok {
+  color: var(--text-muted);
+}
+
+.risk-warn-row.is-warn {
+  color: var(--amber);
+}
+
+.risk-warn-row.is-info {
+  color: var(--text-muted);
+}
+
+.risk-tag {
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.risk-warn-row.is-warn .risk-tag {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.risk-warn-row.is-info .risk-tag {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-muted);
+}
+
+.risk-warn-text {
+  min-width: 0;
+}
+
+.risk-rebalance {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.risk-reb-empty {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  padding: 8px 2px 2px;
+}
+
+.risk-reb-row {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 4px;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: var(--fs-12);
+  line-height: 1.4;
+}
+
+.risk-reb-row:first-child {
+  border-top: none;
+}
+
+.risk-reb-row.is-clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.risk-reb-row.is-clickable:hover {
+  background: var(--surface-hover);
+}
+
+.risk-reb-badge {
+  flex-shrink: 0;
+  font-size: var(--fs-11);
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.risk-reb-row.is-down .risk-reb-badge {
+  background: var(--down-bg);
+  color: var(--down);
+}
+
+.risk-reb-row.is-up .risk-reb-badge {
+  background: var(--up-bg);
+  color: var(--up);
+}
+
+.risk-reb-row.is-cash .risk-reb-badge {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-muted);
+}
+
+.risk-reb-text {
+  flex: 1;
+  min-width: 0;
+  word-break: keep-all;
+}
+
+.risk-reb-arrow {
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-15);
+  line-height: 1;
+}
+
+.risk-footnote {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-12);
+  color: var(--text-dim);
+  line-height: 1.4;
+}
