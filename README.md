@@ -107,6 +107,11 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🧭 Phase 16 — 포트폴리오 리스크·리밸런싱 대시보드 (16-A 완료 · 2026-12-10)
+
+- **① 리스크·리밸런싱 대시보드 (`core/risk.py` · `docs/data/risk.json` · `docs/js/risk.js`)**: `sim.json`·`signals.json`·`detail/*.json`·`charts/*.json`을 읽기 전용으로 소비해 현금/주식·시장(KR/US)·통화(KRW/USD 환산)·섹터 비중과 HHI 집중도, 집중 경고(최대 5건: `SINGLE`/`SECTOR`/`CURRENCY`/`CASH_LOW`), 최근 60종가 연율 변동성·공통 30거래일 공분산 기반 포트폴리오 변동성(`series` 없으면 `null`, 추정 금지), 60일 피어슨 고상관(`|ρ| ≥ 0.7`, 상위 3쌍), 손절 이격·1회 리스크 예산(허용 수량 `room`/`over`/`unknown`), 동일가중 리밸런싱 제안(현금 줄 포함, 3% 이상 괴리 최대 3건, 자동 주문 생성 금지)을 산출합니다.
+- **배선·검증·웹 UI**: `core/snapshot.py`가 `sim_journal.json` 직후 신규 네트워크 호출 없이 `risk.json`(2.7 KB < 40 KB)을 생성하고 `meta.json` `files[]`에 등록하며, `scripts/validate_snapshot.py`의 `_validate_risk()`가 비중 합 100(±0.5)·상한·타입을 검증합니다. 모의투자 요약 탭 `#sim-journal-section` 바로 위의 `#risk-section`에 3줄 요약(390px 1열 → 480px+ 2열)·경고·리밸런싱 제안(44px 터치, 종목 클릭 시 상세 이동)을 표시하며 파일 부재 시 콘솔 에러 0으로 섹션을 숨깁니다.
+
 ## 🔬 Phase 15 — 매수선 규칙 워크포워드 백테스트 · 모의투자 FIFO 매매일지/월별 리포트 (2026-12-09)
 
 - **① 매수선 규칙 워크포워드 백테스트 (`scripts/backtest_buyline.py` · `docs/data/buyline_backtest.json`)**: 상위 60종목 360봉(워밍업 120 · 검증 240 · 학습 60/검증 40)에서 매 거래일 `iloc[:i+1]`만으로 `recommend_levels()`(import 단일 원천)와 `mf_v1` 점수를 산출해 look-ahead 0으로 1·2차 매수선 지정가 진입·손절 우선·20거래일 시간청산·수수료/세금 성과를 측정합니다. 12조합(`MA 20/60 × ATR 1.0/1.5/2.0 × 최소점수 5/6`) 민감도 표에서 `train` 기준으로만 선택해 `test`에 적용하며, 요약 탭 `#buyline-backtest-section`(3열 카드형 민감도 모달 포함)과 종목 상세 `#detail-buyline-card`에 표시합니다.

@@ -2,8 +2,8 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-10 06:20 KST · `main` = Phase 12·13·14·15 구현 완료 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **115 passed**(19개 파일) · `ES MODULE CHECK PASSED (18 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~15 PC 구현 완료 → 지금은 Phase 16(16-A → 16-B)**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
+> **작성 기준**: 2026-12-10 06:30 KST · `main` = Phase 12·13·14·15 + **Phase 16-A 구현 완료** · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **122 passed**(20개 파일) · `ES MODULE CHECK PASSED (19 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~15 + 16-A PC 구현 완료 → 지금은 Phase 16-B**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다.
 > **Phase 16은 큐에서 2건으로 나눠 실행됩니다**(`16-A` · `16-B`). 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있습니다. 한 건이 끝나면 커밋·푸시하고, 다음 건은 새로 `git pull`한 뒤 시작합니다.
 
 ---
@@ -28,7 +28,7 @@
 
 ---
 
-### 16-A. [P0] 리스크·리밸런싱 대시보드 — `core/risk.py` · `docs/data/risk.json` · `#risk-section`
+### 16-A. [P0] 리스크·리밸런싱 대시보드 — `core/risk.py` · `docs/data/risk.json` · `#risk-section` (✅ 2026-12-10 PC 구현 완료)
 
 **목표 한 줄**: "내 가상 포트폴리오가 지금 어디에 얼마나 몰려 있고, 하루에 몇 % 흔들리며, 무엇을 줄이고 늘여야 하는가"를 **숫자 3줄 + 경고 3줄 + 제안 3줄**로 보여 준다.
 
@@ -97,12 +97,12 @@ build_risk_report(
 - `rebalance` 3건 상한 + `delta_krw` 부호(축소 음수/확대 양수)
 - 검증기 PASS · 기존 `sim.json`·`signals.json`·`signal_performance.json` **키 diff 0**
 
-**수용 기준**
-- [ ] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache` 후 `risk.json` 생성 · `VALIDATION PASSED` · **< 40KB**
-- [ ] `pytest -q` 전건(기존 115 + 신규 ≥7)
-- [ ] `python scripts/check_es_modules.py` cycles 0(신규 모듈 추가 시 개수 갱신) · `node --check docs/app.js`
-- [ ] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0
-- [ ] `risk.json` 삭제 후 화면 정상(섹션 숨김, 콘솔 0)
+**수용 기준 (✅ 2026-12-10 실측 완료)**
+- [x] `python scripts/build_snapshot.py --out docs/data --max-tickers 60 --no-cache` 후 `risk.json` 생성(2.7 KB) · `VALIDATION PASSED` · **< 40KB**
+- [x] `pytest -q` 전건(기존 115 + 신규 7 = **122 passed**)
+- [x] `python scripts/check_es_modules.py` cycles 0(**19 modules**) · `node --check docs/app.js`
+- [x] 390/360px 넘침 0 · 콘솔 0 · `npx impeccable detect` 6대상 exit 0
+- [x] `risk.json` 삭제 후 화면 정상(섹션 숨김, 콘솔 0)
 
 **하지 말 것(16-A)**
 - 자동 주문 생성·`sim_orders.json` 쓰기·`sim.json` 쓰기 — **이 파일은 읽기 전용이다**
