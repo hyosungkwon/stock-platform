@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-09T18:19:25+09:00",
+  "summary": {
+    "closed_trades": 1,
+    "wins": 1,
+    "losses": 0,
+    "win_rate_pct": 100.0,
+    "realized_pnl_krw": 258105,
+    "avg_return_pct": 15.49,
+    "payoff": null,
+    "profit_factor": null,
+    "avg_hold_days": 1.0,
+    "best": {
+      "ticker": "018260.KS",
+      "name": "삼성SDS",
+      "return_pct": 15.49,
+      "net_pnl_krw": 258105
+    },
+    "worst": {
+      "ticker": "018260.KS",
+      "name": "삼성SDS",
+      "return_pct": 15.49,
+      "net_pnl_krw": 258105
+    },
+    "open_positions": 5,
+    "open_unrealized_pnl_krw": 122728,
+    "sim_total_krw": 10380833,
+    "total_return_pct": 3.81
+  },
+  "months": [
+    {
+      "month": "2026-12",
+      "closed_trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "win_rate_pct": 100.0,
+      "realized_pnl_krw": 258105,
+      "avg_return_pct": 15.49,
+      "payoff": null,
+      "profit_factor": null,
+      "avg_hold_days": 1.0,
+      "fees_krw": 538,
+      "taxes_krw": 3857,
+      "best": {
+        "ticker": "018260.KS",
+        "name": "삼성SDS",
+        "return_pct": 15.49,
+        "net_pnl_krw": 258105
+      },
+      "worst": {
+        "ticker": "018260.KS",
+        "name": "삼성SDS",
+        "return_pct": 15.49,
+        "net_pnl_krw": 258105
+      },
+      "sim_total_krw_end": 10380833,
+      "month_return_pct": 3.81,
+      "bench_pct": null,
+      "excess_pct": null
+    }
+  ],
+  "round_trips": [
+    {
+      "id": "2026-12-08-018260-1",
+      "ticker": "018260.KS",
+      "name": "삼성SDS",
+      "currency": "KRW",
+      "entry_date": "2026-12-07",
+      "entry_price": 238000.0,
+      "exit_date": "2026-12-08",
+      "exit_price": 275500.0,
+      "shares": 7,
+      "hold_days": 1,
+      "return_pct": 15.49,
+      "gross_pnl_krw": 262500,
+      "fee_krw": 538,
+      "tax_krw": 3857,
+      "net_pnl_krw": 258105,
+      "reason_code": "EXIT_TAKE",
+      "reason": "목표 익절 (+15.8% ≥ +15.0%) · 종합 60.0(거래량 86·상대강도 86) · RR 0.1",
+      "source": "auto"
+    }
+  ]
+}

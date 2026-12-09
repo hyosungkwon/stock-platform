@@ -3414,3 +3414,168 @@ textarea::placeholder {
 .buyline-sens-metric strong {
   font-size: var(--fs-12);
 }
+
+/* ── Phase 15-2: 모의투자 FIFO 매매일지 · 월별 손익/승률 리포트 ─────── */
+.journal-section {
+  margin-top: 12px;
+}
+
+.journal-months {
+  margin-top: 8px;
+}
+
+.journal-chip {
+  min-height: 36px;
+}
+
+.journal-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 10px 0;
+}
+
+.journal-kpi {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.journal-kpi:nth-child(2n) {
+  border-right: none;
+}
+
+.journal-kpi:nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+@media (min-width: 768px) {
+  .journal-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .journal-kpi {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+  .journal-kpi:nth-child(2n) {
+    border-right: 1px solid var(--border);
+  }
+  .journal-kpi:last-child {
+    border-right: none;
+  }
+}
+
+.journal-kpi-lbl {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.journal-kpi-val {
+  font-size: var(--fs-15);
+  font-weight: 800;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journal-kpi-sub {
+  font-size: var(--fs-11);
+  color: var(--text-dim);
+}
+
+.journal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.journal-controls .seg-btn,
+.journal-csv-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--fs-12);
+}
+
+.journal-csv-btn {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .journal-csv-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.journal-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.journal-empty {
+  padding: 16px 8px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.journal-row {
+  padding: 10px 2px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.journal-row:first-child {
+  border-top: none;
+}
+
+.journal-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-13);
+}
+
+.journal-row-name {
+  font-weight: 700;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journal-row-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+.journal-row-sub {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.journal-row-reason {
+  font-size: var(--fs-12);
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

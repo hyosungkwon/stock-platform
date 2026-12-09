@@ -1,0 +1,285 @@
+"""tests/test_phase15_journal.py — Phase 15-2 FIFO 매매일지/월별 리포트 · Phase 15-3 월간 n8n 워크플로 검증."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from core.journal import build_sim_journal
+from scripts.validate_snapshot import _validate_sim_journal
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_fifo_partial_sell_matches_ledger():
+    """FIFO 부분매도: 10주 매수 → 4주 매도 → 6주 매도 시 라운드트립 2건·수량/손익 합이 원장과 일치."""
+    sim_doc = {
+        "usdkrw": 1400.0,
+        "initial_capital_krw": 10_000_000,
+        "sim_total_krw": 10_080_000,
+        "sim_pnl_krw": 80_000,
+        "return_pct": 0.8,
+        "positions": [],
+        "trades": [
+            # 최신순 (sim.json 원장 순서)
+            {
+                "date": "2026-11-15",
+                "at": "2026-11-15T14:00:00+09:00",
+                "action": "SELL",
+                "ticker": "005930.KS",
+                "name": "삼성전자",
+                "currency": "KRW",
+                "shares": 6,
+                "price": 60000,
+                "fee_krw": 54,
+                "tax_krw": 720,
+                "reason_code": "MANUAL_SELL",
+                "reason": "잔량 익절",
+                "order_id": "ord-2",
+                "order_source": "web",
+            },
+            {
+                "date": "2026-11-10",
+                "at": "2026-11-10T10:00:00+09:00",
+                "action": "SELL",
+                "ticker": "005930.KS",
+                "name": "삼성전자",
+                "currency": "KRW",
+                "shares": 4,
+                "price": 55000,
+                "fee_krw": 33,
+                "tax_krw": 440,
+                "reason_code": "EXIT_TAKE",
+                "reason": "1차 분할 익절",
+            },
+            {
+                "date": "2026-11-05",
+                "at": "2026-11-05T09:30:00+09:00",
+                "action": "BUY",
+                "ticker": "005930.KS",
+                "name": "삼성전자",
+                "currency": "KRW",
+                "shares": 10,
+                "price": 50000,
+                "fee_krw": 75,
+                "tax_krw": 0,
+                "reason_code": "ENTRY_SCORE",
+            },
+        ],
+    }
+
+    doc = build_sim_journal(sim_doc, None, now="2026-11-20T09:00:00+09:00")
+    rts = doc["round_trips"]
+    assert len(rts) == 2
+
+    # 최신 청산순 정렬
+    rt_second, rt_first = rts[0], rts[1]
+    assert rt_first["shares"] == 4
+    assert rt_second["shares"] == 6
+    assert rt_first["shares"] + rt_second["shares"] == 10
+    assert rt_first["source"] == "auto"
+    assert rt_second["source"] == "manual"
+    assert rt_first["hold_days"] == 5
+    assert rt_second["hold_days"] == 10
+
+    # 총 세전손익: 4*(55000-50000) + 6*(60000-50000) = 20000 + 60000 = 80000
+    assert rt_first["gross_pnl_krw"] + rt_second["gross_pnl_krw"] == 80_000
+    # 총 수수료: 75 + 33 + 54 = 162, 총 세금: 440 + 720 = 1160
+    assert rt_first["fee_krw"] + rt_second["fee_krw"] == 162
+    assert rt_first["tax_krw"] + rt_second["tax_krw"] == 1_160
+    expected_net = 80_000 - 162 - 1_160
+    assert rt_first["net_pnl_krw"] + rt_second["net_pnl_krw"] == expected_net
+    assert doc["summary"]["realized_pnl_krw"] == expected_net
+    assert doc["summary"]["wins"] == 2
+    assert doc["summary"]["losses"] == 0
+    assert doc["summary"]["win_rate_pct"] == 100.0
+
+
+def test_real_sim_and_history_monthly_and_open_positions():
+    """실제 docs/data/sim.json·sim_history.json 기준 2026-12 집계 및 보유 5종목 분리 검산."""
+    sim_doc = json.loads((ROOT / "docs" / "data" / "sim.json").read_text(encoding="utf-8"))
+    hist_doc = json.loads((ROOT / "docs" / "data" / "sim_history.json").read_text(encoding="utf-8"))
+
+    doc = build_sim_journal(sim_doc, hist_doc)
+    errs: list[str] = []
+    _validate_sim_journal(doc, errs)
+    assert errs == []
+
+    # 12-08 삼성SDS 청산 1건 (+258,105원)
+    m_dec = next(m for m in doc["months"] if m["month"] == "2026-12")
+    assert m_dec["closed_trades"] == 1
+    assert m_dec["wins"] == 1
+    assert m_dec["win_rate_pct"] == 100.0
+    assert m_dec["realized_pnl_krw"] == 258_105
+    # sim_history 4점에서 첫 달 month_return_pct = +3.81 (초기 자본 대비)
+    assert m_dec["month_return_pct"] == pytest.approx(3.81, abs=0.01)
+
+    # 보유 중 5종목은 open_positions=5로 잡히고 청산 승률에 섞이지 않음
+    assert doc["summary"]["open_positions"] == 5
+    assert doc["summary"]["closed_trades"] == 1
+    assert doc["summary"]["win_rate_pct"] == 100.0
+
+
+def test_multi_month_return_diff_zero_closed_month_and_bench():
+    """전월 대비 월 수익률(%p)·청산 0건 달 win_rate_pct=None·벤치마크 유무 처리 검증."""
+    sim_doc = {
+        "usdkrw": 1350.0,
+        "initial_capital_krw": 10_000_000,
+        "sim_total_krw": 10_500_000,
+        "sim_pnl_krw": 500_000,
+        "return_pct": 5.0,
+        "positions": [],
+        "trades": [
+            {
+                "date": "2026-11-20",
+                "at": "2026-11-20T15:00:00+09:00",
+                "action": "SELL",
+                "ticker": "NVDA",
+                "name": "NVIDIA",
+                "currency": "USD",
+                "shares": 5,
+                "price": 120.0,
+                "fee_krw": 120,
+                "tax_krw": 0,
+                "reason_code": "EXIT_TAKE",
+            },
+            {
+                "date": "2026-11-10",
+                "at": "2026-11-10T15:00:00+09:00",
+                "action": "BUY",
+                "ticker": "NVDA",
+                "name": "NVIDIA",
+                "currency": "USD",
+                "shares": 5,
+                "price": 100.0,
+                "fee_krw": 100,
+                "tax_krw": 0,
+                "reason_code": "ENTRY_SCORE",
+            },
+        ],
+    }
+    hist_doc = {
+        "initial_capital_krw": 10_000_000,
+        "points": [
+            {"date": "2026-10-05", "sim_total_krw": 10_000_000, "return_pct": 0.0},
+            {"date": "2026-10-30", "sim_total_krw": 10_200_000, "return_pct": 2.0},
+            {"date": "2026-11-28", "sim_total_krw": 10_500_000, "return_pct": 5.0},
+        ],
+    }
+    bench = {"2026-10-05": 2500.0, "2026-10-30": 2550.0, "2026-11-28": 2601.0}
+    doc = build_sim_journal(sim_doc, hist_doc, bench_close=bench)
+
+    # 최신월 먼저 (2026-11 → 2026-10)
+    assert [m["month"] for m in doc["months"]] == ["2026-11", "2026-10"]
+    m_nov, m_oct = doc["months"]
+
+    # 10월: 청산 0건 → win_rate_pct는 0%가 아니라 None
+    assert m_oct["closed_trades"] == 0
+    assert m_oct["win_rate_pct"] is None
+    assert m_oct["month_return_pct"] == 2.0
+    assert m_oct["bench_pct"] == 2.0
+    assert m_oct["excess_pct"] == 0.0
+
+    # 11월: 5.0 - 2.0 = +3.0%p, bench = (2601/2550 - 1)*100 = +2.0% → excess = +1.0%p
+    assert m_nov["month_return_pct"] == 3.0
+    assert m_nov["bench_pct"] == 2.0
+    assert m_nov["excess_pct"] == 1.0
+
+    # USD 세후 수익률 계산: (5*(120-100)*1350 - 220) / (5*100*1350) = 134780 / 675000 = 19.97%
+    rt = doc["round_trips"][0]
+    assert rt["net_pnl_krw"] == 134_780
+    assert rt["return_pct"] == 19.97
+
+
+def test_journal_validator_and_cap_200():
+    """round_trips 200건 상한 및 검증기 L2 금지키(avg_price 등)·월 정렬 차단 검증."""
+    trades = []
+    for i in range(210):
+        day = f"2026-11-{(i % 28) + 1:02d}"
+        trades.append({
+            "date": day,
+            "at": f"{day}T09:{i % 60:02d}:00+09:00",
+            "action": "BUY",
+            "ticker": f"T{i}",
+            "name": f"종목{i}",
+            "currency": "KRW",
+            "shares": 1,
+            "price": 10000,
+            "fee_krw": 1,
+            "tax_krw": 0,
+        })
+        trades.append({
+            "date": day,
+            "at": f"{day}T15:{i % 60:02d}:00+09:00",
+            "action": "SELL",
+            "ticker": f"T{i}",
+            "name": f"종목{i}",
+            "currency": "KRW",
+            "shares": 1,
+            "price": 11000,
+            "fee_krw": 1,
+            "tax_krw": 22,
+        })
+    doc = build_sim_journal({"trades": list(reversed(trades)), "positions": [], "usdkrw": 1400.0})
+    assert len(doc["round_trips"]) == 200
+    assert doc["summary"]["closed_trades"] == 210
+
+    errs: list[str] = []
+    _validate_sim_journal(doc, errs)
+    assert errs == []
+
+    # L2 금지 키(avg_price) 삽입 시 차단
+    bad_l2 = {**doc, "summary": {**doc["summary"], "avg_price": 12345}}
+    l2_errs: list[str] = []
+    _validate_sim_journal(bad_l2, l2_errs)
+    assert any("avg_price" in e for e in l2_errs)
+
+    # 월 순서 역전(최신순 위반) 시 차단
+    bad_order = {**doc, "months": [{"month": "2026-10"}, {"month": "2026-11"}]}
+    ord_errs: list[str] = []
+    _validate_sim_journal(bad_order, ord_errs)
+    assert any("최신순" in e for e in ord_errs)
+
+
+def test_journal_ui_html_and_csv_generation():
+    """index.html #sim-journal-section 존재 및 journal.js CSV BOM/컬럼 검증."""
+    html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    for elem_id in (
+        "sim-journal-section",
+        "sim-journal-months",
+        "sim-journal-kpis",
+        "sim-journal-filter",
+        "sim-journal-sort",
+        "sim-journal-csv-btn",
+        "sim-journal-list",
+    ):
+        assert f'id="{elem_id}"' in html
+
+    node_exe = shutil.which("node")
+    if not node_exe:
+        pytest.skip("node not installed")
+
+    journal_js = (ROOT / "docs" / "js" / "journal.js").read_text(encoding="utf-8")
+    # buildJournalCsv 순수 함수만 node로 검증
+    script = f"""
+const src = {json.dumps(journal_js)};
+const m = src.match(/function csvEscape[\\s\\S]*?export function buildJournalCsv[\\s\\S]*?\\n\\}}/);
+if (!m) throw new Error('buildJournalCsv not found');
+const code = m[0].replace('export function', 'function') + '\\nreturn buildJournalCsv;';
+const fn = new Function(code)();
+const csv = fn([{{
+  name: '삼성SDS', ticker: '018260.KS', entry_date: '2026-12-07', entry_price: 238000,
+  exit_date: '2026-12-08', exit_price: 275500, shares: 7, return_pct: 15.49,
+  net_pnl_krw: 258105, reason: '목표 익절, 15%'
+}}]);
+if (!csv.startsWith('\\uFEFF')) throw new Error('missing BOM');
+if (!csv.includes('종목,코드,진입일,진입가,청산일,청산가,수량,수익률,세후손익,사유')) throw new Error('bad header');
+if (!csv.includes('"목표 익절, 15%"')) throw new Error('bad csv escape: ' + csv);
+console.log('JOURNAL_CSV_OK');
+"""
+    proc = subprocess.run([node_exe, "-e", script], capture_output=True, text=True, check=True)
+    assert "JOURNAL_CSV_OK" in proc.stdout

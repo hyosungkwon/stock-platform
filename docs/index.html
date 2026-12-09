@@ -487,6 +487,32 @@
           </div>
         </div>
         <div class="card diag-card hidden" id="sim-diag-card"></div>
+
+        <!-- Phase 15-2: 모의투자 FIFO 매매일지 · 월별 손익/승률 리포트 -->
+        <section class="card journal-section hidden" id="sim-journal-section" aria-labelledby="sim-journal-title">
+          <div class="section-head compact">
+            <h3 class="card-title" id="sim-journal-title" style="margin-bottom:0">📒 매매일지 · 월별 손익</h3>
+            <span class="hint" id="sim-journal-sub"></span>
+          </div>
+          <div id="sim-journal-months" class="chip-row journal-months" role="group" aria-label="월 선택"></div>
+          <div id="sim-journal-kpis" class="journal-kpi-grid"></div>
+          <div class="journal-controls">
+            <div class="seg-group" id="sim-journal-filter" role="group" aria-label="손익 필터">
+              <button type="button" class="seg-btn active" data-j-filter="ALL" aria-pressed="true">전체</button>
+              <button type="button" class="seg-btn" data-j-filter="WIN" aria-pressed="false">이익</button>
+              <button type="button" class="seg-btn" data-j-filter="LOSS" aria-pressed="false">손실</button>
+            </div>
+            <div class="seg-group" id="sim-journal-sort" role="group" aria-label="정렬">
+              <button type="button" class="seg-btn active" data-j-sort="recent" aria-pressed="true">최근</button>
+              <button type="button" class="seg-btn" data-j-sort="return" aria-pressed="false">수익률</button>
+            </div>
+            <button type="button" id="sim-journal-csv-btn" class="btn-secondary journal-csv-btn">⬇ CSV 내보내기</button>
+          </div>
+          <div id="sim-journal-list" class="journal-list"></div>
+          <div id="sim-journal-more-wrap" class="wl-more-wrap hidden">
+            <button type="button" id="sim-journal-more-btn" class="btn-secondary wl-more-btn">더 보기</button>
+          </div>
+        </section>
       </div>
 
       <!-- 서브패널 2: 보유·거래 -->

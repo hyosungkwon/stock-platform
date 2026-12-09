@@ -36,6 +36,7 @@ from core.market import (
     ticker_market,
 )
 from core.factors import load_score_model
+from core.journal import build_sim_journal
 from core.news import enrich_details_with_news
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
 from core.signal_perf import build_signal_performance
@@ -1345,6 +1346,14 @@ def build_all_snapshots(
         generated_at=generated_at,
         reset_triggered=reset_triggered,
     )
+    sim_journal_payload = sanitize_json(
+        build_sim_journal(
+            sim_payload,
+            sim_history_payload,
+            now=generated_at,
+            bench_close=index_series.get("KOSPI"),
+        )
+    )
 
     score_model_payload = sanitize_json(load_score_model())
     prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
@@ -1365,6 +1374,7 @@ def build_all_snapshots(
         "charts.json",
         "sim.json",
         "sim_history.json",
+        "sim_journal.json",
         "score_model.json",
         "signal_performance.json",
     ]
@@ -1401,6 +1411,7 @@ def build_all_snapshots(
         "market.json": market_payload,
         "sim.json": sim_payload,
         "sim_history.json": sim_history_payload,
+        "sim_journal.json": sim_journal_payload,
         "score_model.json": score_model_payload,
         "signal_performance.json": signal_perf_payload,
         "meta.json": meta_payload,

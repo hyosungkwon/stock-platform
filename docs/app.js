@@ -10,6 +10,7 @@ import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, 
 import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
 import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock, syncMarketSeg } from "./js/stocks.js";
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
+import { bindSimJournalEvents, renderSimJournal } from "./js/journal.js";
 import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
   applyPersonalWatchlist,
@@ -37,6 +38,7 @@ Object.assign(appActions, {
   },
   renderSimTab: () => {
     renderSimTab();
+    renderSimJournal();
     renderMySimTab();
   },
   loadAllData,
@@ -554,6 +556,9 @@ function bindEvents() {
     openSheet("buyline-sens-modal", e.currentTarget);
   });
 
+  // Phase 15-2: 모의투자 매매일지 필터·정렬·CSV
+  bindSimJournalEvents();
+
   // Phase 13-3: 종목 비교 바 · 모달 이벤트
   document.getElementById("detail-compare-btn")?.addEventListener("click", () => {
     if (state.selectedTicker) toggleCompareTicker(state.selectedTicker);
@@ -586,8 +591,9 @@ async function loadAllData(forceBust = false) {
     const hasPickle = Boolean(meta?.pickle_public) || Boolean(metaFiles && metaFiles.has("sim_pickle.json"));
     const hasSignalPerf = !metaFiles || metaFiles.has("signal_performance.json");
     const hasBuylineBt = !metaFiles || metaFiles.has("buyline_backtest.json");
+    const hasSimJournal = !metaFiles || metaFiles.has("sim_journal.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -602,6 +608,7 @@ async function loadAllData(forceBust = false) {
       hasOrdersLog ? fetchOptionalJson(GH_ORDERS_LOG, forceBust) : Promise.resolve(null),
       hasSignalPerf ? fetchOptionalJson("data/signal_performance.json", forceBust) : Promise.resolve(null),
       hasBuylineBt ? fetchOptionalJson("data/buyline_backtest.json", forceBust) : Promise.resolve(null),
+      hasSimJournal ? fetchOptionalJson("data/sim_journal.json", forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -618,6 +625,7 @@ async function loadAllData(forceBust = false) {
     state.simOrdersLog = simOrdersLog;
     state.signalPerf = signalPerf;
     state.buylineBacktest = buylineBt;
+    state.simJournal = simJournal;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);
@@ -641,6 +649,7 @@ async function loadAllData(forceBust = false) {
     renderStockList();
     renderStockDetail();
     renderSimTab();
+    renderSimJournal();
     renderPersonalWatchBar();
     renderMySimTab();
 

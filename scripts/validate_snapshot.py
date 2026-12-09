@@ -468,6 +468,62 @@ def _validate_buyline_backtest(doc: dict, errors: list[str]) -> None:
             errors.append(f"[buyline_backtest.json] chosen 조합({cmw}, {cam}, {cms})이 sensitivity 12조합에 없습니다.")
 
 
+SIM_JOURNAL_FORBIDDEN_KEYS = frozenset({
+    "quantity",
+    "avg_price",
+    "cost_krw",
+    "value_krw",
+    "cash",
+})
+
+
+def _check_journal_forbidden(obj: Any, path: str, errors: list[str]) -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            cur = f"{path}.{k}" if path else str(k)
+            if k in SIM_JOURNAL_FORBIDDEN_KEYS:
+                errors.append(f"[sim_journal.json] L2 금지 키 발견: '{cur}'")
+            _check_journal_forbidden(v, cur, errors)
+    elif isinstance(obj, list):
+        for i, item in enumerate(obj):
+            _check_journal_forbidden(item, f"{path}[{i}]", errors)
+
+
+def _validate_sim_journal(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[sim_journal.json] schema는 1이어야 합니다.")
+    _check_journal_forbidden(doc, "", errors)
+
+    months = doc.get("months")
+    if not isinstance(months, list):
+        errors.append("[sim_journal.json] months는 list여야 합니다.")
+    else:
+        ym_re = re.compile(r"^\d{4}-\d{2}$")
+        seen_m: set[str] = set()
+        prev_m: str | None = None
+        for i, m in enumerate(months):
+            label = f"[sim_journal.json] months[{i}]"
+            if not isinstance(m, dict):
+                errors.append(f"{label}는 dict여야 합니다.")
+                continue
+            ym = m.get("month")
+            if not isinstance(ym, str) or not ym_re.fullmatch(ym):
+                errors.append(f"{label}.month 형식 오류: {ym!r}")
+                continue
+            if ym in seen_m:
+                errors.append(f"{label}.month 중복: {ym}")
+            seen_m.add(ym)
+            if prev_m is not None and ym > prev_m:
+                errors.append(f"{label}.month 최신순 위반: {ym} > {prev_m}")
+            prev_m = ym
+
+    rts = doc.get("round_trips")
+    if not isinstance(rts, list):
+        errors.append("[sim_journal.json] round_trips는 list여야 합니다.")
+    elif len(rts) > 200:
+        errors.append(f"[sim_journal.json] round_trips 길이 초과: {len(rts)} > 200")
+
+
 def _validate_signal_performance(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
         errors.append("[signal_performance.json] schema는 1이어야 합니다.")
@@ -556,6 +612,8 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         if bl_size > 120 * 1024:
             errors.append(f"[buyline_backtest.json] 파일 크기 초과: {bl_size / 1024:.1f}KB > 120KB")
         _validate_buyline_backtest(loaded["buyline_backtest.json"], errors)
+    if "sim_journal.json" in loaded:
+        _validate_sim_journal(loaded["sim_journal.json"], errors)
 
     return errors
 
