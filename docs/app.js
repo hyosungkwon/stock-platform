@@ -12,6 +12,7 @@ import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedSto
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
 import { bindSimJournalEvents, renderSimJournal } from "./js/journal.js";
 import { renderRiskSection } from "./js/risk.js";
+import { bindCalibrationEvents, renderCalibrationSection, renderDetailReliabilityBadge } from "./js/calibration.js";
 import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
   applyPersonalWatchlist,
@@ -33,6 +34,7 @@ Object.assign(appActions, {
   renderStockList,
   renderPortfolioDiagnostics,
   syncDetailCompareBtn,
+  renderDetailReliabilityBadge,
   renderWatchTab: () => {
     renderWatchTab();
     renderPersonalWatchBar();
@@ -561,6 +563,9 @@ function bindEvents() {
   // Phase 15-2: 모의투자 매매일지 필터·정렬·CSV
   bindSimJournalEvents();
 
+  // Phase 16-B: 신호 점수 캘리브레이션 기간 토글
+  bindCalibrationEvents();
+
   // Phase 13-3: 종목 비교 바 · 모달 이벤트
   document.getElementById("detail-compare-btn")?.addEventListener("click", () => {
     if (state.selectedTicker) toggleCompareTicker(state.selectedTicker);
@@ -649,6 +654,7 @@ async function loadAllData(forceBust = false) {
 
     renderOptionalCards(aiBrief);
     renderBriefTab();
+    renderCalibrationSection();
     renderMarketClock();
     renderWatchTab();
     renderStockList();

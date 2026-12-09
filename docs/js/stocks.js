@@ -265,6 +265,9 @@ export async function renderStockDetail() {
     freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtFreshStamp(genIso))}</strong></span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
   }
 
+  // Phase 16-B: 종목별 사후 신뢰 등급 배지 (by_ticker에 있을 때만 표시)
+  appActions.renderDetailReliabilityBadge?.(sig);
+
   renderPeriodReturnsAnd52W(sig);
 
   // Watchlist bar (간결 1줄: 1차·2차 기준선, 익절/손절은 툴팁)

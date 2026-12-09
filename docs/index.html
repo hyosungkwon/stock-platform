@@ -90,6 +90,22 @@
         </div>
       </section>
 
+      <!-- ①-d 신호 점수 캘리브레이션 (Phase 16-B) -->
+      <section id="calibration-section" class="section hidden" aria-labelledby="calibration-title">
+        <div class="card calibration-card">
+          <div class="section-head compact calibration-head">
+            <h2 id="calibration-title">📊 신호 점수 캘리브레이션 — 점수가 높으면 실제로 더 맞았나</h2>
+            <div class="seg-group calibration-horizon-group" id="calibration-horizon-group" role="group" aria-label="캘리브레이션 기간">
+              <button type="button" class="seg-btn active" data-cal-horizon="5d" aria-pressed="true">5일</button>
+              <button type="button" class="seg-btn" data-cal-horizon="10d" aria-pressed="false">10일</button>
+              <button type="button" class="seg-btn" data-cal-horizon="20d" aria-pressed="false">20일</button>
+            </div>
+          </div>
+          <div id="calibration-buckets" class="calibration-buckets"></div>
+          <div id="calibration-verdict" class="calibration-verdict"></div>
+        </div>
+      </section>
+
       <!-- ② 핵심 4지표 (7개 → 4개 노출, 나머지는 시트) -->
       <section class="section">
         <div class="section-head compact">
@@ -293,6 +309,7 @@
             </div>
 
             <div id="detail-freshness" class="freshness-line"></div>
+            <div id="detail-reliability-badge" class="detail-reliability-badge hidden"></div>
             <div id="detail-watchlist-bar" class="wl-strip hidden"></div>
             <div id="detail-pos-gauge" class="detail-pos-gauge hidden"></div>
             <div id="detail-tags" class="tag-row"></div>

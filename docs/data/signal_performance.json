@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T06:22:38+09:00",
+  "generated_at": "2026-12-10T06:34:19+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -669,5 +669,435 @@
       "score": 6,
       "origin": "live"
     }
-  ]
+  ],
+  "by_score": {
+    "5": {
+      "count": 20,
+      "evaluated_5d": 20,
+      "hit_rate_5d_pct": 60.0,
+      "avg_ret_5d_pct": 1.32,
+      "avg_excess_5d_pct": 2.12,
+      "evaluated_10d": 17,
+      "hit_rate_10d_pct": 47.1,
+      "avg_ret_10d_pct": -2.92,
+      "avg_excess_10d_pct": 0.12,
+      "evaluated_20d": 10,
+      "hit_rate_20d_pct": 70.0,
+      "avg_ret_20d_pct": -3.3,
+      "avg_excess_20d_pct": 1.16
+    },
+    "6": {
+      "count": 7,
+      "evaluated_5d": 7,
+      "hit_rate_5d_pct": 85.7,
+      "avg_ret_5d_pct": 2.57,
+      "avg_excess_5d_pct": 0.81,
+      "evaluated_10d": 6,
+      "hit_rate_10d_pct": 66.7,
+      "avg_ret_10d_pct": 0.78,
+      "avg_excess_10d_pct": -0.22,
+      "evaluated_20d": 3,
+      "hit_rate_20d_pct": null,
+      "avg_ret_20d_pct": null,
+      "avg_excess_20d_pct": null
+    },
+    "7": {
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "avg_excess_5d_pct": null,
+      "evaluated_10d": 0,
+      "hit_rate_10d_pct": null,
+      "avg_ret_10d_pct": null,
+      "avg_excess_10d_pct": null,
+      "evaluated_20d": 0,
+      "hit_rate_20d_pct": null,
+      "avg_ret_20d_pct": null,
+      "avg_excess_20d_pct": null
+    },
+    "8": {
+      "count": 0,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "avg_excess_5d_pct": null,
+      "evaluated_10d": 0,
+      "hit_rate_10d_pct": null,
+      "avg_ret_10d_pct": null,
+      "avg_excess_10d_pct": null,
+      "evaluated_20d": 0,
+      "hit_rate_20d_pct": null,
+      "avg_ret_20d_pct": null,
+      "avg_excess_20d_pct": null
+    }
+  },
+  "by_ticker": {
+    "012330": {
+      "name": "현대모비스",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "JEPI": {
+      "name": "커버드콜 ETF",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "TMO": {
+      "name": "Thermo Fisher",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "TSLA": {
+      "name": "Tesla",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "TXN": {
+      "name": "Texas Instruments",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "006400": {
+      "name": "삼성SDI",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "011200": {
+      "name": "HMM",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "021240": {
+      "name": "코웨이",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035720": {
+      "name": "카카오",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035760": {
+      "name": "CJ ENM",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "036460": {
+      "name": "한국가스공사",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "042700": {
+      "name": "한미반도체",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "068270": {
+      "name": "셀트리온",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "293490": {
+      "name": "카카오게임즈",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "AAPL": {
+      "name": "Apple",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "ADI": {
+      "name": "Analog Devices",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "BRK-B": {
+      "name": "Berkshire Hathaway",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "COP": {
+      "name": "ConocoPhillips",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "GILD": {
+      "name": "Gilead",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "HON": {
+      "name": "Honeywell",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "IBM": {
+      "name": "IBM",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "KO": {
+      "name": "Coca-Cola",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "LMT": {
+      "name": "Lockheed Martin",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "MSFT": {
+      "name": "Microsoft",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "000100": {
+      "name": "유한양행",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "000150": {
+      "name": "두산",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "005070": {
+      "name": "코스모신소재",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "005930": {
+      "name": "삼성전자",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "010120": {
+      "name": "LS ELECTRIC",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "011790": {
+      "name": "SKC",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "012450": {
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "032640": {
+      "name": "LG유플러스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "034020": {
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035420": {
+      "name": "NAVER",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "041510": {
+      "name": "에스엠",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "042660": {
+      "name": "한화오션",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "064350": {
+      "name": "현대로템",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "086280": {
+      "name": "현대글로비스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "086520": {
+      "name": "에코프로",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    }
+  },
+  "calibration_meta": {
+    "mode": "replay_seed",
+    "min_n": 5,
+    "monotonic": true,
+    "note": "점수가 높을수록 5일 기대수익이 높습니다"
+  }
 }

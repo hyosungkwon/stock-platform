@@ -20,6 +20,9 @@ SCHEMA_VERSION = 1
 HORIZONS = (5, 10, 20)
 MAX_JOURNAL_ENTRIES = 240
 LIVE_MIN_SAMPLES = 10
+CALIBRATION_MIN_N = 5
+SCORE_BUCKETS = ("5", "6", "7", "8")
+MAX_BY_TICKER = 40
 
 
 def _norm_date(raw: Any) -> str:
@@ -198,6 +201,145 @@ def _aggregate_records(records: list[dict[str, Any]]) -> dict[str, dict[str, Any
             "avg_excess_pct": round(sum(excs) / len(excs), 2) if excs else None,
         }
     return summary
+
+
+def _score_bucket(score: Any) -> Optional[str]:
+    """점수를 5 · 6 · 7 · 8+(='8') 4버킷으로 매핑한다. 5 미만 또는 비숫자는 None."""
+    try:
+        if isinstance(score, bool) or score is None:
+            return None
+        s = int(score)
+    except (TypeError, ValueError):
+        return None
+    if s < 5:
+        return None
+    if s >= 8:
+        return "8"
+    return str(s)
+
+
+def _ticker_grade(
+    evaluated_5d: int,
+    hit_rate_5d_pct: Optional[float],
+    min_n: int = CALIBRATION_MIN_N,
+) -> Optional[str]:
+    if evaluated_5d < min_n or hit_rate_5d_pct is None:
+        return None
+    if hit_rate_5d_pct >= 60.0:
+        return "A"
+    if hit_rate_5d_pct >= 50.0:
+        return "B"
+    return "C"
+
+
+def _build_calibration(
+    records: list[dict[str, Any]],
+    *,
+    mode: str,
+    min_n: int = CALIBRATION_MIN_N,
+    max_tickers: int = MAX_BY_TICKER,
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]], dict[str, Any]]:
+    """이미 채점된 레코드를 점수 버킷(5/6/7/8+)과 종목별(상위 40)로 접는다."""
+    # 1) by_score: 5 · 6 · 7 · 8+ 4버킷 × 5/10/20일
+    bucket_rows: dict[str, list[dict[str, Any]]] = {b: [] for b in SCORE_BUCKETS}
+    for r in records:
+        if not isinstance(r, dict):
+            continue
+        b = _score_bucket(r.get("score"))
+        if b is not None:
+            bucket_rows[b].append(r)
+
+    by_score: dict[str, dict[str, Any]] = {}
+    for b in SCORE_BUCKETS:
+        recs = bucket_rows[b]
+        entry: dict[str, Any] = {"count": len(recs)}
+        for h in HORIZONS:
+            r_key = f"ret_{h}d"
+            e_key = f"excess_{h}d"
+            rets = [float(r[r_key]) for r in recs if _safe_float(r.get(r_key)) is not None]
+            excs = [float(r[e_key]) for r in recs if _safe_float(r.get(e_key)) is not None]
+            eval_n = len(rets)
+            entry[f"evaluated_{h}d"] = eval_n
+            if eval_n < min_n:
+                entry[f"hit_rate_{h}d_pct"] = None
+                entry[f"avg_ret_{h}d_pct"] = None
+                entry[f"avg_excess_{h}d_pct"] = None
+            else:
+                wins = sum(1 for v in rets if v > 0)
+                entry[f"hit_rate_{h}d_pct"] = round((wins / eval_n) * 100.0, 1)
+                entry[f"avg_ret_{h}d_pct"] = round(sum(rets) / eval_n, 2)
+                entry[f"avg_excess_{h}d_pct"] = (
+                    round(sum(excs) / len(excs), 2) if len(excs) >= min_n else None
+                )
+        by_score[b] = entry
+
+    # 2) by_ticker: count 상위 max_tickers(40) 종목
+    ticker_groups: dict[str, list[dict[str, Any]]] = {}
+    for r in records:
+        if not isinstance(r, dict):
+            continue
+        ticker = str(r.get("ticker") or "")
+        code = str(r.get("code") or (ticker.split(".")[0] if ticker else "")).strip()
+        if not code:
+            continue
+        ticker_groups.setdefault(code, []).append(r)
+
+    ticker_items: list[tuple[str, dict[str, Any]]] = []
+    for code, recs in ticker_groups.items():
+        first = recs[0]
+        name = str(first.get("name") or code)
+        market = str(first.get("market") or ("KR" if str(first.get("ticker") or "").endswith((".KS", ".KQ")) else "US"))
+        rets_5d = [float(r["ret_5d"]) for r in recs if _safe_float(r.get("ret_5d")) is not None]
+        eval_5d = len(rets_5d)
+        if eval_5d < min_n:
+            hit_5d = None
+            avg_5d = None
+            grade = None
+        else:
+            wins = sum(1 for v in rets_5d if v > 0)
+            hit_5d = round((wins / eval_5d) * 100.0, 1)
+            avg_5d = round(sum(rets_5d) / eval_5d, 2)
+            grade = _ticker_grade(eval_5d, hit_5d, min_n=min_n)
+        ticker_items.append((
+            code,
+            {
+                "name": name,
+                "market": market,
+                "count": len(recs),
+                "evaluated_5d": eval_5d,
+                "hit_rate_5d_pct": hit_5d,
+                "avg_ret_5d_pct": avg_5d,
+                "grade": grade,
+            },
+        ))
+
+    ticker_items.sort(key=lambda kv: (-int(kv[1]["count"]), -int(kv[1]["evaluated_5d"]), kv[0]))
+    by_ticker = dict(ticker_items[:max_tickers])
+
+    # 3) calibration_meta: 5 -> 8+ 버킷 avg_ret_5d_pct 비감소 여부
+    valid_avgs = [
+        float(by_score[b]["avg_ret_5d_pct"])
+        for b in SCORE_BUCKETS
+        if by_score[b]["avg_ret_5d_pct"] is not None
+    ]
+    if len(valid_avgs) >= 2:
+        monotonic = all(valid_avgs[i] <= valid_avgs[i + 1] for i in range(len(valid_avgs) - 1))
+        note = (
+            "점수가 높을수록 5일 기대수익이 높습니다"
+            if monotonic
+            else "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+        )
+    else:
+        monotonic = False
+        note = "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+
+    calibration_meta = {
+        "mode": mode,
+        "min_n": min_n,
+        "monotonic": monotonic,
+        "note": note,
+    }
+    return by_score, by_ticker, calibration_meta
 
 
 def _calc_rsi_list(closes: list[float], period: int = 14) -> list[Optional[float]]:
@@ -448,6 +590,8 @@ def build_signal_performance(
         if r.get("ret_5d") is not None
     ][:15]
 
+    by_score, by_ticker, calibration_meta = _build_calibration(active_records, mode=mode)
+
     return {
         "schema": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -467,4 +611,7 @@ def build_signal_performance(
         "by_source": by_source,
         "recent": recent,
         "journal": evaluated_journal,
+        "by_score": by_score,
+        "by_ticker": by_ticker,
+        "calibration_meta": calibration_meta,
     }

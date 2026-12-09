@@ -3803,3 +3803,164 @@ textarea::placeholder {
   color: var(--text-dim);
   line-height: 1.4;
 }
+
+/* ── Phase 16-B: 신호 점수 캘리브레이션 · 종목 신뢰 등급 ──────── */
+.calibration-card {
+  padding: 12px;
+}
+
+.calibration-head {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calibration-head h2 {
+  font-size: var(--fs-13);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.calibration-horizon-group {
+  flex-shrink: 0;
+}
+
+.calibration-horizon-group .seg-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: var(--fs-12);
+}
+
+.calibration-buckets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.calibration-bucket {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 4px;
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.calibration-bucket:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 640px) {
+  .calibration-buckets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .calibration-bucket {
+    padding: 9px 10px;
+    border-right: 1px solid var(--border);
+  }
+  .calibration-bucket:nth-child(2n) {
+    border-right: none;
+  }
+  .calibration-bucket:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .calibration-buckets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .calibration-bucket {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+  }
+  .calibration-bucket:nth-child(2n) {
+    border-right: 1px solid var(--border);
+  }
+  .calibration-bucket:last-child {
+    border-right: none;
+  }
+}
+
+.calibration-bucket-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.calibration-bucket-score {
+  font-size: var(--fs-13);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.calibration-bucket-n {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.calibration-bucket-stat {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  word-break: keep-all;
+}
+
+.calibration-bucket-stat strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.calibration-bucket-stat strong.text-up {
+  color: var(--up);
+}
+
+.calibration-bucket-stat strong.text-down {
+  color: var(--down);
+}
+
+.calibration-bucket-stat.is-muted {
+  color: var(--text-dim);
+}
+
+.calibration-sep {
+  color: var(--text-dim);
+}
+
+.calibration-verdict {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.calibration-verdict.is-mono {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.calibration-verdict.is-flat {
+  color: var(--text-muted);
+}
+
+.detail-reliability-badge {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.detail-reliability-text strong {
+  color: var(--text);
+  font-weight: 700;
+}

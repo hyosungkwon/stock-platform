@@ -538,6 +538,84 @@ def _validate_signal_performance(doc: dict, errors: list[str]) -> None:
     if not isinstance(doc.get("recent"), list):
         errors.append("[signal_performance.json] recent는 리스트여야 합니다.")
 
+    # Phase 16-B: by_score / by_ticker / calibration_meta가 있을 때만 구조 검사(하위 호환)
+    min_n = 5
+    if "calibration_meta" in doc and doc["calibration_meta"] is not None:
+        meta = doc["calibration_meta"]
+        if not isinstance(meta, dict):
+            errors.append("[signal_performance.json] calibration_meta는 dict여야 합니다.")
+        else:
+            if meta.get("mode") not in ("live", "replay_seed"):
+                errors.append(f"[signal_performance.json] calibration_meta.mode 오류: {meta.get('mode')!r}")
+            mn = meta.get("min_n")
+            if isinstance(mn, bool) or not isinstance(mn, int) or mn <= 0:
+                errors.append("[signal_performance.json] calibration_meta.min_n은 양의 정수여야 합니다.")
+            else:
+                min_n = mn
+            if not isinstance(meta.get("monotonic"), bool):
+                errors.append("[signal_performance.json] calibration_meta.monotonic은 bool이어야 합니다.")
+
+    if "by_score" in doc and doc["by_score"] is not None:
+        bs = doc["by_score"]
+        if not isinstance(bs, dict):
+            errors.append("[signal_performance.json] by_score는 dict여야 합니다.")
+        else:
+            for b in ("5", "6", "7", "8"):
+                if b not in bs or not isinstance(bs[b], dict):
+                    errors.append(f"[signal_performance.json] by_score.{b} 누락 또는 dict 아님")
+                    continue
+                row = bs[b]
+                cnt = row.get("count")
+                if isinstance(cnt, bool) or not isinstance(cnt, int) or cnt < 0:
+                    errors.append(f"[signal_performance.json] by_score.{b}.count는 0 이상 정수여야 합니다.")
+                for h in (5, 10, 20):
+                    ev_k = f"evaluated_{h}d"
+                    hr_k = f"hit_rate_{h}d_pct"
+                    ar_k = f"avg_ret_{h}d_pct"
+                    ex_k = f"avg_excess_{h}d_pct"
+                    ev = row.get(ev_k)
+                    if isinstance(ev, bool) or not isinstance(ev, int) or ev < 0:
+                        errors.append(f"[signal_performance.json] by_score.{b}.{ev_k}는 0 이상 정수여야 합니다.")
+                        continue
+                    for rk in (hr_k, ar_k):
+                        if rk not in row or not _is_num_or_null(row.get(rk)):
+                            errors.append(f"[signal_performance.json] by_score.{b}.{rk}는 숫자 또는 null이어야 합니다.")
+                    if ex_k in row and not _is_num_or_null(row.get(ex_k)):
+                        errors.append(f"[signal_performance.json] by_score.{b}.{ex_k}는 숫자 또는 null이어야 합니다.")
+                    if ev < min_n and (row.get(hr_k) is not None or row.get(ar_k) is not None):
+                        errors.append(f"[signal_performance.json] by_score.{b} {h}d 표본 부족({ev}<{min_n})은 null이어야 합니다.")
+
+    if "by_ticker" in doc and doc["by_ticker"] is not None:
+        bt = doc["by_ticker"]
+        if not isinstance(bt, dict):
+            errors.append("[signal_performance.json] by_ticker는 dict여야 합니다.")
+        else:
+            if len(bt) > 40:
+                errors.append(f"[signal_performance.json] by_ticker 길이 초과: {len(bt)} > 40")
+            for tk, row in bt.items():
+                label = f"[signal_performance.json] by_ticker.{tk}"
+                if not isinstance(row, dict):
+                    errors.append(f"{label}는 dict여야 합니다.")
+                    continue
+                if not isinstance(row.get("name"), str) or not row["name"]:
+                    errors.append(f"{label}.name 누락")
+                if not isinstance(row.get("market"), str) or not row["market"]:
+                    errors.append(f"{label}.market 누락")
+                for ik in ("count", "evaluated_5d"):
+                    v = row.get(ik)
+                    if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+                        errors.append(f"{label}.{ik}는 0 이상 정수여야 합니다.")
+                for nk in ("hit_rate_5d_pct", "avg_ret_5d_pct"):
+                    if nk not in row or not _is_num_or_null(row.get(nk)):
+                        errors.append(f"{label}.{nk}는 숫자 또는 null이어야 합니다.")
+                grade = row.get("grade")
+                if grade not in ("A", "B", "C", None):
+                    errors.append(f"{label}.grade는 A/B/C/null 중 하나여야 합니다.")
+                ev5 = row.get("evaluated_5d")
+                if isinstance(ev5, int) and not isinstance(ev5, bool) and ev5 < min_n:
+                    if row.get("hit_rate_5d_pct") is not None or row.get("avg_ret_5d_pct") is not None or grade is not None:
+                        errors.append(f"{label} 표본 부족({ev5}<{min_n})은 비율·grade가 null이어야 합니다.")
+
 
 def _validate_risk(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
