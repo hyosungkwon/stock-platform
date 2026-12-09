@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T06:34:19+09:00",
+  "generated_at": "2026-12-10T07:08:15+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -20,11 +20,11 @@
       "avg_excess_pct": 0.16
     },
     "10d": {
-      "count": 100,
-      "hit_rate_pct": 50.0,
-      "avg_ret_pct": -1.6,
-      "avg_bench_pct": -1.41,
-      "avg_excess_pct": -0.18
+      "count": 104,
+      "hit_rate_pct": 51.0,
+      "avg_ret_pct": -1.44,
+      "avg_bench_pct": -1.02,
+      "avg_excess_pct": -0.41
     },
     "20d": {
       "count": 61,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 35,
+    "tracked": 39,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -245,10 +245,10 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 170700.0,
-      "score": 5,
+      "score": -2,
       "ret_5d": 14.53,
       "excess_5d": 6.75,
-      "ret_10d": null,
+      "ret_10d": 6.85,
       "ret_20d": null,
       "origin": "replay"
     },
@@ -278,7 +278,7 @@
       "score": 2,
       "ret_5d": -4.97,
       "excess_5d": -12.75,
-      "ret_10d": null,
+      "ret_10d": 4.45,
       "ret_20d": null,
       "origin": "replay"
     }
@@ -391,6 +391,50 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 31600.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "HD",
+      "code": "HD",
+      "name": "Home Depot",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 350.62,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "LOW",
+      "code": "LOW",
+      "name": "Lowe's",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 235.15,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "COST",
+      "code": "COST",
+      "name": "Costco",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 1081.25,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-10",
+      "ticker": "SBUX",
+      "code": "SBUX",
+      "name": "Starbucks",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 108.08,
       "score": 5,
       "origin": "live"
     },
@@ -672,31 +716,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 20,
-      "evaluated_5d": 20,
-      "hit_rate_5d_pct": 60.0,
-      "avg_ret_5d_pct": 1.32,
-      "avg_excess_5d_pct": 2.12,
-      "evaluated_10d": 17,
-      "hit_rate_10d_pct": 47.1,
-      "avg_ret_10d_pct": -2.92,
-      "avg_excess_10d_pct": 0.12,
-      "evaluated_20d": 10,
-      "hit_rate_20d_pct": 70.0,
-      "avg_ret_20d_pct": -3.3,
-      "avg_excess_20d_pct": 1.16
+      "count": 24,
+      "evaluated_5d": 24,
+      "hit_rate_5d_pct": 54.2,
+      "avg_ret_5d_pct": -0.9,
+      "avg_excess_5d_pct": 0.45,
+      "evaluated_10d": 22,
+      "hit_rate_10d_pct": 45.5,
+      "avg_ret_10d_pct": -3.36,
+      "avg_excess_10d_pct": -1.21,
+      "evaluated_20d": 14,
+      "hit_rate_20d_pct": 64.3,
+      "avg_ret_20d_pct": -2.87,
+      "avg_excess_20d_pct": 1.05
     },
     "6": {
-      "count": 7,
-      "evaluated_5d": 7,
-      "hit_rate_5d_pct": 85.7,
-      "avg_ret_5d_pct": 2.57,
-      "avg_excess_5d_pct": 0.81,
-      "evaluated_10d": 6,
-      "hit_rate_10d_pct": 66.7,
-      "avg_ret_10d_pct": 0.78,
-      "avg_excess_10d_pct": -0.22,
-      "evaluated_20d": 3,
+      "count": 4,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "avg_excess_5d_pct": null,
+      "evaluated_10d": 3,
+      "hit_rate_10d_pct": null,
+      "avg_ret_10d_pct": null,
+      "avg_excess_10d_pct": null,
+      "evaluated_20d": 2,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1097,7 +1141,7 @@
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": true,
-    "note": "점수가 높을수록 5일 기대수익이 높습니다"
+    "monotonic": false,
+    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
   }
 }
