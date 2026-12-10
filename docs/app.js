@@ -693,8 +693,24 @@ async function init() {
   }, 60000);
 
   // Phase 13-5: PWA Service Worker 등록 (오프라인 스냅샷 캐시 + 앱 셸 즉시 로딩)
+  // updateViaCache:'none' — sw.js 자체를 HTTP 캐시에 가두지 않고 매번 새로 확인한다.
+  // (GitHub Pages 의 max-age=600 때문에 배포 후 최대 10분 옛 JS 가 보이던 문제 대응)
   if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker
+      .register("./sw.js", { updateViaCache: "none" })
+      .then(() => {
+        // 새 배포로 워커가 교체되면 한 번만 새로고침해 새 app.js·style.css 를 받는다.
+        // (첫 방문 설치는 새로고침하지 않는다 — 비교할 이전 화면이 없다.)
+        if (!hadController) return;
+        let reloading = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (reloading) return;
+          reloading = true;
+          window.location.reload();
+        });
+      })
+      .catch(() => {});
   }
 }
 
