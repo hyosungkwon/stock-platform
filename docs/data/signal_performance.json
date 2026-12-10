@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T11:08:18+09:00",
+  "generated_at": "2026-12-10T11:38:08+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -14,24 +14,24 @@
   "summary": {
     "5d": {
       "count": 120,
-      "hit_rate_pct": 50.8,
-      "avg_ret_pct": -0.52,
-      "avg_bench_pct": -0.86,
-      "avg_excess_pct": 0.34
+      "hit_rate_pct": 49.2,
+      "avg_ret_pct": -0.62,
+      "avg_bench_pct": -0.8,
+      "avg_excess_pct": 0.19
     },
     "10d": {
-      "count": 100,
+      "count": 102,
       "hit_rate_pct": 48.0,
-      "avg_ret_pct": -2.17,
-      "avg_bench_pct": -1.63,
-      "avg_excess_pct": -0.54
+      "avg_ret_pct": -2.13,
+      "avg_bench_pct": -1.33,
+      "avg_excess_pct": -0.8
     },
     "20d": {
-      "count": 67,
-      "hit_rate_pct": 35.8,
-      "avg_ret_pct": -5.54,
-      "avg_bench_pct": -5.28,
-      "avg_excess_pct": -0.25
+      "count": 63,
+      "hit_rate_pct": 36.5,
+      "avg_ret_pct": -5.76,
+      "avg_bench_pct": -5.03,
+      "avg_excess_pct": -0.74
     }
   },
   "live_summary": {
@@ -44,9 +44,9 @@
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
       "count": 102,
-      "hit_rate_5d_pct": 51.0,
-      "avg_ret_5d_pct": -0.86,
-      "avg_excess_5d_pct": 0.19
+      "hit_rate_5d_pct": 49.0,
+      "avg_ret_5d_pct": -0.98,
+      "avg_excess_5d_pct": 0.01
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -65,9 +65,54 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
+      "score": 2,
+      "ret_5d": 1.83,
+      "excess_5d": 3.38,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-02",
+      "ticker": "AXP",
+      "code": "AXP",
+      "name": "American Express",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 320.43,
+      "score": -1,
+      "ret_5d": -2.72,
+      "excess_5d": -0.81,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-02",
+      "ticker": "MCD",
+      "code": "MCD",
+      "name": "McDonald's",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 278.6,
       "score": 4,
-      "ret_5d": 1.22,
-      "excess_5d": 3.39,
+      "ret_5d": 1.33,
+      "excess_5d": 3.24,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-02",
+      "ticker": "TMO",
+      "code": "TMO",
+      "name": "Thermo Fisher",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 702.5,
+      "score": 5,
+      "ret_5d": -0.87,
+      "excess_5d": 1.04,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -80,7 +125,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 464500.0,
-      "score": 2,
+      "score": 5,
       "ret_5d": -0.32,
       "excess_5d": -1.2,
       "ret_10d": null,
@@ -95,7 +140,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 295.0,
-      "score": 2,
+      "score": 1,
       "ret_5d": -6.38,
       "excess_5d": -4.39,
       "ret_10d": null,
@@ -110,9 +155,24 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 322.5,
-      "score": 5,
+      "score": 1,
       "ret_5d": -4.47,
       "excess_5d": -2.48,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-01",
+      "ticker": "JEPI",
+      "code": "JEPI",
+      "name": "커버드콜 ETF",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 56.79,
+      "score": 2,
+      "ret_5d": -0.69,
+      "excess_5d": 1.3,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -125,7 +185,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 62.15,
-      "score": 2,
+      "score": 4,
       "ret_5d": 4.09,
       "excess_5d": 5.7,
       "ret_10d": null,
@@ -140,7 +200,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 138.48,
-      "score": 5,
+      "score": 2,
       "ret_5d": -1.78,
       "excess_5d": -0.17,
       "ret_10d": null,
@@ -155,7 +215,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 323.94,
-      "score": 4,
+      "score": 6,
       "ret_5d": 3.98,
       "excess_5d": 4.01,
       "ret_10d": null,
@@ -170,7 +230,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 400.0,
-      "score": 3,
+      "score": 5,
       "ret_5d": 2.66,
       "excess_5d": 2.69,
       "ret_10d": null,
@@ -185,7 +245,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 59.0,
-      "score": 3,
+      "score": 2,
       "ret_5d": -2.53,
       "excess_5d": -2.5,
       "ret_10d": null,
@@ -199,8 +259,8 @@
       "name": "배당 ETF",
       "market": "US",
       "source": "buy_signal",
-      "entry_price": 35.67,
-      "score": 5,
+      "entry_price": 35.39,
+      "score": 2,
       "ret_5d": 0.11,
       "excess_5d": 0.14,
       "ret_10d": null,
@@ -215,70 +275,10 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 243.47,
-      "score": 6,
+      "score": 2,
       "ret_5d": 12.81,
       "excess_5d": 9.67,
       "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-11-25",
-      "ticker": "032640.KS",
-      "code": "032640",
-      "name": "LG유플러스",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 15290.0,
-      "score": 2,
-      "ret_5d": -4.97,
-      "excess_5d": -12.75,
-      "ret_10d": 4.45,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-11-25",
-      "ticker": "LMT",
-      "code": "LMT",
-      "name": "Lockheed Martin",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 595.71,
-      "score": 2,
-      "ret_5d": 3.79,
-      "excess_5d": 0.65,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-11-25",
-      "ticker": "326030.KS",
-      "code": "326030",
-      "name": "SK바이오팜",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 89500.0,
-      "score": 4,
-      "ret_5d": 3.46,
-      "excess_5d": -4.32,
-      "ret_10d": 1.12,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-11-25",
-      "ticker": "302440.KS",
-      "code": "302440",
-      "name": "SK바이오사이언스",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 40200.0,
-      "score": 3,
-      "ret_5d": -2.99,
-      "excess_5d": -10.77,
-      "ret_10d": -2.36,
       "ret_20d": null,
       "origin": "replay"
     }
@@ -859,38 +859,38 @@
   ],
   "by_score": {
     "5": {
-      "count": 27,
-      "evaluated_5d": 27,
-      "hit_rate_5d_pct": 55.6,
-      "avg_ret_5d_pct": -1.28,
-      "avg_excess_5d_pct": -0.82,
-      "evaluated_10d": 23,
-      "hit_rate_10d_pct": 47.8,
-      "avg_ret_10d_pct": -2.84,
-      "avg_excess_10d_pct": -1.0,
-      "evaluated_20d": 16,
-      "hit_rate_20d_pct": 50.0,
-      "avg_ret_20d_pct": -4.89,
-      "avg_excess_20d_pct": 0.45
+      "count": 28,
+      "evaluated_5d": 28,
+      "hit_rate_5d_pct": 42.9,
+      "avg_ret_5d_pct": -1.76,
+      "avg_excess_5d_pct": 0.27,
+      "evaluated_10d": 25,
+      "hit_rate_10d_pct": 48.0,
+      "avg_ret_10d_pct": -3.83,
+      "avg_excess_10d_pct": -2.02,
+      "evaluated_20d": 15,
+      "hit_rate_20d_pct": 33.3,
+      "avg_ret_20d_pct": -9.78,
+      "avg_excess_20d_pct": -4.56
     },
     "6": {
-      "count": 5,
-      "evaluated_5d": 5,
-      "hit_rate_5d_pct": 80.0,
-      "avg_ret_5d_pct": 3.0,
-      "avg_excess_5d_pct": 2.33,
+      "count": 4,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "avg_excess_5d_pct": null,
       "evaluated_10d": 3,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
       "avg_excess_10d_pct": null,
-      "evaluated_20d": 1,
+      "evaluated_20d": 2,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
     },
     "7": {
-      "count": 0,
-      "evaluated_5d": 0,
+      "count": 1,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "avg_excess_5d_pct": null,
@@ -923,8 +923,26 @@
     "006400": {
       "name": "삼성SDI",
       "market": "KR",
-      "count": 4,
-      "evaluated_5d": 4,
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "JEPI": {
+      "name": "커버드콜 ETF",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "TMO": {
+      "name": "Thermo Fisher",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -1010,15 +1028,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "138040": {
-      "name": "메리츠금융지주",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
@@ -1091,15 +1100,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "JEPI": {
-      "name": "커버드콜 ETF",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "KO": {
       "name": "Coca-Cola",
       "market": "US",
@@ -1120,15 +1120,6 @@
     },
     "MSFT": {
       "name": "Microsoft",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "TMO": {
-      "name": "Thermo Fisher",
       "market": "US",
       "count": 2,
       "evaluated_5d": 2,
@@ -1279,12 +1270,21 @@
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
+    },
+    "086280": {
+      "name": "현대글로비스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
     }
   },
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": true,
-    "note": "점수가 높을수록 5일 기대수익이 높습니다"
+    "monotonic": false,
+    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
   }
 }

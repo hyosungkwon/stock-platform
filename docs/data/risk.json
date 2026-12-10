@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T11:08:18+09:00",
+  "generated_at": "2026-12-10T11:38:08+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-10T11:08:18+09:00",
-    "signals_generated_at": "2026-12-10T11:08:18+09:00"
+    "sim_generated_at": "2026-12-10T11:38:08+09:00",
+    "signals_generated_at": "2026-12-10T11:38:08+09:00"
   },
   "totals": {
-    "sim_total_krw": 10342585,
+    "sim_total_krw": 10349779,
     "cash_krw": 1722958,
-    "cash_pct": 16.7,
-    "stock_pct": 83.3,
-    "usdkrw": 1320.58
+    "cash_pct": 16.6,
+    "stock_pct": 83.4,
+    "usdkrw": 1318.85
   },
   "exposure": {
     "by_market": {
-      "KR": 61.6,
-      "US": 38.4
+      "KR": 61.8,
+      "US": 38.2
     },
     "by_currency": {
-      "KRW": 68.0,
-      "USD": 32.0
+      "KRW": 68.2,
+      "USD": 31.8
     },
     "by_sector": {
-      "건설": 20.8,
+      "건설": 20.9,
       "물류": 20.6,
-      "엔터": 20.2,
-      "소비재": 20.0,
+      "엔터": 20.3,
+      "소비재": 19.8,
       "헬스케어": 18.4
     },
     "hhi_sector": 0.2004,
@@ -33,11 +33,11 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 20.4,
+    "portfolio_annual_pct": 23.2,
     "positions": {
       "028050.KS": 67.4,
       "086280.KS": 50.8,
-      "035900.KQ": 57.3,
+      "035900.KQ": 57.2,
       "SBUX": 26.7,
       "GILD": 27.8
     }
@@ -45,23 +45,23 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 206852,
+    "budget_krw": 206996,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63440.0,
-        "stop_distance_pct": 4.6,
-        "allowed_shares": 67,
+        "stop_price": 63460.0,
+        "stop_distance_pct": 5.14,
+        "allowed_shares": 60,
         "shares": 27,
-        "diff_shares": 40,
+        "diff_shares": 33,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 206515.0,
-        "stop_distance_pct": 6.77,
+        "stop_price": 206540.0,
+        "stop_distance_pct": 6.96,
         "allowed_shares": 13,
         "shares": 8,
         "diff_shares": 5,
@@ -70,31 +70,31 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 42859.0,
-        "stop_distance_pct": 9.1,
-        "allowed_shares": 48,
+        "stop_price": 42868.0,
+        "stop_distance_pct": 9.37,
+        "allowed_shares": 46,
         "shares": 37,
-        "diff_shares": 11,
+        "diff_shares": 9,
         "verdict": "room"
       },
       {
         "ticker": "SBUX",
         "name": "Starbucks",
-        "stop_price": 107.96,
-        "stop_distance_pct": 0.54,
-        "allowed_shares": 265,
+        "stop_price": 104.24,
+        "stop_distance_pct": 3.55,
+        "allowed_shares": 40,
         "shares": 12,
-        "diff_shares": 253,
+        "diff_shares": 28,
         "verdict": "room"
       },
       {
         "ticker": "GILD",
         "name": "Gilead",
         "stop_price": 164.8,
-        "stop_distance_pct": 4.03,
-        "allowed_shares": 22,
+        "stop_distance_pct": 3.95,
+        "allowed_shares": 23,
         "shares": 7,
-        "diff_shares": 15,
+        "diff_shares": 16,
         "verdict": "room"
       }
     ]
@@ -104,15 +104,15 @@
       "ticker": "CASH",
       "name": "현금",
       "action": "확대",
-      "current_pct": 16.7,
+      "current_pct": 16.6,
       "target_pct": 20.0,
-      "delta_krw": 345559,
-      "text": "현금 16.7% → 20.0% (확대 35만원)"
+      "delta_krw": 346998,
+      "text": "현금 16.6% → 20.0% (확대 35만원)"
     }
   ],
   "summary_lines": [
-    "현금 16.7% · 국내 62% · 건설 21%",
-    "포트폴리오 변동성 20.4%/년",
+    "현금 16.6% · 국내 62% · 건설 21%",
+    "포트폴리오 변동성 23.2%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
