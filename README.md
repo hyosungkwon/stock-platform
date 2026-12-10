@@ -107,6 +107,12 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🧮 최적화 · P1 보강 — 누적 실현손익 분리 · 서비스워커 캐시 자동 갱신 (2026-12-11)
+
+- **① 전체 원장 기준 누적 실현손익 (`core/snapshot.py` · `core/journal.py` · `docs/js/sim.js`)**: 스냅샷 `trades[]`는 최근 60건만 남기므로 `sim.stats`(승률·평균·실현손익)도 창 기준이었고, 청산이 60건을 넘으면 누적 실현손익이 원장과 벌어질 수 있었습니다. 이제 `stats.closed_trades_total`(전체 청산 건수)·`stats.realized_pnl_krw_total`(전체 원장 실현손익)을 이전 스냅샷의 누적값 + 이번 틱 신규 매도(자동·수동 주문)로 이어 계산하고, `stats.window`(`trades_max`·`closed_trades`·`truncated`)로 창과 누적을 구분합니다. `sim_history`의 실현손익과 매매일지 요약(`closed_trades_total`·`realized_pnl_krw_total`·`window_truncated`)도 누적 기준이며, 화면은 누적값을 쓰고 승률·평균에는 "최근 60건 창 기준"을 병기합니다. 테스트 `tests/test_phase18_sim_ledger_totals.py` 4건.
+- **② 서비스워커 캐시 자동 갱신 (`docs/sw.js` · `docs/app.js` · `scripts/bump_sw_cache.py`)**: `SW_VERSION`을 캐시 이름에 넣고(이번 배포에서 `2026-12-11a`), 셸 문서·코드(`index.html`·`app.js`·`style.css`)는 Network-First로 바꿔 온라인에서는 배포 즉시 새 코드를 받도록 했습니다. 등록은 `{ updateViaCache: 'none' }` + 새 워커 활성화 시 1회 새로고침. 코드 배포 시 `python scripts/bump_sw_cache.py`로 버전을 올립니다(`--check`로 현재 버전 확인). 테스트 `tests/test_phase13_pwa.py`에 캐시 버전·Network-First·등록 옵션 검증 추가.
+- **③ P1/P2 UI 계약 고정 (`tests/test_phase19_ui_contracts.py`)**: `📍 가격선 근접` 배지(신호 등급과 별개)·`.chip-row` 가로 스크롤 페이드·차트 X축 연도 표기·실현손익 누적값 사용을 회귀 테스트로 고정했습니다.
+
 ## 🧭 Phase 16 — 포트폴리오 리스크·리밸런싱 · 신호 점수 캘리브레이션 (16-A·16-B 완료 · 2026-12-10)
 
 - **① 리스크·리밸런싱 대시보드 (`core/risk.py` · `docs/data/risk.json` · `docs/js/risk.js`)**: `sim.json`·`signals.json`·`detail/*.json`·`charts/*.json`을 읽기 전용으로 소비해 현금/주식·시장(KR/US)·통화(KRW/USD 환산)·섹터 비중과 HHI 집중도, 집중 경고(최대 5건: `SINGLE`/`SECTOR`/`CURRENCY`/`CASH_LOW`), 최근 60종가 연율 변동성·공통 30거래일 공분산 기반 포트폴리오 변동성(`series` 없으면 `null`, 추정 금지), 60일 피어슨 고상관(`|ρ| ≥ 0.7`, 상위 3쌍), 손절 이격·1회 리스크 예산(허용 수량 `room`/`over`/`unknown`), 동일가중 리밸런싱 제안(현금 줄 포함, 3% 이상 괴리 최대 3건, 자동 주문 생성 금지)을 산출합니다.
