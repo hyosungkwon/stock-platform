@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T13:38:27+09:00",
+  "generated_at": "2026-12-10T14:08:05+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 63,
       "hit_rate_pct": 36.5,
-      "avg_ret_pct": -5.74,
+      "avg_ret_pct": -5.76,
       "avg_bench_pct": -5.02,
-      "avg_excess_pct": -0.72
+      "avg_excess_pct": -0.74
     }
   },
   "live_summary": {
-    "tracked": 52,
+    "tracked": 53,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -46,7 +46,7 @@
       "count": 102,
       "hit_rate_5d_pct": 49.0,
       "avg_ret_5d_pct": -0.98,
-      "avg_excess_5d_pct": 0.01
+      "avg_excess_5d_pct": 0.0
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -66,8 +66,8 @@
       "source": "buy_signal",
       "entry_price": 65700.0,
       "score": 4,
-      "ret_5d": 1.52,
-      "excess_5d": 3.01,
+      "ret_5d": 1.37,
+      "excess_5d": 2.79,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -125,7 +125,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 464500.0,
-      "score": 1,
+      "score": 5,
       "ret_5d": -0.32,
       "excess_5d": -1.2,
       "ret_10d": null,
@@ -572,6 +572,17 @@
     },
     {
       "date": "2026-12-10",
+      "ticker": "042660.KS",
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 51400.0,
+      "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-10",
       "ticker": "005930.KS",
       "code": "005930",
       "name": "삼성전자",
@@ -859,19 +870,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 27,
-      "evaluated_5d": 27,
-      "hit_rate_5d_pct": 40.7,
-      "avg_ret_5d_pct": -1.66,
-      "avg_excess_5d_pct": 0.15,
-      "evaluated_10d": 25,
-      "hit_rate_10d_pct": 40.0,
-      "avg_ret_10d_pct": -4.94,
-      "avg_excess_10d_pct": -2.83,
-      "evaluated_20d": 16,
-      "hit_rate_20d_pct": 37.5,
-      "avg_ret_20d_pct": -9.44,
-      "avg_excess_20d_pct": -4.28
+      "count": 30,
+      "evaluated_5d": 30,
+      "hit_rate_5d_pct": 36.7,
+      "avg_ret_5d_pct": -2.45,
+      "avg_excess_5d_pct": -0.46,
+      "evaluated_10d": 27,
+      "hit_rate_10d_pct": 40.7,
+      "avg_ret_10d_pct": -4.95,
+      "avg_excess_10d_pct": -3.02,
+      "evaluated_20d": 17,
+      "hit_rate_20d_pct": 35.3,
+      "avg_ret_20d_pct": -9.87,
+      "avg_excess_20d_pct": -4.81
     },
     "6": {
       "count": 4,
