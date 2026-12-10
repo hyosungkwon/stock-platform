@@ -1,6 +1,6 @@
 import { WL_DEFAULT_LIMIT } from "./constants.js";
 import { findSignal, loadMySim, state } from "./state.js";
-import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, fmtRelativeTime, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel, winRateParts } from "./utils.js";
+import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtKstStampFull, fmtNum, fmtPct, fmtPrice, fmtRelativeTime, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel, winRateParts } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 
 export function computeMarketSummary() {
@@ -706,7 +706,7 @@ export function renderOptionalCards(aiBrief) {
       // AI 코멘트는 하루 1회 생성된다(P0-2). 생성 시각과 경과 시간을 함께 적고,
       // 3시간 넘게 지난 코멘트는 '오래된 코멘트'로 표시해 현재 시세와 혼동하지 않게 한다.
       const provider = aiBrief.provider ? aiBrief.provider.toUpperCase() : "AI";
-      const stamp = fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "");
+      const stamp = fmtKstStampFull(aiBrief.generated_at);
       const ago = fmtRelativeTime(aiBrief.generated_at);
       const ageMin = aiBrief.generated_at ? (Date.now() - new Date(aiBrief.generated_at).getTime()) / 60000 : NaN;
       const stale = Number.isFinite(ageMin) && ageMin >= 180;

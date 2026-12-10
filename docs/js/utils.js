@@ -584,3 +584,27 @@ export function buildTpSlGaugeHtml(cur, sl, tp, currency = "KRW") {
       <div class="pos-tp-sl-dot" style="left:${pct}%"></div>
     </div>`;
 }
+
+/** 미국 정규장 '마지막 종가' 날짜(MM-DD, ET 기준). 스냅샷 시각이 ET 16:00 이전이면 그 전 거래일. */
+export function lastUsCloseLabel(iso) {
+  if (!iso) return "";
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date(iso));
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    let d = new Date(`${map.year}-${map.month}-${map.day}T12:00:00Z`);
+    const mins = Number(map.hour) * 60 + Number(map.minute);
+    if (mins < 16 * 60) d = new Date(d.getTime() - 86400000);
+    while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d = new Date(d.getTime() - 86400000);
+    return `${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+  } catch {
+    return "";
+  }
+}

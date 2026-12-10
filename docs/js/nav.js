@@ -1,6 +1,6 @@
 import { EXTRA_FILTER_LABELS } from "./constants.js";
 import { appActions, findSignal, state } from "./state.js";
-import { evaluateFreshness, fmtFreshStamp, fmtKstDateTime, fmtKstStampFull, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime } from "./utils.js";
+import { evaluateFreshness, fmtFreshStamp, fmtKstDateTime, fmtKstStampFull, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime, lastUsCloseLabel } from "./utils.js";
 
 export function updateTopbarHeightVar() {
   const topbar = document.querySelector(".topbar");
@@ -138,8 +138,7 @@ export function syncPinFavButtons() {
 
 // 데이터 출처·지연 안내(P0-2): 가격은 Yahoo Finance(yfinance) 수집값이라 지연·오류가 있을 수 있고,
 // 국내는 KRX 정규장 종가, 미국은 전일(ET) 종가 기준이다. 기준 날짜·시각과 함께 항상 보여 준다.
-const DATA_SOURCE_NOTE =
-  "가격 출처 Yahoo Finance(지연·오류 가능) · 국내 KRX 종가 · 미국 전일(ET) 종가 · 투자 권유 아님";
+const DATA_SOURCE_NOTE = "가격 출처 Yahoo Finance(지연·오류 가능) · 국내 KRX 종가 · 투자 권유 아님";
 
 function updateDataNote(iso, phase, isAfterClose) {
   const el = document.getElementById("data-source-note");
@@ -149,7 +148,9 @@ function updateDataNote(iso, phase, isAfterClose) {
     return;
   }
   const snapshotLabel = phase === "live" ? "장중 스냅샷" : isAfterClose ? "마감 스냅샷" : "정산 스냅샷";
-  el.textContent = `기준 ${fmtKstStampFull(iso)} ${snapshotLabel} · ${DATA_SOURCE_NOTE}`;
+  const usClose = lastUsCloseLabel(iso);
+  const usPart = usClose ? ` · 미국 ${usClose} 종가(ET)` : "";
+  el.textContent = `기준 ${fmtKstStampFull(iso)} ${snapshotLabel}${usPart} · ${DATA_SOURCE_NOTE}`;
 }
 
 export function updateTopbarFreshness(iso) {
