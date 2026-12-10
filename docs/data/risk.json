@@ -1,30 +1,30 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T14:08:05+09:00",
+  "generated_at": "2026-12-10T14:38:23+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-10T14:08:05+09:00",
-    "signals_generated_at": "2026-12-10T14:08:05+09:00"
+    "sim_generated_at": "2026-12-10T14:38:23+09:00",
+    "signals_generated_at": "2026-12-10T14:38:23+09:00"
   },
   "totals": {
-    "sim_total_krw": 10343952,
+    "sim_total_krw": 10333451,
     "cash_krw": 1722958,
     "cash_pct": 16.7,
     "stock_pct": 83.3,
-    "usdkrw": 1320.0
+    "usdkrw": 1320.7
   },
   "exposure": {
     "by_market": {
-      "KR": 61.8,
-      "US": 38.2
+      "KR": 61.7,
+      "US": 38.3
     },
     "by_currency": {
       "KRW": 68.1,
       "USD": 31.9
     },
     "by_sector": {
-      "건설": 20.8,
+      "건설": 20.9,
       "물류": 20.5,
-      "엔터": 20.4,
+      "엔터": 20.3,
       "소비재": 19.9,
       "헬스케어": 18.4
     },
@@ -45,23 +45,23 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 206879,
+    "budget_krw": 206669,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63445.0,
-        "stop_distance_pct": 4.74,
-        "allowed_shares": 65,
+        "stop_price": 63440.0,
+        "stop_distance_pct": 4.6,
+        "allowed_shares": 67,
         "shares": 27,
-        "diff_shares": 38,
+        "diff_shares": 40,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 206490.0,
-        "stop_distance_pct": 6.57,
+        "stop_price": 206465.0,
+        "stop_distance_pct": 6.37,
         "allowed_shares": 14,
         "shares": 8,
         "diff_shares": 6,
@@ -70,11 +70,11 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 42878.0,
-        "stop_distance_pct": 9.73,
-        "allowed_shares": 44,
+        "stop_price": 42871.0,
+        "stop_distance_pct": 9.46,
+        "allowed_shares": 46,
         "shares": 37,
-        "diff_shares": 7,
+        "diff_shares": 9,
         "verdict": "room"
       },
       {
@@ -106,8 +106,8 @@
       "action": "확대",
       "current_pct": 16.7,
       "target_pct": 20.0,
-      "delta_krw": 345832,
-      "text": "현금 16.7% → 20.0% (확대 35만원)"
+      "delta_krw": 343732,
+      "text": "현금 16.7% → 20.0% (확대 34만원)"
     }
   ],
   "summary_lines": [
