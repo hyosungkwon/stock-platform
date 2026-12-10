@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T15:08:09+09:00",
+  "generated_at": "2026-12-10T15:38:32+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,9 +29,9 @@
     "20d": {
       "count": 63,
       "hit_rate_pct": 36.5,
-      "avg_ret_pct": -5.74,
+      "avg_ret_pct": -5.75,
       "avg_bench_pct": -5.02,
-      "avg_excess_pct": -0.72
+      "avg_excess_pct": -0.73
     }
   },
   "live_summary": {
@@ -46,7 +46,7 @@
       "count": 102,
       "hit_rate_5d_pct": 49.0,
       "avg_ret_5d_pct": -0.98,
-      "avg_excess_5d_pct": 0.01
+      "avg_excess_5d_pct": 0.0
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -66,8 +66,8 @@
       "source": "buy_signal",
       "entry_price": 65700.0,
       "score": 4,
-      "ret_5d": 1.52,
-      "excess_5d": 2.96,
+      "ret_5d": 1.37,
+      "excess_5d": 2.68,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -870,19 +870,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 22,
-      "evaluated_5d": 22,
-      "hit_rate_5d_pct": 40.9,
-      "avg_ret_5d_pct": -1.37,
-      "avg_excess_5d_pct": 0.66,
-      "evaluated_10d": 20,
-      "hit_rate_10d_pct": 40.0,
-      "avg_ret_10d_pct": -5.35,
-      "avg_excess_10d_pct": -2.52,
+      "count": 23,
+      "evaluated_5d": 23,
+      "hit_rate_5d_pct": 43.5,
+      "avg_ret_5d_pct": -0.36,
+      "avg_excess_5d_pct": 1.12,
+      "evaluated_10d": 21,
+      "hit_rate_10d_pct": 42.9,
+      "avg_ret_10d_pct": -4.77,
+      "avg_excess_10d_pct": -2.34,
       "evaluated_20d": 14,
       "hit_rate_20d_pct": 35.7,
-      "avg_ret_20d_pct": -9.3,
-      "avg_excess_20d_pct": -4.09
+      "avg_ret_20d_pct": -9.02,
+      "avg_excess_20d_pct": -3.82
     },
     "6": {
       "count": 4,

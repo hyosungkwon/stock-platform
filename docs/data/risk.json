@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T15:08:09+09:00",
+  "generated_at": "2026-12-10T15:38:32+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-10T15:08:09+09:00",
-    "signals_generated_at": "2026-12-10T15:08:09+09:00"
+    "sim_generated_at": "2026-12-10T15:38:32+09:00",
+    "signals_generated_at": "2026-12-10T15:38:32+09:00"
   },
   "totals": {
-    "sim_total_krw": 10335627,
+    "sim_total_krw": 10336525,
     "cash_krw": 1722958,
     "cash_pct": 16.7,
     "stock_pct": 83.3,
-    "usdkrw": 1320.15
+    "usdkrw": 1320.85
   },
   "exposure": {
     "by_market": {
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 206713,
+    "budget_krw": 206731,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63450.0,
-        "stop_distance_pct": 4.87,
-        "allowed_shares": 63,
+        "stop_price": 63445.0,
+        "stop_distance_pct": 4.74,
+        "allowed_shares": 65,
         "shares": 27,
-        "diff_shares": 36,
+        "diff_shares": 38,
         "verdict": "room"
       },
       {
@@ -70,8 +70,8 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 42868.0,
-        "stop_distance_pct": 9.37,
+        "stop_price": 42871.0,
+        "stop_distance_pct": 9.46,
         "allowed_shares": 46,
         "shares": 37,
         "diff_shares": 9,
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 16.7,
       "target_pct": 20.0,
-      "delta_krw": 344167,
+      "delta_krw": 344347,
       "text": "현금 16.7% → 20.0% (확대 34만원)"
     }
   ],
