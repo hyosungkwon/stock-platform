@@ -29,17 +29,30 @@ def _load(name: str) -> dict:
 
 
 def test_realized_pnl_matches_trade_ledger():
-    """실현손익은 거래 원장 합계와 같아야 한다(+258,105 vs +261,314 불일치 재발 방지)."""
+    """실현손익은 거래 원장 합계와 같아야 한다(+258,105 vs +261,314 불일치 재발 방지).
+
+    창(최근 60건) 값은 `stats.realized_pnl_krw`, 전체 원장 누적은
+    `stats.realized_pnl_krw_total` 이다. sim_history 는 누적 값을 쓴다.
+    """
     sim = _load("sim.json")
     sells = [t for t in sim.get("trades") or [] if t.get("action") == "SELL"]
     ledger = round(sum(float(t.get("net_pnl_krw") or 0) for t in sells))
     stats = sim.get("stats") or {}
     assert int(stats.get("realized_pnl_krw") or 0) == ledger
 
+    total = stats.get("realized_pnl_krw_total")
+    if total is not None:
+        # 누적은 창 합계보다 크거나 같다(창 밖 거래 손익 포함).
+        assert int(total) >= ledger
+        closed_total = stats.get("closed_trades_total")
+        if closed_total is not None:
+            assert int(closed_total) >= int(stats.get("closed_trades") or 0)
+
+    expected_realized = int(total) if total is not None else ledger
     hist = _load("sim_history.json")
     init = int(hist.get("initial_capital_krw") or sim.get("initial_capital_krw"))
     last = (hist.get("points") or [])[-1]
-    assert int(last.get("realized_pnl_krw") or 0) == ledger
+    assert int(last.get("realized_pnl_krw") or 0) == expected_realized
     assert (
         int(last["realized_pnl_krw"]) + int(last["unrealized_pnl_krw"]) + int(last.get("other_pnl_krw") or 0)
         == int(last["sim_total_krw"]) - init

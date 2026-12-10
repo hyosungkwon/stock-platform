@@ -136,7 +136,7 @@ export function renderSimJournal() {
 
   if (subEl) {
     const openCnt = Number(doc.summary?.open_positions ?? 0);
-    const totalClosed = Number(doc.summary?.closed_trades ?? 0);
+    const totalClosed = Number(doc.summary?.closed_trades_total ?? doc.summary?.closed_trades ?? 0);
     subEl.textContent = `청산 ${totalClosed}건 · 보유 중 ${openCnt}종목`;
   }
 
@@ -165,16 +165,22 @@ export function renderSimJournal() {
   }
 
   // 상단 4 KPI 칩
-  const pnlKrw = Number(curBlock.realized_pnl_krw ?? 0);
-  const closedCnt = Number(curBlock.closed_trades ?? 0);
+  // 전체 탭의 누적 실현손익·청산 건수는 전체 원장 누적값을 쓴다(창 밖 거래 포함).
+  // 승률·평균 보유일·라운드트립 목록은 스냅샷에 남는 최근 60건 창 기준이다.
+  const windowTruncated = isAll && curBlock.window_truncated === true;
+  const windowMax = Number(doc.summary?.window_trades_max || 60);
+  const pnlKrw = Number(isAll ? curBlock.realized_pnl_krw_total ?? curBlock.realized_pnl_krw ?? 0 : curBlock.realized_pnl_krw ?? 0);
+  const closedCnt = Number(isAll ? curBlock.closed_trades_total ?? curBlock.closed_trades ?? 0 : curBlock.closed_trades ?? 0);
   const winRate = curBlock.win_rate_pct;
   const avgHold = curBlock.avg_hold_days;
 
   const pnlLabel = isAll ? "누적 실현손익" : "이번 달 손익";
-  const winLabel = isAll ? "전체 승률" : "이번 달 승률";
+  const winLabel = isAll ? (windowTruncated ? `전체 승률 (최근 ${windowMax}건)` : "전체 승률") : "이번 달 승률";
   // 청산 5건 미만이면 % 대신 건수만 보여 준다(P0-3).
+  // 승률의 표본은 승률을 계산한 창(최근 60건)의 청산 건수여야 한다.
+  const winSampleN = isAll && windowTruncated ? Number(curBlock.closed_trades ?? 0) : closedCnt;
   const winTxt =
-    closedCnt === 0 || winRate == null ? "청산 없음" : winRateParts(winRate, closedCnt).text;
+    closedCnt === 0 || winRate == null ? "청산 없음" : winRateParts(winRate, winSampleN).text;
   const holdTxt = closedCnt === 0 || avgHold == null ? "—" : `${fmtNum(avgHold, 1)}일`;
 
   const pnlDelta = prevBlock
@@ -186,9 +192,9 @@ export function renderSimJournal() {
 
   const kpis = [
     [pnlLabel, closedCnt > 0 || pnlKrw !== 0 ? fmtSignedKrw(pnlKrw) : "0원", pnlDelta, pctClass(pnlKrw)],
-    [winLabel, winTxt, winDelta, closedCnt > 0 && winRate >= 50 ? "text-up" : ""],
+    [winLabel, winTxt, windowTruncated ? `최근 ${windowMax}건 창 기준` : winDelta, closedCnt > 0 && winRate >= 50 ? "text-up" : ""],
     ["청산 거래", `${closedCnt}건`, cntDelta, ""],
-    ["평균 보유일", holdTxt, holdDelta, ""],
+    ["평균 보유일", holdTxt, windowTruncated ? `최근 ${windowMax}건 창 기준` : holdDelta, ""],
   ];
 
   kpiEl.innerHTML = kpis

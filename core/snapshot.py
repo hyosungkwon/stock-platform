@@ -563,7 +563,8 @@ def _build_sim_history(
     sim_stock = round(safe_number(sim_payload.get("sim_stock_krw"), 0.0))
     return_pct = round(safe_number(sim_payload.get("return_pct"), 0.0), 2)
     positions = sim_payload.get("positions") or []
-    closed_trades = int((sim_payload.get("stats") or {}).get("closed_trades", 0))
+    sim_stats = sim_payload.get("stats") or {}
+    closed_trades = int(safe_number(sim_stats.get("closed_trades_total"), sim_stats.get("closed_trades", 0)))
 
     # 손익 분해(P0-4): 실현손익은 **거래 원장(매도 net_pnl_krw 합계)** 으로 계산한다.
     # 예전에는 realized = (총자산 - 초기자본) - 평가손익 으로 역산했는데, 그러면 환율 변동·
@@ -585,8 +586,12 @@ def _build_sim_history(
         t for t in (sim_payload.get("trades") or [])
         if isinstance(t, dict) and t.get("action") == "SELL"
     ]
-    realized_pnl = round(sum(safe_number(t.get("net_pnl_krw"), 0.0) for t in sells)) if sells else 0
-    # 잔차: 총자산 - 초기자본 - 실현 - 평가. 환율(usdkrw) 변동·원 미만 반올림·60건 밖 거래 몫.
+    realized_window = round(sum(safe_number(t.get("net_pnl_krw"), 0.0) for t in sells)) if sells else 0
+    # 실현손익은 **전체 원장 누적**(stats.realized_pnl_krw_total)을 쓴다. 스냅샷 trades 는
+    # 최근 60건만 남으므로 청산이 60건을 넘으면 창 합계(realized_window)로는 모자란다.
+    # 누적 필드가 없는 옛 스냅샷에서는 창 합계로 되돌아간다.
+    realized_pnl = round(safe_number(sim_stats.get("realized_pnl_krw_total"), realized_window))
+    # 잔차: 총자산 - 초기자본 - 실현(누적) - 평가. 환율(usdkrw) 변동·원 미만 반올림 몫이다.
     other_pnl = (sim_total - init_cap) - realized_pnl - unrealized_pnl
 
     today_pt = {
@@ -739,6 +744,7 @@ def _update_virtual_sim(
 
     # 1) 기존 보유 포지션 매도 조건 점검 (손절 / 익절 / 트레일링 / 매도 신호)
     kept_positions: list[dict] = []
+    new_sell_pnls: list[int] = []  # 이번 틱에 청산된 매도 손익(누적 실현손익 계산용)
     for pos in positions:
         t = pos["ticker"]
         cur_p = price_map.get(t, safe_number(pos.get("current_price"), pos.get("avg_price", 0)))
@@ -801,6 +807,7 @@ def _update_virtual_sim(
                 "net_pnl_krw": net_pnl_krw,
                 "hold_days": hold_days,
             })
+            new_sell_pnls.append(int(net_pnl_krw))
         else:
             kept_positions.append(pos)
 
@@ -831,6 +838,10 @@ def _update_virtual_sim(
         positions = ord_res["positions"]
         trades = ord_res["trades"]
         held_tickers = {p["ticker"] for p in positions}
+        # 수동 주문으로 청산된 매도도 누적 실현손익에 넣는다(자동 매도와 같은 원장 기준).
+        for applied in ord_res.get("applied") or []:
+            if str(applied.get("action") or "").upper() == "SELL" and applied.get("net_pnl_krw") is not None:
+                new_sell_pnls.append(int(applied["net_pnl_krw"]))
 
         updated_orders = ord_res["orders"]
         updated_orders_doc = sanitize_json({
@@ -1005,6 +1016,26 @@ def _update_virtual_sim(
 
     trades_trimmed = trades[:60]
     stats = _compute_sim_stats(trades_trimmed, equity_curve)
+    # 누적 실현손익(전체 원장 기준) 분리 — stats 는 스냅샷에 남는 최근 60건 창이라
+    # 청산이 60건을 넘으면 창 밖 거래 손익이 빠져 원장 합계와 벌어진다.
+    # 이전 스냅샷에 남긴 누적값에 **이번 틱에 새로 청산된 매도**만 더해 이어 간다
+    # (창 안의 옛 매도를 다시 더하지 않으므로 중복 집계가 없다).
+    prev_stats = {} if reset_triggered else ((prev_sim or {}).get("stats") or {})
+    try:
+        base_closed_total = int(safe_number(prev_stats.get("closed_trades_total"), prev_stats.get("closed_trades", 0)))
+    except (TypeError, ValueError):
+        base_closed_total = 0
+    base_realized_total = round(safe_number(prev_stats.get("realized_pnl_krw_total"), safe_number(prev_stats.get("realized_pnl_krw"), 0.0)))
+    realized_total = base_realized_total + sum(new_sell_pnls)
+    window_truncated = len(trades) > len(trades_trimmed)
+    stats["closed_trades_total"] = base_closed_total + len(new_sell_pnls)
+    stats["realized_pnl_krw_total"] = realized_total
+    stats["window"] = {
+        "trades_max": 60,
+        "closed_trades": stats.get("closed_trades", 0),
+        "realized_pnl_krw": stats.get("realized_pnl_krw", 0),
+        "truncated": bool(window_truncated),
+    }
     strategy = _build_strategy_meta(cfg, universe_count=len(signals_list))
 
     return sanitize_json({

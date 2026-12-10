@@ -131,18 +131,26 @@ export function renderSimStats() {
   const lastHist = (state.simHistory?.points || []).slice(-1)[0] || null;
   // 승률은 표본(청산 거래 수)이 5건 미만이면 % 대신 건수만 같은 크기로 보여 준다(P0-3).
   const wr = winRateParts(st?.win_rate_pct, st?.closed_trades);
-  const winTxt = wr.title ? `<span title="${esc(wr.title)}">${esc(wr.text)}</span>` : esc(wr.text);
+  // 승률·평균은 스냅샷에 남는 최근 60건 창 기준이고, 실현손익·청산 건수는 전체 원장 누적이다.
+  const windowMax = Number(st?.window?.trades_max || 60);
+  const windowTruncated = st?.window?.truncated === true;
+  const winTitle = [wr.title, windowTruncated ? `청산이 ${windowMax}건을 넘어 승률·평균은 최근 ${windowMax}건 기준입니다` : ""]
+    .filter(Boolean)
+    .join(" · ");
+  const winTxt = winTitle ? `<span title="${esc(winTitle)}">${esc(wr.text)}</span>` : esc(wr.text);
   const holdTxt = st && st.avg_hold_days != null ? `${st.avg_hold_days.toFixed(1)}일` : "—";
-  // 실현손익은 한 가지 기준(거래 원장 = 매도 net_pnl 합계)만 쓴다(P0-4).
-  // 예전에는 이 칩이 이력(총자산-초기-평가) 역산값을, 툴팁이 원장 합계를 보여 서로 달랐다.
-  const realVal = st && st.closed_trades > 0 ? Number(st.realized_pnl_krw) : null;
+  // 실현손익은 전체 원장 누적(stats.realized_pnl_krw_total)을 쓴다 — 창 밖 거래 손익도 포함한다.
+  const closedTotal = Number(st?.closed_trades_total ?? st?.closed_trades ?? 0);
+  const realVal = st && closedTotal > 0 ? Number(st.realized_pnl_krw_total ?? st.realized_pnl_krw) : null;
   const realTxt = realVal != null ? `${realVal >= 0 ? "+" : ""}${fmtKrw(realVal)}` : "—";
   const otherPnl = Number(lastHist?.other_pnl_krw || 0);
   const realTitle =
     realVal != null
-      ? `매도 ${st.closed_trades}건의 세후 손익 합계(수수료·거래세 반영)${
-          Math.abs(otherPnl) >= 1000 ? ` · 환율·반올림 등 기타 ${otherPnl >= 0 ? "+" : ""}${fmtKrw(otherPnl)}` : ""
-        }`
+      ? `매도 ${closedTotal}건 전체의 세후 손익 합계(수수료·거래세 반영)${
+          windowTruncated
+            ? ` · 청산 ${closedTotal}건 누적(승률·평균은 최근 ${windowMax}건 창 기준)`
+            : ""
+        }${Math.abs(otherPnl) >= 1000 ? ` · 환율·반올림 등 기타 ${otherPnl >= 0 ? "+" : ""}${fmtKrw(otherPnl)}` : ""}`
       : "";
   const mddTxt = st && st.mdd_pct != null ? `${Number(st.mdd_pct).toFixed(2)}%` : "—";
   const engTxt = sim.engine?.id === "pickle_live" ? "피클 5분" : sim.engine?.id === "github_actions" ? "Actions 30분" : "—";
@@ -309,18 +317,18 @@ export function renderSimCharts() {
   if (splitEl) {
     const totalPnl = lastHist ? (lastHist.sim_total_krw - initCap) : Math.round(Number(sim.sim_total_krw || initCap) - initCap);
     const unreal = lastHist ? Number(lastHist.unrealized_pnl_krw) : 0;
-    // 실현손익 = 거래 원장 합계(통계 칩과 같은 값). 예전에는 이력 역산값이라 화면마다 달랐다(P0-4).
+    // 실현손익 = 전체 원장 누적(통계 칩과 같은 값). 예전에는 이력 역산값이라 화면마다 달랐다(P0-4).
     const real =
-      sim.stats && Number(sim.stats.closed_trades) > 0
-        ? Number(sim.stats.realized_pnl_krw)
+      sim.stats && Number(sim.stats.closed_trades_total ?? sim.stats.closed_trades ?? 0) > 0
+        ? Number(sim.stats.realized_pnl_krw_total ?? sim.stats.realized_pnl_krw)
         : lastHist
           ? Number(lastHist.realized_pnl_krw)
           : 0;
-    // 잔차(환율·원 미만 반올림·최근 60건 밖 거래) — 항등식을 유지하려고 따로 표기한다.
+    // 잔차(환율·원 미만 반올림) — 항등식을 유지하려고 따로 표기한다.
     const other = lastHist && lastHist.other_pnl_krw != null ? Number(lastHist.other_pnl_krw) : totalPnl - real - unreal;
     const showOther = Math.abs(other) >= 1000;
     splitEl.innerHTML = `
-      <div class="pnl-split-item" title="매도 거래의 세후 손익 합계 (수수료·거래세 반영)">
+      <div class="pnl-split-item" title="매도 거래의 세후 손익 합계 누적(수수료·거래세 반영, 창 밖 거래 포함)">
         <span>실현손익</span>
         <strong class="${pctClass(real)}">${real >= 0 ? "+" : ""}${fmtKrw(real)}</strong>
       </div>
@@ -330,7 +338,7 @@ export function renderSimCharts() {
       </div>
       ${
         showOther
-          ? `<div class="pnl-split-item" title="환율(USD/KRW) 변동·원 미만 반올림·최근 60건 밖 거래에서 생긴 차이">
+          ? `<div class="pnl-split-item" title="환율(USD/KRW) 변동·원 미만 반올림에서 생긴 차이">
         <span>기타(환율·반올림)</span>
         <strong class="${pctClass(other)}">${other >= 0 ? "+" : ""}${fmtKrw(other)}</strong>
       </div>`

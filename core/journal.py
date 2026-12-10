@@ -378,7 +378,13 @@ def build_sim_journal(
     total_agg = _aggregate_trips(round_trips_asc)
     open_positions = len(sim.get("positions") or [])
     sim_pnl_krw = int(round(_sf(sim.get("sim_pnl_krw"), 0.0)))
-    open_unrealized_pnl_krw = sim_pnl_krw - int(total_agg["realized_pnl_krw"])
+    # 누적 실현손익은 sim.stats 의 전체 원장 필드를 우선한다. sim.trades 는 최근 60건만
+    # 남으므로 청산이 60건을 넘으면 라운드트립 집계(창 기준)만으로는 모자란다.
+    sim_stats = sim.get("stats") or {}
+    closed_trades_total = int(_sf(sim_stats.get("closed_trades_total"), total_agg["closed_trades"]))
+    realized_total = int(round(_sf(sim_stats.get("realized_pnl_krw_total"), total_agg["realized_pnl_krw"])))
+    window_truncated = bool((sim_stats.get("window") or {}).get("truncated", False))
+    open_unrealized_pnl_krw = sim_pnl_krw - realized_total
     sim_total_krw = int(round(_sf(sim.get("sim_total_krw"), init_cap)))
     total_return_pct = round(_sf(sim.get("return_pct"), ((sim_total_krw / init_cap) - 1.0) * 100.0), 2)
 
@@ -398,6 +404,11 @@ def build_sim_journal(
         "open_unrealized_pnl_krw": open_unrealized_pnl_krw,
         "sim_total_krw": sim_total_krw,
         "total_return_pct": total_return_pct,
+        # 전체 원장 기준 누적값(창 밖 거래 포함) — 화면의 "누적 실현손익"이 쓴다.
+        "closed_trades_total": closed_trades_total,
+        "realized_pnl_krw_total": realized_total,
+        "window_truncated": window_truncated,
+        "window_trades_max": int(_sf((sim_stats.get("window") or {}).get("trades_max"), 60)),
     }
 
     return {
