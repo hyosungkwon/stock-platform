@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-10T15:38:32+09:00",
+  "generated_at": "2026-12-11T00:47:52+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1320.85,
+  "usdkrw": 1325.28,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,15 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -0.45
+    "mdd_pct": -0.53,
+    "closed_trades_total": 1,
+    "realized_pnl_krw_total": 258105,
+    "window": {
+      "trades_max": 60,
+      "closed_trades": 1,
+      "realized_pnl_krw": 258105,
+      "truncated": false
+    }
   },
   "queue": {
     "pending": 0,
@@ -73,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10336526,
+  "sim_total_krw": 10328854,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8613568,
-  "sim_pnl_krw": 336526,
-  "return_pct": 3.37,
+  "sim_stock_krw": 8605896,
+  "sim_pnl_krw": 328854,
+  "return_pct": 3.29,
   "cash_weight_pct": 16.7,
   "positions": [
     {
@@ -88,15 +96,15 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 66600.0,
-      "eval_krw": 1798200,
-      "sim_pnl_krw": 10800,
-      "return_pct": 0.6,
+      "current_price": 67600.0,
+      "eval_krw": 1825200,
+      "sim_pnl_krw": 37800,
+      "return_pct": 2.11,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.4,
+      "weight_pct": 17.7,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 3
+      "hold_days": 4
     },
     {
       "ticker": "086280.KS",
@@ -106,15 +114,15 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 204500.0,
-      "current_price": 220500.0,
-      "eval_krw": 1764000,
-      "sim_pnl_krw": 128000,
-      "return_pct": 7.82,
+      "current_price": 222000.0,
+      "eval_krw": 1776000,
+      "sim_pnl_krw": 140000,
+      "return_pct": 8.56,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.1,
+      "weight_pct": 17.2,
       "peak_price": 223000.0,
       "entry_fee_krw": 245,
-      "hold_days": 3
+      "hold_days": 4
     },
     {
       "ticker": "035900.KQ",
@@ -124,15 +132,15 @@
       "currency": "KRW",
       "shares": 37,
       "avg_price": 47700.0,
-      "current_price": 47350.0,
-      "eval_krw": 1751950,
-      "sim_pnl_krw": -12950,
-      "return_pct": -0.73,
+      "current_price": 47300.0,
+      "eval_krw": 1750100,
+      "sim_pnl_krw": -14800,
+      "return_pct": -0.84,
       "entry_date": "2026-12-07",
       "weight_pct": 16.9,
       "peak_price": 48200.0,
       "entry_fee_krw": 264,
-      "hold_days": 3
+      "hold_days": 4
     },
     {
       "ticker": "SBUX",
@@ -142,15 +150,15 @@
       "currency": "USD",
       "shares": 12,
       "avg_price": 109.24,
-      "current_price": 108.08,
-      "eval_krw": 1713090,
-      "sim_pnl_krw": -18386,
-      "return_pct": -1.06,
+      "current_price": 105.4,
+      "eval_krw": 1676214,
+      "sim_pnl_krw": -61069,
+      "return_pct": -3.52,
       "entry_date": "2026-12-08",
-      "weight_pct": 16.6,
+      "weight_pct": 16.2,
       "peak_price": 109.24,
       "entry_fee_krw": 259,
-      "hold_days": 2
+      "hold_days": 3
     },
     {
       "ticker": "GILD",
@@ -160,15 +168,15 @@
       "currency": "USD",
       "shares": 7,
       "avg_price": 174.92,
-      "current_price": 171.57,
-      "eval_krw": 1586328,
-      "sim_pnl_krw": -30974,
-      "return_pct": -1.92,
+      "current_price": 170.14,
+      "eval_krw": 1578382,
+      "sim_pnl_krw": -44344,
+      "return_pct": -2.73,
       "entry_date": "2026-12-07",
       "weight_pct": 15.3,
       "peak_price": 174.92,
       "entry_fee_krw": 242,
-      "hold_days": 3
+      "hold_days": 4
     }
   ],
   "trades": [
@@ -366,6 +374,11 @@
       "date": "2026-12-10",
       "sim_total_krw": 10336526,
       "return_pct": 3.37
+    },
+    {
+      "date": "2026-12-11",
+      "sim_total_krw": 10328854,
+      "return_pct": 3.29
     }
   ]
 }
