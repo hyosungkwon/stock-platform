@@ -1,6 +1,6 @@
 import { EXTRA_FILTER_LABELS } from "./constants.js";
 import { appActions, findSignal, state } from "./state.js";
-import { evaluateFreshness, fmtFreshStamp, fmtKstDateTime, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime } from "./utils.js";
+import { evaluateFreshness, fmtFreshStamp, fmtKstDateTime, fmtKstStampFull, fmtMarketPhase, fmtNextRefreshTimeOnly, fmtRelativeTime } from "./utils.js";
 
 export function updateTopbarHeightVar() {
   const topbar = document.querySelector(".topbar");
@@ -136,12 +136,29 @@ export function syncPinFavButtons() {
   });
 }
 
+// 데이터 출처·지연 안내(P0-2): 가격은 Yahoo Finance(yfinance) 수집값이라 지연·오류가 있을 수 있고,
+// 국내는 KRX 정규장 종가, 미국은 전일(ET) 종가 기준이다. 기준 날짜·시각과 함께 항상 보여 준다.
+const DATA_SOURCE_NOTE =
+  "가격 출처 Yahoo Finance(지연·오류 가능) · 국내 KRX 종가 · 미국 전일(ET) 종가 · 투자 권유 아님";
+
+function updateDataNote(iso, phase, isAfterClose) {
+  const el = document.getElementById("data-source-note");
+  if (!el) return;
+  if (!iso) {
+    el.textContent = `기준 시각 확인 중 · ${DATA_SOURCE_NOTE}`;
+    return;
+  }
+  const snapshotLabel = phase === "live" ? "장중 스냅샷" : isAfterClose ? "마감 스냅샷" : "정산 스냅샷";
+  el.textContent = `기준 ${fmtKstStampFull(iso)} ${snapshotLabel} · ${DATA_SOURCE_NOTE}`;
+}
+
 export function updateTopbarFreshness(iso) {
   const el = document.getElementById("updated-at");
   if (!el) return;
   if (!iso) {
     el.classList.remove("stale");
     el.textContent = "↻ 스냅샷 다시 불러오기";
+    updateDataNote(null);
     return;
   }
   const fresh = evaluateFreshness(iso);
@@ -149,6 +166,7 @@ export function updateTopbarFreshness(iso) {
   const rel = fmtRelativeTime(iso);
   const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
   el.title = `기준 ${baseDt} KST${rel ? ` · ${rel}` : ""} · 탭하여 최신 스냅샷 다시 불러오기`;
+  updateDataNote(iso, phase, isAfterClose);
 
   if (phase === "live") {
     el.classList.toggle("stale", isStaleLive);
@@ -165,7 +183,7 @@ export function updateTopbarFreshness(iso) {
     return;
   }
   const ageTxt = rel && Number.isFinite(ageMin) && ageMin >= 180 ? ` · ${rel}` : "";
-  el.textContent = `🕒 ${baseDt} · ${fmtMarketPhase()}${ageTxt}`;
+  el.textContent = `🕒 ${fmtFreshStamp(iso)} · ${fmtMarketPhase()}${ageTxt}`;
 }
 
 export function jumpToStockFilter(filterKey) {

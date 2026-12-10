@@ -1,6 +1,6 @@
 import { DEFAULT_SIM_SETTINGS, GH_SIM_CFG_API, REASON_META } from "./constants.js";
 import { appActions, findSignal, getStoredPat, saveSimSettings, state } from "./state.js";
-import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateShort, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle } from "./utils.js";
+import { b64utf8, buildTpSlGaugeHtml, calcMACD, calcRSI, calcSMA, copyTextFeedback, decodeB64Utf8, destroyChart, esc, fmtKrw, fmtKrwCompact, fmtKstDateShort, fmtKstDateTime, fmtNextRefreshKst, fmtNum, fmtPct, fmtPrice, fmtShortDate, getSimStrategyExitBounds, nowKstIso, pctClass, scoreBadgeStyle, winRateParts } from "./utils.js";
 import { openTicker } from "./nav.js";
 import { ensureChartsFor } from "./lazy.js";
 import { openSimOrderModal, renderSimOrdersLog } from "./orders.js";
@@ -129,11 +129,21 @@ export function renderSimStats() {
   if (!el || !sim) return;
   const st = sim.stats || null;
   const lastHist = (state.simHistory?.points || []).slice(-1)[0] || null;
-  const winTxt = st && st.win_rate_pct != null ? `${st.win_rate_pct.toFixed(1)}% (${st.closed_trades}건)` : "—";
+  // 승률은 표본(청산 거래 수)이 5건 미만이면 % 대신 건수만 같은 크기로 보여 준다(P0-3).
+  const wr = winRateParts(st?.win_rate_pct, st?.closed_trades);
+  const winTxt = wr.title ? `<span title="${esc(wr.title)}">${esc(wr.text)}</span>` : esc(wr.text);
   const holdTxt = st && st.avg_hold_days != null ? `${st.avg_hold_days.toFixed(1)}일` : "—";
-  const realVal = lastHist ? lastHist.realized_pnl_krw : (st && st.closed_trades > 0 ? st.realized_pnl_krw : null);
+  // 실현손익은 한 가지 기준(거래 원장 = 매도 net_pnl 합계)만 쓴다(P0-4).
+  // 예전에는 이 칩이 이력(총자산-초기-평가) 역산값을, 툴팁이 원장 합계를 보여 서로 달랐다.
+  const realVal = st && st.closed_trades > 0 ? Number(st.realized_pnl_krw) : null;
   const realTxt = realVal != null ? `${realVal >= 0 ? "+" : ""}${fmtKrw(realVal)}` : "—";
-  const realTitle = st ? `최근 60건 창 기준: ${st.realized_pnl_krw >= 0 ? "+" : ""}${fmtKrw(st.realized_pnl_krw)}` : "";
+  const otherPnl = Number(lastHist?.other_pnl_krw || 0);
+  const realTitle =
+    realVal != null
+      ? `매도 ${st.closed_trades}건의 세후 손익 합계(수수료·거래세 반영)${
+          Math.abs(otherPnl) >= 1000 ? ` · 환율·반올림 등 기타 ${otherPnl >= 0 ? "+" : ""}${fmtKrw(otherPnl)}` : ""
+        }`
+      : "";
   const mddTxt = st && st.mdd_pct != null ? `${Number(st.mdd_pct).toFixed(2)}%` : "—";
   const engTxt = sim.engine?.id === "pickle_live" ? "피클 5분" : sim.engine?.id === "github_actions" ? "Actions 30분" : "—";
 
@@ -298,19 +308,35 @@ export function renderSimCharts() {
   const lastHist = histPts.length ? histPts[histPts.length - 1] : null;
   if (splitEl) {
     const totalPnl = lastHist ? (lastHist.sim_total_krw - initCap) : Math.round(Number(sim.sim_total_krw || initCap) - initCap);
-    const unreal = lastHist ? Number(lastHist.unrealized_pnl_krw) : totalPnl;
-    const real = lastHist ? Number(lastHist.realized_pnl_krw) : 0;
-    const win60 = sim.stats?.realized_pnl_krw ?? 0;
+    const unreal = lastHist ? Number(lastHist.unrealized_pnl_krw) : 0;
+    // 실현손익 = 거래 원장 합계(통계 칩과 같은 값). 예전에는 이력 역산값이라 화면마다 달랐다(P0-4).
+    const real =
+      sim.stats && Number(sim.stats.closed_trades) > 0
+        ? Number(sim.stats.realized_pnl_krw)
+        : lastHist
+          ? Number(lastHist.realized_pnl_krw)
+          : 0;
+    // 잔차(환율·원 미만 반올림·최근 60건 밖 거래) — 항등식을 유지하려고 따로 표기한다.
+    const other = lastHist && lastHist.other_pnl_krw != null ? Number(lastHist.other_pnl_krw) : totalPnl - real - unreal;
+    const showOther = Math.abs(other) >= 1000;
     splitEl.innerHTML = `
-      <div class="pnl-split-item" title="최근 60건 창 기준: ${win60 >= 0 ? "+" : ""}${fmtKrw(win60)}">
+      <div class="pnl-split-item" title="매도 거래의 세후 손익 합계 (수수료·거래세 반영)">
         <span>실현손익</span>
         <strong class="${pctClass(real)}">${real >= 0 ? "+" : ""}${fmtKrw(real)}</strong>
       </div>
-      <div class="pnl-split-item">
+      <div class="pnl-split-item" title="보유 종목 평가손익 (매입 수수료 차감)">
         <span>평가손익</span>
         <strong class="${pctClass(unreal)}">${unreal >= 0 ? "+" : ""}${fmtKrw(unreal)}</strong>
       </div>
-      <div class="pnl-split-item" title="검산: 실현(${fmtKrw(real)}) + 평가(${fmtKrw(unreal)}) = ${fmtKrw(real + unreal)}">
+      ${
+        showOther
+          ? `<div class="pnl-split-item" title="환율(USD/KRW) 변동·원 미만 반올림·최근 60건 밖 거래에서 생긴 차이">
+        <span>기타(환율·반올림)</span>
+        <strong class="${pctClass(other)}">${other >= 0 ? "+" : ""}${fmtKrw(other)}</strong>
+      </div>`
+          : ""
+      }
+      <div class="pnl-split-item" title="검산: 실현(${fmtKrw(real)}) + 평가(${fmtKrw(unreal)})${showOther ? ` + 기타(${fmtKrw(other)})` : ""} = ${fmtKrw(totalPnl)}">
         <span>합계</span>
         <strong class="${pctClass(totalPnl)}">${totalPnl >= 0 ? "+" : ""}${fmtKrw(totalPnl)}</strong>
       </div>`;
@@ -1043,7 +1069,7 @@ export async function runLocalBacktest() {
     <div class="kpi-grid">
       <div class="kpi-card"><span>전략 수익률</span><strong class="${pctClass(stratRet)}">${fmtPct(stratRet)}</strong><div class="kpi-sub text-muted">최종 ${fmtKrw(finalEq)}</div></div>
       <div class="kpi-card"><span>동일가중 B&amp;H 대비</span><strong class="${pctClass(stratRet - bhRet)}">${fmtPct(stratRet - bhRet)}</strong><div class="kpi-sub text-muted">B&amp;H ${fmtPct(bhRet)}</div></div>
-      <div class="kpi-card"><span>승률 · 거래수</span><strong>${winRate != null ? `${winRate.toFixed(1)}%` : "—"}</strong><div class="kpi-sub text-muted">청산 ${sells.length}건 · 총 ${tradeLog.length}회</div></div>
+      <div class="kpi-card"><span>승률 · 거래수</span><strong>${esc(winRateParts(winRate, sells.length).text)}</strong><div class="kpi-sub text-muted">총 ${tradeLog.length}회 매매</div></div>
       <div class="kpi-card"><span>최대낙폭 · 평균보유</span><strong class="text-down">${maxDd.toFixed(1)}%</strong><div class="kpi-sub text-muted">${avgHold != null ? `평균 ${avgHold.toFixed(1)}거래일` : "청산 없음"}</div></div>
     </div>
     <div class="chart-wrap sim-chart-wrap" style="margin-bottom:12px">
@@ -1121,7 +1147,7 @@ export function renderExactBacktestCard() {
     </div>
     <div class="kpi-grid" style="margin-bottom:8px">
       <div class="kpi-card"><span>총수익률</span><strong class="${pctClass(bt.return_pct)}">${fmtPct(bt.return_pct)}</strong></div>
-      <div class="kpi-card"><span>승률</span><strong>${bt.win_rate_pct != null ? `${bt.win_rate_pct}%` : "—"}</strong></div>
+      <div class="kpi-card"><span>승률</span><strong>${esc(winRateParts(bt.win_rate_pct, bt.closed_trades).text)}</strong></div>
       <div class="kpi-card"><span>최대낙폭</span><strong class="text-down">${fmtPct(bt.mdd_pct)}</strong></div>
       <div class="kpi-card"><span>청산 거래</span><strong>${fmtNum(bt.closed_trades)}건</strong></div>
     </div>

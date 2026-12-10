@@ -1,6 +1,6 @@
 import { WL_DEFAULT_LIMIT } from "./constants.js";
 import { findSignal, loadMySim, state } from "./state.js";
-import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel } from "./utils.js";
+import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtNum, fmtPct, fmtPrice, fmtRelativeTime, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel, winRateParts } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 
 export function computeMarketSummary() {
@@ -77,7 +77,8 @@ export function getWatchlistStatus(w) {
     return { cls: "wl-hit", badge: `<span class="badge badge-emerald">🟡 매수 진입</span>`, dist1, dist2, isNear: true };
   }
   if (dist1 !== null && dist1 <= 3.0) {
-    return { cls: "wl-near", badge: `<span class="badge badge-amber">⚡ 매수 근접</span>`, dist1, dist2, isNear: true };
+    // '매수 근접'은 신호 등급(매수/관망/매도)과 다른 축이다. 가격선까지의 거리만 말한다(P1).
+    return { cls: "wl-near", badge: `<span class="badge badge-amber" title="현재가가 1차 매수선까지 3% 이내 — 신호 등급과는 별개">📍 가격선 근접</span>`, dist1, dist2, isNear: true };
   }
   return { cls: "", badge: "", dist1, dist2, isNear: false };
 }
@@ -577,7 +578,9 @@ export function renderBuylineBacktestCard() {
     const all = blk?.all || {};
     const test = blk?.test || {};
     const ent = Number(all.entries || 0);
-    const wrTxt = all.win_rate_pct != null ? `${fmtNum(all.win_rate_pct, 0)}%` : "—";
+    // 표본이 적으면 % 대신 건수만 같은 크기로 보여 준다(P0-3).
+    const wr = winRateParts(all.win_rate_pct, ent);
+    const wrTxt = wr.title ? `<span title="${esc(wr.title)}">${esc(wr.text)}</span>` : esc(wr.text);
     const expTxt = all.expectancy_pct != null ? `${fmtPct(all.expectancy_pct, 1)}/건` : "—";
     const teExpTxt = test.expectancy_pct != null ? fmtPct(test.expectancy_pct, 1) : "—";
     return `
@@ -700,10 +703,17 @@ export function renderOptionalCards(aiBrief) {
     }
     if (moreBtn) moreBtn.textContent = "전문 보기 ▾";
     if (metaEl) {
-      const metaLabel = aiBrief.provider
-        ? `${aiBrief.provider.toUpperCase()} · ${fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "")}`
-        : fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "");
-      metaEl.textContent = metaLabel;
+      // AI 코멘트는 하루 1회 생성된다(P0-2). 생성 시각과 경과 시간을 함께 적고,
+      // 3시간 넘게 지난 코멘트는 '오래된 코멘트'로 표시해 현재 시세와 혼동하지 않게 한다.
+      const provider = aiBrief.provider ? aiBrief.provider.toUpperCase() : "AI";
+      const stamp = fmtKstDateTime(aiBrief.generated_at).replace(/^업데이트\s*/, "");
+      const ago = fmtRelativeTime(aiBrief.generated_at);
+      const ageMin = aiBrief.generated_at ? (Date.now() - new Date(aiBrief.generated_at).getTime()) / 60000 : NaN;
+      const stale = Number.isFinite(ageMin) && ageMin >= 180;
+      metaEl.innerHTML = `${esc(provider)} · ${esc(stamp)}${ago ? ` · ${esc(ago)}` : ""}${
+        stale ? ' · <span class="text-amber">오래된 코멘트</span>' : ""
+      }`;
+      metaEl.title = "AI 시장 브리핑은 하루 1회 생성됩니다 · 생성 시각과 경과 시간을 표시합니다";
     }
   }
 }

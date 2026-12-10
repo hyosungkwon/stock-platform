@@ -1122,6 +1122,9 @@ textarea::placeholder {
   max-width: 100%;
   min-width: 0;
   scrollbar-width: none;
+  /* 가로로 더 넘어간다는 힌트(P2): 오른쪽 끝을 살짝 흐리게 */
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
 }
 
 .chip-row::-webkit-scrollbar { display: none; }
@@ -3963,4 +3966,16 @@ textarea::placeholder {
 .detail-reliability-text strong {
   color: var(--text);
   font-weight: 700;
+}
+
+/* 스냅샷 기준·출처 안내(P0-2) */
+.data-note {
+  margin: 0 0 14px;
+  font-size: var(--fs-10);
+  line-height: 1.45;
+  color: #7c8aa3;
+  word-break: keep-all;
+}
+@media (max-width: 600px) {
+  .data-note { margin-bottom: 10px; }
 }

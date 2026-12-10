@@ -3,7 +3,7 @@
  */
 
 import { findSignal, getWatchlistMap, state } from "./state.js";
-import { destroyChart, esc, fmtNum, fmtPct, fmtPrice, fmtShortDate, openSheet, pctClass } from "./utils.js";
+import { destroyChart, esc, fmtNum, fmtPct, fmtPrice, fmtShortDate, openSheet, pctClass, winRateParts } from "./utils.js";
 import { ensureBacktest, ensureChartsFor, ensureTickerDetail } from "./lazy.js";
 import { analyzePortfolioDiagnostics, calcNormalizedSeries, MAX_COMPARE } from "./compare_core.js";
 
@@ -167,8 +167,12 @@ export async function openCompareModal(triggerEl = null) {
       [
         "검증 승률",
         (s) => {
+          // 표본(검증 구간 거래 수)을 같은 칸에 병기하고, 5건 미만이면 % 대신 건수만 보여 준다(P0-3).
           const bt = btMap[s.ticker];
-          return bt?.test_win_rate_pct != null ? `${fmtNum(bt.test_win_rate_pct, 0)}%` : "—";
+          const strat = bt?.[bt?.better || "pullback"];
+          const n = strat?.test?.trades;
+          const wr = winRateParts(bt?.test_win_rate_pct, n);
+          return wr.title ? `<span title="${esc(wr.title)}">${esc(wr.text)}</span>` : esc(wr.text);
         },
       ],
       [

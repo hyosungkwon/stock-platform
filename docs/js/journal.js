@@ -1,5 +1,6 @@
 import { state } from "./state.js";
-import { esc, fmtKrw, fmtNum, fmtPct, fmtPrice, pctClass } from "./utils.js";
+import { REASON_META } from "./constants.js";
+import { esc, fmtKrw, fmtNum, fmtPct, fmtPrice, pctClass, winRateParts } from "./utils.js";
 
 const PAGE_SIZE = 50;
 
@@ -171,7 +172,9 @@ export function renderSimJournal() {
 
   const pnlLabel = isAll ? "누적 실현손익" : "이번 달 손익";
   const winLabel = isAll ? "전체 승률" : "이번 달 승률";
-  const winTxt = closedCnt === 0 || winRate == null ? "청산 없음" : `${fmtNum(winRate, 1)}%`;
+  // 청산 5건 미만이면 % 대신 건수만 보여 준다(P0-3).
+  const winTxt =
+    closedCnt === 0 || winRate == null ? "청산 없음" : winRateParts(winRate, closedCnt).text;
   const holdTxt = closedCnt === 0 || avgHold == null ? "—" : `${fmtNum(avgHold, 1)}일`;
 
   const pnlDelta = prevBlock
@@ -227,7 +230,10 @@ export function renderSimJournal() {
       const cur = r.currency || "KRW";
       const entPx = fmtPrice(r.entry_price, cur).replace(/원$/, "");
       const extPx = fmtPrice(r.exit_price, cur).replace(/원$/, "");
-      const codeTag = r.reason_code ? ` · ${esc(r.reason_code)}` : "";
+      // 내부 코드(EXIT_TAKE·EXIT_STOP …)를 그대로 노출하지 않고 한글 이름으로 푼다(P0-4).
+      const codeTag = r.reason_code
+        ? ` · ${esc(REASON_META[r.reason_code]?.label || r.reason_code_label || r.reason_code)}`
+        : "";
       const reasonLine = r.reason
         ? `<div class="journal-row-reason" title="${esc(r.reason)}">${esc(r.reason)}</div>`
         : "";

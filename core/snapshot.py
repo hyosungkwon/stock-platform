@@ -433,7 +433,7 @@ def _build_strategy_meta(cfg: dict[str, Any], universe_count: int) -> dict[str, 
 
     buy_rules = [{"code": "ENTRY_SCORE", "label": f"종합 점수 ≥ {buy_score}", "value": buy_score}]
     if min_rr > 0:
-        buy_rules.append({"code": "ENTRY_RR", "label": f"손익비 RR ≥ {min_rr:.1f}", "value": round(min_rr, 2)})
+        buy_rules.append({"code": "ENTRY_RR", "label": f"손익비(보상÷위험) ≥ {min_rr:.1f}", "value": round(min_rr, 2)})
 
     sell_rules = [
         {"code": "EXIT_SCORE", "label": f"종합 점수 ≤ {sell_score}", "value": sell_score},
@@ -545,7 +545,7 @@ def _format_top_factors_suffix(sig: Optional[dict]) -> str:
     comp = sig.get("composite")
     rr = (sig.get("entry_plan") or {}).get("rr") or (sig.get("risk_reward") or {}).get("rr")
     prefix = f"종합 {safe_number(comp):.1f}({parts})" if comp is not None else f"({parts})"
-    return f"{prefix} · RR {safe_number(rr):.1f}" if rr is not None else prefix
+    return f"{prefix} · 손익비 {safe_number(rr):.1f}" if rr is not None else prefix
 
 
 def _build_sim_history(
@@ -565,7 +565,11 @@ def _build_sim_history(
     positions = sim_payload.get("positions") or []
     closed_trades = int((sim_payload.get("stats") or {}).get("closed_trades", 0))
 
-    # 항등식 분해: unrealized = Σ(eval_krw - basis_krw - entry_fee_krw), realized = (total - initial) - unrealized
+    # 손익 분해(P0-4): 실현손익은 **거래 원장(매도 net_pnl_krw 합계)** 으로 계산한다.
+    # 예전에는 realized = (총자산 - 초기자본) - 평가손익 으로 역산했는데, 그러면 환율 변동·
+    # 반올림 오차가 실현손익에 섞여 화면의 거래 원장 합계(+258,105원)와 다른 값(+261,314원)이
+    # 같은 화면에 나왔다. 이제 실현=원장 합계, 평가=보유 포지션 평가차, 나머지는 기타(잔차)로
+    # 나눠 항등식을 유지한다.
     unrealized_pnl = 0
     for p in positions:
         if not isinstance(p, dict):
@@ -577,7 +581,13 @@ def _build_sim_history(
         basis_krw = round(to_krw(shares * avg_p, currency, usdkrw))
         entry_fee = int(safe_number(p.get("entry_fee_krw"), 0))
         unrealized_pnl += (eval_krw - basis_krw - entry_fee)
-    realized_pnl = (sim_total - init_cap) - unrealized_pnl
+    sells = [
+        t for t in (sim_payload.get("trades") or [])
+        if isinstance(t, dict) and t.get("action") == "SELL"
+    ]
+    realized_pnl = round(sum(safe_number(t.get("net_pnl_krw"), 0.0) for t in sells)) if sells else 0
+    # 잔차: 총자산 - 초기자본 - 실현 - 평가. 환율(usdkrw) 변동·원 미만 반올림·60건 밖 거래 몫.
+    other_pnl = (sim_total - init_cap) - realized_pnl - unrealized_pnl
 
     today_pt = {
         "date": today,
@@ -585,6 +595,7 @@ def _build_sim_history(
         "return_pct": return_pct,
         "realized_pnl_krw": realized_pnl,
         "unrealized_pnl_krw": unrealized_pnl,
+        "other_pnl_krw": other_pnl,
         "sim_cash_krw": sim_cash,
         "sim_stock_krw": sim_stock,
         "positions": len(positions),
@@ -596,7 +607,9 @@ def _build_sim_history(
         if isinstance(prev_history, dict) and isinstance(prev_history.get("points"), list):
             for pt in prev_history["points"]:
                 if isinstance(pt, dict) and isinstance(pt.get("date"), str) and len(pt["date"]) == 10:
-                    by_date[pt["date"]] = dict(pt)
+                    keep = dict(pt)
+                    keep.setdefault("other_pnl_krw", 0)
+                    by_date[pt["date"]] = keep
         else:
             # 최초 생성 시 기존 equity_curve 의 이전 날짜를 이관
             for pt in sim_payload.get("equity_curve") or []:
@@ -934,7 +947,7 @@ def _update_virtual_sim(
                 base_reason = f"최초 시드 편입 (점수 {cand.get('final_score', 0)}, {cand.get('status', '')})"
             elif min_rr > 0:
                 entry_code = "ENTRY_RR"
-                base_reason = f"종합 점수 {cand.get('final_score', 0)}점 ≥ {buy_score} · RR 통과 ({cand.get('status', '')})"
+                base_reason = f"종합 점수 {cand.get('final_score', 0)}점 ≥ {buy_score} · 손익비 통과 ({cand.get('status', '')})"
             else:
                 entry_code = "ENTRY_SCORE"
                 base_reason = f"종합 점수 {cand.get('final_score', 0)}점 ≥ {buy_score} ({cand.get('status', '')})"

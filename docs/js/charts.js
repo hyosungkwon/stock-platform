@@ -23,7 +23,8 @@ export function renderStockCharts(sig, wlMatch) {
   const ddFull = calcDrawdown(fullCloses);
 
   const start = Math.max(0, fullCloses.length - state.rangeDays);
-  const labels = fullDates.slice(start).map(fmtShortDate);
+  const rawDates = fullDates.slice(start);
+  const labels = rawDates.map(fmtShortDate);
   const closes = fullCloses.slice(start);
 
   const datasets = [
@@ -150,12 +151,32 @@ export function renderStockCharts(sig, wlMatch) {
         legend: { display: state.showLegend, labels: { color: "#94a3b8", boxWidth: 10, font: { size: 11 } } },
         tooltip: {
           callbacks: {
+            // 축에는 MM/DD만 있어 연도를 알 수 없었다(P2) — 툴팁에는 연도까지 보여 준다.
+            title: (items) => {
+              const raw = rawDates[items?.[0]?.dataIndex];
+              return raw ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}` : "";
+            },
             label: (ctx) => `${ctx.dataset.label}: ${fmtPrice(ctx.parsed.y, sig.currency)}`,
           },
         },
       },
       scales: {
-        x: { ticks: { color: "#64748b", maxTicksLimit: 7, font: { size: 10 } }, grid: { color: "rgba(35,48,71,0.4)" } },
+        x: {
+          ticks: {
+            color: "#64748b",
+            maxTicksLimit: 7,
+            font: { size: 10 },
+            // 첫 눈금과 해가 바뀌는 눈금에는 연도를 붙인다(예: "25/12").
+            callback(value, index) {
+              const raw = rawDates[index];
+              if (!raw) return "";
+              const prev = rawDates[index - 1];
+              const yearChanged = prev && prev.slice(0, 4) !== raw.slice(0, 4);
+              return index === 0 || yearChanged ? `${raw.slice(2, 4)}/${raw.slice(4, 6)}` : fmtShortDate(raw);
+            },
+          },
+          grid: { color: "rgba(35,48,71,0.4)" },
+        },
         y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(35,48,71,0.4)" } },
       },
     },

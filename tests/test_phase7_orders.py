@@ -416,7 +416,7 @@ def test_update_virtual_sim_wiring_order_and_queue_log():
 
 
 def test_sim_history_pnl_identity_and_validator():
-    """sim_history.json 항등식(실현+평가 = 총자산-초기자본), 날짜 중복 제거, 250점 상한 및 검증기 확인."""
+    """sim_history.json 항등식(실현+평가+기타 = 총자산-초기자본), 날짜 중복 제거, 250점 상한 및 검증기 확인."""
     sim_day1 = {
         "initial_capital_krw": 10_000_000,
         "sim_total_krw": 9_999_717,
@@ -433,7 +433,11 @@ def test_sim_history_pnl_identity_and_validator():
     pt1 = h1["points"][-1]
     assert pt1["unrealized_pnl_krw"] == -283
     assert pt1["realized_pnl_krw"] == 0
-    assert pt1["realized_pnl_krw"] + pt1["unrealized_pnl_krw"] == pt1["sim_total_krw"] - 10_000_000
+    assert pt1["other_pnl_krw"] == pt1["sim_total_krw"] - 10_000_000 - pt1["realized_pnl_krw"] - pt1["unrealized_pnl_krw"]
+    assert (
+        pt1["realized_pnl_krw"] + pt1["unrealized_pnl_krw"] + pt1["other_pnl_krw"]
+        == pt1["sim_total_krw"] - 10_000_000
+    )
 
     # 2일차 (부분 매도 후 실현/평가 분해)
     sim_day2 = {
@@ -451,7 +455,13 @@ def test_sim_history_pnl_identity_and_validator():
     h2 = _build_sim_history(sim_day2, prev_history=h1, usdkrw=1400.0, generated_at="2026-12-05T15:30:00+09:00")
     assert len(h2["points"]) == 2
     pt2 = h2["points"][-1]
-    assert pt2["realized_pnl_krw"] + pt2["unrealized_pnl_krw"] == pt2["sim_total_krw"] - 10_000_000
+    # 실현손익은 거래 원장(매도 net_pnl 합계) 기준이라, 매수만 있는 이력에서는 0이고
+    # 차액은 기타(환율·반올림)로 잡힌다 — 항등식은 세 항의 합으로 유지된다(P0-4).
+    assert pt2["realized_pnl_krw"] == 0
+    assert (
+        pt2["realized_pnl_krw"] + pt2["unrealized_pnl_krw"] + pt2["other_pnl_krw"]
+        == pt2["sim_total_krw"] - 10_000_000
+    )
 
     errs: list[str] = []
     _validate_sim_history(h2, errs)

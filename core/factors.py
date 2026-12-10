@@ -383,7 +383,7 @@ def score_risk_reward(
     else:
         score = 25.0
 
-    notes = [f"RR {rr:.2f} (손절 -{stop_pct:.1f}% / 목표 +{target_pct:.1f}%)"]
+    notes = [f"손익비 {rr:.2f} (손절 -{stop_pct:.1f}% / 목표 +{target_pct:.1f}%)"]
     rr_dict = {
         "support": _r(support),
         "resistance": _r(resistance),

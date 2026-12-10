@@ -419,10 +419,14 @@ export function renderMultiFactorCard(sig) {
 
   const legEl = document.getElementById("mf-legacy-note");
   if (legEl) {
-    legEl.textContent =
-      sig.final_score_legacy != null
-        ? `구모델 ${sig.final_score_legacy > 0 ? "+" : ""}${sig.final_score_legacy}`
-        : "";
+    // 구모델 점수는 참고용이다(P0-3): 현 종합 점수와 산식이 달라 같은 화면에서 크기를 비교하면 오해된다.
+    if (sig.final_score_legacy != null) {
+      legEl.textContent = `구모델 ${sig.final_score_legacy > 0 ? "+" : ""}${sig.final_score_legacy} (2026-11 이전 산식 · 현 종합 점수와 다른 척도)`;
+      legEl.title = "구모델은 일봉 점수 기반 예전 산식입니다. 지금 판단 기준은 위 종합 점수(0~100)와 현재 점수입니다.";
+    } else {
+      legEl.textContent = "";
+      legEl.removeAttribute("title");
+    }
   }
 
   const headEl = document.getElementById("mf-header-summary");

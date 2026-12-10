@@ -51,6 +51,8 @@
   </header>
 
   <main class="container">
+    <!-- ⓪ 스냅샷 기준·출처 안내(P0-2): 헤더 바로 아래에서 기준 날짜·시각, 가격 출처, 지연 가능성을 항상 보여 준다 -->
+    <p class="data-note" id="data-source-note">기준 시각 확인 중 · 가격 출처 Yahoo Finance(지연·오류 가능) · 국내 KRX 종가 · 미국 전일(ET) 종가 · 투자 권유 아님</p>
     <div id="load-error" class="alert-banner hidden" role="alert"></div>
 
     <!-- ═══ TAB 1: 요약 ═══════════════════════════════════════════ -->
@@ -340,7 +342,7 @@
             <div id="detail-ai-live" class="ai-live-box hidden"></div>
             <div id="detail-ai-brief" class="ai-brief-body">AI 코멘트 준비 중 — 실시간 분석을 눌러보세요</div>
             <div id="detail-ai-actions" class="ai-actions-row"></div>
-            <div class="ai-cost-note">Gemini 무료 티어 · 호출 1회당 약 1~3초</div>
+            <div class="ai-cost-note">Gemini 무료 티어 · 호출 1회당 약 1~3초 · API 키는 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다</div>
           </div>
 
           <div class="card chart-card">
@@ -641,6 +643,7 @@
 
   <footer class="footer">
     <p>Stock Platform Public Snapshot (L1) · 평일 장중 30분마다 GitHub Actions 자동 갱신 (장전 07:07·07:37 · 장중 09:07~15:37 KST)</p>
+    <p class="footer-sub">가격·지표는 Yahoo Finance(yfinance) 수집값으로 지연·누락·오류가 있을 수 있습니다. 국내는 KRX 정규장 종가, 미국은 전일(ET) 종가 기준이며, 신호·예측은 투자 권유가 아닙니다.</p>
     <nav class="footer-app-links" aria-label="관련 앱">
       <a href="https://hyosungkwon.github.io/sweethome/" target="_blank" rel="noopener">🏠 SweetHome</a>
       <span class="dot" aria-hidden="true">·</span>

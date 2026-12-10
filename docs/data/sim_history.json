@@ -12,51 +12,56 @@
       "sim_cash_krw": 10000000,
       "sim_stock_krw": 0,
       "positions": 0,
-      "closed_trades": 0
+      "closed_trades": 0,
+      "other_pnl_krw": 0
     },
     {
       "date": "2026-12-07",
       "sim_total_krw": 10227938,
       "return_pct": 2.28,
-      "realized_pnl_krw": -5694,
+      "realized_pnl_krw": 0,
       "unrealized_pnl_krw": 233632,
       "sim_cash_krw": 1530522,
       "sim_stock_krw": 8697416,
       "positions": 5,
-      "closed_trades": 0
+      "closed_trades": 0,
+      "other_pnl_krw": -5694
     },
     {
       "date": "2026-12-08",
       "sim_total_krw": 10380306,
       "return_pct": 3.8,
-      "realized_pnl_krw": 259995,
+      "realized_pnl_krw": 258105,
       "unrealized_pnl_krw": 120311,
       "sim_cash_krw": 1722958,
       "sim_stock_krw": 8657348,
       "positions": 5,
-      "closed_trades": 1
+      "closed_trades": 1,
+      "other_pnl_krw": 1890
     },
     {
       "date": "2026-12-09",
       "sim_total_krw": 10383438,
       "return_pct": 3.83,
-      "realized_pnl_krw": 262252,
+      "realized_pnl_krw": 258105,
       "unrealized_pnl_krw": 121186,
       "sim_cash_krw": 1722958,
       "sim_stock_krw": 8660480,
       "positions": 5,
-      "closed_trades": 1
+      "closed_trades": 1,
+      "other_pnl_krw": 4147
     },
     {
       "date": "2026-12-10",
       "sim_total_krw": 10336526,
       "return_pct": 3.37,
-      "realized_pnl_krw": 261314,
+      "realized_pnl_krw": 258105,
       "unrealized_pnl_krw": 75212,
       "sim_cash_krw": 1722958,
       "sim_stock_krw": 8613568,
       "positions": 5,
-      "closed_trades": 1
+      "closed_trades": 1,
+      "other_pnl_krw": 3209
     }
   ]
 }

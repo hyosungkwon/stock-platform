@@ -184,7 +184,7 @@
       "amount_krw": 1731659,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 6점 ≥ 5 (매수 검토) · 종합 81.5(추세 100·리스크 90) · RR 2.3",
+      "reason": "종합 점수 6점 ≥ 5 (매수 검토) · 종합 81.5(추세 100·리스크 90) · 손익비 2.3",
       "signal": {
         "final_score": 6,
         "rsi": 51.58,
@@ -208,7 +208,7 @@
       "amount_krw": 1928500,
       "return_pct": 15.76,
       "reason_code": "EXIT_TAKE",
-      "reason": "목표 익절 (+15.8% ≥ +15.0%) · 종합 60.0(거래량 86·상대강도 86) · RR 0.1",
+      "reason": "목표 익절 (+15.8% ≥ +15.0%) · 종합 60.0(거래량 86·상대강도 86) · 손익비 0.1",
       "signal": {
         "final_score": 2,
         "rsi": 64.63,
@@ -232,7 +232,7 @@
       "amount_krw": 1764900,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 75.8(손익비 88·상대강도 86) · RR 3.5",
+      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 75.8(손익비 88·상대강도 86) · 손익비 3.5",
       "signal": {
         "final_score": 5,
         "rsi": 58.37,
@@ -256,7 +256,7 @@
       "amount_krw": 1636000,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 76.2(손익비 88·추세 80) · RR 5.1",
+      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 76.2(손익비 88·추세 80) · 손익비 5.1",
       "signal": {
         "final_score": 5,
         "rsi": 48.51,
@@ -280,7 +280,7 @@
       "amount_krw": 1613910,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 76.3(추세 92·상대강도 86) · RR 1.3",
+      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 76.3(추세 92·상대강도 86) · 손익비 1.3",
       "signal": {
         "final_score": 5,
         "rsi": 61.79,
@@ -304,7 +304,7 @@
       "amount_krw": 1787400,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 77.0(추세 94·상대강도 86) · RR 1.2",
+      "reason": "종합 점수 5점 ≥ 5 (매수 검토) · 종합 77.0(추세 94·상대강도 86) · 손익비 1.2",
       "signal": {
         "final_score": 5,
         "rsi": 46.38,
@@ -328,7 +328,7 @@
       "amount_krw": 1666000,
       "return_pct": 0.0,
       "reason_code": "ENTRY_SCORE",
-      "reason": "종합 점수 6점 ≥ 5 (매수 검토) · 종합 80.7(거래량 86·상대강도 86) · RR 1.3",
+      "reason": "종합 점수 6점 ≥ 5 (매수 검토) · 종합 80.7(거래량 86·상대강도 86) · 손익비 1.3",
       "signal": {
         "final_score": 6,
         "rsi": 53.67,

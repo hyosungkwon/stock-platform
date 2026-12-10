@@ -259,13 +259,69 @@ export function fmtKstDateShort(iso) {
   }
 }
 
-/** 며칠 지난 스냅샷도 헷갈리지 않도록: 오늘 것이면 "09:37", 아니면 "12.06 00:09" */
+/**
+ * 헤더 기준시각(P0-2): 날짜를 항상 포함한다.
+ * 예전에는 오늘 것이면 "15:38"만 보여 날짜를 알 수 없었다 → "12.10 15:38".
+ */
 export function fmtFreshStamp(iso) {
   if (!iso) return "—";
-  const d = fmtKstDateShort(iso);
-  const today = fmtKstDateShort(new Date().toISOString());
-  const t = fmtKstTimeOnly(iso);
-  return d === today ? t : `${d} ${t}`;
+  return `${fmtKstDateShort(iso).replace(/\.$/, "")} ${fmtKstTimeOnly(iso)}`;
+}
+
+/** 기준시각 전체 표기: "2026-12-10 15:38 KST" (스냅샷 기준 안내줄용, P0-2) */
+export function fmtKstStampFull(iso) {
+  if (!iso) return "기준 시각 없음";
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date(iso));
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const hour = String(Number(map.hour) % 24).padStart(2, "0");
+    return `${map.year}-${map.month}-${map.day} ${hour}:${map.minute} KST`;
+  } catch {
+    return "—";
+  }
+}
+
+/** 승률 표본 최소 기준. 이보다 적으면 % 대신 건수만 같은 크기로 보여 준다(P0-3). */
+export const WIN_RATE_MIN_SAMPLE = 5;
+
+/**
+ * 승률 표기 도우미(P0-3) — 표본이 작은 %는 오해를 만든다.
+ *   표본 < 5건  → "표본 부족 · 2건"  ( %는 title 툴팁에만 )
+ *   그 외       → "66.7% · 12건"
+ */
+export function winRateParts(ratePct, sampleN, min = WIN_RATE_MIN_SAMPLE) {
+  const rate = Number(ratePct);
+  const n =
+    sampleN === null || sampleN === undefined || sampleN === ""
+      ? NaN
+      : Number(sampleN);
+  const hasN = Number.isFinite(n);
+  const hasRate = Number.isFinite(rate);
+  if (hasN && n < min) {
+    return {
+      small: true,
+      text: `표본 부족 · ${fmtNum(n, 0)}건`,
+      title: hasRate
+        ? `승률 ${fmtNum(rate, 1)}% (${fmtNum(n, 0)}건) — 표본 ${min}건 미만이라 %는 참고용`
+        : `표본 ${fmtNum(n, 0)}건 — ${min}건 미만`,
+    };
+  }
+  if (!hasRate) {
+    return { small: false, text: hasN ? `${fmtNum(n, 0)}건` : "—", title: "" };
+  }
+  return {
+    small: false,
+    text: hasN ? `${fmtNum(rate, 1)}% · ${fmtNum(n, 0)}건` : `${fmtNum(rate, 1)}%`,
+    title: hasN ? `승률 ${fmtNum(rate, 1)}% · 표본 ${fmtNum(n, 0)}건` : "",
+  };
 }
 
 export function fmtKstDateTime(iso, withRel = false) {
