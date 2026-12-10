@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-10T12:38:12+09:00",
+  "generated_at": "2026-12-10T13:08:27+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1319.17,
+  "usdkrw": 1318.48,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -0.39
+    "mdd_pct": -0.44
   },
   "queue": {
     "pending": 0,
@@ -73,11 +73,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10342429,
+  "sim_total_krw": 10338005,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8619471,
-  "sim_pnl_krw": 342429,
-  "return_pct": 3.42,
+  "sim_stock_krw": 8615047,
+  "sim_pnl_krw": 338005,
+  "return_pct": 3.38,
   "cash_weight_pct": 16.7,
   "positions": [
     {
@@ -88,10 +88,10 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 67100.0,
-      "eval_krw": 1811700,
-      "sim_pnl_krw": 24300,
-      "return_pct": 1.36,
+      "current_price": 67000.0,
+      "eval_krw": 1809000,
+      "sim_pnl_krw": 21600,
+      "return_pct": 1.21,
       "entry_date": "2026-12-07",
       "weight_pct": 17.5,
       "peak_price": 69100.0,
@@ -143,8 +143,8 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 108.08,
-      "eval_krw": 1710911,
-      "sim_pnl_krw": -18363,
+      "eval_krw": 1710016,
+      "sim_pnl_krw": -18353,
       "return_pct": -1.06,
       "entry_date": "2026-12-08",
       "weight_pct": 16.5,
@@ -161,8 +161,8 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 171.57,
-      "eval_krw": 1584310,
-      "sim_pnl_krw": -30935,
+      "eval_krw": 1583481,
+      "sim_pnl_krw": -30918,
       "return_pct": -1.92,
       "entry_date": "2026-12-07",
       "weight_pct": 15.3,
@@ -364,8 +364,8 @@
     },
     {
       "date": "2026-12-10",
-      "sim_total_krw": 10342429,
-      "return_pct": 3.42
+      "sim_total_krw": 10338005,
+      "return_pct": 3.38
     }
   ]
 }
