@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T07:08:10+09:00",
+  "generated_at": "2026-12-11T07:38:09+09:00",
   "summary": {
     "closed_trades": 1,
     "wins": 1,
@@ -24,9 +24,9 @@
       "net_pnl_krw": 258105
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": 14334,
-    "sim_total_krw": 10272439,
-    "total_return_pct": 2.72,
+    "open_unrealized_pnl_krw": 15917,
+    "sim_total_krw": 10274022,
+    "total_return_pct": 2.74,
     "closed_trades_total": 1,
     "realized_pnl_krw_total": 258105,
     "window_truncated": false,
@@ -58,10 +58,10 @@
         "return_pct": 15.49,
         "net_pnl_krw": 258105
       },
-      "sim_total_krw_end": 10272439,
-      "month_return_pct": 2.72,
+      "sim_total_krw_end": 10274022,
+      "month_return_pct": 2.74,
       "bench_pct": 0.37,
-      "excess_pct": 2.35
+      "excess_pct": 2.37
     }
   ],
   "round_trips": [
