@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T12:08:12+09:00",
+  "generated_at": "2026-12-11T12:38:07+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -17,7 +17,7 @@
       "hit_rate_pct": 51.7,
       "avg_ret_pct": -0.34,
       "avg_bench_pct": -0.48,
-      "avg_excess_pct": 0.13
+      "avg_excess_pct": 0.14
     },
     "10d": {
       "count": 104,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 83,
+    "tracked": 84,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -52,8 +52,8 @@
       "label": "매수선 도달",
       "count": 20,
       "hit_rate_5d_pct": 65.0,
-      "avg_ret_5d_pct": 2.14,
-      "avg_excess_5d_pct": 0.4
+      "avg_ret_5d_pct": 2.13,
+      "avg_excess_5d_pct": 0.41
     }
   },
   "recent": [
@@ -66,8 +66,8 @@
       "source": "buyline_hit",
       "entry_price": 48750.0,
       "score": 5,
-      "ret_5d": 4.41,
-      "excess_5d": 4.34,
+      "ret_5d": 4.21,
+      "excess_5d": 4.39,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -82,7 +82,7 @@
       "entry_price": 253500.0,
       "score": 5,
       "ret_5d": 2.96,
-      "excess_5d": 2.89,
+      "excess_5d": 3.14,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -534,6 +534,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 207500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-11",
+      "ticker": "302440.KS",
+      "code": "302440",
+      "name": "SK바이오사이언스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 37800.0,
       "score": 5,
       "origin": "live"
     },
@@ -1200,15 +1211,15 @@
   ],
   "by_score": {
     "5": {
-      "count": 36,
-      "evaluated_5d": 36,
-      "hit_rate_5d_pct": 55.6,
-      "avg_ret_5d_pct": -0.36,
-      "avg_excess_5d_pct": -0.54,
-      "evaluated_10d": 31,
-      "hit_rate_10d_pct": 45.2,
-      "avg_ret_10d_pct": -2.15,
-      "avg_excess_10d_pct": -1.28,
+      "count": 37,
+      "evaluated_5d": 37,
+      "hit_rate_5d_pct": 56.8,
+      "avg_ret_5d_pct": -0.05,
+      "avg_excess_5d_pct": -0.51,
+      "evaluated_10d": 32,
+      "hit_rate_10d_pct": 46.9,
+      "avg_ret_10d_pct": -1.74,
+      "avg_excess_10d_pct": -1.24,
       "evaluated_20d": 18,
       "hit_rate_20d_pct": 44.4,
       "avg_ret_20d_pct": -3.18,
