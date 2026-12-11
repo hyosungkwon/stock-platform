@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import importlib.metadata
 import json
 import subprocess
 import sys
 from pathlib import Path
 from unittest.mock import MagicMock
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -62,6 +65,19 @@ def test_gemini_missing_key_and_http_error_fallback(monkeypatch):
     assert safe is True and "폴백" in reason
 
 
+def _streamlit_installed() -> bool:
+    """실제 streamlit 패키지 설치 여부(테스트용 대역이 아닌지) 판별."""
+    try:
+        importlib.metadata.version("streamlit")
+        return True
+    except importlib.metadata.PackageNotFoundError:
+        return False
+
+
+@pytest.mark.skipif(
+    not _streamlit_installed(),
+    reason="streamlit 미설치 환경(스냅샷 전용 CI)에서는 main.py 기동 검증 생략",
+)
 def test_streamlit_lightweight_startup_without_ollama_or_easyocr():
     """ollama·easyocr·PIL이 없는 NAS 컨테이너 환경에서도 Streamlit 앱(main.py)이 정상 import."""
     code = (
