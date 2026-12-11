@@ -2,9 +2,300 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-10 06:40 KST · `main` = Phase 12·13·14·15 + **Phase 16-A·16-B 구현 완료** · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **127 passed**(20개 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~16 PC 구현 완료**. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 다음 후보는 아래 §16-남은 일 참고.
-> **Phase 16은 큐에서 2건으로 나눠 실행됩니다**(`16-A` · `16-B`). 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있습니다. 한 건이 끝나면 커밋·푸시하고, 다음 건은 새로 `git pull`한 뒤 시작합니다.
+> **작성 기준**: 2026-12-11 20:00 KST · `main` = Phase 12~16 **구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **136 passed / 5 skipped**(24개 테스트 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
+> **작업 순서**: **Phase 1~16 PC 구현 완료**. **지금 할 작업은 §Phase 17**(몬테카를로 목표·손절 확률 · 핵심 종목 3관점 AI 토론)이며, `pc-runner` 큐 `20261211-1951-a112` 한 건이 `17-A → 17-B` 순서로 실행합니다. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 나머지 후보는 §16-남은 일·§17-남은 일 참고.
+> **Phase 17은 큐 한 건(`20261211-1951-a112`)이 `17-A` → `17-B` 순서로 처리합니다.** 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있고, `17-A`가 20분을 넘기면 거기서 커밋·푸시하고 `17-B`는 다음 큐 건으로 남깁니다(Phase 16-A/16-B와 같은 방식).
+
+---
+
+## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 (2026-12-11 신설 · **P1 · 지금 할 작업**)
+
+> **왜 이 작업인가**: 2026-12-11 19:35 효성님이 틱톡에서 본 "주식 AI 스킬 3가지" 중 **유료 없이 적용 가능한 2개**를 고르셨다(3번 트레이딩뷰 MCP는 실시간 데이터가 유료라 제외). 지금 화면은 "무엇을 살까"(신호·매수선·백테스트·일지·리스크)에는 답하지만, **① 내 목표가·손절가에 20거래일 안에 먼저 닿을 확률이 몇 %인가**, **② 이 종목을 강세·약세·리스크 세 관점에서 보면 무엇이 걸리는가**에는 답하지 않는다. 둘 다 **0원**(①은 numpy 연산, ②는 기존 Gemini 무료 티어 3콜/일)으로 붙일 수 있고, GitHub Actions 스냅샷에 얹으면 서버·PC 추가 부담이 없다.
+>
+> **시간 상한(반드시 지킬 것)**: `17-A`·`17-B` 각각 **10~20분** 안에 끝나야 한다(pc-runner 제한 30분). 큐 한 건(`20261211-1951-a112`)이 **17-A → 17-B 순서**로 진행하며, **17-A가 20분을 넘기면 17-A만 커밋·푸시하고 17-B는 손대지 않은 채 남긴다**(반쯤 쓴 파일·미완성 테스트를 커밋하지 않는다 — 남은 일은 §17-남은 일에 적는다). **테스트와 검증은 줄이지 않는다.**
+>
+> **테스트 파일 이름 주의**: `tests/test_phase17_snapshot_consistency.py`·`test_phase18_sim_ledger_totals.py`·`test_phase19_ui_contracts.py`는 **12-10~12-11 P0/P1/P2 QA 회귀 테스트**다(Phase 17~19 기능이 아니다). 이번 기능 테스트는 `tests/test_phase17_montecarlo.py`·`tests/test_phase17_ai_debate.py`로 만든다. 기존 3파일은 **건드리지 않는다**.
+
+### 17-0. 이미 있는 것과 겹치지 않게 하는 경계 (먼저 읽고 시작)
+
+| 이미 있는 것 | 이번 Phase에서 **하지 않는 것** |
+|---|---|
+| `#mc-details` "🎲 간이 몬테카를로 시뮬레이션" (`docs/js/charts.js` `runMonteCarlo` — 브라우저에서 과거 수익률 **부트스트랩 200경로 × 30일**) | 이 브라우저 차트를 **서버 확률로 바꾸지 않는다**. 새 확률은 별도 JSON·별도 배지이고, 브라우저 차트는 "간이(브라우저 200경로)" 라벨만 붙여 **두 숫자가 섞이지 않게** 한다 |
+| `stock_ai_briefs.json` 종목별 AI 코멘트(Phase 6.5, `summary`·`stance`·`key_points`·`risk_note`, 캐시키·룰 폴백) | 이 파일·스크립트를 **수정하지 않는다**. 3관점 토론은 **새 파일 `ai_debate.json`** 이며, 캐시·폴백 **패턴만** 참고한다(중복 호출 금지: 토론은 종목당 1콜, 하루 최대 3콜) |
+| `docs/data/ai_brief.json` 일일 시장 브리핑(`scripts/build_ai_brief.py`) | 문구·프롬프트·파일을 건드리지 않는다 |
+| `docs/data/risk.json` 리스크 예산·손절 이격(`core/risk.py`) | 확률·토론 계산을 `risk.py`에 넣지 않는다. 확률은 **`core/montecarlo.py` 별도 모듈** |
+| `signal_performance.json`·`buyline_backtest.json`·`backtest_strategies.json` | 통계·백테스트를 다시 돌리지 않는다(읽지도 않는다) |
+| `docs/data/signals.json` (**195.3KB**, 2026-12-11 19:51 실측 · 검증기 상한 **200KB**) | 확률을 `signals.json`에 **넣지 않는다**(상한 초과 위험) → 별도 `montecarlo.json` |
+| `sim.json`·`sim_orders.json`(가상 장부) | **읽기 전용.** 주문·포지션·전략을 쓰지 않는다(자동 주문 생성 금지) |
+| 텔레그램 알림(n8n `Stock Alert v5` 등) | 이번 Phase에서 **n8n을 건드리지 않는다**(확률 알림은 §17-남은 일 후보) |
+
+**역할 분담(그대로)**: 웹·파이썬·테스트·`docs/data` 생성 = **PC Gemini(pc-runner `agy`)** · `.github/workflows/*.yml` 수정은 **PC만**(Pickle은 403) · 문서·Actions 실행 확인·JSON 계약 점검 = Pickle.
+**공통 금지**: `docs/data/*.json` 손편집(전부 스크립트 생성물) · `git push --force` · 실제 계좌·실보유 정보 · 토큰·키를 코드·커밋·문서에 남기기.
+
+---
+
+### 17-A. [P1] 몬테카를로 목표·손절 도달 확률 — `core/montecarlo.py` · `docs/data/montecarlo.json`
+
+**목표 한 줄**: 관심 16종목 + 모의투자 보유 종목(합쳐 **최대 25종목**)에 대해, **"지금 가격에서 20거래일 안에 목표가에 먼저 닿을 확률 / 손절가에 먼저 닿을 확률"** 을 10,000경로 GBM으로 계산해 **JSON 1개(≈10KB)** 로 싣고, 관심 카드·종목 상세에 **배지 1줄**로 보여 준다. **신규 네트워크 호출 0 · Actions 추가 시간 5초 이내 · 0원.**
+
+#### 17-A-1. 엔진 `core/montecarlo.py` (신규 · 순수 함수 · `core/risk.py`와 같은 스타일)
+
+```python
+MC_HORIZON = 20            # 거래일
+MC_PATHS = 10_000          # 경로 수
+MC_LOOKBACK = 60           # 일간 로그수익률 표본(종가 61개 필요)
+MC_SEED = 20261211
+MC_DISCLAIMER = "과거 변동성 기반 시뮬레이션 · 미래 예측·투자 조언 아님"
+
+def simulate_target_stop(
+    closes: list[float], *, price: float, target: float | None, stop: float | None,
+    horizon: int = MC_HORIZON, n_paths: int = MC_PATHS, lookback: int = MC_LOOKBACK,
+    seed: int = MC_SEED,
+) -> dict: ...
+
+def build_montecarlo_report(
+    entries: list[dict], *, now: str | None = None, seed: int = MC_SEED,
+) -> dict: ...
+# entries: [{"ticker","code","name","market","currency","price","target","stop","basis","is_holding"}]
+```
+
+**계산 정의(이 정의를 그대로 구현한다 — 화면 숫자의 의미가 흔들리면 안 된다)**
+1. **표본**: `closes[-61:]`(최근 60거래일 로그수익률). 유효 종가 61개·수익률 60개 미만이면 **`null` + `reason:"표본 부족"`**(추정 금지).
+2. **모수**: `mu = mean(log_returns)`, `sigma = std(log_returns, ddof=1)`.
+   - `mu`는 하루 **±0.002(±0.2%)로 clip**한다(하루 급등락 1건이 20일 드리프트를 지배하는 것을 막는다). `mu_clipped: true|false`로 표시.
+   - `sigma == 0`이거나 `sigma < 0.0005`면 **`null` + `reason:"변동성 0"`**.
+3. **경로**: GBM `S_t = S_{t-1} · exp((mu − sigma²/2)·Δt + sigma·√Δt·z)`, `Δt = 1일`, `z ~ N(0,1)`, **`n_paths=10,000` × `horizon=20`일**. `np.random.default_rng(seed_for_ticker)`를 쓰고, `seed_for_ticker = int(sha256(f"{seed}|{ticker}").hexdigest()[:8], 16)` → **같은 입력이면 항상 같은 결과**(테스트 가능).
+4. **first-touch(먼저 닿는 쪽)**: 각 경로를 **일 단위로** 순회하며 `low ≤ stop`이면 **손절**, `high ≥ target`이면 **목표**. 같은 날 둘 다 닿으면 **손절로 센다(보수적)**.
+   - `target_hit_prob` = 목표 먼저 닿은 경로 비율(%) · `stop_hit_prob` = 손절 먼저 닿은 경로 비율(%) · `neither_prob` = 나머지(%) → **세 값의 합 = 100.0(±0.1)**.
+   - **"목표가 도달 확률"이 아니라 "손절보다 목표에 먼저 닿을 확률"** 이다. UI 문구도 `목표 먼저`, `손절 먼저`로 쓴다.
+5. **분포 요약**(20거래일 뒤 종가 기준): `median_20d_pct`(중앙값 수익률), `p10_20d_pct`, `p90_20d_pct`, `var_95_20d_pct` = **수익률 5분위수(%) — 음수로 표기**(`-15.6` = 5% 확률로 15.6% 이상 손실).
+6. **방향 검사**: `target ≤ price` 또는 `stop ≥ price`면 확률은 **`null` + `reason:"목표·손절 방향 오류"`**(말이 안 되는 확률을 만들지 않는다). `target`/`stop`이 `None`이면 `null` + `reason:"목표·손절 미설정"`.
+7. **반올림**: 확률 소수 1자리, `%` 값 소수 2자리, `mu/sigma`는 %로 소수 2자리. `NaN/Inf`는 `None`(기존 `sanitize_json` 사용).
+8. **성능**: 25종목 × 20스텝 numpy 벡터 연산 → **1초 이내**. 종목별 `try/except`로 하나가 실패해도 나머지는 채운다.
+
+#### 17-A-2. 출력 스키마 `docs/data/montecarlo.json` (**< 40KB**)
+
+```json
+{"schema":1,
+ "generated_at":"2026-12-11T20:10:00+09:00",
+ "horizon_days":20,"n_paths":10000,"lookback_days":60,"seed":20261211,
+ "source":"charts/<코드>.json 일간 종가","disclaimer":"과거 변동성 기반 시뮬레이션 · 미래 예측·투자 조언 아님",
+ "items":{
+   "000660.KS":{"ticker":"000660.KS","code":"000660","name":"SK하이닉스","market":"KR","currency":"KRW",
+     "price":1165000,"target":1431000,"stop":1007494,"target_pct":22.83,"stop_pct":-13.52,
+     "basis":"entry_plan","is_holding":false,
+     "mu_daily_pct":0.08,"sigma_daily_pct":4.92,"sample_days":60,"mu_clipped":false,
+     "target_hit_prob":14.2,"stop_hit_prob":33.7,"neither_prob":52.1,
+     "median_20d_pct":-0.4,"p10_20d_pct":-18.9,"p90_20d_pct":18.3,"var_95_20d_pct":-15.6,
+     "reason":null}
+ },
+ "summary":{"count":21,"avg_target_prob":18.4,"avg_stop_prob":28.1},
+ "nulls":["035900.KQ"]}
+```
+- `basis`: `"entry_plan"` | `"watchlist_tp"` | `"sim_strategy"` | `null`.
+- `summary`는 `null`이 아닌 항목만 평균(없으면 `null`). `nulls`는 `reason`이 있는 ticker 목록.
+
+#### 17-A-3. 검증기 확장 — `scripts/validate_snapshot.py` `_validate_montecarlo(doc, errors)`
+
+- `schema == 1` · `horizon_days == 20` · `n_paths == 10000` · `lookback_days == 60` · `disclaimer` 비어있지 않은 문자열
+- `items`는 dict · **항목 수 ≤ 25** · 키와 `ticker` 일치
+- 각 항목: 확률 3종은 `null` 또는 **0~100** · 셋 다 숫자면 `target+stop+neither ≈ 100(±0.5)` · `price/target/stop`은 `null` 또는 양수 · `target_pct > 0`, `stop_pct < 0`
+- `var_95_20d_pct ≤ 0` · `median/p10/p90`은 `null` 또는 숫자 · `p10 ≤ median ≤ p90`
+- `basis`는 허용 4값 · `reason`은 `null` 또는 문자열
+- 파일 크기 **40KB 초과 시 오류**(`risk.json` 방식 그대로)
+- **`meta.json` `files[]`에 `"montecarlo.json"` 이 없으면** `[meta.json] files[]에 montecarlo.json 누락` 오류
+
+#### 17-A-4. 배선 — `core/snapshot.py` · `scripts/build_snapshot.py` (워크플로 수정 **불필요**)
+
+1. **대상 목록**: `watchlist_enriched`(16종목) ∪ `sim_payload["positions"]` → **ticker 기준 중복 제거**. 25개를 넘으면 관심 종목 → 보유 종목(비중 큰 순) 순으로 자른다.
+2. **시계열**: 같은 실행의 `charts_map[ticker]["c"]`(in-memory). 없으면 `out_path/"charts"/f"{code}.json"`의 `"c"`. **둘 다 없으면 `null`**(새 네트워크 호출 금지).
+3. **목표·손절(basis 우선순위)**:
+   1. `detail/<코드>.json`(같은 실행 `detail_files` 또는 디스크)의 `entry_plan.target`·`entry_plan.stop` → `basis:"entry_plan"`
+   2. 없으면 `watchlist.json`의 `tp_pct`·`sl_pct`로 현재가 기준 환산 → `basis:"watchlist_tp"`
+   3. 없으면 `sim.strategy.sell`의 `EXIT_TAKE`·`EXIT_STOP` 값으로 환산 → `basis:"sim_strategy"`
+   4. 셋 다 없으면 `null`
+4. **생성 위치**: `risk.json` 생성 **직후** `montecarlo.json`(읽기 전용, 신규 네트워크 0). `payloads["montecarlo.json"]` 추가 + `files_list`에 `"montecarlo.json"` 추가.
+5. `scripts/build_snapshot.py`는 수정 최소(로그 1줄: `몬테카를로 %d종목` 정도). 파일은 기존 루프가 자동으로 기록한다.
+
+#### 17-A-5. 웹 UI — `docs/js/montecarlo.js`(신규 모듈) · `index.html` · `app.js` · `style.css`
+
+1. **데이터 로딩**: `app.js` `loadAllData()`에서 `const hasMonte = !metaFiles || metaFiles.has("montecarlo.json");` → `Promise.all`에 `hasMonte ? fetchOptionalJson("data/montecarlo.json", forceBust) : Promise.resolve(null)` 추가, `state.montecarlo = mcDoc;` · `state.js`에 `montecarlo: null` 추가.
+2. **관심 탭 카드**(`docs/js/market.js` `renderWatchTab`): `wl-row-3`(매수선 줄) **아래** 한 줄
+   ```html
+   <div class="wl-mc-line">🎯 목표 먼저 <b>14%</b> · 손절 먼저 <b>34%</b></div>
+   ```
+   - `state.montecarlo?.items?.[w.ticker]`가 있고 확률이 숫자일 때만 렌더, 없으면 **줄 자체를 만들지 않는다**(빈 줄·"데이터 없음" 금지).
+   - `title` 툴팁: `목표 +22.8% / 손절 −13.5% · 10,000경로 20거래일 · 과거 변동성 기반(투자 조언 아님)`.
+   - 글자 12px, 목표=`.text-up`, 손절=`.text-down`, 한 줄 고정(`white-space:nowrap`·넘치면 말줄임). **390px 카드 높이 증가 ≤ 20px**(측정값을 커밋 메시지에 남긴다).
+3. **관심 탭 하단 면책 1줄**(`index.html` 관심 그리드 아래 `<p id="wl-mc-note" class="hint mc-note hidden"></p>`, 12px): `목표·손절 확률은 과거 변동성 기반 시뮬레이션입니다 · 미래 예측·투자 조언 아님` — 데이터가 있을 때만 보이고, **관심 목록 접기/펼치기에 영향 없음**.
+4. **종목 상세**(`docs/js/montecarlo.js` `renderDetailMonteCarlo(sig)`, `renderStockDetail`에서 호출):
+   - `#mc-details` `<summary>` 안 `.hint` 옆에 배지 `서버 10,000회`(데이터 있을 때만).
+   - `#mc-stats` **위**에 `#mc-server-probs` 2칸 지표: `목표 +22.8% 먼저 14.2%` · `손절 −13.5% 먼저 33.7%`, 그 아래 12px `20일 중앙값 −0.4% · 5% VaR −15.6% · 기준 12-11 20:10 · 과거 변동성 기반(투자 조언 아님)`.
+   - 기존 `#mc-run-btn` 컨트롤 힌트를 `브라우저 간이 200경로(서버 확률과 계산이 다릅니다)`로 수정.
+   - `montecarlo.json` 없음 → 배지·블록 **모두 숨김**, 콘솔 에러 0.
+5. **모듈 점검**: `python scripts/check_es_modules.py` → `21 modules, cycles 0` (모듈 수 갱신). `docs/js/montecarlo.js`는 `state`·`utils`·`nav`만 import(순환 0).
+
+#### 17-A-6. 테스트 — `tests/test_phase17_montecarlo.py`
+
+합성 종가 배열로 **네트워크 없이** 검증한다(케이스 10건):
+1. 확률 3종이 0~100이고 합이 100(±0.1)
+2. **재현성**: 같은 입력 2회 → 완전히 같은 dict(시드 고정)
+3. 표본 부족(종가 20개) → 확률 `null`·`reason:"표본 부족"`
+4. `target ≤ price` → `null`·`reason:"목표·손절 방향 오류"`
+5. 가격 고정(σ=0) → `null`·`reason:"변동성 0"`
+6. **단조성**: 목표가 가까울수록 `target_hit_prob`가 크다(+5% vs +20%)
+7. 변동성 큰 종목이 `stop_hit_prob`도 크다(같은 목표·손절 기준)
+8. `build_montecarlo_report`가 25종목 초과 입력을 25개로 자르고 `summary` 평균을 `null` 제외로 계산
+9. 검증기: 정상 문서 PASS / 확률 `120`·`target+stop≠100`·`meta.files` 누락 → FAIL
+10. **UI 계약**(HTML 문자열 검사): `index.html`에 `#mc-server-probs`·`#wl-mc-note` 존재, 면책 문구 2종 포함, `docs/js/montecarlo.js`에 `"data/montecarlo.json"` 문자열 존재
+
+---
+
+### 17-B. [P1] 핵심 종목 3관점 AI 토론 — `scripts/build_ai_debate.py` · `docs/data/ai_debate.json`
+
+**목표 한 줄**: 200종목 전체가 아니라 **관심 16 + 보유 중 최대 3종목**만 골라, 종목당 **LLM 1회**로 `강세론자(Bull)`·`약세론자(Bear)`·`리스크 관리자(Risk)` 세 관점과 `종합 스탠스`를 만들어 **하루 최대 3콜**(Gemini 무료 한도 내)로 유지한다. 실패·한도 초과 시 **규칙 기반 폴백**으로 항상 채워진다.
+
+#### 17-B-1. 대상 선정 규칙 (정확히 이 순서, 최대 3종목)
+
+후보 = `watchlist.json` 16종목 ∪ `sim.json` `positions` (ticker 중복 제거, 각 후보의 `final_score`·`composite`는 `signals.json`에서 읽는다).
+1. **A**: `final_score` **최대** 종목 (매수 우위 대표 — 최대값이 5 미만이어도 그 종목)
+2. **B**: `final_score` **최소** 종목 (매도·약세 대표)
+3. **C**: 보유 종목 중 `weight_pct` **최대** 종목 (내 돈이 가장 많이 걸린 종목)
+4. A·B·C가 겹치면 **중복 제거 후**, 남는 자리를 아직 안 뽑힌 후보 중 `|final_score|` → `composite` 내림차순으로 채운다(총 **최대 3**).
+5. 보유가 없으면 C 자리는 A/B 다음 순위로 채운다.
+6. 각 항목에 `selected_reason`: `"매수 우위 대표"` | `"약세 대표"` | `"보유 비중 최대"` | `"차순위 신호"`.
+
+#### 17-B-2. 호출·캐시·폴백 (`scripts/build_stock_ai_briefs.py` 패턴을 그대로 따른다)
+
+- **프롬프트**: 공개 지표만 넣는다 — 종목명·코드·현재가·`final_score`·`composite`·팩터 점수 6종·RSI·flags·`risk_reward.rr`·`entry_plan.target/stop`·(있으면) `montecarlo.json`의 `target_hit_prob`/`stop_hit_prob`.
+  요구 형식(JSON 1객체, 그 외 텍스트 금지):
+  ```json
+  {"bull":"강세 관점 1~2문장(160자 이내)","bear":"약세 관점 1~2문장","risk":"리스크 관리자 관점 1~2문장","stance":"buy|watch|reduce"}
+  ```
+  금지 문구: 매수·매도 권유("매수하세요"·"지금 사세요"·목표 수익률 약속), 가격 예측 단정. **"공개 지표 기반 점검이며 투자 조언이 아니다"** 를 프롬프트에 1줄 포함.
+- **`stance`**: `final_score ≥ 5 → buy`, `≤ -5 → reduce`, 그 외 `watch`(LLM이 준 값이 enum 밖이면 이 규칙으로 덮는다).
+- **캐시 키**: `sha256(code|kst_date|final_score|price_bucket|target_hit_prob_bucket)`. 같은 날·같은 조건이면 **기존 항목 재사용(호출 0)**.
+- **호출 상한**: `--max-calls 3`(기본 3). 한도 초과·`llm.available()` false·빈 응답·JSON 파싱 실패 → **규칙 기반 폴백**(`source:"rule"`).
+  폴백 문장: `bull` = 팩터 점수 상위 2개의 `notes` 요약, `bear` = 최하위 팩터 `notes` + RSI/flags 중 부정 신호, `risk` = 고변동성·손절 이격·flags(`falling_knife`·`high_volatility`) 기반 1문장. **빈 문자열 금지.**
+- **종료 코드**: 어떤 오류에서도 **exit 0**(스냅샷 파이프라인을 실패시키지 않는다 — `build_stock_ai_briefs.py`와 동일).
+- **쓰기**: `docs/data/ai_debate.json` 원자적 교체(`.tmp` → `replace`), `compare` 안 함.
+
+#### 17-B-3. 출력 스키마 `docs/data/ai_debate.json` (**< 40KB**)
+
+```json
+{"schema":1,"generated_at":"2026-12-11T20:20:00+09:00","kst_date":"2026-12-11",
+ "provider":"gemini","model":"gemini-3.6-flash","calls_used":3,"max_calls":3,
+ "selection":{"candidates":21,"rule":"score_max+score_min+holding_weight"},
+ "disclaimer":"AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님",
+ "items":[
+  {"ticker":"000660.KS","code":"000660","name":"SK하이닉스","price":1165000,
+   "final_score":0,"composite":48.3,"selected_reason":"보유 비중 최대",
+   "bull":"…","bear":"…","risk":"…","stance":"watch","stance_label":"관망",
+   "source":"llm","cache_key":"…","generated_at":"2026-12-11T20:20:00+09:00"}
+ ]}
+```
+- `stance_label`: `buy→"매수 우위"`, `watch→"관망"`, `reduce→"매도 우위"`.
+- `provider`·`model`: LLM을 한 번도 못 쓰면 `"rule"`.
+
+#### 17-B-4. 검증기 확장 — `_validate_ai_debate(doc, errors)`
+
+- `schema==1` · `kst_date` `YYYY-MM-DD` · `disclaimer` 비어있지 않음 · `items` **≤ 3개**
+- 각 항목: `bull`·`bear`·`risk` **비어있지 않은 문자열 ≤ 400자** · `stance ∈ {buy,watch,reduce}` · `source ∈ {llm,rule}` · `ticker`·`name` 존재
+- 같은 `ticker` 중복 금지 · 파일 **40KB 초과 오류**
+- **`meta.json` `files[]`에 `"ai_debate.json"` 이 없으면** 오류
+
+#### 17-B-5. 워크플로 배선 (PC만 · **둘 중 하나만**)
+
+- **정답**: `.github/workflows/snapshot.yml`의 `Build per-stock AI briefs` **다음**에 step 1개 추가
+  ```yaml
+      - name: Build 3-perspective AI debate (max 3 calls/day)
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+        run: python scripts/build_ai_debate.py --dir docs/data --max-calls 3
+  ```
+  (기존 `Commit if changed`가 `docs/data`를 통째로 add하므로 커밋 단계는 손대지 않는다.)
+- **대체안(워크플로 푸시가 거부될 때만)**: `scripts/build_stock_ai_briefs.py` `main()` 끝에서 `build_ai_debate(...)`를 **직접 호출**한다(스크립트 import). 이 경우 워크플로 step을 **추가하지 않는다**(이중 실행 금지).
+- 실제로 어느 쪽을 택했는지 **커밋 메시지와 보고에 명시**한다.
+
+#### 17-B-6. 웹 UI — `docs/js/ai.js`에 `renderAiDebateSection()` 추가(새 모듈 만들지 않는다)
+
+1. **요약(시장) 탭**: `#ai-brief-section` **아래**, `#action-feed-section` **위**에
+   `<section id="ai-debate-section" class="section hidden" aria-labelledby="ai-debate-title">` 추가.
+   - 제목: `🗣 핵심 종목 3관점 토론` + 배지 `최대 3종목 · 하루 1회` + 우측 `기준 12-11 20:20`.
+   - 항목 카드(최대 3): 1행 `종목명 · 현재가 · 종합 스탠스 배지(buy=빨강/up, reduce=파랑/down, watch=회색)`, 2행 3열 그리드 `🐂 강세론자` / `🐻 약세론자` / `🛡 리스크 관리자` — **390px 1열 → 480px 3열**, 각 문장 2~3줄, 12px.
+   - 각주 1줄(12px `.hint`): `AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님 · 기준 12-11 20:20`.
+   - 카드 클릭 → `openTicker(ticker)`.
+   - `ai_debate.json` 없음 → 섹션 **숨김**, 콘솔 0.
+2. **종목 상세**: 선정된 종목이면 `#detail-ai-card` **아래**에 접이식 `<details class="card" id="detail-debate-card">` 1개(3관점 + 스탠스 + 각주). 선정되지 않은 종목은 **카드 자체를 만들지 않는다**.
+3. `app.js` `loadAllData()`: `hasDebate` 게이팅 + `state.aiDebate` + `renderAiDebateSection()` 호출(`renderBriefTab()` 다음), `state.js`에 `aiDebate: null`.
+
+#### 17-B-7. 테스트 — `tests/test_phase17_ai_debate.py` (`llm.generate` monkeypatch, 네트워크 0)
+
+1. **선정 규칙**: 점수 최고·최저·보유 최대가 서로 다를 때 3건, `selected_reason` 정확
+2. A와 C가 같은 종목이면 중복 제거 후 차순위로 채워 **정확히 3건**
+3. 보유가 없으면 A·B + 차순위 신호
+4. LLM 미가용 → `source:"rule"`, `bull/bear/risk` 비어있지 않고 `stance` 규칙 일치, exit 0
+5. LLM 응답이 깨진 JSON → 폴백 + `source:"rule"`
+6. **캐시**: 같은 날 2회 실행 시 `llm.generate` 호출 0회(monkeypatch 카운터)
+7. `--max-calls 1` 이면 호출 1회, 나머지는 `rule`
+8. 검증기: 정상 PASS / `stance:"hold"`·빈 `bull`·4건 → FAIL
+
+---
+
+### 17-C. 완료 조건(DoD) · 커밋 분할 · 검증
+
+**DoD**
+- [ ] `python scripts/build_snapshot.py --out docs/data --no-cache --orders sim_orders.json` → `montecarlo.json`(≈10KB < 40KB)·`ai_debate.json`(≤3항목) 생성, 스냅샷 소요 시간 **+5초 이내**(기존 `3m37s` 대비)
+- [ ] `python scripts/validate_snapshot.py --dir docs/data` → **`VALIDATION PASSED`**
+- [ ] `python -m pytest -q` → **기존 136 passed + 신규**, `5 skipped` 유지
+- [ ] `python scripts/check_es_modules.py` → `21 modules, cycles 0`
+- [ ] `node --check docs/app.js` · `npx impeccable detect` 6대상(=`docs/`·390x844 4탭·1440x900) **exit 0**
+- [ ] 390x844·360x800: 관심 카드 가로 넘침 **0**·카드 높이 증가 **≤ 20px**, 상세 `#mc-server-probs` 2칸 유지, 토론 카드 1열, 콘솔 **0**
+- [ ] `montecarlo.json`·`ai_debate.json` 삭제 후 → 두 UI 모두 숨김, 콘솔 **0**
+- [ ] `signals.json` **기존 키 diff 0**(추가도 하지 않았다 — 확률은 별도 파일), `sim.json`·`sim_orders.json`·`watchlist.json` **쓰기 0**
+- [ ] Actions `workflow_dispatch` 1회 `success` 후 라이브 `curl -s https://hyosungkwon.github.io/stock-platform/data/montecarlo.json | head -c 300` 응답
+
+**커밋 분할(각각 푸시)**
+| # | 커밋 메시지 | 파일 |
+|---|---|---|
+| 1 | `feat(mc): 목표·손절 도달 확률 엔진 core/montecarlo.py + 검증기 + 테스트` | `core/montecarlo.py`·`scripts/validate_snapshot.py`·`tests/test_phase17_montecarlo.py` |
+| 2 | `feat(mc): 스냅샷 배선 montecarlo.json + meta files` | `core/snapshot.py`·`scripts/build_snapshot.py` |
+| 3 | `feat(web): 관심·상세 목표·손절 확률 배지 (montecarlo.js)` | `docs/index.html`·`docs/js/montecarlo.js`·`docs/js/market.js`·`docs/js/stocks.js`·`docs/js/state.js`·`docs/app.js`·`docs/style.css` |
+| 4 | `feat(ai): 3관점 토론 생성기 build_ai_debate.py + 검증기 + 테스트` | `scripts/build_ai_debate.py`·`scripts/validate_snapshot.py`·`tests/test_phase17_ai_debate.py`·(`.github/workflows/snapshot.yml` — PC만) |
+| 5 | `feat(web): 시장·상세 3관점 토론 카드` | `docs/index.html`·`docs/js/ai.js`·`docs/js/state.js`·`docs/app.js`·`docs/style.css` |
+| 6 | `docs: Phase 17 반영(README·ROADMAP·지시서 상태 갱신)` | `README.md`·`ROADMAP_NAS_WEB.md`·`GEMINI_NEXT_TASKS.md` |
+
+**검증 치트시트**
+```bash
+git pull --rebase
+python -m pytest -q                                            # 136 passed + 신규
+python scripts/build_snapshot.py --out docs/data --no-cache --orders sim_orders.json
+ls -l docs/data/montecarlo.json docs/data/ai_debate.json        # < 40KB
+python scripts/validate_snapshot.py --dir docs/data             # VALIDATION PASSED
+python scripts/check_es_modules.py                              # 21 modules, cycles 0
+node --check docs/app.js
+python -m http.server -d docs 8000 &                            # 390px / 1440px 눈 확인
+npx impeccable detect docs/
+npx impeccable detect --viewport 390x844 http://localhost:8000
+npx impeccable detect --viewport 1440x900 http://localhost:8000
+python scripts/bump_sw_cache.py                                  # SW_VERSION 올리기(배포 시)
+```
+
+**하지 말 것**
+- `signals.json`에 확률 필드를 넣지 않는다(195KB → 200KB 상한). `docs/data/*.json` 손편집 금지.
+- 브라우저 `runMonteCarlo`(간이 200경로)를 서버 확률로 **덮어쓰지 않는다** — 두 계산을 섞으면 같은 화면에 다른 숫자가 뜬다.
+- `stock_ai_briefs.json`·`ai_brief.json`·`risk.json`·`sim_journal.json`의 기존 키·문구를 바꾸지 않는다.
+- 확률을 **미래 예측·매수 신호로 단정하는 문구**(예: "상승 확률 80%이니 매수") 금지. 모든 화면에 면책 1줄 유지.
+- LLM 호출을 하루 3회 넘기지 않는다(무료 한도·비용 0 유지). 200종목 전체 토론 금지.
+- `sim.json`·`sim_orders.json` 쓰기, 자동 주문 생성, n8n 워크플로 수정 금지.
+
+### 17-남은 일 (이번 Phase에서 하지 않은 것)
+
+- 텔레그램(`Stock_K`) 아침 브리핑에 확률 1줄 추가(n8n 수정 — 사용자 승인 후).
+- 확률 **사후 검증**: 20거래일 뒤 실제 목표/손절 도달 여부를 `signal_performance.json`처럼 채점하는 표(다음 Phase 후보).
+- `entry_plan` 대신 **사용자 지정 목표·손절**(웹 localStorage)로 확률을 다시 계산하는 온디맨드 기능.
 
 ---
 
