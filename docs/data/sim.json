@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-11T13:08:05+09:00",
+  "generated_at": "2026-12-11T13:38:21+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1331.39,
+  "usdkrw": 1331.48,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -1.54,
+    "mdd_pct": -1.62,
     "closed_trades_total": 1,
     "realized_pnl_krw_total": 258105,
     "window": {
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10223237,
+  "sim_total_krw": 10215207,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8500279,
-  "sim_pnl_krw": 223237,
-  "return_pct": 2.23,
+  "sim_stock_krw": 8492249,
+  "sim_pnl_krw": 215207,
+  "return_pct": 2.15,
   "cash_weight_pct": 16.9,
   "positions": [
     {
@@ -96,32 +96,14 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 66000.0,
-      "eval_krw": 1782000,
-      "sim_pnl_krw": -5400,
-      "return_pct": -0.3,
+      "current_price": 65900.0,
+      "eval_krw": 1779300,
+      "sim_pnl_krw": -8100,
+      "return_pct": -0.45,
       "entry_date": "2026-12-07",
       "weight_pct": 17.4,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 4
-    },
-    {
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 37,
-      "avg_price": 47700.0,
-      "current_price": 47000.0,
-      "eval_krw": 1739000,
-      "sim_pnl_krw": -25900,
-      "return_pct": -1.47,
-      "entry_date": "2026-12-07",
-      "weight_pct": 17.0,
-      "peak_price": 48200.0,
-      "entry_fee_krw": 264,
       "hold_days": 4
     },
     {
@@ -143,6 +125,24 @@
       "hold_days": 4
     },
     {
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 37,
+      "avg_price": 47700.0,
+      "current_price": 46850.0,
+      "eval_krw": 1733450,
+      "sim_pnl_krw": -31450,
+      "return_pct": -1.78,
+      "entry_date": "2026-12-07",
+      "weight_pct": 17.0,
+      "peak_price": 48200.0,
+      "entry_fee_krw": 264,
+      "hold_days": 4
+    },
+    {
       "ticker": "SBUX",
       "code": "SBUX",
       "name": "Starbucks",
@@ -151,8 +151,8 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 104.19,
-      "eval_krw": 1664610,
-      "sim_pnl_krw": -80682,
+      "eval_krw": 1664723,
+      "sim_pnl_krw": -80688,
       "return_pct": -4.62,
       "entry_date": "2026-12-08",
       "weight_pct": 16.3,
@@ -169,11 +169,11 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 169.39,
-      "eval_krw": 1578669,
-      "sim_pnl_krw": -51538,
+      "eval_krw": 1578776,
+      "sim_pnl_krw": -51542,
       "return_pct": -3.16,
       "entry_date": "2026-12-07",
-      "weight_pct": 15.4,
+      "weight_pct": 15.5,
       "peak_price": 174.92,
       "entry_fee_krw": 242,
       "hold_days": 4
@@ -377,8 +377,8 @@
     },
     {
       "date": "2026-12-11",
-      "sim_total_krw": 10223237,
-      "return_pct": 2.23
+      "sim_total_krw": 10215207,
+      "return_pct": 2.15
     }
   ]
 }

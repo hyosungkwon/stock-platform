@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T13:08:05+09:00",
+  "generated_at": "2026-12-11T13:38:21+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -15,8 +15,8 @@
     "5d": {
       "count": 120,
       "hit_rate_pct": 51.7,
-      "avg_ret_pct": -0.35,
-      "avg_bench_pct": -0.48,
+      "avg_ret_pct": -0.34,
+      "avg_bench_pct": -0.47,
       "avg_excess_pct": 0.13
     },
     "10d": {
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 84,
+    "tracked": 85,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -52,8 +52,8 @@
       "label": "매수선 도달",
       "count": 20,
       "hit_rate_5d_pct": 65.0,
-      "avg_ret_5d_pct": 2.1,
-      "avg_excess_5d_pct": 0.37
+      "avg_ret_5d_pct": 2.14,
+      "avg_excess_5d_pct": 0.4
     }
   },
   "recent": [
@@ -66,8 +66,8 @@
       "source": "buyline_hit",
       "entry_price": 48750.0,
       "score": 5,
-      "ret_5d": 4.21,
-      "excess_5d": 4.25,
+      "ret_5d": 4.62,
+      "excess_5d": 4.54,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -81,8 +81,8 @@
       "source": "buyline_hit",
       "entry_price": 253500.0,
       "score": 5,
-      "ret_5d": 2.47,
-      "excess_5d": 2.51,
+      "ret_5d": 2.76,
+      "excess_5d": 2.68,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -546,6 +546,17 @@
       "source": "buy_signal",
       "entry_price": 37800.0,
       "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-11",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 30650.0,
+      "score": 2,
       "origin": "live"
     },
     {
@@ -1211,19 +1222,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 34,
-      "evaluated_5d": 34,
-      "hit_rate_5d_pct": 58.8,
-      "avg_ret_5d_pct": 0.36,
-      "avg_excess_5d_pct": 0.23,
-      "evaluated_10d": 29,
-      "hit_rate_10d_pct": 48.3,
-      "avg_ret_10d_pct": -0.83,
-      "avg_excess_10d_pct": -0.15,
-      "evaluated_20d": 16,
-      "hit_rate_20d_pct": 50.0,
-      "avg_ret_20d_pct": 0.21,
-      "avg_excess_20d_pct": 3.58
+      "count": 35,
+      "evaluated_5d": 35,
+      "hit_rate_5d_pct": 57.1,
+      "avg_ret_5d_pct": 0.1,
+      "avg_excess_5d_pct": 0.07,
+      "evaluated_10d": 30,
+      "hit_rate_10d_pct": 46.7,
+      "avg_ret_10d_pct": -1.47,
+      "avg_excess_10d_pct": -0.63,
+      "evaluated_20d": 17,
+      "hit_rate_20d_pct": 47.1,
+      "avg_ret_20d_pct": -1.72,
+      "avg_excess_20d_pct": 2.03
     },
     "6": {
       "count": 6,
