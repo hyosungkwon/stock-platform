@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T12:38:07+09:00",
+  "generated_at": "2026-12-11T13:08:05+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -15,9 +15,9 @@
     "5d": {
       "count": 120,
       "hit_rate_pct": 51.7,
-      "avg_ret_pct": -0.34,
+      "avg_ret_pct": -0.35,
       "avg_bench_pct": -0.48,
-      "avg_excess_pct": 0.14
+      "avg_excess_pct": 0.13
     },
     "10d": {
       "count": 104,
@@ -52,8 +52,8 @@
       "label": "매수선 도달",
       "count": 20,
       "hit_rate_5d_pct": 65.0,
-      "avg_ret_5d_pct": 2.13,
-      "avg_excess_5d_pct": 0.41
+      "avg_ret_5d_pct": 2.1,
+      "avg_excess_5d_pct": 0.37
     }
   },
   "recent": [
@@ -67,7 +67,7 @@
       "entry_price": 48750.0,
       "score": 5,
       "ret_5d": 4.21,
-      "excess_5d": 4.39,
+      "excess_5d": 4.25,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -81,8 +81,8 @@
       "source": "buyline_hit",
       "entry_price": 253500.0,
       "score": 5,
-      "ret_5d": 2.96,
-      "excess_5d": 3.14,
+      "ret_5d": 2.47,
+      "excess_5d": 2.51,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -110,7 +110,7 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
-      "score": 3,
+      "score": 4,
       "ret_5d": 0.91,
       "excess_5d": 2.24,
       "ret_10d": null,
@@ -1211,19 +1211,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 37,
-      "evaluated_5d": 37,
-      "hit_rate_5d_pct": 56.8,
-      "avg_ret_5d_pct": -0.05,
-      "avg_excess_5d_pct": -0.51,
-      "evaluated_10d": 32,
-      "hit_rate_10d_pct": 46.9,
-      "avg_ret_10d_pct": -1.74,
-      "avg_excess_10d_pct": -1.24,
-      "evaluated_20d": 18,
-      "hit_rate_20d_pct": 44.4,
-      "avg_ret_20d_pct": -3.18,
-      "avg_excess_20d_pct": 0.96
+      "count": 34,
+      "evaluated_5d": 34,
+      "hit_rate_5d_pct": 58.8,
+      "avg_ret_5d_pct": 0.36,
+      "avg_excess_5d_pct": 0.23,
+      "evaluated_10d": 29,
+      "hit_rate_10d_pct": 48.3,
+      "avg_ret_10d_pct": -0.83,
+      "avg_excess_10d_pct": -0.15,
+      "evaluated_20d": 16,
+      "hit_rate_20d_pct": 50.0,
+      "avg_ret_20d_pct": 0.21,
+      "avg_excess_20d_pct": 3.58
     },
     "6": {
       "count": 6,

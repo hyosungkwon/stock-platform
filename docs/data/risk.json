@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T12:38:07+09:00",
+  "generated_at": "2026-12-11T13:08:05+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-11T12:38:07+09:00",
-    "signals_generated_at": "2026-12-11T12:38:07+09:00"
+    "sim_generated_at": "2026-12-11T13:08:05+09:00",
+    "signals_generated_at": "2026-12-11T13:08:05+09:00"
   },
   "totals": {
-    "sim_total_krw": 10224126,
+    "sim_total_krw": 10223237,
     "cash_krw": 1722958,
     "cash_pct": 16.9,
     "stock_pct": 83.1,
-    "usdkrw": 1331.18
+    "usdkrw": 1331.39
   },
   "exposure": {
     "by_market": {
-      "KR": 61.9,
-      "US": 38.1
+      "KR": 61.8,
+      "US": 38.2
     },
     "by_currency": {
       "KRW": 68.3,
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 204483,
+    "budget_krw": 204465,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63300.0,
-        "stop_distance_pct": 4.38,
-        "allowed_shares": 70,
+        "stop_price": 63290.0,
+        "stop_distance_pct": 4.11,
+        "allowed_shares": 75,
         "shares": 27,
-        "diff_shares": 43,
+        "diff_shares": 48,
         "verdict": "room"
       },
       {
@@ -70,11 +70,11 @@
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 207090.0,
-        "stop_distance_pct": 4.35,
-        "allowed_shares": 21,
+        "stop_price": 207115.0,
+        "stop_distance_pct": 4.56,
+        "allowed_shares": 20,
         "shares": 8,
-        "diff_shares": 13,
+        "diff_shares": 12,
         "verdict": "room"
       },
       {
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 16.9,
       "target_pct": 20.0,
-      "delta_krw": 321867,
+      "delta_krw": 321689,
       "text": "현금 16.9% → 20.0% (확대 32만원)"
     }
   ],
