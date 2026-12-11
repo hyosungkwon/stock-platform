@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T11:38:24+09:00",
+  "generated_at": "2026-12-11T12:08:12+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -15,9 +15,9 @@
     "5d": {
       "count": 120,
       "hit_rate_pct": 51.7,
-      "avg_ret_pct": -0.33,
-      "avg_bench_pct": -0.47,
-      "avg_excess_pct": 0.14
+      "avg_ret_pct": -0.34,
+      "avg_bench_pct": -0.48,
+      "avg_excess_pct": 0.13
     },
     "10d": {
       "count": 104,
@@ -52,8 +52,8 @@
       "label": "매수선 도달",
       "count": 20,
       "hit_rate_5d_pct": 65.0,
-      "avg_ret_5d_pct": 2.22,
-      "avg_excess_5d_pct": 0.46
+      "avg_ret_5d_pct": 2.14,
+      "avg_excess_5d_pct": 0.4
     }
   },
   "recent": [
@@ -66,8 +66,8 @@
       "source": "buyline_hit",
       "entry_price": 48750.0,
       "score": 5,
-      "ret_5d": 5.23,
-      "excess_5d": 4.97,
+      "ret_5d": 4.41,
+      "excess_5d": 4.34,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -80,9 +80,9 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": 1,
-      "ret_5d": 3.75,
-      "excess_5d": 3.49,
+      "score": 5,
+      "ret_5d": 2.96,
+      "excess_5d": 2.89,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -1200,19 +1200,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 29,
-      "evaluated_5d": 29,
-      "hit_rate_5d_pct": 51.7,
-      "avg_ret_5d_pct": -0.9,
-      "avg_excess_5d_pct": -0.73,
-      "evaluated_10d": 25,
-      "hit_rate_10d_pct": 44.0,
-      "avg_ret_10d_pct": -3.1,
-      "avg_excess_10d_pct": -1.83,
-      "evaluated_20d": 15,
-      "hit_rate_20d_pct": 46.7,
-      "avg_ret_20d_pct": -4.23,
-      "avg_excess_20d_pct": 0.48
+      "count": 36,
+      "evaluated_5d": 36,
+      "hit_rate_5d_pct": 55.6,
+      "avg_ret_5d_pct": -0.36,
+      "avg_excess_5d_pct": -0.54,
+      "evaluated_10d": 31,
+      "hit_rate_10d_pct": 45.2,
+      "avg_ret_10d_pct": -2.15,
+      "avg_excess_10d_pct": -1.28,
+      "evaluated_20d": 18,
+      "hit_rate_20d_pct": 44.4,
+      "avg_ret_20d_pct": -3.18,
+      "avg_excess_20d_pct": 0.96
     },
     "6": {
       "count": 6,
