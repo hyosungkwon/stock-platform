@@ -247,7 +247,7 @@ def build_montecarlo_report(
 ### 17-C. 완료 조건(DoD) · 커밋 분할 · 검증
 
 **DoD**
-- [ ] `python scripts/build_snapshot.py --out docs/data --no-cache --orders sim_orders.json` → `montecarlo.json`(≈10KB < 40KB)·`ai_debate.json`(≤3항목) 생성, 스냅샷 소요 시간 **+5초 이내**(기존 `3m37s` 대비)
+- [ ] `python scripts/build_snapshot.py --out docs/data --no-cache --no-orders` → `montecarlo.json`(≈10KB < 40KB)·`ai_debate.json`(≤3항목) 생성, 스냅샷 소요 시간 **+5초 이내**(기존 `3m37s` 대비). 로컬 검증은 **`--no-orders`**(`sim_orders.json` 쓰기 0)
 - [ ] `python scripts/validate_snapshot.py --dir docs/data` → **`VALIDATION PASSED`**
 - [ ] `python -m pytest -q` → **기존 136 passed + 신규**, `5 skipped` 유지
 - [ ] `python scripts/check_es_modules.py` → `21 modules, cycles 0`
@@ -271,7 +271,7 @@ def build_montecarlo_report(
 ```bash
 git pull --rebase
 python -m pytest -q                                            # 136 passed + 신규
-python scripts/build_snapshot.py --out docs/data --no-cache --orders sim_orders.json
+python scripts/build_snapshot.py --out docs/data --no-cache --no-orders
 ls -l docs/data/montecarlo.json docs/data/ai_debate.json        # < 40KB
 python scripts/validate_snapshot.py --dir docs/data             # VALIDATION PASSED
 python scripts/check_es_modules.py                              # 21 modules, cycles 0
