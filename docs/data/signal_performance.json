@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T10:08:23+09:00",
+  "generated_at": "2026-12-11T10:38:06+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -15,9 +15,9 @@
     "5d": {
       "count": 120,
       "hit_rate_pct": 51.7,
-      "avg_ret_pct": -0.42,
+      "avg_ret_pct": -0.46,
       "avg_bench_pct": -0.47,
-      "avg_excess_pct": 0.05
+      "avg_excess_pct": 0.02
     },
     "10d": {
       "count": 101,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 81,
+    "tracked": 82,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -52,8 +52,8 @@
       "label": "매수선 도달",
       "count": 20,
       "hit_rate_5d_pct": 65.0,
-      "avg_ret_5d_pct": 2.56,
-      "avg_excess_5d_pct": 0.69
+      "avg_ret_5d_pct": 2.35,
+      "avg_excess_5d_pct": 0.51
     }
   },
   "recent": [
@@ -66,8 +66,8 @@
       "source": "buyline_hit",
       "entry_price": 48750.0,
       "score": 5,
-      "ret_5d": 8.51,
-      "excess_5d": 7.18,
+      "ret_5d": 6.87,
+      "excess_5d": 5.83,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -80,9 +80,9 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": -1,
-      "ret_5d": 7.3,
-      "excess_5d": 5.97,
+      "score": 1,
+      "ret_5d": 4.73,
+      "excess_5d": 3.69,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -545,6 +545,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 51300.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-11",
+      "ticker": "012450.KS",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 706000.0,
       "score": 1,
       "origin": "live"
     },
@@ -1181,8 +1192,8 @@
       "count": 21,
       "evaluated_5d": 21,
       "hit_rate_5d_pct": 47.6,
-      "avg_ret_5d_pct": 0.32,
-      "avg_excess_5d_pct": 1.25,
+      "avg_ret_5d_pct": 0.24,
+      "avg_excess_5d_pct": 1.19,
       "evaluated_10d": 18,
       "hit_rate_10d_pct": 44.4,
       "avg_ret_10d_pct": -2.79,
