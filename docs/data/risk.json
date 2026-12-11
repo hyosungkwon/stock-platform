@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T14:08:03+09:00",
+  "generated_at": "2026-12-11T14:38:03+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-11T14:08:03+09:00",
-    "signals_generated_at": "2026-12-11T14:08:03+09:00"
+    "sim_generated_at": "2026-12-11T14:38:03+09:00",
+    "signals_generated_at": "2026-12-11T14:38:03+09:00"
   },
   "totals": {
-    "sim_total_krw": 10188089,
+    "sim_total_krw": 10177471,
     "cash_krw": 1722958,
     "cash_pct": 16.9,
     "stock_pct": 83.1,
-    "usdkrw": 1330.98
+    "usdkrw": 1330.48
   },
   "exposure": {
     "by_market": {
@@ -22,11 +22,11 @@
       "USD": 31.8
     },
     "by_sector": {
-      "건설": 20.9,
-      "물류": 20.5,
-      "엔터": 20.3,
+      "건설": 20.8,
+      "물류": 20.4,
+      "엔터": 20.4,
       "소비재": 19.7,
-      "헬스케어": 18.6
+      "헬스케어": 18.7
     },
     "hhi_sector": 0.2003,
     "sector_top": "건설"
@@ -45,26 +45,26 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 203762,
+    "budget_krw": 203549,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63265.0,
-        "stop_distance_pct": 3.41,
-        "allowed_shares": 91,
+        "stop_price": 63255.0,
+        "stop_distance_pct": 3.13,
+        "allowed_shares": 99,
         "shares": 27,
-        "diff_shares": 64,
+        "diff_shares": 72,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 207090.0,
-        "stop_distance_pct": 4.35,
-        "allowed_shares": 21,
+        "stop_price": 207065.0,
+        "stop_distance_pct": 4.14,
+        "allowed_shares": 22,
         "shares": 8,
-        "diff_shares": 13,
+        "diff_shares": 14,
         "verdict": "room"
       },
       {
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 16.9,
       "target_pct": 20.0,
-      "delta_krw": 314660,
+      "delta_krw": 312536,
       "text": "현금 16.9% → 20.0% (확대 31만원)"
     }
   ],
