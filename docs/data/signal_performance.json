@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T09:08:25+09:00",
+  "generated_at": "2026-12-11T09:16:58+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -14,24 +14,24 @@
   "summary": {
     "5d": {
       "count": 120,
-      "hit_rate_pct": 49.2,
-      "avg_ret_pct": -0.62,
-      "avg_bench_pct": -0.79,
-      "avg_excess_pct": 0.16
+      "hit_rate_pct": 50.8,
+      "avg_ret_pct": -0.54,
+      "avg_bench_pct": -0.53,
+      "avg_excess_pct": -0.01
     },
     "10d": {
-      "count": 105,
-      "hit_rate_pct": 50.5,
-      "avg_ret_pct": -1.8,
-      "avg_bench_pct": -1.26,
-      "avg_excess_pct": -0.53
+      "count": 106,
+      "hit_rate_pct": 50.9,
+      "avg_ret_pct": -1.28,
+      "avg_bench_pct": -1.0,
+      "avg_excess_pct": -0.28
     },
     "20d": {
-      "count": 66,
-      "hit_rate_pct": 36.4,
-      "avg_ret_pct": -5.7,
-      "avg_bench_pct": -5.01,
-      "avg_excess_pct": -0.69
+      "count": 65,
+      "hit_rate_pct": 40.0,
+      "avg_ret_pct": -4.43,
+      "avg_bench_pct": -4.96,
+      "avg_excess_pct": 0.52
     }
   },
   "live_summary": {
@@ -51,9 +51,9 @@
     "buyline_hit": {
       "label": "매수선 도달",
       "count": 18,
-      "hit_rate_5d_pct": 50.0,
-      "avg_ret_5d_pct": 1.42,
-      "avg_excess_5d_pct": 1.19
+      "hit_rate_5d_pct": 61.1,
+      "avg_ret_5d_pct": 1.96,
+      "avg_excess_5d_pct": 0.04
     }
   },
   "recent": [
@@ -128,21 +128,6 @@
       "score": 4,
       "ret_5d": -0.87,
       "excess_5d": 1.04,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-02",
-      "ticker": "006400.KS",
-      "code": "006400",
-      "name": "삼성SDI",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 464500.0,
-      "score": 3,
-      "ret_5d": -0.32,
-      "excess_5d": -1.2,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -279,6 +264,21 @@
       "ret_5d": 0.11,
       "excess_5d": 0.14,
       "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-11-25",
+      "ticker": "005930.KS",
+      "code": "005930",
+      "name": "삼성전자",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 170700.0,
+      "score": -2,
+      "ret_5d": 14.53,
+      "excess_5d": 6.75,
+      "ret_10d": 6.85,
       "ret_20d": null,
       "origin": "replay"
     }
@@ -1114,17 +1114,17 @@
     "5": {
       "count": 21,
       "evaluated_5d": 21,
-      "hit_rate_5d_pct": 57.1,
-      "avg_ret_5d_pct": 0.22,
-      "avg_excess_5d_pct": -0.03,
+      "hit_rate_5d_pct": 61.9,
+      "avg_ret_5d_pct": 1.05,
+      "avg_excess_5d_pct": 0.29,
       "evaluated_10d": 18,
       "hit_rate_10d_pct": 50.0,
-      "avg_ret_10d_pct": -1.71,
-      "avg_excess_10d_pct": -1.28,
+      "avg_ret_10d_pct": -1.18,
+      "avg_excess_10d_pct": -1.01,
       "evaluated_20d": 9,
       "hit_rate_20d_pct": 44.4,
-      "avg_ret_20d_pct": -3.31,
-      "avg_excess_20d_pct": 0.96
+      "avg_ret_20d_pct": -3.34,
+      "avg_excess_20d_pct": 1.04
     },
     "6": {
       "count": 4,
@@ -1173,15 +1173,6 @@
     }
   },
   "by_ticker": {
-    "006400": {
-      "name": "삼성SDI",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "JEPI": {
       "name": "커버드콜 ETF",
       "market": "US",
@@ -1220,6 +1211,15 @@
     },
     "000660": {
       "name": "SK하이닉스",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "006400": {
+      "name": "삼성SDI",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
@@ -1272,8 +1272,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "042700": {
-      "name": "한미반도체",
+    "293490": {
+      "name": "카카오게임즈",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
@@ -1281,8 +1281,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "293490": {
-      "name": "카카오게임즈",
+    "298040": {
+      "name": "효성중공업",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
@@ -1434,6 +1434,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "012330": {
+      "name": "현대모비스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "012450": {
       "name": "한화에어로스페이스",
       "market": "KR",
@@ -1497,6 +1506,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "042700": {
+      "name": "한미반도체",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "064350": {
       "name": "현대로템",
       "market": "KR",
@@ -1508,24 +1526,6 @@
     },
     "068270": {
       "name": "셀트리온",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "086280": {
-      "name": "현대글로비스",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "086520": {
-      "name": "에코프로",
       "market": "KR",
       "count": 1,
       "evaluated_5d": 1,
