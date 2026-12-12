@@ -2,19 +2,17 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-11 20:00 KST · `main` = Phase 12~16 **구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **136 passed / 5 skipped**(24개 테스트 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
-> **작업 순서**: **Phase 1~16 PC 구현 완료**. **지금 할 작업은 §Phase 17**(몬테카를로 목표·손절 확률 · 핵심 종목 3관점 AI 토론)이며, `pc-runner` 큐 `20261211-1951-a112` 한 건이 `17-A → 17-B` 순서로 실행합니다. 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 나머지 후보는 §16-남은 일·§17-남은 일 참고.
-> **Phase 17은 큐 한 건(`20261211-1951-a112`)이 `17-A` → `17-B` 순서로 처리합니다.** 각 건은 **PC에서 10~20분**을 넘기지 않도록 범위가 잘려 있고, `17-A`가 20분을 넘기면 거기서 커밋·푸시하고 `17-B`는 다음 큐 건으로 남깁니다(Phase 16-A/16-B와 같은 방식).
+> **작성 기준**: 2026-12-12 12:30 KST · `main` = Phase 12~16 **구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **136 passed / 5 skipped**(24개 테스트 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0. **2026-12-12 12:30 `17-C`(RSI-2 눌림목) 신설.**
+> **작업 순서**: **Phase 1~16 PC 구현 완료**. **지금 할 작업은 §Phase 17**(몬테카를로 목표·손절 확률 · 핵심 종목 3관점 AI 토론 · **RSI-2 눌림목 신호·한국장 백테스트**)입니다. `pc-runner` 큐 `20261211-1951-a112` 한 건은 프롬프트에 **`17-A`·`17-B`만 열거**되어 있어 **`17-C`는 실행하지 않습니다** — `17-C`는 **새 큐 건**이 필요하고, 큐가 한도 대기 중입니다(`queue.json` `paused_until` · 2026-12-11 20:05 기준 `2026-12-17T16:11+09:00`). 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 나머지 후보는 §16-남은 일·§17-남은 일 참고.
+> **Phase 17은 건별로 10~20분 단위로 잘라 처리합니다.** `17-A` → `17-B`(큐 `a112`) → **`17-C-1` → `17-C-2`·`17-C-3`**(새 큐 건). 한 건이 20분을 넘기면 **그 건만 커밋·푸시하고 다음 건은 손대지 않은 채** 남깁니다(Phase 16-A/16-B와 같은 방식). **테스트 파일 이름 주의**: `test_phase17_snapshot_consistency.py`·`test_phase18_sim_ledger_totals.py`·`test_phase19_ui_contracts.py`는 **12-10~12-11 P0/P1/P2 QA 회귀 테스트**다(Phase 17~19 기능이 아니다). 이번 기능 테스트는 `tests/test_phase17_montecarlo.py`·`tests/test_phase17_ai_debate.py`·`tests/test_phase17_rsi2.py`로 만든다. 기존 3파일은 **건드리지 않는다**.
 
 ---
 
-## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 (2026-12-11 신설 · **P1 · 지금 할 작업**)
+## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 · RSI-2 눌림목 신호 (2026-12-11 신설 · **P1 · 지금 할 작업**)
 
-> **왜 이 작업인가**: 2026-12-11 19:35 효성님이 틱톡에서 본 "주식 AI 스킬 3가지" 중 **유료 없이 적용 가능한 2개**를 고르셨다(3번 트레이딩뷰 MCP는 실시간 데이터가 유료라 제외). 지금 화면은 "무엇을 살까"(신호·매수선·백테스트·일지·리스크)에는 답하지만, **① 내 목표가·손절가에 20거래일 안에 먼저 닿을 확률이 몇 %인가**, **② 이 종목을 강세·약세·리스크 세 관점에서 보면 무엇이 걸리는가**에는 답하지 않는다. 둘 다 **0원**(①은 numpy 연산, ②는 기존 Gemini 무료 티어 3콜/일)으로 붙일 수 있고, GitHub Actions 스냅샷에 얹으면 서버·PC 추가 부담이 없다.
+> **왜 이 작업인가**: 2026-12-11 19:35 효성님이 틱톡에서 본 "주식 AI 스킬 3가지" 중 **유료 없이 적용 가능한 2개**를 고르셨다(3번 트레이딩뷰 MCP는 실시간 데이터가 유료라 제외). 지금 화면은 "무엇을 살까"(신호·매수선·백테스트·일지·리스크)에는 답하지만, **① 내 목표가·손절가에 20거래일 안에 먼저 닿을 확률이 몇 %인가**, **② 이 종목을 강세·약세·리스크 세 관점에서 보면 무엇이 걸리는가**에는 답하지 않는다. 둘 다 **0원**(①은 numpy 연산, ②는 기존 Gemini 무료 티어 3콜/일)으로 붙일 수 있고, GitHub Actions 스냅샷에 얹으면 서버·PC 추가 부담이 없다. **2026-12-12 추가(17-C)**: ③ **상승 추세 종목의 단기 과매도 눌림목을 잡는 규칙(래리 코너스 RSI-2)** 과 그 **한국장 실측 승률**에도 답하지 않는다 — 배지 + 백테스트 카드로 먼저 붙인다(점수 반영은 승률 확인 후).
 >
-> **시간 상한(반드시 지킬 것)**: `17-A`·`17-B` 각각 **10~20분** 안에 끝나야 한다(pc-runner 제한 30분). 큐 한 건(`20261211-1951-a112`)이 **17-A → 17-B 순서**로 진행하며, **17-A가 20분을 넘기면 17-A만 커밋·푸시하고 17-B는 손대지 않은 채 남긴다**(반쯤 쓴 파일·미완성 테스트를 커밋하지 않는다 — 남은 일은 §17-남은 일에 적는다). **테스트와 검증은 줄이지 않는다.**
->
-> **테스트 파일 이름 주의**: `tests/test_phase17_snapshot_consistency.py`·`test_phase18_sim_ledger_totals.py`·`test_phase19_ui_contracts.py`는 **12-10~12-11 P0/P1/P2 QA 회귀 테스트**다(Phase 17~19 기능이 아니다). 이번 기능 테스트는 `tests/test_phase17_montecarlo.py`·`tests/test_phase17_ai_debate.py`로 만든다. 기존 3파일은 **건드리지 않는다**.
+> **시간 상한(반드시 지킬 것)**: `17-A`·`17-B`·`17-C-1`·`17-C-2` 각각 **10~20분** 안에 끝나야 한다(pc-runner 제한 30분). **17-A가 20분을 넘기면 17-A만 커밋·푸시하고 17-B는 손대지 않은 채 남긴다**(반쯤 쓴 파일·미완성 테스트를 커밋하지 않는다 — 남은 일은 §17-남은 일에 적는다). **테스트와 검증은 줄이지 않는다.**
 
 ### 17-0. 이미 있는 것과 겹치지 않게 하는 경계 (먼저 읽고 시작)
 
@@ -28,6 +26,7 @@
 | `docs/data/signals.json` (**195.3KB**, 2026-12-11 19:51 실측 · 검증기 상한 **200KB**) | 확률을 `signals.json`에 **넣지 않는다**(상한 초과 위험) → 별도 `montecarlo.json` |
 | `sim.json`·`sim_orders.json`(가상 장부) | **읽기 전용.** 주문·포지션·전략을 쓰지 않는다(자동 주문 생성 금지) |
 | 텔레그램 알림(n8n `Stock Alert v5` 등) | 이번 Phase에서 **n8n을 건드리지 않는다**(확률 알림은 §17-남은 일 후보) |
+| `backtest_strategies.json`의 **눌림목 매수**(`MA20>MA60`·20일선 눌림·`RSI14 35~60`)·`buyline_backtest.json`·`signals[].final_score` 가점 | `17-C`(RSI-2)에서 **섞거나 고치지 않는다** — 상세 경계는 §17-C 첫 표 참고 |
 
 **역할 분담(그대로)**: 웹·파이썬·테스트·`docs/data` 생성 = **PC Gemini(pc-runner `agy`)** · `.github/workflows/*.yml` 수정은 **PC만**(Pickle은 403) · 문서·Actions 실행 확인·JSON 계약 점검 = Pickle.
 **공통 금지**: `docs/data/*.json` 손편집(전부 스크립트 생성물) · `git push --force` · 실제 계좌·실보유 정보 · 토큰·키를 코드·커밋·문서에 남기기.
@@ -244,16 +243,206 @@ def build_montecarlo_report(
 
 ---
 
-### 17-C. 완료 조건(DoD) · 커밋 분할 · 검증
+### 17-C. [P1] 래리 코너스 `200·2·10·5` (RSI-2) 눌림목 신호 · 한국장 백테스트 — `core/rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json`
+
+> **왜 이 작업인가**: 2026-12-12 12:20 효성님이 틱톡에서 본 **래리 코너스 `200·2·10·5`** — ① 주가가 **200일선 위**(장기 상승 추세) ② **RSI(2) ≤ 10**(단기 과매도)일 때 매수 ③ **5일선 돌파** 시 청산 — 을 Stock Platform에 붙이는 쪽을 고르셨다(「패스」 대신 「RSI(2) 신호 반영」 → 「그렇게해줘」). 12-11 주간 결산의 약점이 **변동성 장에서 눌림 확인 없이 추격 매수**(1승 4패)였고, 이 규칙은 "상승 추세 종목의 단기 과매도"만 잡는 필터라 정확히 그 구멍을 메운다. 다만 미국장 승률(≈75%)을 그대로 믿지 않고 **한국장 실측 승률을 먼저 찍어 본 뒤** 점수 반영 여부를 정한다 — 그래서 이번 범위는 **신호 배지 + 백테스트 카드**까지이고 **메인 추천 점수는 바꾸지 않는다**. **추가 유료 API·AI 호출 0원**(파이썬 계산 + yfinance 무료 일봉).
+>
+> **시간 상한(반드시 지킬 것)**: `17-C-1`(신호 엔진·JSON·검증·테스트)과 `17-C-2`(한국장 백테스트)·`17-C-3`(웹 UI)으로 나누되, **`17-C-1` 10~20분 · `17-C-2`+`17-C-3` 15~20분**으로 끊는다(pc-runner 제한 30분). 백테스트 수집이 8분을 넘으면 `--max-tickers 40`으로 줄여 **파일·카드 완성**을 우선하고, 남은 종목 확장은 §17-남은 일에 적는다. **테스트와 검증은 줄이지 않는다.**
+
+#### 17-C-0. 겹치지 않게 하는 경계 (먼저 읽고 시작)
+
+| 이미 있는 것 | RSI-2에서 **하지 않는 것** |
+|---|---|
+| `backtest_strategies.json`의 **눌림목 매수**(`MA20>MA60`·20일선 눌림·`RSI14 35~60`)·`recommend_levels()`·`scripts/backtest_strategies.py` | 그 전략·파일·함수를 **섞거나 고치지 않는다**. RSI-2는 **별도 엔진·별도 스크립트·별도 파일·별도 카드** |
+| `buyline_backtest.json`(매수선 워크포워드) · `signal_performance.json`(신호 사후 채점) | 읽지도 쓰지도 않는다 |
+| `signals[]`의 `final_score`·`composite`·`score_model.json` 가중치 | **RSI-2로 점수를 바꾸지 않는다**(가점은 백테스트 승률을 본 뒤 사용자 결정 — §17-남은 일) |
+| 관심 카드의 `wl-score`·`RSI {rsi}`(RSI 14) 표시 | RSI(14)를 RSI(2)로 **덮지 않는다** — 새 줄·새 배지로만 붙인다 |
+| `charts/<코드>.json` = `d`·`c` **252봉**(2026-12-12 실측 `005930` 252/252) | **백테스트에 쓰지 않는다**(MA200 워밍업 200봉을 빼면 52봉만 남아 승률을 말할 수 없다). **신호 계산에만** 쓴다 |
+| `docs/data/signals.json`(195KB · 상한 200KB) | 신호 필드를 **넣지 않는다** → 별도 `rsi2_signals.json` |
+| `sim.json`·`sim_orders.json`(가상 장부) | **읽기 전용.** 주문·포지션·전략을 쓰지 않는다(자동 주문 금지) |
+
+#### 17-C-1. 신호 엔진 `core/rsi2.py` · `docs/data/rsi2_signals.json` (신규 네트워크 0 · 스냅샷 +1초 이내)
+
+**규칙(그대로 구현 — 화면 숫자의 의미가 흔들리면 안 된다)**
+```python
+RSI2_PERIOD = 2
+RSI2_ENTRY_MAX = 10.0     # RSI(2) ≤ 10 = 단기 과매도
+RSI2_TREND_MA = 200       # 200일선 위 = 장기 상승 추세
+RSI2_EXIT_MA = 5          # 5일선 위로 마감하면 청산(신호 설명·백테스트 공통)
+RSI2_MAX_HOLD = 10        # 보조: 최대 보유 10거래일
+RSI2_STOP_PCT = -7.0      # 보조: 진입가 −7% 손절
+RSI2_NEAR_MAX = 20.0      # 배지 보조: 10 < RSI2 ≤ 20 = "눌림 임박"(신호 아님)
+```
+
+1. **입력**: `closes`(일간 종가, 오래된 → 최신). **유효 종가 201개 미만이면 계산하지 않고** `state:"insufficient"`, `rsi2`·`ma200`·`ma5`는 `None`(추정 금지).
+2. **RSI(2)**: `utils.indicators.calculate_rsi(pd.Series(closes), period=2)`를 **그대로 import**해 마지막 값을 쓴다(와일더 스무딩 — 새로 구현하지 않는다. 앱의 다른 RSI와 정의가 갈라지면 안 된다).
+3. **MA200/MA5**: 단순이동평균(최근 200·5개 종가). 국내 가격은 **원 단위 정수 반올림**, 이격은 % 소수 2자리.
+4. **`state` 판정 순서**:
+   - `insufficient` → 표본 부족(201봉 미만)
+   - `below_ma200` → `close ≤ ma200` (추세 아님 — RSI(2)가 낮아도 **신호 아님**)
+   - `signal` → `close > ma200` **and** `rsi2 ≤ 10.0`
+   - `near` → `close > ma200` **and** `10.0 < rsi2 ≤ 20.0` (배지 보조 · `summary.signal_count`에 **넣지 않는다**)
+   - `in_trend` → 그 외(추세는 위, 과매도 아님)
+5. **`state:"signal"`의 뜻은 "오늘 종가 기준 규칙 성립"** 이고 **매수 권유가 아니다**. 다음 거래일 시가에 진입했을 때의 과거 통계가 `rsi2_backtest.json`이다.
+6. **시계열 출처**: 같은 실행의 `charts_map[ticker]["c"]`, 없으면 `out_path/"charts"/f"{code}.json"`의 `"c"`. **둘 다 없으면 `insufficient`(새 네트워크 호출 금지)**.
+7. **대상**: `signals.json` `signals[]` 중 `market == "KR"`(101종목 — `watchlist.json` 16종목은 전부 국내라 자동 포함). **미국 종목은 계산하지 않는다**(규칙·수수료·호가가 전부 국내 기준).
+8. **성능**: 101종목 × 종가 252개 → **0.5초 이내**. 종목별 `try/except`로 하나가 실패해도 나머지는 채운다.
+
+**함수(순수 함수 · `core/risk.py` 스타일)**
+```python
+def evaluate_signal(closes: list[float], *, trend_ma: int = RSI2_TREND_MA,
+                    rsi_period: int = RSI2_PERIOD, rsi_max: float = RSI2_ENTRY_MAX,
+                    exit_ma: int = RSI2_EXIT_MA) -> dict: ...
+
+def build_rsi2_signals(entries: list[dict], *, series: dict[str, list[float]],
+                       now: str | None = None, max_items: int = 60) -> dict: ...
+# entries: [{"ticker","code","name","market","currency","price","in_watchlist","is_holding"}]
+```
+
+**출력 스키마 `docs/data/rsi2_signals.json` (< 20KB)**
+```json
+{"schema":1,"generated_at":"2026-12-12T07:40:00+09:00","as_of":"2026-12-11",
+ "params":{"trend_ma":200,"rsi_period":2,"rsi_entry_max":10.0,"exit_ma":5,"max_hold_days":10,"stop_pct":-7.0},
+ "universe":{"market":"KR","scanned":101,"with_history":99,"insufficient":2},
+ "source":"charts/<코드>.json 일간 종가(최대 252봉)",
+ "disclaimer":"과거 가격 규칙 신호 · 미래 수익 보장·투자 조언 아님",
+ "summary":{"signal_count":3,"near_count":7,"below_ma200_count":48,"in_trend_count":41},
+ "items":{
+   "005930.KS":{"ticker":"005930.KS","code":"005930","name":"삼성전자","market":"KR","currency":"KRW",
+     "price":188800,"date":"2026-12-11","state":"signal","rsi2":6.4,"ma200":201500,"ma5":193200,
+     "gap_ma200_pct":-6.30,"gap_ma5_pct":-2.28,"in_watchlist":true,"is_holding":false}},
+ "signals":["005930.KS","000660.KS"],
+ "nulls":["035900.KQ"],"truncated":false}
+```
+- `items`에 넣는 종목: **① `state=="signal"` 전부 ② `in_watchlist` 전부 ③ `is_holding` 전부** → 중복 제거 후 **최대 60개**(넘으면 signal → watchlist → holding 순으로 자르고 `truncated:true`).
+- `signals` = `state=="signal"` ticker 목록(스크리너 필터·배지용) · `nulls` = `state=="insufficient"` ticker.
+- `summary`는 **101종목 전체 기준**으로 센다(`len(items)`와 다를 수 있다). `NaN/Inf`는 `sanitize_json`으로 `None`.
+
+**검증기 확장 — `scripts/validate_snapshot.py` `_validate_rsi2_signals(doc, errors)`**
+- `schema == 1` · `params.trend_ma==200` · `rsi_period==2` · `rsi_entry_max==10.0` · `exit_ma==5` · `disclaimer` 비어있지 않은 문자열
+- `items`는 dict(**≤ 60**) · 키와 `ticker` 일치 · `state ∈ {signal, near, in_trend, below_ma200, insufficient}`
+- `rsi2`는 `null` 또는 **0~100** · `ma200`·`ma5`·`price`는 `null` 또는 양수
+- `signals`의 모든 ticker가 `items`에 있고 `state == "signal"` · `summary.signal_count == len(signals)`
+- 파일 **20KB 초과 시 오류** · **`meta.json` `files[]`에 `"rsi2_signals.json"` 없으면** `[meta.json] files[]에 rsi2_signals.json 누락` 오류
+
+**배선 — `core/snapshot.py`(워크플로 수정 불필요)**
+- `risk.json` → `montecarlo.json` 생성 **직후** `rsi2_signals.json` 생성. 입력은 같은 실행의 `charts_map`·`signals`·`watchlist_enriched`·`sim positions`뿐(**신규 네트워크 0**).
+- `payloads["rsi2_signals.json"]` + `files_list.append("rsi2_signals.json")`(현재 `files_list`는 1449행 부근). `scripts/build_snapshot.py`는 로그 1줄(`RSI-2 신호 %d종목`)만.
+- `core/rsi2.py`는 `signals.json`·`sim.json`·`watchlist.json`을 **읽기만** 한다(쓰기 0).
+
+**테스트 — `tests/test_phase17_rsi2.py` (합성 종가 · 네트워크 0 · 신호 8건)**
+1. RSI(2)가 `utils.indicators.calculate_rsi(period=2)` 마지막 값과 **일치**(연속 상승 → 100, 연속 하락 → 0)
+2. `close > ma200 & rsi2 ≤ 10` → `signal` / `close < ma200 & rsi2 3` → `below_ma200` / `rsi2 11` → `near`
+3. 종가 200개 → `insufficient`·`rsi2 is None`·`signals` 비어 있음
+4. `build_rsi2_signals`가 관심·보유·신호를 합쳐 **60개로 자르고** `truncated:true`, `summary`는 전체 기준
+5. 검증기: 정상 PASS / `rsi2:150`·`signals`에 `near` ticker·`meta.files` 누락 → FAIL
+6. **시계열 없음** → `insufficient`(0으로 채우지 않는다)
+7. 미국 ticker는 `items`·`summary` 어디에도 없다
+8. **UI 계약**(HTML 문자열 검사): `index.html`에 `#rsi2-backtest-section`·`#rsi2-note` 존재, `docs/js/rsi2.js`에 `"data/rsi2_signals.json"` 문자열 존재
+
+#### 17-C-2. 한국장 백테스트 `scripts/backtest_rsi2.py` · `docs/data/rsi2_backtest.json`
+
+**목표 한 줄**: RSI-2 규칙을 **한국장 101종목 × 최근 10년**에 실제로 돌려 **표본 수·승률·평균 수익률·MDD·손익비**를 숫자로 낸다. 카드가 "승률 75%"라는 남의 숫자가 아니라 **우리 데이터의 숫자**를 보여 주게 한다.
+
+**데이터·비용**
+- 대상: `signals.json` `market=="KR"` 종목(101). `--max-tickers` 기본 **0(전체)**, 시간이 모자라면 `40`.
+- **`charts/<code>.json`(252봉)로는 돌리지 않는다.** `core.market.fetch_ohlcv(t, period="10y", cache_dir="cache", ttl_sec=86400)`로 10년 일봉(OHLCV · `auto_adjust=True`)을 받는다 — **yfinance 무료, 유료 API 0원**. 캐시는 기존 `cache/ohlcv_{ticker}_10y` 규약 그대로.
+- 비용: `sim_config.json` `fee_policy` 그대로(`buy_bps 1.5`·`sell_bps 1.5`·`tax_bps_kr 20` = 합 **23bps = 0.23%p**)를 **거래마다 차감한 순수익**으로 계산한다.
+- 실패 종목은 `warnings[]`에 남기고 계속 진행, **전체 실패일 때만 exit 1**(직전 파일 보존 — `backtest_strategies.py` 규칙).
+
+**실행 규칙(그대로 구현)**
+- 신호 판정은 **`core.rsi2.evaluate_signal`을 import**해서 쓴다(규칙 복제 금지).
+- **진입**: 신호일(종가 확정) **다음 거래일 시가**. 다음날 시가가 신호일 종가보다 **+5% 넘게 갭 상승**하면 건너뛴다(`skipped_gap_up`) — 갭 추격 방지.
+- **1회 1포지션·재진입 금지**: 보유 중 발생한 신호는 무시한다(같은 눌림을 두 번 세지 않는다).
+- **청산 우선순위(같은 날 겹치면 위쪽이 이긴다)**:
+  1. **손절**: 장중 `low ≤ 진입가 × (1 − 7/100)` → 체결가 `min(open, 손절가)`(갭다운이면 시가)
+  2. **5일선 청산**: 당일 `close > MA5` → **그날 종가** 체결
+  3. **보유 상한**: 진입 후 **10거래일째 종가** 청산
+- **수익률**: `ret_pct = (청산가/진입가 − 1) × 100 − 0.23`
+- **집계**: `trades`·`win_rate_pct`(ret>0 비율)·`avg_ret_pct`·`median_ret_pct`·`avg_win_pct`·`avg_loss_pct`·`payoff`(평균이익/평균손실)·`profit_factor`·`expectancy_pct`·`mdd_pct`(**복리 자산곡선 + 보유 중 평가손익 포함** — `backtest_strategies.py`와 같은 정의)·`best_pct`·`worst_pct`·`avg_hold_days`
+- **청산 사유 분포**: `exit_reasons{ma5_pct, stop_pct, max_hold_pct}` (합 100±0.5)
+- **연도별**: `by_year{"2025":{trades, win_rate_pct, avg_ret_pct}}` — 특정 한 해에 몰린 성과를 숨기지 않는다
+- **진입 방식 민감도**: 같은 규칙을 `--entry close`(신호일 종가 진입)로도 돌려 `variants.close_entry{trades, win_rate_pct, avg_ret_pct}`에 함께 싣는다. 카드 본문은 **시가 진입(기본)** 만 쓰고 민감도는 접이식 1줄.
+- **표본 신뢰도**: `trades < 30` → `confidence:"낮음"`, `< 100` → `"보통"`, 이상 `"높음"`. 낮으면 카드에 `표본 부족(N건)` 배지를 붙이고 **승률을 크게 쓰지 않는다**.
+- **필수 caveat(지우지 말 것)**: `caveats[]`에 ① **생존편향**(현재 유니버스 = 오늘도 상장된 101종목, 상장폐지·합병 종목 미포함) ② 배당·세금 변동 미반영(자동조정 종가 + 고정 23bps) ③ 유동성·호가 슬리피지 미반영.
+
+**출력 스키마 `docs/data/rsi2_backtest.json` (< 40KB) — 아래 값은 `형식 예시`다. 실제 값은 실행 결과로 채우고, 예시 숫자를 그대로 커밋하지 않는다**
+```json
+{"schema":1,"generated_at":"2026-12-12T13:10:00+09:00",
+ "window":{"from":"2015-12-14","to":"2026-12-11","years":10,"bars_min":500},
+ "params":{"trend_ma":200,"rsi_period":2,"rsi_entry_max":10.0,"exit_ma":5,"max_hold_days":10,"stop_pct":-7.0,
+           "entry":"open_next","gap_skip_pct":5.0},
+ "fees":{"buy_bps":1.5,"sell_bps":1.5,"tax_bps_kr":20.0},
+ "universe":{"market":"KR","tickers":101,"tested":96,"skipped":5},
+ "result":{"trades":1284,"win_rate_pct":57.8,"avg_ret_pct":0.36,"median_ret_pct":0.31,
+   "avg_win_pct":2.41,"avg_loss_pct":-2.42,"payoff":1.00,"profit_factor":1.37,"expectancy_pct":0.36,
+   "mdd_pct":-18.4,"best_pct":14.2,"worst_pct":-9.3,"avg_hold_days":3.4,"confidence":"높음",
+   "exit_reasons":{"ma5_pct":61.0,"stop_pct":18.2,"max_hold_pct":20.8}},
+ "by_year":{"2025":{"trades":142,"win_rate_pct":55.6,"avg_ret_pct":0.21}},
+ "variants":{"close_entry":{"trades":1270,"win_rate_pct":59.1,"avg_ret_pct":0.44}},
+ "by_ticker":{"005930":{"name":"삼성전자","trades":34,"win_rate_pct":58.8,"avg_ret_pct":0.41}},
+ "skipped_gap_up":42,
+ "caveats":["생존편향: 오늘도 상장된 101종목만 …","배당·세금 변동 미반영(고정 23bps)","유동성·호가 슬리피지 미반영"],
+ "warnings":[],"truncated":false,
+ "disclaimer":"과거 데이터 백테스트 · 미래 수익 보장 아님 · 투자 조언 아님"}
+```
+- `by_ticker`는 `trades` 상위 **40종목**만(크기 예산). 넘으면 `truncated:true`.
+- 비율 소수 1자리, 수익률 소수 2자리. `NaN/Inf`는 `None`.
+
+**검증기 확장 — `_validate_rsi2_backtest(doc, errors)`**
+- `schema==1` · `window.years` 양수 · `params.entry ∈ {open_next, close}` · `result.trades ≥ 0`
+- `win_rate_pct` 0~100 · `exit_reasons` 세 값의 합 **100(±0.5)** · `by_year` 키는 `YYYY`
+- `caveats` **3개 이상**(생존편향 문구 포함) · `confidence ∈ {낮음,보통,높음}` · `by_ticker` ≤ 40 · `disclaimer` 비어있지 않음
+- 파일 **40KB 초과 오류** · **`meta.json` `files[]`에 `"rsi2_backtest.json"` 없으면 오류**
+
+**실행·갱신 절차 (스냅샷에 넣지 않는다)**
+- `python scripts/backtest_rsi2.py --out docs/data/rsi2_backtest.json --years 10 --cache-dir cache`를 **PC에서 1회 실행**하고 결과 파일을 커밋한다. 10년 × 101종목 수집은 Actions 스냅샷 시간 예산(3m37s + 5초) 밖이라 **`.github/workflows/snapshot.yml`에 넣지 않는다**.
+- 갱신은 **주 1회 수동**(또는 월 1회)이면 충분하다 — 규칙이 고정이라 값이 급히 변하지 않는다. 화면에는 항상 `window.to`·`generated_at`을 함께 표시해 **언제 계산한 숫자인지** 숨기지 않는다.
+- `--if-stale 7`(선택 구현): `rsi2_backtest.json`의 `generated_at`이 7일 이내면 아무것도 하지 않고 exit 0.
+- `data/rsi2_backtest.json`이 **없어도** 신호 배지·기존 화면은 정상이어야 한다(백테스트 카드만 숨김).
+
+**테스트(추가 4건 — 위 8건과 합쳐 `tests/test_phase17_rsi2.py`)**
+9. 합성 OHLCV 1거래 손검산: 신호 → 다음날 시가 진입 → `close > MA5`인 날 종가 청산 → `ret_pct`가 손계산과 일치(비용 0.23%p 차감)
+10. 같은 날 `low`가 손절가 터치 **and** `close > MA5` → **손절로 기록**(보수적)
+11. 갭 상승 +5% 초과 → `skipped_gap_up`·거래 미생성
+12. 보유 중 재신호 → 거래 1건 · 최대 보유 10일 청산 · `exit_reasons` 합 100±0.5
+
+#### 17-C-3. 웹 UI — `docs/js/rsi2.js`(신규 모듈) · `index.html` · `app.js` · `state.js` · `market.js` · `stocks.js` · `style.css`
+
+1. **데이터 로딩**: `app.js` `loadAllData()`에서 `hasRsi2 = !metaFiles || metaFiles.has("rsi2_signals.json")` / `hasRsi2Bt = …has("rsi2_backtest.json")` 게이팅, `Promise.all`에 `fetchOptionalJson("data/rsi2_signals.json", forceBust)`·`fetchOptionalJson("data/rsi2_backtest.json", forceBust)` 추가, `state.rsi2Signals`·`state.rsi2Backtest`에 담는다(`state.js`에 둘 다 `null`). 파일이 없으면 **요청조차 하지 않는다**(콘솔 0).
+2. **관심 탭 카드**(`market.js` `renderWatchTab`, `wl-row-3` 아래 · 17-A의 `wl-mc-line`이 있으면 그 아래):
+   ```html
+   <div class="wl-rsi2-line">📉 RSI-2 <b>6.4</b> · 200일선 +12.3% <span class="rsi2-badge">눌림목</span></div>
+   ```
+   - **`state==="signal"`일 때만** 배지 `눌림목`. `near`는 `RSI-2 14.2 (근접)` 회색 1줄(배지 없음). `in_trend`·`below_ma200`은 **줄을 만들지 않는다**(정상 상태를 카드마다 쓰지 않는다).
+   - `title`: `RSI(2) 6.4 · 200일선 +12.3% · 5일선 +2.1% · 10년 백테스트 승률 57.8%(1,284건)`(백테스트 없으면 앞부분만).
+   - 12px·한 줄 고정(`white-space:nowrap`·넘치면 말줄임), **390px 카드 높이 증가 ≤ 18px**(측정값을 커밋 메시지에 남긴다).
+   - 관심 그리드 아래 면책 1줄 `<p id="rsi2-note" class="hint rsi2-note hidden">`(12px): `RSI-2는 과거 가격 규칙 신호입니다 · 미래 수익 보장 아님 · 투자 조언 아님` — 데이터가 있을 때만 보이고 **관심 목록 접기/펼치기에 영향 없음**.
+3. **종목 탭(스크리너)**: 필터 칩 `📉 RSI-2` 1개(`data-filter="rsi2"` → `signals` 목록만), 목록 행 신호 종목에 `RSI-2` 배지, 정렬 옵션 `RSI-2 낮은순`(`items`의 `rsi2` 오름차순) **1개만** 추가. 기존 칩·정렬·개수를 **바꾸지 않는다**.
+4. **종목 상세**: `#detail-rsi2-card`(접이식 · `items`에 있는 종목만 생성):
+   `RSI(2) 6.4 · 200일선 +12.3% · 5일선 +2.1%` + `상태: 눌림목 신호(오늘 종가 기준)` + `이 종목 과거 34건 · 승률 58.8% · 평균 +0.41%`(`by_ticker` 없으면 생략) + 각주 `과거 규칙 신호 · 5일선 청산 가정 · 투자 조언 아님`.
+5. **대시보드 카드** `#rsi2-backtest-section` — `#buyline-backtest-section` **아래**:
+   - 제목 `📉 RSI-2 눌림목 (200·2·10·5) — 한국장 10년 백테스트` + 우측 `기준 2026-12-11` + 신뢰도 배지.
+   - 규칙 1줄: `200일선 위 + RSI(2) ≤ 10 매수 → 5일선 돌파 청산 · 최대 10일 · 손절 −7% · 비용 0.23%p`
+   - 지표 4칸(390px 2×2): `승률 57.8% (1,284건)` / `평균 +0.36% / 거래` / `MDD −18.4%` / `평균 보유 3.4일`
+   - 접이식 `[연도별·청산사유·민감도]`: 연도별 표, 청산 사유 3칸, 종가 진입 변형 1줄.
+   - 각주 2줄(12px): caveat 3종 + `과거 데이터 백테스트 · 미래 수익 보장 아님 · 투자 조언 아님 · 기준 2026-12-11`.
+6. **모듈 점검**: `python scripts/check_es_modules.py` → **`22 modules, cycles 0`**(17-C-1·2 완료 시 21 → 22). `docs/js/rsi2.js`는 `state`·`utils`만 import(순환 0). 파일이 없으면 모든 블록 숨김·콘솔 0.
+7. 390px·360px **가로 넘침 0** · 표 대신 카드/문장 · `npx impeccable detect` exit 0.
+
+### 17-D. 완료 조건(DoD) · 커밋 분할 · 검증
 
 **DoD**
 - [ ] `python scripts/build_snapshot.py --out docs/data --no-cache --no-orders` → `montecarlo.json`(≈10KB < 40KB)·`ai_debate.json`(≤3항목) 생성, 스냅샷 소요 시간 **+5초 이내**(기존 `3m37s` 대비). 로컬 검증은 **`--no-orders`**(`sim_orders.json` 쓰기 0)
 - [ ] `python scripts/validate_snapshot.py --dir docs/data` → **`VALIDATION PASSED`**
 - [ ] `python -m pytest -q` → **기존 136 passed + 신규**, `5 skipped` 유지
-- [ ] `python scripts/check_es_modules.py` → `21 modules, cycles 0`
+- [ ] `python scripts/build_snapshot.py --out docs/data --no-cache --no-orders` → `rsi2_signals.json`(≈8KB < 20KB) 생성, 스냅샷 소요 시간 **+1초 이내**(17-C-1)
+- [ ] `python scripts/backtest_rsi2.py --out docs/data/rsi2_backtest.json --years 10 --cache-dir cache` → 한국장 유효 종목 **90+**·거래 표본 **300+**·< 40KB, 실행 **10분 이내**(17-C-2)
+- [ ] **손검산 1건**: `rsi2_signals.json`의 `state=="signal"` 종목 하나를 골라 252봉 종가로 RSI(2)·MA200·MA5를 다시 계산해 일치 · 같은 종목·같은 날 `rsi2_backtest.json` 신호 규칙과 state 동일
+- [ ] `python scripts/check_es_modules.py` → `21 modules`(17-A·17-B 완료 시) → **`22 modules, cycles 0`**(17-C 포함)
 - [ ] `node --check docs/app.js` · `npx impeccable detect` 6대상(=`docs/`·390x844 4탭·1440x900) **exit 0**
-- [ ] 390x844·360x800: 관심 카드 가로 넘침 **0**·카드 높이 증가 **≤ 20px**, 상세 `#mc-server-probs` 2칸 유지, 토론 카드 1열, 콘솔 **0**
-- [ ] `montecarlo.json`·`ai_debate.json` 삭제 후 → 두 UI 모두 숨김, 콘솔 **0**
+- [ ] 390x844·360x800: 관심 카드 가로 넘침 **0**·카드 높이 증가 **≤ 20px**(17-A) + RSI-2 줄 **≤ 18px**, 상세 `#mc-server-probs` 2칸 유지, 토론 카드 1열, RSI-2 줄이 없는 카드의 높이 **불변**, 콘솔 **0**
+- [ ] `montecarlo.json`·`ai_debate.json`·`rsi2_signals.json`·`rsi2_backtest.json` 삭제 후 → 네 UI 모두 숨김, 콘솔 **0**
 - [ ] `signals.json` **기존 키 diff 0**(추가도 하지 않았다 — 확률은 별도 파일), `sim.json`·`sim_orders.json`·`watchlist.json` **쓰기 0**
 - [ ] Actions `workflow_dispatch` 1회 `success` 후 라이브 `curl -s https://hyosungkwon.github.io/stock-platform/data/montecarlo.json | head -c 300` 응답
 
@@ -265,7 +454,10 @@ def build_montecarlo_report(
 | 3 | `feat(web): 관심·상세 목표·손절 확률 배지 (montecarlo.js)` | `docs/index.html`·`docs/js/montecarlo.js`·`docs/js/market.js`·`docs/js/stocks.js`·`docs/js/state.js`·`docs/app.js`·`docs/style.css` |
 | 4 | `feat(ai): 3관점 토론 생성기 build_ai_debate.py + 검증기 + 테스트` | `scripts/build_ai_debate.py`·`scripts/validate_snapshot.py`·`tests/test_phase17_ai_debate.py`·(`.github/workflows/snapshot.yml` — PC만) |
 | 5 | `feat(web): 시장·상세 3관점 토론 카드` | `docs/index.html`·`docs/js/ai.js`·`docs/js/state.js`·`docs/app.js`·`docs/style.css` |
-| 6 | `docs: Phase 17 반영(README·ROADMAP·지시서 상태 갱신)` | `README.md`·`ROADMAP_NAS_WEB.md`·`GEMINI_NEXT_TASKS.md` |
+| 6 | `feat(rsi2): RSI-2 눌림목 신호 엔진 core/rsi2.py + rsi2_signals.json + 검증기 + 테스트` | `core/rsi2.py`·`core/snapshot.py`·`scripts/build_snapshot.py`·`scripts/validate_snapshot.py`·`tests/test_phase17_rsi2.py` |
+| 7 | `feat(rsi2): 한국장 10년 백테스트 scripts/backtest_rsi2.py + rsi2_backtest.json` | `scripts/backtest_rsi2.py`·`scripts/validate_snapshot.py`·`docs/data/rsi2_backtest.json`·`tests/test_phase17_rsi2.py` |
+| 8 | `feat(web): 관심·스크리너 RSI-2 배지 + 백테스트 카드 (rsi2.js)` | `docs/index.html`·`docs/js/rsi2.js`·`docs/js/market.js`·`docs/js/stocks.js`·`docs/js/state.js`·`docs/app.js`·`docs/style.css` |
+| 9 | `docs: Phase 17 반영(README·ROADMAP·지시서 상태 갱신)` | `README.md`·`ROADMAP_NAS_WEB.md`·`GEMINI_NEXT_TASKS.md` |
 
 **검증 치트시트**
 ```bash
@@ -273,8 +465,11 @@ git pull --rebase
 python -m pytest -q                                            # 136 passed + 신규
 python scripts/build_snapshot.py --out docs/data --no-cache --no-orders
 ls -l docs/data/montecarlo.json docs/data/ai_debate.json        # < 40KB
+python scripts/backtest_rsi2.py --out docs/data/rsi2_backtest.json --years 10 --cache-dir cache   # 17-C-2 (주 1회, 스냅샷 밖)
+ls -l docs/data/rsi2_signals.json docs/data/rsi2_backtest.json  # < 20KB / < 40KB
+python -c "import json;d=json.load(open('docs/data/rsi2_signals.json'));print(d['summary'], d['signals'][:5])"
 python scripts/validate_snapshot.py --dir docs/data             # VALIDATION PASSED
-python scripts/check_es_modules.py                              # 21 modules, cycles 0
+python scripts/check_es_modules.py                              # 21 → 22 modules, cycles 0
 node --check docs/app.js
 python -m http.server -d docs 8000 &                            # 390px / 1440px 눈 확인
 npx impeccable detect docs/
@@ -290,12 +485,23 @@ python scripts/bump_sw_cache.py                                  # SW_VERSION �
 - 확률을 **미래 예측·매수 신호로 단정하는 문구**(예: "상승 확률 80%이니 매수") 금지. 모든 화면에 면책 1줄 유지.
 - LLM 호출을 하루 3회 넘기지 않는다(무료 한도·비용 0 유지). 200종목 전체 토론 금지.
 - `sim.json`·`sim_orders.json` 쓰기, 자동 주문 생성, n8n 워크플로 수정 금지.
+- **RSI-2를 메인 추천 점수(`final_score`)·`score_model.json`에 넣지 않는다**(백테스트 승률 확인 후 사용자 결정). `signals.json`에 RSI-2 필드 금지.
+- `backtest_strategies.py`·`backtest_buyline.json`·`buyline_backtest.json`을 RSI-2로 고치거나 재실행하지 않는다(별도 파일·별도 스크립트).
+- **`charts/<code>.json`(252봉)으로 10년 백테스트를 흉내 내지 않는다** — 표본이 52봉뿐이라 승률이 우연이 된다. 백테스트는 `backtest_rsi2.py`의 10년 OHLCV로만.
+- 백테스트 숫자를 **손으로 채우거나 예시값을 그대로 커밋하지 않는다**(`result`·`by_year`·`by_ticker` 전부 실행 산출).
+- RSI-2 신호를 **매수 권유 문구로 쓰지 않는다**(“지금 사세요”·“승률 75%”). 배지·상태·통계까지만, 면책 1줄 유지.
 
 ### 17-남은 일 (이번 Phase에서 하지 않은 것)
 
 - 텔레그램(`Stock_K`) 아침 브리핑에 확률 1줄 추가(n8n 수정 — 사용자 승인 후).
 - 확률 **사후 검증**: 20거래일 뒤 실제 목표/손절 도달 여부를 `signal_performance.json`처럼 채점하는 표(다음 Phase 후보).
 - `entry_plan` 대신 **사용자 지정 목표·손절**(웹 localStorage)로 확률을 다시 계산하는 온디맨드 기능.
+- **RSI-2 점수 가점**: 한국장 백테스트 승률·표본이 기준(예: 승률 55% 이상·표본 300건 이상)을 넘으면 `final_score` 가점(예: +1) 여부를 **사용자가 정한다**(17-C는 배지·통계까지만).
+- **RSI-2 미국장 백테스트**: 지금은 한국장만. 미국 99종목 10년(`fetch_ohlcv(period="10y")`)으로 같은 표를 내는 것은 다음 건.
+- **RSI-2 신호 알림**: `Stock_K` 아침 1줄(`RSI-2 눌림목 3종목`)·관심 종목 한정(n8n 수정 — 사용자 승인 후).
+- **RSI-2 사후 채점**: 신호 발생일을 `signal_performance.json`처럼 5·10·20일 뒤 채점하는 표(알림 없이 누적만).
+- **ATR 기반 손절·변동성 조정 보유기간**: 고정 −7%·10일 대신 `ATR × 2` 손절·`max_hold=ATR` 비례를 백테스트 변형으로 비교.
+- **백테스트 자동 갱신**: 주 1회 수동 실행을 GitHub Actions 별도 워크플로(일요일)로 옮기는 안 — 스냅샷 시간 예산과 분리해 새 워크플로를 만들지 결정 필요.
 
 ---
 
