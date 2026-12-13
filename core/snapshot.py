@@ -41,6 +41,7 @@ from core.montecarlo import build_montecarlo_report
 from core.news import enrich_details_with_news
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
 from core.risk import build_risk_report
+from core.rsi2 import build_rsi2_signals
 from core.signal_perf import build_signal_performance
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
@@ -1564,6 +1565,47 @@ def build_all_snapshots(
         build_montecarlo_report(mc_entries, now=generated_at)
     )
 
+    # Phase 17-C-1: 래리 코너스 RSI-2 눌림목 신호 (국내 KR 전 종목, 신규 네트워크 0)
+    rsi2_entries: list[dict[str, Any]] = []
+    rsi2_series: dict[str, list[float]] = {}
+    for s_row in signals_list:
+        if not isinstance(s_row, dict) or s_row.get("market") != "KR":
+            continue
+        tk = str(s_row.get("ticker") or "").strip()
+        if not tk:
+            continue
+        cd = str(s_row.get("code") or code_by_ticker.get(tk) or ticker_code(tk)).strip()
+        ch = charts_map.get(tk)
+        closes_r2: list[float] = []
+        last_date: Optional[str] = None
+        if isinstance(ch, dict) and isinstance(ch.get("c"), list) and ch["c"]:
+            closes_r2 = ch["c"]
+            if isinstance(ch.get("d"), list) and ch["d"]:
+                last_date = str(ch["d"][-1])
+        else:
+            ch_disk = load_json_if_exists(out_path / "charts" / f"{cd}.json")
+            if isinstance(ch_disk, dict) and isinstance(ch_disk.get("c"), list) and ch_disk["c"]:
+                closes_r2 = ch_disk["c"]
+                if isinstance(ch_disk.get("d"), list) and ch_disk["d"]:
+                    last_date = str(ch_disk["d"][-1])
+        if closes_r2:
+            rsi2_series[tk] = closes_r2
+        rsi2_entries.append({
+            "ticker": tk,
+            "code": cd,
+            "name": str(s_row.get("name") or tk).strip(),
+            "market": "KR",
+            "currency": str(s_row.get("currency") or "KRW").strip(),
+            "price": s_row.get("price"),
+            "date": last_date,
+            "in_watchlist": tk in wl_by_ticker,
+            "is_holding": tk in held_ticker_set,
+        })
+
+    rsi2_payload = sanitize_json(
+        build_rsi2_signals(rsi2_entries, series=rsi2_series, now=generated_at)
+    )
+
     score_model_payload = sanitize_json(load_score_model())
     prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
     signal_perf_payload = sanitize_json(
@@ -1586,6 +1628,7 @@ def build_all_snapshots(
         "sim_journal.json",
         "risk.json",
         "montecarlo.json",
+        "rsi2_signals.json",
         "score_model.json",
         "signal_performance.json",
     ]
@@ -1597,6 +1640,8 @@ def build_all_snapshots(
         files_list.append("buyline_backtest.json")
     if (out_path / "ai_debate.json").exists():
         files_list.append("ai_debate.json")
+    if (out_path / "rsi2_backtest.json").exists():
+        files_list.append("rsi2_backtest.json")
 
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,
@@ -1614,6 +1659,7 @@ def build_all_snapshots(
             "sim_positions": len(sim_payload.get("positions", [])),
             "sim_orders_pending": int((sim_payload.get("queue") or {}).get("pending", 0)),
             "montecarlo": len(montecarlo_payload.get("items", {})),
+            "rsi2_signals": len(rsi2_payload.get("signals", [])),
         },
         "files": files_list,
     })
@@ -1628,6 +1674,7 @@ def build_all_snapshots(
         "sim_journal.json": sim_journal_payload,
         "risk.json": risk_payload,
         "montecarlo.json": montecarlo_payload,
+        "rsi2_signals.json": rsi2_payload,
         "score_model.json": score_model_payload,
         "signal_performance.json": signal_perf_payload,
         "meta.json": meta_payload,
