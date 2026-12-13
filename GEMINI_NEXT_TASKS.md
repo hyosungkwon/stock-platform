@@ -2,7 +2,7 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-12 12:30 KST · `main` = Phase 12~16 **구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **136 passed / 5 skipped**(24개 테스트 파일) · `ES MODULE CHECK PASSED (20 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0. **2026-12-12 12:30 `17-C`(RSI-2 눌림목) 신설.**
+> **작성 기준**: 2026-12-14 00:35 KST · `main` = Phase 12~16 + **Phase 17-A·17-B 구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **159 passed**(26개 테스트 파일) · `ES MODULE CHECK PASSED (21 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0. **다음 작업은 `17-C`(RSI-2 눌림목).**
 > **작업 순서**: **Phase 1~16 PC 구현 완료**. **지금 할 작업은 §Phase 17**(몬테카를로 목표·손절 확률 · 핵심 종목 3관점 AI 토론 · **RSI-2 눌림목 신호·한국장 백테스트**)입니다. `pc-runner` 큐 `20261211-1951-a112` 한 건은 프롬프트에 **`17-A`·`17-B`만 열거**되어 있어 **`17-C`는 실행하지 않습니다** — `17-C`는 **새 큐 건**이 필요하고, 큐가 한도 대기 중입니다(`queue.json` `paused_until` · 2026-12-11 20:05 기준 `2026-12-17T16:11+09:00`). 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 나머지 후보는 §16-남은 일·§17-남은 일 참고.
 > **Phase 17은 건별로 10~20분 단위로 잘라 처리합니다.** `17-A` → `17-B`(큐 `a112`) → **`17-C-1` → `17-C-2`·`17-C-3`**(새 큐 건). 한 건이 20분을 넘기면 **그 건만 커밋·푸시하고 다음 건은 손대지 않은 채** 남깁니다(Phase 16-A/16-B와 같은 방식). **테스트 파일 이름 주의**: `test_phase17_snapshot_consistency.py`·`test_phase18_sim_ledger_totals.py`·`test_phase19_ui_contracts.py`는 **12-10~12-11 P0/P1/P2 QA 회귀 테스트**다(Phase 17~19 기능이 아니다). 이번 기능 테스트는 `tests/test_phase17_montecarlo.py`·`tests/test_phase17_ai_debate.py`·`tests/test_phase17_rsi2.py`로 만든다. 기존 3파일은 **건드리지 않는다**.
 
@@ -33,7 +33,7 @@
 
 ---
 
-### 17-A. [P1] 몬테카를로 목표·손절 도달 확률 — `core/montecarlo.py` · `docs/data/montecarlo.json`
+### 17-A. [P1] 몬테카를로 목표·손절 도달 확률 — `core/montecarlo.py` · `docs/data/montecarlo.json` (**✅ 완료 · 2026-12-14**)
 
 **목표 한 줄**: 관심 16종목 + 모의투자 보유 종목(합쳐 **최대 25종목**)에 대해, **"지금 가격에서 20거래일 안에 목표가에 먼저 닿을 확률 / 손절가에 먼저 닿을 확률"** 을 10,000경로 GBM으로 계산해 **JSON 1개(≈10KB)** 로 싣고, 관심 카드·종목 상세에 **배지 1줄**로 보여 준다. **신규 네트워크 호출 0 · Actions 추가 시간 5초 이내 · 0원.**
 
@@ -150,7 +150,7 @@ def build_montecarlo_report(
 
 ---
 
-### 17-B. [P1] 핵심 종목 3관점 AI 토론 — `scripts/build_ai_debate.py` · `docs/data/ai_debate.json`
+### 17-B. [P1] 핵심 종목 3관점 AI 토론 — `scripts/build_ai_debate.py` · `docs/data/ai_debate.json` (**✅ 완료 · 2026-12-14**)
 
 **목표 한 줄**: 200종목 전체가 아니라 **관심 16 + 보유 중 최대 3종목**만 골라, 종목당 **LLM 1회**로 `강세론자(Bull)`·`약세론자(Bear)`·`리스크 관리자(Risk)` 세 관점과 `종합 스탠스`를 만들어 **하루 최대 3콜**(Gemini 무료 한도 내)로 유지한다. 실패·한도 초과 시 **규칙 기반 폴백**으로 항상 채워진다.
 

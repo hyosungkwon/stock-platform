@@ -107,6 +107,11 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 (17-A·17-B 완료 · 2026-12-14)
+
+- **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 16종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
+- **② 핵심 종목 3관점 AI 토론 (`scripts/build_ai_debate.py` · `docs/data/ai_debate.json` · `docs/js/ai.js`)**: 관심 ∪ 모의보유 중 `final_score` 최대·최소·보유 비중 최대(중복 제거 후 `|final_score|` 차순위) 최대 3종목을 선정해 종목당 LLM 1회(하루 최대 3콜, `sha256` 캐시, 한도·오류·키 부재 시 규칙 기반 폴백 `source:"rule"`, 항상 `exit 0`)로 강세·약세(매도 논리)·리스크(손절선 타당성)·블라인드 점수를 생성합니다(`3.1 KB < 40 KB`). 요약 탭 `#ai-debate-section`과 종목 상세 접이식 `#detail-debate-card`(선정 종목만)에 표시하며 `.github/workflows/snapshot.yml`에 스텝 1개를 배선했습니다. 테스트 `tests/test_phase17_ai_debate.py` 8건.
+
 ## 🧮 최적화 · P1 보강 — 누적 실현손익 분리 · 서비스워커 캐시 자동 갱신 (2026-12-11)
 
 - **① 전체 원장 기준 누적 실현손익 (`core/snapshot.py` · `core/journal.py` · `docs/js/sim.js`)**: 스냅샷 `trades[]`는 최근 60건만 남기므로 `sim.stats`(승률·평균·실현손익)도 창 기준이었고, 청산이 60건을 넘으면 누적 실현손익이 원장과 벌어질 수 있었습니다. 이제 `stats.closed_trades_total`(전체 청산 건수)·`stats.realized_pnl_krw_total`(전체 원장 실현손익)을 이전 스냅샷의 누적값 + 이번 틱 신규 매도(자동·수동 주문)로 이어 계산하고, `stats.window`(`trades_max`·`closed_trades`·`truncated`)로 창과 누적을 구분합니다. `sim_history`의 실현손익과 매매일지 요약(`closed_trades_total`·`realized_pnl_krw_total`·`window_truncated`)도 누적 기준이며, 화면은 누적값을 쓰고 승률·평균에는 "최근 60건 창 기준"을 병기합니다. 테스트 `tests/test_phase18_sim_ledger_totals.py` 4건.
