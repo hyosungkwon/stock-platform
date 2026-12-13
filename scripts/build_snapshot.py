@@ -115,11 +115,12 @@ def main(argv: list[str] | None = None) -> int:
 
     counts = payloads["meta.json"].get("counts", {})
     logger.info(
-        "빌드 성공 — 종목 %d개, 감시 %d개, 지수 %d개, 모의보유 %d개, queue pending %d",
+        "빌드 성공 — 종목 %d개, 감시 %d개, 지수 %d개, 모의보유 %d개, 몬테카를로 %d종목, queue pending %d",
         counts.get("signals", 0),
         counts.get("watchlist", 0),
         counts.get("indices", 0),
         counts.get("sim_positions", 0),
+        counts.get("montecarlo", 0),
         counts.get("sim_orders_pending", 0),
     )
     return 0

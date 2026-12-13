@@ -37,6 +37,7 @@ from core.market import (
 )
 from core.factors import load_score_model
 from core.journal import build_sim_journal
+from core.montecarlo import build_montecarlo_report
 from core.news import enrich_details_with_news
 from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orders_doc
 from core.risk import build_risk_report
@@ -1434,6 +1435,135 @@ def build_all_snapshots(
         )
     )
 
+    # Phase 17-A: 몬테카를로 목표·손절 도달 확률 (관심 ∪ 모의보유, 최대 25종목, 신규 네트워크 0)
+    sig_by_ticker = {s["ticker"]: s for s in signals_list if isinstance(s, dict) and s.get("ticker")}
+    wl_by_ticker: dict[str, dict] = {}
+    for w in watchlist_enriched:
+        if not isinstance(w, dict):
+            continue
+        wtk = str(w.get("ticker") or "").strip()
+        if not wtk and w.get("code"):
+            s_match = sig_by_code.get(str(w["code"]))
+            wtk = str(s_match["ticker"]) if s_match else ""
+        if wtk:
+            wl_by_ticker[wtk] = w
+
+    sim_positions = [p for p in (sim_payload.get("positions") or []) if isinstance(p, dict) and p.get("ticker")]
+    held_ticker_set = {str(p["ticker"]).strip() for p in sim_positions}
+
+    exit_take_pct: Optional[float] = None
+    exit_stop_pct: Optional[float] = None
+    for rule in ((sim_payload.get("strategy") or {}).get("sell") or []):
+        if not isinstance(rule, dict):
+            continue
+        rc = rule.get("code")
+        rv = rule.get("value")
+        if isinstance(rv, (int, float)) and not isinstance(rv, bool):
+            if rc == "EXIT_TAKE" and float(rv) > 0:
+                exit_take_pct = float(rv)
+            elif rc == "EXIT_STOP" and float(rv) < 0:
+                exit_stop_pct = float(rv)
+
+    mc_candidates: list[tuple[str, dict[str, Any]]] = []
+    seen_mc: set[str] = set()
+    for w in watchlist_enriched:
+        if not isinstance(w, dict):
+            continue
+        wtk = str(w.get("ticker") or "").strip()
+        if not wtk and w.get("code"):
+            s_match = sig_by_code.get(str(w["code"]))
+            wtk = str(s_match["ticker"]) if s_match else ""
+        if not wtk or wtk in seen_mc:
+            continue
+        seen_mc.add(wtk)
+        mc_candidates.append((wtk, {"wl": w, "pos": None}))
+
+    sim_positions_sorted = sorted(
+        sim_positions,
+        key=lambda p: (safe_number(p.get("weight_pct"), 0.0), safe_number(p.get("eval_krw"), 0.0)),
+        reverse=True,
+    )
+    for pos in sim_positions_sorted:
+        ptk = str(pos["ticker"]).strip()
+        if not ptk or ptk in seen_mc:
+            continue
+        seen_mc.add(ptk)
+        mc_candidates.append((ptk, {"wl": wl_by_ticker.get(ptk), "pos": pos}))
+
+    mc_entries: list[dict[str, Any]] = []
+    for tk, ctx in mc_candidates[:25]:
+        s_row = sig_by_ticker.get(tk) or {}
+        w_row = ctx["wl"] or {}
+        p_row = ctx["pos"] or {}
+        cd = str(s_row.get("code") or w_row.get("code") or p_row.get("code") or code_by_ticker.get(tk) or ticker_code(tk)).strip()
+        name = str(s_row.get("name") or w_row.get("name") or p_row.get("name") or tk).strip()
+        market = str(s_row.get("market") or p_row.get("market") or ticker_market(tk)).strip()
+        currency = str(s_row.get("currency") or p_row.get("currency") or ticker_currency(tk)).strip()
+        price_val = s_row.get("price")
+        if price_val is None:
+            price_val = p_row.get("current_price") or w_row.get("price")
+
+        ch = charts_map.get(tk)
+        closes_list: list[float] = []
+        if isinstance(ch, dict) and isinstance(ch.get("c"), list) and ch["c"]:
+            closes_list = ch["c"]
+        else:
+            ch_disk = load_json_if_exists(out_path / "charts" / f"{cd}.json")
+            if isinstance(ch_disk, dict) and isinstance(ch_disk.get("c"), list) and ch_disk["c"]:
+                closes_list = ch_disk["c"]
+
+        target_val: Optional[float] = None
+        stop_val: Optional[float] = None
+        basis_val: Optional[str] = None
+
+        det = detail_files.get(f"detail/{cd}.json")
+        if det is None:
+            det = load_json_if_exists(out_path / "detail" / f"{cd}.json")
+        ep = (det or {}).get("entry_plan") if isinstance(det, dict) else None
+        if isinstance(ep, dict):
+            ep_t = ep.get("target")
+            ep_s = ep.get("stop")
+            if (
+                isinstance(ep_t, (int, float)) and not isinstance(ep_t, bool) and float(ep_t) > 0
+                and isinstance(ep_s, (int, float)) and not isinstance(ep_s, bool) and float(ep_s) > 0
+            ):
+                target_val = float(ep_t)
+                stop_val = float(ep_s)
+                basis_val = "entry_plan"
+
+        if basis_val is None and isinstance(price_val, (int, float)) and not isinstance(price_val, bool) and float(price_val) > 0:
+            tp_pct = w_row.get("tp_pct")
+            sl_pct = w_row.get("sl_pct")
+            if (
+                isinstance(tp_pct, (int, float)) and not isinstance(tp_pct, bool) and float(tp_pct) > 0
+                and isinstance(sl_pct, (int, float)) and not isinstance(sl_pct, bool) and float(sl_pct) < 0
+            ):
+                target_val = float(price_val) * (1.0 + float(tp_pct) / 100.0)
+                stop_val = float(price_val) * (1.0 + float(sl_pct) / 100.0)
+                basis_val = "watchlist_tp"
+            elif exit_take_pct is not None and exit_stop_pct is not None:
+                target_val = float(price_val) * (1.0 + exit_take_pct / 100.0)
+                stop_val = float(price_val) * (1.0 + exit_stop_pct / 100.0)
+                basis_val = "sim_strategy"
+
+        mc_entries.append({
+            "ticker": tk,
+            "code": cd,
+            "name": name,
+            "market": market,
+            "currency": currency,
+            "price": price_val,
+            "target": target_val,
+            "stop": stop_val,
+            "basis": basis_val,
+            "is_holding": tk in held_ticker_set,
+            "closes": closes_list,
+        })
+
+    montecarlo_payload = sanitize_json(
+        build_montecarlo_report(mc_entries, now=generated_at)
+    )
+
     score_model_payload = sanitize_json(load_score_model())
     prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
     signal_perf_payload = sanitize_json(
@@ -1455,6 +1585,7 @@ def build_all_snapshots(
         "sim_history.json",
         "sim_journal.json",
         "risk.json",
+        "montecarlo.json",
         "score_model.json",
         "signal_performance.json",
     ]
@@ -1480,6 +1611,7 @@ def build_all_snapshots(
             "kr_sectors": len(sectors.get("kr", [])),
             "sim_positions": len(sim_payload.get("positions", [])),
             "sim_orders_pending": int((sim_payload.get("queue") or {}).get("pending", 0)),
+            "montecarlo": len(montecarlo_payload.get("items", {})),
         },
         "files": files_list,
     })
@@ -1493,6 +1625,7 @@ def build_all_snapshots(
         "sim_history.json": sim_history_payload,
         "sim_journal.json": sim_journal_payload,
         "risk.json": risk_payload,
+        "montecarlo.json": montecarlo_payload,
         "score_model.json": score_model_payload,
         "signal_performance.json": signal_perf_payload,
         "meta.json": meta_payload,
