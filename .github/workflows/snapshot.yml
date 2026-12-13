@@ -68,6 +68,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
         run: python scripts/build_stock_ai_briefs.py --dir docs/data --max-calls 20
+      - name: Build 3-perspective AI debate (max 3 calls/day)
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+        run: python scripts/build_ai_debate.py --dir docs/data --max-calls 3
       - name: Validate snapshots (schema, NaN, size, L2 guard)
         run: python scripts/validate_snapshot.py --dir docs/data
       - name: Commit if changed

@@ -813,6 +813,57 @@ def _validate_montecarlo(doc: dict, errors: list[str]) -> None:
             errors.append(f"{label}.reason은 문자열 또는 null이어야 합니다.")
 
 
+def _validate_ai_debate(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[ai_debate.json] schema는 1이어야 합니다.")
+    kst_date = doc.get("kst_date")
+    if not isinstance(kst_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", kst_date):
+        errors.append(f"[ai_debate.json] kst_date 형식 오류(YYYY-MM-DD): {kst_date!r}")
+    disc = doc.get("disclaimer")
+    if not isinstance(disc, str) or not disc.strip():
+        errors.append("[ai_debate.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
+
+    items = doc.get("items")
+    if not isinstance(items, list):
+        errors.append("[ai_debate.json] items는 list여야 합니다.")
+        return
+    if len(items) > 3:
+        errors.append(f"[ai_debate.json] items 개수 초과: {len(items)} > 3")
+
+    seen_tickers: set[str] = set()
+    for i, item in enumerate(items):
+        label = f"[ai_debate.json] items[{i}]"
+        if not isinstance(item, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        tk = item.get("ticker")
+        if not isinstance(tk, str) or not tk.strip():
+            errors.append(f"{label}.ticker 누락")
+        else:
+            if tk in seen_tickers:
+                errors.append(f"{label}.ticker 중복: {tk}")
+            seen_tickers.add(tk)
+        if not isinstance(item.get("name"), str) or not item["name"].strip():
+            errors.append(f"{label}.name 누락")
+
+        for pk in ("bull", "bear", "risk"):
+            txt = item.get(pk)
+            if not isinstance(txt, str) or not txt.strip():
+                errors.append(f"{label}.{pk}는 비어있지 않은 문자열이어야 합니다.")
+            elif len(txt) > 400:
+                errors.append(f"{label}.{pk} 길이 초과: {len(txt)} > 400")
+
+        if "blind_score" in item and item["blind_score"] is not None:
+            bs = item["blind_score"]
+            if isinstance(bs, bool) or not isinstance(bs, (int, float)) or not (0.0 <= float(bs) <= 10.0):
+                errors.append(f"{label}.blind_score는 0.0~10.0 숫자여야 합니다: {bs!r}")
+
+        if item.get("stance") not in ("buy", "watch", "reduce"):
+            errors.append(f"{label}.stance 허용값 오류: {item.get('stance')!r}")
+        if item.get("source") not in ("llm", "rule"):
+            errors.append(f"{label}.source 허용값 오류: {item.get('source')!r}")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -902,6 +953,15 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             mfiles = loaded["meta.json"].get("files")
             if not isinstance(mfiles, list) or "montecarlo.json" not in mfiles:
                 errors.append("[meta.json] files[]에 montecarlo.json 누락")
+    if "ai_debate.json" in loaded:
+        ad_size = (data_dir / "ai_debate.json").stat().st_size
+        if ad_size > 40 * 1024:
+            errors.append(f"[ai_debate.json] 파일 크기 초과: {ad_size / 1024:.1f}KB > 40KB")
+        _validate_ai_debate(loaded["ai_debate.json"], errors)
+        if "meta.json" in loaded:
+            mfiles = loaded["meta.json"].get("files")
+            if not isinstance(mfiles, list) or "ai_debate.json" not in mfiles:
+                errors.append("[meta.json] files[]에 ai_debate.json 누락")
 
     return errors
 
