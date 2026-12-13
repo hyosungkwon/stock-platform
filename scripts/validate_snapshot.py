@@ -864,6 +864,71 @@ def _validate_ai_debate(doc: dict, errors: list[str]) -> None:
             errors.append(f"{label}.source 허용값 오류: {item.get('source')!r}")
 
 
+def _validate_rsi2_signals(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[rsi2_signals.json] schema는 1이어야 합니다.")
+
+    params = doc.get("params")
+    if not isinstance(params, dict):
+        errors.append("[rsi2_signals.json] params는 dict여야 합니다.")
+    else:
+        if params.get("trend_ma") != 200:
+            errors.append(f"[rsi2_signals.json] params.trend_ma는 200이어야 합니다: {params.get('trend_ma')!r}")
+        if params.get("rsi_period") != 2:
+            errors.append(f"[rsi2_signals.json] params.rsi_period는 2여야 합니다: {params.get('rsi_period')!r}")
+        if params.get("rsi_entry_max") != 10.0:
+            errors.append(f"[rsi2_signals.json] params.rsi_entry_max는 10.0이어야 합니다: {params.get('rsi_entry_max')!r}")
+        if params.get("exit_ma") != 5:
+            errors.append(f"[rsi2_signals.json] params.exit_ma는 5여야 합니다: {params.get('exit_ma')!r}")
+
+    disc = doc.get("disclaimer")
+    if not isinstance(disc, str) or not disc.strip():
+        errors.append("[rsi2_signals.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
+
+    items = doc.get("items")
+    if not isinstance(items, dict):
+        errors.append("[rsi2_signals.json] items는 dict여야 합니다.")
+        return
+    if len(items) > 60:
+        errors.append(f"[rsi2_signals.json] items 개수 초과: {len(items)} > 60")
+
+    allowed_states = ("signal", "near", "in_trend", "below_ma200", "insufficient")
+    for tk, row in items.items():
+        label = f"[rsi2_signals.json] items.{tk}"
+        if not isinstance(row, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        if row.get("ticker") != tk:
+            errors.append(f"{label}.ticker 불일치: {row.get('ticker')!r} != {tk!r}")
+        if row.get("state") not in allowed_states:
+            errors.append(f"{label}.state 허용값 오류: {row.get('state')!r}")
+        rsi2 = row.get("rsi2")
+        if rsi2 is not None and (isinstance(rsi2, bool) or not isinstance(rsi2, (int, float)) or not (0.0 <= float(rsi2) <= 100.0)):
+            errors.append(f"{label}.rsi2는 0~100 숫자 또는 null이어야 합니다: {rsi2!r}")
+        for pos_k in ("ma200", "ma5", "price"):
+            v = row.get(pos_k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or float(v) <= 0):
+                errors.append(f"{label}.{pos_k}는 양수 또는 null이어야 합니다: {v!r}")
+
+    sigs = doc.get("signals")
+    if not isinstance(sigs, list):
+        errors.append("[rsi2_signals.json] signals는 list여야 합니다.")
+    else:
+        for tk in sigs:
+            if tk not in items:
+                errors.append(f"[rsi2_signals.json] signals 항목이 items에 없습니다: {tk!r}")
+            elif isinstance(items[tk], dict) and items[tk].get("state") != "signal":
+                errors.append(f"[rsi2_signals.json] signals 항목의 state가 signal이 아닙니다: {tk!r} ({items[tk].get('state')!r})")
+
+    summary = doc.get("summary")
+    if not isinstance(summary, dict):
+        errors.append("[rsi2_signals.json] summary는 dict여야 합니다.")
+    elif isinstance(sigs, list):
+        sc = summary.get("signal_count")
+        if isinstance(sc, bool) or not isinstance(sc, int) or sc != len(sigs):
+            errors.append(f"[rsi2_signals.json] summary.signal_count({sc!r}) != len(signals)({len(sigs)})")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -962,6 +1027,15 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             mfiles = loaded["meta.json"].get("files")
             if not isinstance(mfiles, list) or "ai_debate.json" not in mfiles:
                 errors.append("[meta.json] files[]에 ai_debate.json 누락")
+    if "rsi2_signals.json" in loaded:
+        r2_size = (data_dir / "rsi2_signals.json").stat().st_size
+        if r2_size > 20 * 1024:
+            errors.append(f"[rsi2_signals.json] 파일 크기 초과: {r2_size / 1024:.1f}KB > 20KB")
+        _validate_rsi2_signals(loaded["rsi2_signals.json"], errors)
+        if "meta.json" in loaded:
+            mfiles = loaded["meta.json"].get("files")
+            if not isinstance(mfiles, list) or "rsi2_signals.json" not in mfiles:
+                errors.append("[meta.json] files[]에 rsi2_signals.json 누락")
 
     return errors
 
