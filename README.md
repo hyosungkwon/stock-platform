@@ -107,10 +107,11 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
-## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 (17-A·17-B 완료 · 2026-12-14)
+## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 · RSI-2 눌림목 신호 (17-A·17-B·17-C 완료 · 2026-12-14)
 
 - **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 16종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
 - **② 핵심 종목 3관점 AI 토론 (`scripts/build_ai_debate.py` · `docs/data/ai_debate.json` · `docs/js/ai.js`)**: 관심 ∪ 모의보유 중 `final_score` 최대·최소·보유 비중 최대(중복 제거 후 `|final_score|` 차순위) 최대 3종목을 선정해 종목당 LLM 1회(하루 최대 3콜, `sha256` 캐시, 한도·오류·키 부재 시 규칙 기반 폴백 `source:"rule"`, 항상 `exit 0`)로 강세·약세(매도 논리)·리스크(손절선 타당성)·블라인드 점수를 생성합니다(`3.1 KB < 40 KB`). 요약 탭 `#ai-debate-section`과 종목 상세 접이식 `#detail-debate-card`(선정 종목만)에 표시하며 `.github/workflows/snapshot.yml`에 스텝 1개를 배선했습니다. 테스트 `tests/test_phase17_ai_debate.py` 8건.
+- **③ 래리 코너스 RSI-2 눌림목 신호 · 한국장 10년 백테스트 (`core/rsi2.py` · `scripts/backtest_rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json` · `docs/js/rsi2.js`)**: 국내(KR) 101종목 대상 200일선 위 + `RSI(2) ≤ 10` 눌림목 신호를 기존 차트 종가(신규 네트워크 0)로 산출합니다(`10.8 KB < 20 KB`, 미국 종목 제외). 10년 일봉 백테스트(`101/101종목 · 14,070건 · 승률 60.2% · 평균 -0.08% · MDD -13.5% · 평균 보유 3.0일 · 8.0 KB < 40 KB`)를 실측해 요약 탭 `#rsi2-backtest-section`에 표시하고, 관심 카드 `.wl-rsi2-line`(390px 카드 높이 증가 `+17px ≤ 18px`)·종목 탭 `📉 RSI-2` 필터 칩 및 `RSI-2 낮은순` 정렬·종목 상세 `#detail-rsi2-card`를 추가했습니다. 테스트 `tests/test_phase17_rsi2.py` 12건.
 
 ## 🧮 최적화 · P1 보강 — 누적 실현손익 분리 · 서비스워커 캐시 자동 갱신 (2026-12-11)
 

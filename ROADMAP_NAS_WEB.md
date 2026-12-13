@@ -639,6 +639,7 @@ requirements-nas.txt        # streamlit pandas numpy plotly yfinance requests fa
 | **Phase 16-B** | ✅ 완료 (2026-12-10) | 신호 점수 캘리브레이션·종목 신뢰 등급(`core/signal_perf.py` `by_score` 4버킷·`by_ticker` ≤40·`calibration_meta`, 표본<5 `null` · `_validate_signal_performance` 하위 호환 검사 · `docs/js/calibration.js` `#calibration-section`/`#detail-reliability-badge` · `docs/n8n/n8n-weekly-performance-report.json` 6 vs 5 1줄) |
 | **Phase 17-A** | ✅ 완료 (2026-12-14) | 몬테카를로 목표·손절 도달 확률(`core/montecarlo.py` → `docs/data/montecarlo.json` 14.7KB · `_validate_montecarlo` · `docs/js/montecarlo.js`, 10,000경로×20일 first-touch · 관심 카드 1줄(+15.4px) · 종목 상세 2칸 지표 · 신규 네트워크 0 · `tests/test_phase17_montecarlo.py` 10건) |
 | **Phase 17-B** | ✅ 완료 (2026-12-14) | 핵심 종목 3관점 AI 토론(`scripts/build_ai_debate.py` → `docs/data/ai_debate.json` 3.1KB · `_validate_ai_debate` · `docs/js/ai.js` `#ai-debate-section`/`#detail-debate-card` · `.github/workflows/snapshot.yml` 배선 · 하루 최대 3콜 + 캐시·규칙 폴백 · `tests/test_phase17_ai_debate.py` 8건) |
+| **Phase 17-C** | ✅ 완료 (2026-12-14) | 래리 코너스 RSI-2 눌림목 신호·한국장 10년 백테스트(`core/rsi2.py` → `docs/data/rsi2_signals.json` 10.8KB · `scripts/backtest_rsi2.py` → `docs/data/rsi2_backtest.json` 8.0KB · 101종목 14,070건 승률 60.2% · `_validate_rsi2_signals`/`_validate_rsi2_backtest` · `docs/js/rsi2.js` 관심/스크리너/상세/백테스트 카드 · `tests/test_phase17_rsi2.py` 12건) |
 
 ---
 

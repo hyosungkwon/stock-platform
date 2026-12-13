@@ -2,7 +2,7 @@
 
 > **읽는 사람**: PC에서 Antigravity(`agy`) / Gemini CLI로 이 저장소를 구현하는 작업자.
 > **먼저 읽을 것**: `README.md` → `ROADMAP_NAS_WEB.md`(특히 §2.4 공개 등급, §7 Phase별 체크리스트) → 이 문서.
-> **작성 기준**: 2026-12-14 00:35 KST · `main` = Phase 12~16 + **Phase 17-A·17-B 구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **159 passed**(26개 테스트 파일) · `ES MODULE CHECK PASSED (21 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0. **다음 작업은 `17-C`(RSI-2 눌림목).**
+> **작성 기준**: 2026-12-14 00:52 KST · `main` = Phase 12~16 + **Phase 17-A·17-B·17-C 구현 완료** + 12-10~12-11 P0/P1/P2 QA 보강 · 라이브 <https://hyosungkwon.github.io/stock-platform/> · 테스트 **171 passed**(27개 테스트 파일) · `ES MODULE CHECK PASSED (22 modules, cycles 0)` · `npx impeccable detect` 전 뷰포트 exit 0.
 > **작업 순서**: **Phase 1~16 PC 구현 완료**. **지금 할 작업은 §Phase 17**(몬테카를로 목표·손절 확률 · 핵심 종목 3관점 AI 토론 · **RSI-2 눌림목 신호·한국장 백테스트**)입니다. `pc-runner` 큐 `20261211-1951-a112` 한 건은 프롬프트에 **`17-A`·`17-B`만 열거**되어 있어 **`17-C`는 실행하지 않습니다** — `17-C`는 **새 큐 건**이 필요하고, 큐가 한도 대기 중입니다(`queue.json` `paused_until` · 2026-12-11 20:05 기준 `2026-12-17T16:11+09:00`). 12-09~12-11 장중 크론 실측 추적과 NAS n8n 워크플로 Import·Active는 사용자/운영 확인 항목입니다. 나머지 후보는 §16-남은 일·§17-남은 일 참고.
 > **Phase 17은 건별로 10~20분 단위로 잘라 처리합니다.** `17-A` → `17-B`(큐 `a112`) → **`17-C-1` → `17-C-2`·`17-C-3`**(새 큐 건). 한 건이 20분을 넘기면 **그 건만 커밋·푸시하고 다음 건은 손대지 않은 채** 남깁니다(Phase 16-A/16-B와 같은 방식). **테스트 파일 이름 주의**: `test_phase17_snapshot_consistency.py`·`test_phase18_sim_ledger_totals.py`·`test_phase19_ui_contracts.py`는 **12-10~12-11 P0/P1/P2 QA 회귀 테스트**다(Phase 17~19 기능이 아니다). 이번 기능 테스트는 `tests/test_phase17_montecarlo.py`·`tests/test_phase17_ai_debate.py`·`tests/test_phase17_rsi2.py`로 만든다. 기존 3파일은 **건드리지 않는다**.
 
@@ -247,7 +247,7 @@ def build_montecarlo_report(
 
 ---
 
-### 17-C. [P1] 래리 코너스 `200·2·10·5` (RSI-2) 눌림목 신호 · 한국장 백테스트 — `core/rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json`
+### 17-C. [P1] 래리 코너스 `200·2·10·5` (RSI-2) 눌림목 신호 · 한국장 백테스트 — `core/rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json` (**✅ 완료 · 2026-12-14**)
 
 > **왜 이 작업인가**: 2026-12-12 12:20 효성님이 틱톡에서 본 **래리 코너스 `200·2·10·5`** — ① 주가가 **200일선 위**(장기 상승 추세) ② **RSI(2) ≤ 10**(단기 과매도)일 때 매수 ③ **5일선 돌파** 시 청산 — 을 Stock Platform에 붙이는 쪽을 고르셨다(「패스」 대신 「RSI(2) 신호 반영」 → 「그렇게해줘」). 12-11 주간 결산의 약점이 **변동성 장에서 눌림 확인 없이 추격 매수**(1승 4패)였고, 이 규칙은 "상승 추세 종목의 단기 과매도"만 잡는 필터라 정확히 그 구멍을 메운다. 다만 미국장 승률(≈75%)을 그대로 믿지 않고 **한국장 실측 승률을 먼저 찍어 본 뒤** 점수 반영 여부를 정한다 — 그래서 이번 범위는 **신호 배지 + 백테스트 카드**까지이고 **메인 추천 점수는 바꾸지 않는다**. **추가 유료 API·AI 호출 0원**(파이썬 계산 + yfinance 무료 일봉).
 >
