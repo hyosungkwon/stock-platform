@@ -733,6 +733,86 @@ def _validate_risk(doc: dict, errors: list[str]) -> None:
         errors.append("[risk.json] summary_lines는 비어있지 않은 문자열 3개 리스트여야 합니다.")
 
 
+def _validate_montecarlo(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[montecarlo.json] schema는 1이어야 합니다.")
+    if doc.get("horizon_days") != 20:
+        errors.append(f"[montecarlo.json] horizon_days는 20이어야 합니다: {doc.get('horizon_days')!r}")
+    if doc.get("n_paths") != 10000:
+        errors.append(f"[montecarlo.json] n_paths는 10000이어야 합니다: {doc.get('n_paths')!r}")
+    if doc.get("lookback_days") != 60:
+        errors.append(f"[montecarlo.json] lookback_days는 60이어야 합니다: {doc.get('lookback_days')!r}")
+    disc = doc.get("disclaimer")
+    if not isinstance(disc, str) or not disc.strip():
+        errors.append("[montecarlo.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
+
+    items = doc.get("items")
+    if not isinstance(items, dict):
+        errors.append("[montecarlo.json] items는 dict여야 합니다.")
+        return
+    if len(items) > 25:
+        errors.append(f"[montecarlo.json] items 개수 초과: {len(items)} > 25")
+
+    allowed_bases = ("entry_plan", "watchlist_tp", "sim_strategy", None)
+    for tk, row in items.items():
+        label = f"[montecarlo.json] items.{tk}"
+        if not isinstance(row, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        if row.get("ticker") != tk:
+            errors.append(f"{label}.ticker 불일치: {row.get('ticker')!r} != {tk!r}")
+
+        probs: list[float] = []
+        probs_valid = True
+        for pk in ("target_hit_prob", "stop_hit_prob", "neither_prob"):
+            pv = row.get(pk)
+            if pv is None:
+                probs_valid = False
+            elif isinstance(pv, bool) or not isinstance(pv, (int, float)) or not (0.0 <= float(pv) <= 100.0):
+                errors.append(f"{label}.{pk}는 0~100 숫자 또는 null이어야 합니다: {pv!r}")
+                probs_valid = False
+            else:
+                probs.append(float(pv))
+        if probs_valid and len(probs) == 3:
+            total_p = sum(probs)
+            if abs(total_p - 100.0) > 0.5:
+                errors.append(f"{label} 확률 합 오류: {total_p:.2f} != 100(±0.5)")
+
+        for pos_k in ("price", "target", "stop"):
+            v = row.get(pos_k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or float(v) <= 0):
+                errors.append(f"{label}.{pos_k}는 양수 또는 null이어야 합니다: {v!r}")
+
+        tp = row.get("target_pct")
+        if tp is not None and (isinstance(tp, bool) or not isinstance(tp, (int, float)) or float(tp) <= 0):
+            errors.append(f"{label}.target_pct는 양수(>0) 또는 null이어야 합니다: {tp!r}")
+        sp = row.get("stop_pct")
+        if sp is not None and (isinstance(sp, bool) or not isinstance(sp, (int, float)) or float(sp) >= 0):
+            errors.append(f"{label}.stop_pct는 음수(<0) 또는 null이어야 합니다: {sp!r}")
+
+        var95 = row.get("var_95_20d_pct")
+        if var95 is not None and (isinstance(var95, bool) or not isinstance(var95, (int, float)) or float(var95) > 0):
+            errors.append(f"{label}.var_95_20d_pct는 0 이하 또는 null이어야 합니다: {var95!r}")
+
+        for dk in ("median_20d_pct", "p10_20d_pct", "p90_20d_pct"):
+            if not _is_num_or_null(row.get(dk)):
+                errors.append(f"{label}.{dk}는 숫자 또는 null이어야 합니다.")
+        p10, med, p90 = row.get("p10_20d_pct"), row.get("median_20d_pct"), row.get("p90_20d_pct")
+        if (
+            isinstance(p10, (int, float)) and not isinstance(p10, bool)
+            and isinstance(med, (int, float)) and not isinstance(med, bool)
+            and isinstance(p90, (int, float)) and not isinstance(p90, bool)
+        ):
+            if not (float(p10) <= float(med) <= float(p90)):
+                errors.append(f"{label} 분위 순서 오류: p10={p10}, median={med}, p90={p90}")
+
+        if row.get("basis") not in allowed_bases:
+            errors.append(f"{label}.basis 허용값 오류: {row.get('basis')!r}")
+        reason = row.get("reason")
+        if reason is not None and not isinstance(reason, str):
+            errors.append(f"{label}.reason은 문자열 또는 null이어야 합니다.")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -813,6 +893,15 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
         if rk_size > 40 * 1024:
             errors.append(f"[risk.json] 파일 크기 초과: {rk_size / 1024:.1f}KB > 40KB")
         _validate_risk(loaded["risk.json"], errors)
+    if "montecarlo.json" in loaded:
+        mc_size = (data_dir / "montecarlo.json").stat().st_size
+        if mc_size > 40 * 1024:
+            errors.append(f"[montecarlo.json] 파일 크기 초과: {mc_size / 1024:.1f}KB > 40KB")
+        _validate_montecarlo(loaded["montecarlo.json"], errors)
+        if "meta.json" in loaded:
+            mfiles = loaded["meta.json"].get("files")
+            if not isinstance(mfiles, list) or "montecarlo.json" not in mfiles:
+                errors.append("[meta.json] files[]에 montecarlo.json 누락")
 
     return errors
 
