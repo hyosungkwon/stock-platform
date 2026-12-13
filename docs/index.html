@@ -190,6 +190,7 @@
       <div id="wl-more-wrap" class="wl-more-wrap hidden">
         <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
       </div>
+      <p id="wl-mc-note" class="hint mc-note hidden">목표·손절 확률은 과거 변동성 기반 시뮬레이션 · 미래 예측·투자 조언 아님</p>
 
       <section class="section" id="sec-heatmap">
         <details class="fold">
@@ -431,11 +432,15 @@
           <details class="card mc-card" id="mc-details">
             <summary class="mc-summary">
               <span>🎲 간이 몬테카를로 시뮬레이션</span>
-              <span class="hint">열기 / 실행</span>
+              <span class="mc-summary-right">
+                <span id="mc-server-badge" class="badge badge-accent hidden">서버 10,000회</span>
+                <span class="hint">열기 / 실행</span>
+              </span>
             </summary>
             <div class="mc-body">
+              <div id="mc-server-probs" class="mc-server-probs hidden"></div>
               <div class="mc-controls">
-                <span class="hint">최근 1년 일간 로그수익률 기반 200경로 추산 (참고용)</span>
+                <span class="hint">브라우저 간이 200경로(서버 확률과 계산이 다릅니다)</span>
                 <button id="mc-run-btn" class="btn-secondary">다시 시뮬레이션</button>
               </div>
               <div id="mc-stats" class="mc-stats"></div>

@@ -3,6 +3,7 @@ import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnl
 import { openTicker, pinPriority, syncHash } from "./nav.js";
 import { ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
+import { renderDetailMonteCarlo } from "./montecarlo.js";
 import { renderDetailAiCard } from "./ai.js";
 import { openSuggestLevelsModal } from "./watchlist.js";
 import { findSimPosition, openSimOrderModal, updateSimOrderPreview } from "./orders.js";
@@ -392,6 +393,9 @@ export async function renderStockDetail() {
 
   // Charts
   renderStockCharts(sig, wlMatch);
+
+  // Phase 17-A: 서버 몬테카를로 목표·손절 도달 확률
+  renderDetailMonteCarlo(sig);
 
   // If Monte Carlo details is open, refresh it for new ticker
   if (document.getElementById("mc-details").open) {

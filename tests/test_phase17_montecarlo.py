@@ -173,3 +173,17 @@ def test_9_validator_pass_and_fail(tmp_path: Path):
     (tmp_path / "montecarlo.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
     dir_errs = validate_directory(tmp_path, watchlist_path=tmp_path / "nonexistent_wl.json")
     assert any("files[]에 montecarlo.json 누락" in e for e in dir_errs)
+
+
+def test_10_ui_contract_html_and_module():
+    root = Path(__file__).resolve().parent.parent
+    html = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    mc_js = (root / "docs" / "js" / "montecarlo.js").read_text(encoding="utf-8")
+
+    assert 'id="mc-server-probs"' in html
+    assert 'id="wl-mc-note"' in html
+    assert "과거 변동성 기반 시뮬레이션 · 미래 예측·투자 조언 아님" in html
+    assert "브라우저 간이 200경로(서버 확률과 계산이 다릅니다)" in html
+    assert "과거 변동성 기반(투자 조언 아님)" in mc_js
+    assert '"data/montecarlo.json"' in mc_js
+

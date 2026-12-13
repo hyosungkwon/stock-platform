@@ -12,6 +12,7 @@ import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedSto
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
 import { bindSimJournalEvents, renderSimJournal } from "./js/journal.js";
 import { renderRiskSection } from "./js/risk.js";
+import { MONTECARLO_DATA_URL } from "./js/montecarlo.js";
 import { bindCalibrationEvents, renderCalibrationSection, renderDetailReliabilityBadge } from "./js/calibration.js";
 import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
@@ -600,8 +601,9 @@ async function loadAllData(forceBust = false) {
     const hasBuylineBt = !metaFiles || metaFiles.has("buyline_backtest.json");
     const hasSimJournal = !metaFiles || metaFiles.has("sim_journal.json");
     const hasRisk = !metaFiles || metaFiles.has("risk.json");
+    const hasMonte = !metaFiles || metaFiles.has("montecarlo.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -618,6 +620,7 @@ async function loadAllData(forceBust = false) {
       hasBuylineBt ? fetchOptionalJson("data/buyline_backtest.json", forceBust) : Promise.resolve(null),
       hasSimJournal ? fetchOptionalJson("data/sim_journal.json", forceBust) : Promise.resolve(null),
       hasRisk ? fetchOptionalJson("data/risk.json", forceBust) : Promise.resolve(null),
+      hasMonte ? fetchOptionalJson(MONTECARLO_DATA_URL, forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -636,6 +639,7 @@ async function loadAllData(forceBust = false) {
     state.buylineBacktest = buylineBt;
     state.simJournal = simJournal;
     state.risk = riskDoc;
+    state.montecarlo = mcDoc;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);

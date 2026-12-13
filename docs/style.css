@@ -838,6 +838,20 @@ textarea::placeholder {
   color: var(--text);
 }
 
+.wl-mc-line {
+  font-size: var(--fs-12);
+  line-height: 1.2;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-note {
+  margin-top: 8px;
+  font-size: var(--fs-12);
+}
+
 .wl-ai-line {
   font-size: var(--fs-12);
   color: var(--text-muted);
@@ -1901,6 +1915,41 @@ textarea::placeholder {
 }
 
 .mc-summary::-webkit-details-marker { display: none; }
+.mc-summary-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mc-server-probs {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border);
+}
+.mc-server-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.mc-server-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.mc-server-lbl {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+.mc-server-val {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.mc-server-meta {
+  margin: 6px 0 0;
+  font-size: var(--fs-12);
+}
 .mc-body { margin-top: 12px; }
 .mc-controls {
   display: flex;
