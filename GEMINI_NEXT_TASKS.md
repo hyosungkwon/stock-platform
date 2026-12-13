@@ -167,11 +167,15 @@ def build_montecarlo_report(
 #### 17-B-2. 호출·캐시·폴백 (`scripts/build_stock_ai_briefs.py` 패턴을 그대로 따른다)
 
 - **프롬프트**: 공개 지표만 넣는다 — 종목명·코드·현재가·`final_score`·`composite`·팩터 점수 6종·RSI·flags·`risk_reward.rr`·`entry_plan.target/stop`·(있으면) `montecarlo.json`의 `target_hit_prob`/`stop_hit_prob`.
+  **2026-12-13 틱톡 전문가 검증법 2종 반영**:
+  ① **블라인드 실적 점수 (`blind_score`)**: 브랜드/종목명 편향을 없애기 위해 순수 팩터·지표만 보았을 때의 객관적 매력도 점수(0.0~10.0, 1자리 소수점).
+  ② **매도자 입장 및 손절선 검증 질문 필수화**: `bear`는 "지금 파는 사람들의 매도 논리(왜 파는가?)"를 반드시 포함하고, `risk`는 "설정된 손절선(`entry_plan.stop`)의 기술적·구조적 타당성 및 이탈 시나리오"를 반드시 짚는다.
   요구 형식(JSON 1객체, 그 외 텍스트 금지):
   ```json
-  {"bull":"강세 관점 1~2문장(160자 이내)","bear":"약세 관점 1~2문장","risk":"리스크 관리자 관점 1~2문장","stance":"buy|watch|reduce"}
+  {"bull":"강세 관점 1~2문장(160자 이내)","bear":"약세 관점 및 매도자 논리 1~2문장","risk":"리스크 및 손절선 타당성 검증 1~2문장","blind_score":7.5,"stance":"buy|watch|reduce"}
   ```
   금지 문구: 매수·매도 권유("매수하세요"·"지금 사세요"·목표 수익률 약속), 가격 예측 단정. **"공개 지표 기반 점검이며 투자 조언이 아니다"** 를 프롬프트에 1줄 포함.
+- **`blind_score`**: 0.0~10.0 실수(폴백/규칙 모드에서는 `round((final_score + 10) / 2, 1)`로 계산).
 - **`stance`**: `final_score ≥ 5 → buy`, `≤ -5 → reduce`, 그 외 `watch`(LLM이 준 값이 enum 밖이면 이 규칙으로 덮는다).
 - **캐시 키**: `sha256(code|kst_date|final_score|price_bucket|target_hit_prob_bucket)`. 같은 날·같은 조건이면 **기존 항목 재사용(호출 0)**.
 - **호출 상한**: `--max-calls 3`(기본 3). 한도 초과·`llm.available()` false·빈 응답·JSON 파싱 실패 → **규칙 기반 폴백**(`source:"rule"`).
@@ -188,8 +192,8 @@ def build_montecarlo_report(
  "disclaimer":"AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님",
  "items":[
   {"ticker":"000660.KS","code":"000660","name":"SK하이닉스","price":1165000,
-   "final_score":0,"composite":48.3,"selected_reason":"보유 비중 최대",
-   "bull":"…","bear":"…","risk":"…","stance":"watch","stance_label":"관망",
+   "final_score":0,"composite":48.3,"blind_score":7.2,"selected_reason":"보유 비중 최대",
+   "bull":"…","bear":"…(매도자 논리 포함)","risk":"…(손절선 검증 포함)","stance":"watch","stance_label":"관망",
    "source":"llm","cache_key":"…","generated_at":"2026-12-11T20:20:00+09:00"}
  ]}
 ```
@@ -199,7 +203,7 @@ def build_montecarlo_report(
 #### 17-B-4. 검증기 확장 — `_validate_ai_debate(doc, errors)`
 
 - `schema==1` · `kst_date` `YYYY-MM-DD` · `disclaimer` 비어있지 않음 · `items` **≤ 3개**
-- 각 항목: `bull`·`bear`·`risk` **비어있지 않은 문자열 ≤ 400자** · `stance ∈ {buy,watch,reduce}` · `source ∈ {llm,rule}` · `ticker`·`name` 존재
+- 각 항목: `bull`·`bear`·`risk` **비어있지 않은 문자열 ≤ 400자** · `blind_score` 0.0~10.0 숫자 · `stance ∈ {buy,watch,reduce}` · `source ∈ {llm,rule}` · `ticker`·`name` 존재
 - 같은 `ticker` 중복 금지 · 파일 **40KB 초과 오류**
 - **`meta.json` `files[]`에 `"ai_debate.json"` 이 없으면** 오류
 
@@ -223,7 +227,7 @@ def build_montecarlo_report(
 1. **요약(시장) 탭**: `#ai-brief-section` **아래**, `#action-feed-section` **위**에
    `<section id="ai-debate-section" class="section hidden" aria-labelledby="ai-debate-title">` 추가.
    - 제목: `🗣 핵심 종목 3관점 토론` + 배지 `최대 3종목 · 하루 1회` + 우측 `기준 12-11 20:20`.
-   - 항목 카드(최대 3): 1행 `종목명 · 현재가 · 종합 스탠스 배지(buy=빨강/up, reduce=파랑/down, watch=회색)`, 2행 3열 그리드 `🐂 강세론자` / `🐻 약세론자` / `🛡 리스크 관리자` — **390px 1열 → 480px 3열**, 각 문장 2~3줄, 12px.
+   - 항목 카드(최대 3): 1행 `종목명 · 현재가 · 블라인드 점수 배지(예: 7.2점) · 종합 스탠스 배지(buy=빨강/up, reduce=파랑/down, watch=회색)`, 2행 3열 그리드 `🐂 강세론자` / `🐻 약세론자 (매도 논리)` / `🛡 리스크 관리자 (손절선 타당성)` — **390px 1열 → 480px 3열**, 각 문장 2~3줄, 12px.
    - 각주 1줄(12px `.hint`): `AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님 · 기준 12-11 20:20`.
    - 카드 클릭 → `openTicker(ticker)`.
    - `ai_debate.json` 없음 → 섹션 **숨김**, 콘솔 0.
