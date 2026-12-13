@@ -1,6 +1,141 @@
 import { GEMINI_LIVE_MODEL } from "./constants.js";
 import { getStoredGeminiKey, maskGeminiKey, state } from "./state.js";
-import { esc, fmtKstTimeOnly, fmtNum, fmtPct, fmtPrice, openSheet } from "./utils.js";
+import { esc, fmtKstDateTime, fmtKstTimeOnly, fmtNum, fmtPct, fmtPrice, openSheet } from "./utils.js";
+import { openTicker } from "./nav.js";
+
+const DEBATE_DISCLAIMER = "AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님";
+const DEBATE_STANCE_LABELS = { buy: "매수 우위", watch: "관망", reduce: "매도 우위" };
+
+function debateStanceBadgeClass(stance) {
+  if (stance === "buy") return "badge-up";
+  if (stance === "reduce") return "badge-down";
+  return "badge-muted";
+}
+
+function renderDebateGridHtml(item) {
+  return `
+    <div class="ai-debate-cols">
+      <div class="ai-debate-col ai-debate-bull">
+        <div class="ai-debate-col-head">🐂 강세론자</div>
+        <p class="ai-debate-col-body">${esc(item.bull || "")}</p>
+      </div>
+      <div class="ai-debate-col ai-debate-bear">
+        <div class="ai-debate-col-head">🐻 약세론자 <span class="hint">(매도 논리)</span></div>
+        <p class="ai-debate-col-body">${esc(item.bear || "")}</p>
+      </div>
+      <div class="ai-debate-col ai-debate-risk">
+        <div class="ai-debate-col-head">🛡 리스크 관리자 <span class="hint">(손절선 타당성)</span></div>
+        <p class="ai-debate-col-body">${esc(item.risk || "")}</p>
+      </div>
+    </div>`;
+}
+
+export function renderAiDebateSection() {
+  const sec = document.getElementById("ai-debate-section");
+  const listEl = document.getElementById("ai-debate-list");
+  const stampEl = document.getElementById("ai-debate-stamp");
+  const footEl = document.getElementById("ai-debate-footnote");
+  if (!sec || !listEl) return;
+
+  const doc = state.aiDebate;
+  const items = Array.isArray(doc?.items) ? doc.items.slice(0, 3) : [];
+  if (!doc || !items.length) {
+    sec.classList.add("hidden");
+    listEl.innerHTML = "";
+    return;
+  }
+
+  const stamp = doc.generated_at ? fmtKstDateTime(doc.generated_at, false) : "";
+  if (stampEl) stampEl.textContent = stamp ? `기준 ${stamp}` : "";
+  if (footEl) {
+    const disc = doc.disclaimer || DEBATE_DISCLAIMER;
+    footEl.textContent = stamp ? `${disc} · 기준 ${stamp}` : disc;
+  }
+
+  listEl.innerHTML = items
+    .map((item) => {
+      const stance = item.stance || "watch";
+      const stanceLbl = item.stance_label || DEBATE_STANCE_LABELS[stance] || "관망";
+      const badgeCls = debateStanceBadgeClass(stance);
+      const cur = item.currency || (String(item.ticker || "").endsWith(".KS") || String(item.ticker || "").endsWith(".KQ") ? "KRW" : "USD");
+      const priceTxt = item.price != null ? fmtPrice(item.price, cur) : "";
+      const blindBadge = typeof item.blind_score === "number"
+        ? `<span class="badge badge-muted" title="종목명 편향을 배제한 순수 지표 매력도(0~10)">블라인드 ${item.blind_score.toFixed(1)}점</span>`
+        : "";
+      const reasonTag = item.selected_reason
+        ? `<span class="hint ai-debate-reason">${esc(item.selected_reason)}</span>`
+        : "";
+
+      return `
+        <article class="ai-debate-card" data-open-ticker="${esc(item.ticker || "")}">
+          <div class="ai-debate-card-head">
+            <div class="ai-debate-title-group">
+              <strong class="ai-debate-name">${esc(item.name || item.ticker)}</strong>
+              ${priceTxt ? `<span class="ai-debate-price">${esc(priceTxt)}</span>` : ""}
+              ${reasonTag}
+            </div>
+            <div class="ai-debate-badges">
+              ${blindBadge}
+              <span class="badge ${badgeCls}">${esc(stanceLbl)}</span>
+            </div>
+          </div>
+          ${renderDebateGridHtml(item)}
+        </article>`;
+    })
+    .join("");
+
+  listEl.querySelectorAll("[data-open-ticker]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const tk = el.dataset.openTicker;
+      if (tk) openTicker(tk);
+    });
+  });
+
+  sec.classList.remove("hidden");
+}
+
+export function renderDetailDebateCard(sig) {
+  const existing = document.getElementById("detail-debate-card");
+  const aiCard = document.getElementById("detail-ai-card");
+  if (!aiCard) return;
+
+  const doc = state.aiDebate;
+  const items = Array.isArray(doc?.items) ? doc.items : [];
+  const match = sig ? items.find((it) => it && it.ticker === sig.ticker) : null;
+
+  if (!match) {
+    if (existing) existing.remove();
+    return;
+  }
+
+  const card = existing || document.createElement("details");
+  card.id = "detail-debate-card";
+  card.className = "card mc-card detail-debate-card";
+
+  const stance = match.stance || "watch";
+  const stanceLbl = match.stance_label || DEBATE_STANCE_LABELS[stance] || "관망";
+  const badgeCls = debateStanceBadgeClass(stance);
+  const stamp = doc?.generated_at ? fmtKstDateTime(doc.generated_at, false) : "";
+  const disc = doc?.disclaimer || DEBATE_DISCLAIMER;
+  const blindTxt = typeof match.blind_score === "number" ? ` · 블라인드 ${match.blind_score.toFixed(1)}점` : "";
+
+  card.innerHTML = `
+    <summary class="mc-summary">
+      <span>🗣 AI 3관점 토론${esc(blindTxt)}</span>
+      <span class="mc-summary-right">
+        <span class="badge ${badgeCls}">${esc(stanceLbl)}</span>
+        <span class="hint">열기</span>
+      </span>
+    </summary>
+    <div class="mc-body">
+      ${renderDebateGridHtml(match)}
+      <p class="hint ai-debate-footnote">${esc(stamp ? `${disc} · 기준 ${stamp}` : disc)}</p>
+    </div>`;
+
+  if (!existing) {
+    aiCard.insertAdjacentElement("afterend", card);
+  }
+}
 
 export function liveAiCacheKey(ticker) {
   const gen = state.signalsDoc?.generated_at || state.meta?.generated_at || "na";
@@ -269,6 +404,9 @@ export function renderDetailAiCard(sig, wlMatch) {
       });
     }
   }
+
+  // Phase 17-B: 선정 종목이면 #detail-ai-card 아래 접이식 3관점 토론 카드 삽입
+  renderDetailDebateCard(sig);
 }
 
 export function renderGeminiKeyModalState() {

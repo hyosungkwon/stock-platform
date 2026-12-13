@@ -4,7 +4,7 @@ import { appActions, findSignal, getStoredPat, saveFavorites, setStoredGeminiKey
 import { closeSheet, copyTextFeedback, fetchJson, fetchOptionalJson, openSheet } from "./js/utils.js";
 import { applyHashFromLocation, backToStockList, jumpToStockFilter, switchTab, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
 import { runMonteCarlo } from "./js/charts.js";
-import { renderGeminiKeyModalState } from "./js/ai.js";
+import { renderAiDebateSection, renderGeminiKeyModalState } from "./js/ai.js";
 import { applySelectedSuggestedLevels, buildTelegramAddSentence, buildTelegramDelSentence, dispatchSnapshotWorkflow, fetchWatchlistFromGithub, openSuggestLevelsModal, openWatchlistModal, readAndValidateWlForm, renderWlEditorState, resetWlForm, saveWatchlistToGithub, setWlFeedback, wlEditor } from "./js/watchlist.js";
 import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, syncSimOrderActionUI, updateSimOrderPreview } from "./js/orders.js";
 import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
@@ -602,8 +602,9 @@ async function loadAllData(forceBust = false) {
     const hasSimJournal = !metaFiles || metaFiles.has("sim_journal.json");
     const hasRisk = !metaFiles || metaFiles.has("risk.json");
     const hasMonte = !metaFiles || metaFiles.has("montecarlo.json");
+    const hasDebate = !metaFiles || metaFiles.has("ai_debate.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -621,6 +622,7 @@ async function loadAllData(forceBust = false) {
       hasSimJournal ? fetchOptionalJson("data/sim_journal.json", forceBust) : Promise.resolve(null),
       hasRisk ? fetchOptionalJson("data/risk.json", forceBust) : Promise.resolve(null),
       hasMonte ? fetchOptionalJson(MONTECARLO_DATA_URL, forceBust) : Promise.resolve(null),
+      hasDebate ? fetchOptionalJson("data/ai_debate.json", forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -640,6 +642,7 @@ async function loadAllData(forceBust = false) {
     state.simJournal = simJournal;
     state.risk = riskDoc;
     state.montecarlo = mcDoc;
+    state.aiDebate = aiDebateDoc;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);
@@ -658,6 +661,7 @@ async function loadAllData(forceBust = false) {
 
     renderOptionalCards(aiBrief);
     renderBriefTab();
+    renderAiDebateSection();
     renderCalibrationSection();
     renderMarketClock();
     renderWatchTab();

@@ -72,6 +72,7 @@ export const state = {
   buylineBacktest: null,
   scoreModel: null,
   stockAiBriefs: null,
+  aiDebate: null,
   simOrdersLog: null,
   sectorMarket: "us",
   sectorTf: "d1",

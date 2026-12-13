@@ -4020,11 +4020,115 @@ textarea::placeholder {
 /* 스냅샷 기준·출처 안내(P0-2) */
 .data-note {
   margin: 0 0 14px;
-  font-size: var(--fs-10);
+  font-size: var(--fs-12);
   line-height: 1.45;
   color: #7c8aa3;
   word-break: keep-all;
 }
 @media (max-width: 600px) {
   .data-note { margin-bottom: 10px; }
+}
+
+/* Phase 17-B: 핵심 종목 3관점 AI 토론 */
+.ai-debate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.ai-debate-card {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  min-width: 0;
+}
+
+.ai-debate-card:hover {
+  border-color: var(--accent);
+}
+
+.ai-debate-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+
+.ai-debate-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ai-debate-name {
+  font-size: var(--fs-14);
+  font-weight: 700;
+}
+
+.ai-debate-price {
+  font-size: var(--fs-13);
+  color: var(--text-muted);
+}
+
+.ai-debate-reason {
+  font-size: var(--fs-12);
+}
+
+.ai-debate-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ai-debate-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 480px) {
+  .ai-debate-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.ai-debate-col {
+  padding: 2px 0;
+  min-width: 0;
+}
+
+.ai-debate-col-head {
+  font-size: var(--fs-12);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ai-debate-col-body {
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ai-debate-footnote {
+  margin: 8px 0 0;
+  font-size: var(--fs-12);
+}
+
+.detail-debate-card {
+  margin-top: 10px;
 }
