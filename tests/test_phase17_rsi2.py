@@ -243,6 +243,18 @@ def test_7_us_tickers_excluded():
     assert "AAPL" not in doc["items"]
 
 
+def test_8_ui_contract_strings():
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    assert 'id="rsi2-backtest-section"' in html
+    assert 'id="rsi2-note"' in html
+    assert 'id="detail-rsi2-card"' in html
+    assert 'data-filter="rsi2"' in html
+    rsi2_js = (root / "docs" / "js" / "rsi2.js").read_text(encoding="utf-8")
+    assert '"data/rsi2_signals.json"' in rsi2_js
+    assert '"data/rsi2_backtest.json"' in rsi2_js
+
+
 def _make_ohlcv_df(rows: list[tuple[float, float, float]]) -> pd.DataFrame:
     """(Open, Low, Close) 튜플 리스트로 DatetimeIndex DataFrame 생성."""
     idx = pd.bdate_range("2025-01-02", periods=len(rows))

@@ -4132,3 +4132,212 @@ textarea::placeholder {
 .detail-debate-card {
   margin-top: 10px;
 }
+
+/* ── Phase 17-C-3: RSI-2 눌림목 신호 · 한국장 10년 백테스트 ──── */
+.wl-rsi2-line {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-rsi2-line b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.wl-rsi2-line.is-near {
+  color: var(--text-dim);
+}
+
+.rsi2-badge,
+.rsi2-row-badge {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  vertical-align: baseline;
+}
+
+.rsi2-row-badge {
+  margin-left: 4px;
+}
+
+.rsi2-note {
+  margin: 4px 0 10px;
+  font-size: 12px;
+}
+
+.rsi2-bt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rsi2-bt-head {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.rsi2-bt-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rsi2-bt-rule {
+  margin: 0;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.rsi2-bt-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .rsi2-bt-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rsi2-kpi {
+  border-top: 1px solid var(--border);
+  padding: 6px 2px 2px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rsi2-kpi-lbl {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+}
+
+.rsi2-kpi-val {
+  font-size: var(--fs-14);
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.rsi2-kpi-sub {
+  font-size: var(--fs-11);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.rsi2-exit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.rsi2-exit-cell {
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.rsi2-exit-cell strong {
+  font-size: var(--fs-13);
+  color: var(--text);
+}
+
+.rsi2-bt-variant {
+  margin: 0 0 8px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+
+.rsi2-year-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .rsi2-year-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.rsi2-year-cell {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.rsi2-year-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.rsi2-year-head strong {
+  color: var(--text);
+  font-size: var(--fs-12);
+}
+
+.rsi2-year-stat {
+  font-size: var(--fs-11);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rsi2-bt-foot {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.detail-rsi2-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-rsi2-line {
+  margin: 0;
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.detail-rsi2-line strong {
+  color: var(--text);
+}
+
+.detail-rsi2-foot {
+  margin: 4px 0 0;
+  font-size: 12px;
+}

@@ -58,6 +58,8 @@ export const state = {
   simJournal: null,
   risk: null,
   montecarlo: null,
+  rsi2Signals: null,
+  rsi2Backtest: null,
   simPickle: null,
   signalPerf: null,
   compareTickers: [],

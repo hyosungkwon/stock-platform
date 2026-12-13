@@ -13,6 +13,7 @@ import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./
 import { bindSimJournalEvents, renderSimJournal } from "./js/journal.js";
 import { renderRiskSection } from "./js/risk.js";
 import { MONTECARLO_DATA_URL } from "./js/montecarlo.js";
+import { RSI2_BACKTEST_URL, RSI2_SIGNALS_URL, renderRsi2BacktestSection } from "./js/rsi2.js";
 import { bindCalibrationEvents, renderCalibrationSection, renderDetailReliabilityBadge } from "./js/calibration.js";
 import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
@@ -603,8 +604,10 @@ async function loadAllData(forceBust = false) {
     const hasRisk = !metaFiles || metaFiles.has("risk.json");
     const hasMonte = !metaFiles || metaFiles.has("montecarlo.json");
     const hasDebate = !metaFiles || metaFiles.has("ai_debate.json");
+    const hasRsi2 = !metaFiles || metaFiles.has("rsi2_signals.json");
+    const hasRsi2Bt = !metaFiles || metaFiles.has("rsi2_backtest.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc, rsi2Doc, rsi2BtDoc] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -623,6 +626,8 @@ async function loadAllData(forceBust = false) {
       hasRisk ? fetchOptionalJson("data/risk.json", forceBust) : Promise.resolve(null),
       hasMonte ? fetchOptionalJson(MONTECARLO_DATA_URL, forceBust) : Promise.resolve(null),
       hasDebate ? fetchOptionalJson("data/ai_debate.json", forceBust) : Promise.resolve(null),
+      hasRsi2 ? fetchOptionalJson(RSI2_SIGNALS_URL, forceBust) : Promise.resolve(null),
+      hasRsi2Bt ? fetchOptionalJson(RSI2_BACKTEST_URL, forceBust) : Promise.resolve(null),
     ]);
 
     state.meta = meta;
@@ -643,6 +648,8 @@ async function loadAllData(forceBust = false) {
     state.risk = riskDoc;
     state.montecarlo = mcDoc;
     state.aiDebate = aiDebateDoc;
+    state.rsi2Signals = rsi2Doc;
+    state.rsi2Backtest = rsi2BtDoc;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);
@@ -661,6 +668,7 @@ async function loadAllData(forceBust = false) {
 
     renderOptionalCards(aiBrief);
     renderBriefTab();
+    renderRsi2BacktestSection();
     renderAiDebateSection();
     renderCalibrationSection();
     renderMarketClock();

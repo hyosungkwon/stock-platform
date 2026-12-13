@@ -4,6 +4,7 @@ import { openTicker, pinPriority, syncHash } from "./nav.js";
 import { ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
 import { renderDetailMonteCarlo } from "./montecarlo.js";
+import { getRsi2Item, isRsi2Signal, renderDetailRsi2Card, renderStockRowRsi2Badge } from "./rsi2.js";
 import { renderDetailAiCard } from "./ai.js";
 import { openSuggestLevelsModal } from "./watchlist.js";
 import { findSimPosition, openSimOrderModal, updateSimOrderPreview } from "./orders.js";
@@ -22,6 +23,7 @@ export function getFilteredSignals() {
     if (state.filter === "KR" && s.market !== "KR") return false;
     if (state.filter === "US" && s.market !== "US") return false;
     if (state.filter === "buy" && (s.final_score ?? 0) < 5) return false;
+    if (state.filter === "rsi2" && !isRsi2Signal(s.ticker)) return false;
     if (state.filter === "aligned" && !snap.bullish_align) return false;
     if (state.filter === "oversold" && !(typeof s.rsi === "number" && s.rsi < 30)) return false;
     if (state.filter === "overbought" && !(typeof s.rsi === "number" && s.rsi > 70)) return false;
@@ -49,6 +51,13 @@ export function getFilteredSignals() {
     if (state.sort === "pct_desc") return (b.price_pct_1d ?? -999) - (a.price_pct_1d ?? -999);
     if (state.sort === "atr_desc") return (b.daily?.snapshot?.atr_ratio ?? -1) - (a.daily?.snapshot?.atr_ratio ?? -1);
     if (state.sort === "near_buy1") return distBuy1(a) - distBuy1(b);
+    if (state.sort === "rsi2_asc") {
+      const ra = getRsi2Item(a.ticker)?.rsi2;
+      const rb = getRsi2Item(b.ticker)?.rsi2;
+      const va = typeof ra === "number" && Number.isFinite(ra) ? ra : 999;
+      const vb = typeof rb === "number" && Number.isFinite(rb) ? rb : 999;
+      return va - vb;
+    }
     return 0;
   });
   return out;
@@ -123,10 +132,11 @@ export function renderStockList() {
       const isSel = s.ticker === state.selectedTicker;
       const star = state.favorites.has(s.ticker) ? "⭐ " : "";
       const wlTag = wlMap.has(String(s.code)) ? "🎯 " : "";
+      const rsi2Badge = renderStockRowRsi2Badge(s.ticker);
       return `
         <div class="stock-row ${isSel ? "selected" : ""}" data-ticker="${esc(s.ticker)}">
           <div class="row-left">
-            <div class="row-title">${star}${wlTag}${esc(s.name)}</div>
+            <div class="row-title">${star}${wlTag}${esc(s.name)}${rsi2Badge}</div>
             <div class="row-sub">
               <span>${esc(s.ticker)}</span>
               <span>· RSI ${fmtNum(s.rsi, 1)}</span>
@@ -396,6 +406,9 @@ export async function renderStockDetail() {
 
   // Phase 17-A: 서버 몬테카를로 목표·손절 도달 확률
   renderDetailMonteCarlo(sig);
+
+  // Phase 17-C-3: RSI-2 눌림목 상세 접이식 카드
+  renderDetailRsi2Card(sig);
 
   // If Monte Carlo details is open, refresh it for new ticker
   if (document.getElementById("mc-details").open) {

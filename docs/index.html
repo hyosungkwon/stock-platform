@@ -102,6 +102,9 @@
         </div>
       </section>
 
+      <!-- ①-c2 RSI-2 눌림목 한국장 10년 백테스트 (Phase 17-C-3) -->
+      <section id="rsi2-backtest-section" class="section hidden" aria-labelledby="rsi2-bt-title"></section>
+
       <!-- ①-d 신호 점수 캘리브레이션 (Phase 16-B) -->
       <section id="calibration-section" class="section hidden" aria-labelledby="calibration-title">
         <div class="card calibration-card">
@@ -201,6 +204,7 @@
         <button type="button" id="wl-toggle-more" class="btn-secondary wl-more-btn">나머지 종목 펼치기</button>
       </div>
       <p id="wl-mc-note" class="hint mc-note hidden">목표·손절 확률은 과거 변동성 기반 시뮬레이션 · 미래 예측·투자 조언 아님</p>
+      <p id="rsi2-note" class="hint rsi2-note hidden">RSI-2는 과거 가격 규칙 신호입니다 · 미래 수익 보장 아님 · 투자 조언 아님</p>
 
       <section class="section" id="sec-heatmap">
         <details class="fold">
@@ -255,6 +259,7 @@
               <button class="chip" data-filter="watchlist" aria-pressed="false">🎯 감시</button>
               <button class="chip" data-filter="fav" aria-pressed="false">⭐ 즐겨찾기</button>
               <button class="chip" data-filter="buy" aria-pressed="false">📈 매수신호</button>
+              <button class="chip" data-filter="rsi2" aria-pressed="false">📉 RSI-2</button>
               <button type="button" class="chip chip-extra hidden" id="stock-extra-chip" data-filter="" aria-pressed="false"></button>
               <button type="button" class="chip chip-more" id="stock-filter-more-btn" aria-haspopup="dialog">필터 더 ▾</button>
             </div>
@@ -268,6 +273,7 @@
                   <option value="pct_desc">등락률순</option>
                   <option value="near_buy1">매수선 근접순</option>
                   <option value="atr_desc">변동성 높은순</option>
+                  <option value="rsi2_asc">RSI-2 낮은순</option>
                 </select>
               </div>
             </div>
@@ -459,6 +465,8 @@
               </div>
             </div>
           </details>
+
+          <details class="card mc-card hidden" id="detail-rsi2-card"></details>
         </div>
       </div>
     </section>

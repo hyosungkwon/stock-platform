@@ -3,6 +3,7 @@ import { findSignal, loadMySim, state } from "./state.js";
 import { clampPct, esc, evaluateFreshness, firstSentence, fmtKstDateTime, fmtKstStampFull, fmtNum, fmtPct, fmtPrice, fmtRelativeTime, getSimStrategyExitBounds, heatColor, kstMarketPhase, pctClass, scoreBadgeStyle, usMarketPhase, usSessionKstLabel, winRateParts } from "./utils.js";
 import { openTicker, pinPriority } from "./nav.js";
 import { renderWatchCardMcLine, updateWatchlistMcNote } from "./montecarlo.js";
+import { renderWatchCardRsi2Line, updateWatchlistRsi2Note } from "./rsi2.js";
 
 export function computeMarketSummary() {
   const market = state.market || {};
@@ -176,6 +177,7 @@ export function renderWatchlistSection() {
         ? `<div class="wl-ai-line" title="${esc(brief.summary)}">${esc(firstSentence(brief.summary))}</div>`
         : "";
       const mcLine = renderWatchCardMcLine(w.ticker || `${w.code}.KS`);
+      const rsi2Line = renderWatchCardRsi2Line(w.ticker || `${w.code}.KS`);
 
       return `
         <div class="wl-card ${cls}" data-open-ticker="${esc(w.ticker || `${w.code}.KS`)}" title="${esc(cardTitle)}">
@@ -196,6 +198,7 @@ export function renderWatchlistSection() {
             <span class="wl-buy1">매수선 <strong>${fmtNum(w.buy1)}</strong> ${distTxt}</span>
           </div>
           ${mcLine}
+          ${rsi2Line}
           ${aiLine}
           ${gaugeHtml}
         </div>`;
@@ -203,6 +206,7 @@ export function renderWatchlistSection() {
     .join("");
 
   updateWatchlistMcNote(wlGrid.querySelector(".wl-mc-line") !== null);
+  updateWatchlistRsi2Note();
 
   wlGrid.querySelectorAll("[data-open-ticker]").forEach((el) => {
     el.addEventListener("click", () => openTicker(el.dataset.openTicker));
