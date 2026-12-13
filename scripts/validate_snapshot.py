@@ -929,6 +929,80 @@ def _validate_rsi2_signals(doc: dict, errors: list[str]) -> None:
             errors.append(f"[rsi2_signals.json] summary.signal_count({sc!r}) != len(signals)({len(sigs)})")
 
 
+def _validate_rsi2_backtest(doc: dict, errors: list[str]) -> None:
+    if doc.get("schema") != 1:
+        errors.append("[rsi2_backtest.json] schema는 1이어야 합니다.")
+
+    window = doc.get("window")
+    if not isinstance(window, dict):
+        errors.append("[rsi2_backtest.json] window는 dict여야 합니다.")
+    else:
+        yrs = window.get("years")
+        if isinstance(yrs, bool) or not isinstance(yrs, (int, float)) or float(yrs) <= 0:
+            errors.append(f"[rsi2_backtest.json] window.years는 양수여야 합니다: {yrs!r}")
+
+    params = doc.get("params")
+    if not isinstance(params, dict):
+        errors.append("[rsi2_backtest.json] params는 dict여야 합니다.")
+    else:
+        if params.get("entry") not in ("open_next", "close"):
+            errors.append(f"[rsi2_backtest.json] params.entry 허용값 오류: {params.get('entry')!r}")
+
+    res = doc.get("result")
+    if not isinstance(res, dict):
+        errors.append("[rsi2_backtest.json] result는 dict여야 합니다.")
+    else:
+        trades = res.get("trades")
+        if isinstance(trades, bool) or not isinstance(trades, int) or trades < 0:
+            errors.append(f"[rsi2_backtest.json] result.trades는 0 이상 정수여야 합니다: {trades!r}")
+        wr = res.get("win_rate_pct")
+        if isinstance(wr, bool) or not isinstance(wr, (int, float)) or not (0.0 <= float(wr) <= 100.0):
+            errors.append(f"[rsi2_backtest.json] result.win_rate_pct는 0~100 숫자여야 합니다: {wr!r}")
+        if res.get("confidence") not in ("낮음", "보통", "높음"):
+            errors.append(f"[rsi2_backtest.json] result.confidence 허용값 오류: {res.get('confidence')!r}")
+        er = res.get("exit_reasons")
+        if not isinstance(er, dict):
+            errors.append("[rsi2_backtest.json] result.exit_reasons는 dict여야 합니다.")
+        else:
+            vals: list[float] = []
+            er_ok = True
+            for ek in ("ma5_pct", "stop_pct", "max_hold_pct"):
+                ev = er.get(ek)
+                if isinstance(ev, bool) or not isinstance(ev, (int, float)) or not (0.0 <= float(ev) <= 100.0):
+                    errors.append(f"[rsi2_backtest.json] result.exit_reasons.{ek}는 0~100 숫자여야 합니다: {ev!r}")
+                    er_ok = False
+                else:
+                    vals.append(float(ev))
+            if er_ok and isinstance(trades, int) and not isinstance(trades, bool) and trades > 0:
+                total_er = sum(vals)
+                if abs(total_er - 100.0) > 0.5:
+                    errors.append(f"[rsi2_backtest.json] result.exit_reasons 합 오류: {total_er:.2f} != 100(±0.5)")
+
+    by_year = doc.get("by_year")
+    if not isinstance(by_year, dict):
+        errors.append("[rsi2_backtest.json] by_year는 dict여야 합니다.")
+    else:
+        for yk in by_year.keys():
+            if not isinstance(yk, str) or not re.fullmatch(r"\d{4}", yk):
+                errors.append(f"[rsi2_backtest.json] by_year 키는 YYYY 형식이어야 합니다: {yk!r}")
+
+    caveats = doc.get("caveats")
+    if not isinstance(caveats, list) or len(caveats) < 3 or not all(isinstance(c, str) and c.strip() for c in caveats):
+        errors.append("[rsi2_backtest.json] caveats는 비어있지 않은 문자열 3개 이상이어야 합니다.")
+    elif not any("생존편향" in c for c in caveats):
+        errors.append("[rsi2_backtest.json] caveats에 '생존편향' 문구가 포함되어야 합니다.")
+
+    by_ticker = doc.get("by_ticker")
+    if not isinstance(by_ticker, dict):
+        errors.append("[rsi2_backtest.json] by_ticker는 dict여야 합니다.")
+    elif len(by_ticker) > 40:
+        errors.append(f"[rsi2_backtest.json] by_ticker 개수 초과: {len(by_ticker)} > 40")
+
+    disc = doc.get("disclaimer")
+    if not isinstance(disc, str) or not disc.strip():
+        errors.append("[rsi2_backtest.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -1036,6 +1110,15 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             mfiles = loaded["meta.json"].get("files")
             if not isinstance(mfiles, list) or "rsi2_signals.json" not in mfiles:
                 errors.append("[meta.json] files[]에 rsi2_signals.json 누락")
+    if "rsi2_backtest.json" in loaded:
+        r2b_size = (data_dir / "rsi2_backtest.json").stat().st_size
+        if r2b_size > 40 * 1024:
+            errors.append(f"[rsi2_backtest.json] 파일 크기 초과: {r2b_size / 1024:.1f}KB > 40KB")
+        _validate_rsi2_backtest(loaded["rsi2_backtest.json"], errors)
+        if "meta.json" in loaded:
+            mfiles = loaded["meta.json"].get("files")
+            if not isinstance(mfiles, list) or "rsi2_backtest.json" not in mfiles:
+                errors.append("[meta.json] files[]에 rsi2_backtest.json 누락")
 
     return errors
 

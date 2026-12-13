@@ -23,7 +23,12 @@ from core.rsi2 import (
     build_rsi2_signals,
     evaluate_signal,
 )
-from scripts.validate_snapshot import _validate_rsi2_signals, validate_directory
+from scripts.backtest_rsi2 import run_rsi2_backtest_single, summarize_trades
+from scripts.validate_snapshot import (
+    _validate_rsi2_backtest,
+    _validate_rsi2_signals,
+    validate_directory,
+)
 from utils.indicators import calculate_rsi
 
 
@@ -236,3 +241,129 @@ def test_7_us_tickers_excluded():
     assert doc["signals"] == ["005930.KS"]
     assert "NVDA" not in doc["items"]
     assert "AAPL" not in doc["items"]
+
+
+def _make_ohlcv_df(rows: list[tuple[float, float, float]]) -> pd.DataFrame:
+    """(Open, Low, Close) 튜플 리스트로 DatetimeIndex DataFrame 생성."""
+    idx = pd.bdate_range("2025-01-02", periods=len(rows))
+    return pd.DataFrame(
+        {
+            "Open": [r[0] for r in rows],
+            "High": [max(r[0], r[2]) for r in rows],
+            "Low": [r[1] for r in rows],
+            "Close": [r[2] for r in rows],
+            "Volume": [100000] * len(rows),
+        },
+        index=idx,
+    )
+
+
+def test_9_backtest_hand_calc_single_trade():
+    # 앞 199봉 상승 추세 (10000 .. 19900), 200~201봉 연속 하락 → 신호일=200(인덱스 200, 201번째 봉)
+    base = [(10000.0 + i * 50.0, 10000.0 + i * 50.0, 10000.0 + i * 50.0) for i in range(199)]
+    # idx 199: 19500, idx 200: 19000 (MA200 ~ 15000, close 19000 > MA200, RSI2 == 0.0 -> signal!)
+    # idx 201 (진입일): Open=19100 (<= 19000*1.05), Low=18900 (> 19100*0.93), Close=19000 (< MA5 ~ 19460)
+    # idx 202 (청산일): Open=19200, Low=19100, Close=20000 (> MA5 ~ 19300) -> 종가 청산!
+    rows = base + [
+        (19500.0, 19400.0, 19500.0),  # idx 199
+        (19100.0, 18900.0, 19000.0),  # idx 200 (signal)
+        (19100.0, 18900.0, 19000.0),  # idx 201 (entry at open 19100, hold day 1)
+        (19200.0, 19100.0, 20000.0),  # idx 202 (close 20000 > MA5 -> exit)
+    ]
+    df = _make_ohlcv_df(rows)
+    res = run_rsi2_backtest_single(df, entry_mode="open_next")
+    assert len(res["trades"]) == 1
+    t = res["trades"][0]
+    assert t["exit_reason"] == "ma5"
+    assert t["entry_price"] == 19100.0
+    assert t["exit_price"] == 20000.0
+    expected_ret = (20000.0 / 19100.0 - 1.0) * 100.0 - 0.23
+    assert abs(t["ret_pct"] - expected_ret) < 1e-6
+
+
+def test_10_backtest_same_day_stop_and_ma5_prefers_stop():
+    base = [(10000.0 + i * 50.0, 10000.0 + i * 50.0, 10000.0 + i * 50.0) for i in range(199)]
+    # idx 200: signal (close 19000)
+    # idx 201: Open=19000, Low=17500 (<= 19000*0.93 = 17670 -> 손절!), Close=20500 (> MA5)
+    rows = base + [
+        (19500.0, 19400.0, 19500.0),  # idx 199
+        (19100.0, 18900.0, 19000.0),  # idx 200 (signal)
+        (19000.0, 17500.0, 20500.0),  # idx 201 (both stop and close>MA5 -> stop wins!)
+    ]
+    df = _make_ohlcv_df(rows)
+    res = run_rsi2_backtest_single(df, entry_mode="open_next")
+    assert len(res["trades"]) == 1
+    t = res["trades"][0]
+    assert t["exit_reason"] == "stop"
+    expected_stop = 19000.0 * 0.93
+    assert abs(t["exit_price"] - expected_stop) < 1e-6
+
+
+def test_11_backtest_gap_up_over_5pct_skipped():
+    base = [(10000.0 + i * 50.0, 10000.0 + i * 50.0, 10000.0 + i * 50.0) for i in range(199)]
+    # idx 200: signal (close 19000)
+    # idx 201: Open=20100 (> 19000*1.05 = 19950 -> skipped_gap_up!)
+    rows = base + [
+        (19500.0, 19400.0, 19500.0),  # idx 199
+        (19100.0, 18900.0, 19000.0),  # idx 200 (signal)
+        (20100.0, 20000.0, 20200.0),  # idx 201 (gap up > +5% -> skip)
+        (20300.0, 20200.0, 20400.0),  # idx 202
+    ]
+    df = _make_ohlcv_df(rows)
+    res = run_rsi2_backtest_single(df, entry_mode="open_next")
+    assert res["skipped_gap_up"] == 1
+    assert len(res["trades"]) == 0
+
+
+def test_12_backtest_no_reentry_max_hold_and_exit_reasons_sum():
+    base = [(10000.0 + i * 50.0, 10000.0 + i * 50.0, 10000.0 + i * 50.0) for i in range(199)]
+    # idx 200: signal (close 19000)
+    # idx 201..210 (10거래일): 서서히 하락하지만 손절(-7%, 17670)은 안 닿고 MA5 아래 유지 (보유 중 재신호 다수 발생)
+    hold_bars = [
+        (19000.0 - k * 100.0, 18950.0 - k * 100.0, 18980.0 - k * 100.0)
+        for k in range(10)
+    ]
+    rows = base + [
+        (19500.0, 19400.0, 19500.0),  # idx 199
+        (19100.0, 18900.0, 19000.0),  # idx 200 (signal)
+    ] + hold_bars
+    df = _make_ohlcv_df(rows)
+    res = run_rsi2_backtest_single(df, entry_mode="open_next")
+    # 보유 중 재신호 무시 → 거래 정확히 1건, 10거래일째 max_hold 청산
+    assert len(res["trades"]) == 1
+    assert res["trades"][0]["exit_reason"] == "max_hold"
+    assert res["trades"][0]["hold_days"] == 10
+
+    summary = summarize_trades(res["trades"])
+    er = summary["exit_reasons"]
+    total = er["ma5_pct"] + er["stop_pct"] + er["max_hold_pct"]
+    assert abs(total - 100.0) <= 0.5
+
+    # _validate_rsi2_backtest 정상/실패 검증
+    valid_bt = {
+        "schema": 1,
+        "generated_at": "2026-12-14T00:40:00+09:00",
+        "window": {"from": "2016-12-14", "to": "2026-12-11", "years": 10, "bars_min": 500},
+        "params": {"trend_ma": 200, "rsi_period": 2, "rsi_entry_max": 10.0, "exit_ma": 5, "max_hold_days": 10, "stop_pct": -7.0, "entry": "open_next", "gap_skip_pct": 5.0},
+        "fees": {"buy_bps": 1.5, "sell_bps": 1.5, "tax_bps_kr": 20.0},
+        "universe": {"market": "KR", "tickers": 101, "tested": 95, "skipped": 6},
+        "result": summary,
+        "by_year": {"2025": {"trades": 1, "win_rate_pct": 0.0, "avg_ret_pct": -5.0}},
+        "variants": {"close_entry": {"trades": 1, "win_rate_pct": 0.0, "avg_ret_pct": -5.0}},
+        "by_ticker": {"005930": {"name": "삼성전자", "trades": 1, "win_rate_pct": 0.0, "avg_ret_pct": -5.0}},
+        "skipped_gap_up": 0,
+        "caveats": ["생존편향: 상장 종목만", "배당·세금 변동 미반영", "유동성·호가 슬리피지 미반영"],
+        "warnings": [],
+        "truncated": False,
+        "disclaimer": "과거 데이터 백테스트 · 미래 수익 보장 아님 · 투자 조언 아님",
+    }
+    errs: list[str] = []
+    _validate_rsi2_backtest(valid_bt, errs)
+    assert errs == []
+
+    bad_bt = copy.deepcopy(valid_bt)
+    bad_bt["caveats"] = ["일반 주의사항1", "일반 주의사항2"]
+    errs = []
+    _validate_rsi2_backtest(bad_bt, errs)
+    assert errs
+
