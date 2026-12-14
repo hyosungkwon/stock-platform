@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T10:38:23+09:00",
+  "generated_at": "2026-12-14T11:08:03+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 65,
       "hit_rate_pct": 41.5,
-      "avg_ret_pct": -3.76,
-      "avg_bench_pct": -4.13,
-      "avg_excess_pct": 0.37
+      "avg_ret_pct": -3.74,
+      "avg_bench_pct": -4.16,
+      "avg_excess_pct": 0.42
     }
   },
   "live_summary": {
-    "tracked": 106,
+    "tracked": 107,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -424,6 +424,17 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 26.38,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 213500.0,
       "score": 5,
       "origin": "live"
     },
@@ -1453,31 +1464,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 31,
-      "evaluated_5d": 31,
-      "hit_rate_5d_pct": 48.4,
-      "avg_ret_5d_pct": -1.65,
-      "avg_excess_5d_pct": -0.33,
-      "evaluated_10d": 26,
-      "hit_rate_10d_pct": 42.3,
-      "avg_ret_10d_pct": -4.32,
-      "avg_excess_10d_pct": -1.95,
-      "evaluated_20d": 19,
-      "hit_rate_20d_pct": 36.8,
-      "avg_ret_20d_pct": -8.25,
-      "avg_excess_20d_pct": -3.21
+      "count": 35,
+      "evaluated_5d": 35,
+      "hit_rate_5d_pct": 54.3,
+      "avg_ret_5d_pct": -1.21,
+      "avg_excess_5d_pct": 0.09,
+      "evaluated_10d": 30,
+      "hit_rate_10d_pct": 43.3,
+      "avg_ret_10d_pct": -3.67,
+      "avg_excess_10d_pct": -1.29,
+      "evaluated_20d": 23,
+      "hit_rate_20d_pct": 43.5,
+      "avg_ret_20d_pct": -5.58,
+      "avg_excess_20d_pct": -0.65
     },
     "6": {
-      "count": 4,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "avg_excess_5d_pct": null,
-      "evaluated_10d": 4,
-      "hit_rate_10d_pct": null,
-      "avg_ret_10d_pct": null,
-      "avg_excess_10d_pct": null,
-      "evaluated_20d": 1,
+      "count": 6,
+      "evaluated_5d": 6,
+      "hit_rate_5d_pct": 50.0,
+      "avg_ret_5d_pct": 0.72,
+      "avg_excess_5d_pct": 0.59,
+      "evaluated_10d": 6,
+      "hit_rate_10d_pct": 66.7,
+      "avg_ret_10d_pct": 0.09,
+      "avg_excess_10d_pct": 0.76,
+      "evaluated_20d": 2,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1878,7 +1889,7 @@
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": false,
-    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+    "monotonic": true,
+    "note": "점수가 높을수록 5일 기대수익이 높습니다"
   }
 }
