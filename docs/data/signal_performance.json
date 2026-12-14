@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T13:38:00+09:00",
+  "generated_at": "2026-12-14T14:08:05+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -30,8 +30,8 @@
       "count": 65,
       "hit_rate_pct": 41.5,
       "avg_ret_pct": -3.74,
-      "avg_bench_pct": -4.14,
-      "avg_excess_pct": 0.41
+      "avg_bench_pct": -4.15,
+      "avg_excess_pct": 0.42
     }
   },
   "live_summary": {
@@ -125,7 +125,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 5,
+      "score": 1,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -1475,19 +1475,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 31,
-      "evaluated_5d": 31,
-      "hit_rate_5d_pct": 45.2,
-      "avg_ret_5d_pct": -2.06,
-      "avg_excess_5d_pct": -0.55,
-      "evaluated_10d": 27,
-      "hit_rate_10d_pct": 48.1,
-      "avg_ret_10d_pct": -3.65,
-      "avg_excess_10d_pct": -1.96,
-      "evaluated_20d": 19,
-      "hit_rate_20d_pct": 36.8,
-      "avg_ret_20d_pct": -8.19,
-      "avg_excess_20d_pct": -2.99
+      "count": 26,
+      "evaluated_5d": 26,
+      "hit_rate_5d_pct": 50.0,
+      "avg_ret_5d_pct": -0.29,
+      "avg_excess_5d_pct": 1.02,
+      "evaluated_10d": 23,
+      "hit_rate_10d_pct": 52.2,
+      "avg_ret_10d_pct": -1.94,
+      "avg_excess_10d_pct": 0.0,
+      "evaluated_20d": 17,
+      "hit_rate_20d_pct": 52.9,
+      "avg_ret_20d_pct": -3.5,
+      "avg_excess_20d_pct": 1.23
     },
     "6": {
       "count": 4,
