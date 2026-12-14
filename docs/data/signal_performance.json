@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T10:08:00+09:00",
+  "generated_at": "2026-12-14T10:38:23+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 65,
       "hit_rate_pct": 41.5,
-      "avg_ret_pct": -3.74,
-      "avg_bench_pct": -4.12,
-      "avg_excess_pct": 0.38
+      "avg_ret_pct": -3.76,
+      "avg_bench_pct": -4.13,
+      "avg_excess_pct": 0.37
     }
   },
   "live_summary": {
-    "tracked": 105,
+    "tracked": 106,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -110,7 +110,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": -1,
+      "score": 5,
       "ret_5d": 2.37,
       "excess_5d": 3.59,
       "ret_10d": null,
@@ -446,6 +446,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 700000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "012330.KS",
+      "code": "012330",
+      "name": "현대모비스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 382000.0,
       "score": 2,
       "origin": "live"
     },
@@ -1442,31 +1453,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 27,
-      "evaluated_5d": 27,
-      "hit_rate_5d_pct": 55.6,
-      "avg_ret_5d_pct": -1.1,
-      "avg_excess_5d_pct": 0.65,
-      "evaluated_10d": 23,
-      "hit_rate_10d_pct": 47.8,
-      "avg_ret_10d_pct": -2.8,
-      "avg_excess_10d_pct": -0.24,
-      "evaluated_20d": 18,
-      "hit_rate_20d_pct": 50.0,
-      "avg_ret_20d_pct": -5.42,
-      "avg_excess_20d_pct": -0.39
+      "count": 31,
+      "evaluated_5d": 31,
+      "hit_rate_5d_pct": 48.4,
+      "avg_ret_5d_pct": -1.65,
+      "avg_excess_5d_pct": -0.33,
+      "evaluated_10d": 26,
+      "hit_rate_10d_pct": 42.3,
+      "avg_ret_10d_pct": -4.32,
+      "avg_excess_10d_pct": -1.95,
+      "evaluated_20d": 19,
+      "hit_rate_20d_pct": 36.8,
+      "avg_ret_20d_pct": -8.25,
+      "avg_excess_20d_pct": -3.21
     },
     "6": {
-      "count": 6,
-      "evaluated_5d": 6,
-      "hit_rate_5d_pct": 50.0,
-      "avg_ret_5d_pct": 0.72,
-      "avg_excess_5d_pct": 0.59,
-      "evaluated_10d": 6,
-      "hit_rate_10d_pct": 66.7,
-      "avg_ret_10d_pct": 0.09,
-      "avg_excess_10d_pct": 0.76,
-      "evaluated_20d": 2,
+      "count": 4,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "avg_excess_5d_pct": null,
+      "evaluated_10d": 4,
+      "hit_rate_10d_pct": null,
+      "avg_ret_10d_pct": null,
+      "avg_excess_10d_pct": null,
+      "evaluated_20d": 1,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1867,7 +1878,7 @@
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": true,
-    "note": "점수가 높을수록 5일 기대수익이 높습니다"
+    "monotonic": false,
+    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
   }
 }
