@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T14:38:25+09:00",
+  "generated_at": "2026-12-14T15:08:11+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,9 +29,9 @@
     "20d": {
       "count": 65,
       "hit_rate_pct": 41.5,
-      "avg_ret_pct": -3.75,
+      "avg_ret_pct": -3.71,
       "avg_bench_pct": -4.15,
-      "avg_excess_pct": 0.4
+      "avg_excess_pct": 0.45
     }
   },
   "live_summary": {
@@ -155,7 +155,7 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
-      "score": 3,
+      "score": 4,
       "ret_5d": 0.91,
       "excess_5d": 2.24,
       "ret_10d": null,
@@ -1475,31 +1475,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 29,
-      "evaluated_5d": 29,
-      "hit_rate_5d_pct": 48.3,
-      "avg_ret_5d_pct": -0.11,
-      "avg_excess_5d_pct": 0.56,
-      "evaluated_10d": 26,
-      "hit_rate_10d_pct": 50.0,
-      "avg_ret_10d_pct": -2.01,
-      "avg_excess_10d_pct": -0.69,
-      "evaluated_20d": 18,
-      "hit_rate_20d_pct": 50.0,
-      "avg_ret_20d_pct": -4.52,
-      "avg_excess_20d_pct": 0.54
+      "count": 26,
+      "evaluated_5d": 26,
+      "hit_rate_5d_pct": 50.0,
+      "avg_ret_5d_pct": -0.59,
+      "avg_excess_5d_pct": -0.43,
+      "evaluated_10d": 23,
+      "hit_rate_10d_pct": 43.5,
+      "avg_ret_10d_pct": -3.74,
+      "avg_excess_10d_pct": -2.06,
+      "evaluated_20d": 16,
+      "hit_rate_20d_pct": 43.8,
+      "avg_ret_20d_pct": -7.6,
+      "avg_excess_20d_pct": -2.08
     },
     "6": {
-      "count": 4,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "avg_excess_5d_pct": null,
-      "evaluated_10d": 4,
-      "hit_rate_10d_pct": null,
-      "avg_ret_10d_pct": null,
-      "avg_excess_10d_pct": null,
-      "evaluated_20d": 1,
+      "count": 6,
+      "evaluated_5d": 6,
+      "hit_rate_5d_pct": 50.0,
+      "avg_ret_5d_pct": 0.72,
+      "avg_excess_5d_pct": 0.59,
+      "evaluated_10d": 6,
+      "hit_rate_10d_pct": 66.7,
+      "avg_ret_10d_pct": 0.09,
+      "avg_excess_10d_pct": 0.76,
+      "evaluated_20d": 2,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1900,7 +1900,7 @@
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": false,
-    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+    "monotonic": true,
+    "note": "점수가 높을수록 5일 기대수익이 높습니다"
   }
 }
