@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T12:08:24+09:00",
+  "generated_at": "2026-12-14T12:38:07+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-14T12:08:24+09:00",
-    "signals_generated_at": "2026-12-14T12:08:24+09:00"
+    "sim_generated_at": "2026-12-14T12:38:07+09:00",
+    "signals_generated_at": "2026-12-14T12:38:07+09:00"
   },
   "totals": {
-    "sim_total_krw": 10139085,
+    "sim_total_krw": 10142900,
     "cash_krw": 1722958,
     "cash_pct": 17.0,
     "stock_pct": 83.0,
-    "usdkrw": 1320.31
+    "usdkrw": 1321.13
   },
   "exposure": {
     "by_market": {
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 202782,
+    "budget_krw": 202858,
     "positions": [
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 47825.0,
-        "stop_distance_pct": 1.59,
-        "allowed_shares": 261,
+        "stop_price": 47828.0,
+        "stop_distance_pct": 1.69,
+        "allowed_shares": 246,
         "shares": 37,
-        "diff_shares": 224,
+        "diff_shares": 209,
         "verdict": "room"
       },
       {
@@ -106,8 +106,8 @@
       "action": "확대",
       "current_pct": 17.0,
       "target_pct": 20.0,
-      "delta_krw": 304859,
-      "text": "현금 17.0% → 20.0% (확대 30만원)"
+      "delta_krw": 305622,
+      "text": "현금 17.0% → 20.0% (확대 31만원)"
     }
   ],
   "summary_lines": [

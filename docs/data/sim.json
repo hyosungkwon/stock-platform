@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-14T12:08:24+09:00",
+  "generated_at": "2026-12-14T12:38:07+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1320.31,
+  "usdkrw": 1321.13,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -65,7 +65,7 @@
     "realized_pnl_krw": 258105,
     "best_pct": 15.76,
     "worst_pct": 15.76,
-    "mdd_pct": -2.35,
+    "mdd_pct": -2.32,
     "closed_trades_total": 1,
     "realized_pnl_krw_total": 258105,
     "window": {
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10139085,
+  "sim_total_krw": 10142900,
   "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8416127,
-  "sim_pnl_krw": 139085,
-  "return_pct": 1.39,
+  "sim_stock_krw": 8419942,
+  "sim_pnl_krw": 142900,
+  "return_pct": 1.43,
   "cash_weight_pct": 17.0,
   "positions": [
     {
@@ -96,13 +96,13 @@
       "currency": "KRW",
       "shares": 37,
       "avg_price": 47700.0,
-      "current_price": 48600.0,
-      "eval_krw": 1798200,
-      "sim_pnl_krw": 33300,
-      "return_pct": 1.89,
+      "current_price": 48650.0,
+      "eval_krw": 1800050,
+      "sim_pnl_krw": 35150,
+      "return_pct": 1.99,
       "entry_date": "2026-12-07",
       "weight_pct": 17.7,
-      "peak_price": 48600.0,
+      "peak_price": 48650.0,
       "entry_fee_krw": 264,
       "hold_days": 7
     },
@@ -151,8 +151,8 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 102.76,
-      "eval_krw": 1628101,
-      "sim_pnl_krw": -102667,
+      "eval_krw": 1629112,
+      "sim_pnl_krw": -102731,
       "return_pct": -5.93,
       "entry_date": "2026-12-08",
       "weight_pct": 16.1,
@@ -169,8 +169,8 @@
       "shares": 7,
       "avg_price": 174.92,
       "current_price": 166.23,
-      "eval_krw": 1536326,
-      "sim_pnl_krw": -80314,
+      "eval_krw": 1537280,
+      "sim_pnl_krw": -80364,
       "return_pct": -4.97,
       "entry_date": "2026-12-07",
       "weight_pct": 15.2,
@@ -382,8 +382,8 @@
     },
     {
       "date": "2026-12-14",
-      "sim_total_krw": 10139085,
-      "return_pct": 1.39
+      "sim_total_krw": 10142900,
+      "return_pct": 1.43
     }
   ]
 }
