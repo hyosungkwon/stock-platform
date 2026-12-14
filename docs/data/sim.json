@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-14T15:38:10+09:00",
+  "generated_at": "2026-12-15T07:08:11+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1321.8,
+  "usdkrw": 1323.79,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -59,19 +59,19 @@
     }
   },
   "stats": {
-    "closed_trades": 1,
-    "win_rate_pct": 100.0,
-    "avg_hold_days": 1.0,
-    "realized_pnl_krw": 258105,
+    "closed_trades": 2,
+    "win_rate_pct": 50.0,
+    "avg_hold_days": 4.5,
+    "realized_pnl_krw": 115865,
     "best_pct": 15.76,
-    "worst_pct": 15.76,
-    "mdd_pct": -2.19,
-    "closed_trades_total": 1,
-    "realized_pnl_krw_total": 258105,
+    "worst_pct": -8.75,
+    "mdd_pct": -2.41,
+    "closed_trades_total": 2,
+    "realized_pnl_krw_total": 115865,
     "window": {
       "trades_max": 60,
-      "closed_trades": 1,
-      "realized_pnl_krw": 258105,
+      "closed_trades": 2,
+      "realized_pnl_krw": 115865,
       "truncated": false
     }
   },
@@ -81,12 +81,12 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10168106,
-  "sim_cash_krw": 1722958,
-  "sim_stock_krw": 8445148,
-  "sim_pnl_krw": 168106,
-  "return_pct": 1.68,
-  "cash_weight_pct": 16.9,
+  "sim_total_krw": 10133577,
+  "sim_cash_krw": 1499119,
+  "sim_stock_krw": 8634458,
+  "sim_pnl_krw": 133577,
+  "return_pct": 1.34,
+  "cash_weight_pct": 14.8,
   "positions": [
     {
       "ticker": "035900.KQ",
@@ -104,7 +104,7 @@
       "weight_pct": 17.8,
       "peak_price": 48850.0,
       "entry_fee_krw": 264,
-      "hold_days": 7
+      "hold_days": 8
     },
     {
       "ticker": "028050.KS",
@@ -114,15 +114,15 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 65100.0,
-      "eval_krw": 1757700,
-      "sim_pnl_krw": -29700,
-      "return_pct": -1.66,
+      "current_price": 64800.0,
+      "eval_krw": 1749600,
+      "sim_pnl_krw": -37800,
+      "return_pct": -2.11,
       "entry_date": "2026-12-07",
       "weight_pct": 17.3,
       "peak_price": 69100.0,
       "entry_fee_krw": 268,
-      "hold_days": 7
+      "hold_days": 8
     },
     {
       "ticker": "086280.KS",
@@ -132,15 +132,33 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 204500.0,
-      "current_price": 214000.0,
-      "eval_krw": 1712000,
-      "sim_pnl_krw": 76000,
-      "return_pct": 4.65,
+      "current_price": 214500.0,
+      "eval_krw": 1716000,
+      "sim_pnl_krw": 80000,
+      "return_pct": 4.89,
       "entry_date": "2026-12-07",
-      "weight_pct": 16.8,
+      "weight_pct": 16.9,
       "peak_price": 223000.0,
       "entry_fee_krw": 245,
-      "hold_days": 7
+      "hold_days": 8
+    },
+    {
+      "ticker": "V",
+      "code": "V",
+      "name": "Visa",
+      "market": "US",
+      "currency": "USD",
+      "shares": 3,
+      "avg_price": 428.69,
+      "current_price": 428.69,
+      "eval_krw": 1702487,
+      "sim_pnl_krw": 0,
+      "return_pct": 0.0,
+      "entry_date": "2026-12-15",
+      "weight_pct": 16.8,
+      "peak_price": 428.69,
+      "entry_fee_krw": 255,
+      "hold_days": 0
     },
     {
       "ticker": "SBUX",
@@ -150,36 +168,66 @@
       "currency": "USD",
       "shares": 12,
       "avg_price": 109.24,
-      "current_price": 102.76,
-      "eval_krw": 1629938,
-      "sim_pnl_krw": -102783,
-      "return_pct": -5.93,
+      "current_price": 104.43,
+      "eval_krw": 1658921,
+      "sim_pnl_krw": -76409,
+      "return_pct": -4.4,
       "entry_date": "2026-12-08",
-      "weight_pct": 16.0,
+      "weight_pct": 16.4,
       "peak_price": 109.24,
       "entry_fee_krw": 259,
-      "hold_days": 6
-    },
-    {
-      "ticker": "GILD",
-      "code": "GILD",
-      "name": "Gilead",
-      "market": "US",
-      "currency": "USD",
-      "shares": 7,
-      "avg_price": 174.92,
-      "current_price": 166.23,
-      "eval_krw": 1538060,
-      "sim_pnl_krw": -80405,
-      "return_pct": -4.97,
-      "entry_date": "2026-12-07",
-      "weight_pct": 15.1,
-      "peak_price": 174.92,
-      "entry_fee_krw": 242,
       "hold_days": 7
     }
   ],
   "trades": [
+    {
+      "date": "2026-12-15",
+      "at": "2026-12-15T07:08:11+09:00",
+      "action": "BUY",
+      "ticker": "V",
+      "name": "Visa",
+      "currency": "USD",
+      "shares": 3,
+      "price": 428.69,
+      "amount_krw": 1702487,
+      "return_pct": 0.0,
+      "reason_code": "ENTRY_SCORE",
+      "reason": "종합 점수 6점 ≥ 5 (매수 검토) · 종합 80.6(추세 92·상대강도 92) · 손익비 3.0",
+      "signal": {
+        "final_score": 6,
+        "rsi": 67.2,
+        "status": "매수 검토",
+        "composite": 80.6
+      },
+      "fee_krw": 255,
+      "tax_krw": 0,
+      "net_pnl_krw": null,
+      "hold_days": null
+    },
+    {
+      "date": "2026-12-15",
+      "at": "2026-12-15T07:08:11+09:00",
+      "action": "SELL",
+      "ticker": "GILD",
+      "name": "Gilead",
+      "currency": "USD",
+      "shares": 7,
+      "price": 159.62,
+      "amount_krw": 1479124,
+      "return_pct": -8.75,
+      "reason_code": "EXIT_STOP",
+      "reason": "손절 라인 (-8.7% ≤ -7.0%) · 종합 62.8(손익비 88·리스크 85) · 손익비 12.6",
+      "signal": {
+        "final_score": 3,
+        "rsi": 33.44,
+        "status": "관망 (중립)",
+        "composite": 62.8
+      },
+      "fee_krw": 221,
+      "tax_krw": 0,
+      "net_pnl_krw": -142240,
+      "hold_days": 8
+    },
     {
       "date": "2026-12-08",
       "at": "2026-12-08T16:52:46+09:00",
@@ -384,6 +432,11 @@
       "date": "2026-12-14",
       "sim_total_krw": 10168106,
       "return_pct": 1.68
+    },
+    {
+      "date": "2026-12-15",
+      "sim_total_krw": 10133577,
+      "return_pct": 1.34
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T15:38:10+09:00",
+  "generated_at": "2026-12-15T07:08:11+09:00",
   "summary": {
-    "closed_trades": 1,
+    "closed_trades": 2,
     "wins": 1,
-    "losses": 0,
-    "win_rate_pct": 100.0,
-    "realized_pnl_krw": 258105,
-    "avg_return_pct": 15.49,
-    "payoff": null,
-    "profit_factor": null,
-    "avg_hold_days": 1.0,
+    "losses": 1,
+    "win_rate_pct": 50.0,
+    "realized_pnl_krw": 115865,
+    "avg_return_pct": 3.36,
+    "payoff": 1.76,
+    "profit_factor": 1.81,
+    "avg_hold_days": 4.5,
     "best": {
       "ticker": "018260.KS",
       "name": "삼성SDS",
@@ -18,33 +18,33 @@
       "net_pnl_krw": 258105
     },
     "worst": {
-      "ticker": "018260.KS",
-      "name": "삼성SDS",
-      "return_pct": 15.49,
-      "net_pnl_krw": 258105
+      "ticker": "GILD",
+      "name": "Gilead",
+      "return_pct": -8.78,
+      "net_pnl_krw": -142240
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": -89999,
-    "sim_total_krw": 10168106,
-    "total_return_pct": 1.68,
-    "closed_trades_total": 1,
-    "realized_pnl_krw_total": 258105,
+    "open_unrealized_pnl_krw": 17712,
+    "sim_total_krw": 10133577,
+    "total_return_pct": 1.34,
+    "closed_trades_total": 2,
+    "realized_pnl_krw_total": 115865,
     "window_truncated": false,
     "window_trades_max": 60
   },
   "months": [
     {
       "month": "2026-12",
-      "closed_trades": 1,
+      "closed_trades": 2,
       "wins": 1,
-      "losses": 0,
-      "win_rate_pct": 100.0,
-      "realized_pnl_krw": 258105,
-      "avg_return_pct": 15.49,
-      "payoff": null,
-      "profit_factor": null,
-      "avg_hold_days": 1.0,
-      "fees_krw": 538,
+      "losses": 1,
+      "win_rate_pct": 50.0,
+      "realized_pnl_krw": 115865,
+      "avg_return_pct": 3.36,
+      "payoff": 1.76,
+      "profit_factor": 1.81,
+      "avg_hold_days": 4.5,
+      "fees_krw": 1001,
       "taxes_krw": 3857,
       "best": {
         "ticker": "018260.KS",
@@ -53,18 +53,38 @@
         "net_pnl_krw": 258105
       },
       "worst": {
-        "ticker": "018260.KS",
-        "name": "삼성SDS",
-        "return_pct": 15.49,
-        "net_pnl_krw": 258105
+        "ticker": "GILD",
+        "name": "Gilead",
+        "return_pct": -8.78,
+        "net_pnl_krw": -142240
       },
-      "sim_total_krw_end": 10168106,
-      "month_return_pct": 1.68,
-      "bench_pct": -2.0,
-      "excess_pct": 3.68
+      "sim_total_krw_end": 10133577,
+      "month_return_pct": 1.34,
+      "bench_pct": -3.38,
+      "excess_pct": 4.72
     }
   ],
   "round_trips": [
+    {
+      "id": "2026-12-15-GILD-2",
+      "ticker": "GILD",
+      "name": "Gilead",
+      "currency": "USD",
+      "entry_date": "2026-12-07",
+      "entry_price": 174.92,
+      "exit_date": "2026-12-15",
+      "exit_price": 159.62,
+      "shares": 7,
+      "hold_days": 8,
+      "return_pct": -8.78,
+      "gross_pnl_krw": -141777,
+      "fee_krw": 463,
+      "tax_krw": 0,
+      "net_pnl_krw": -142240,
+      "reason_code": "EXIT_STOP",
+      "reason": "손절 라인 (-8.7% ≤ -7.0%) · 종합 62.8(손익비 88·리스크 85) · 손익비 12.6",
+      "source": "auto"
+    },
     {
       "id": "2026-12-08-018260-1",
       "ticker": "018260.KS",
