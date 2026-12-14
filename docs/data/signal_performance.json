@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T13:08:32+09:00",
+  "generated_at": "2026-12-14T13:38:00+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -30,12 +30,12 @@
       "count": 65,
       "hit_rate_pct": 41.5,
       "avg_ret_pct": -3.74,
-      "avg_bench_pct": -4.15,
-      "avg_excess_pct": 0.4
+      "avg_bench_pct": -4.14,
+      "avg_excess_pct": 0.41
     }
   },
   "live_summary": {
-    "tracked": 107,
+    "tracked": 108,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -155,7 +155,7 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
-      "score": 3,
+      "score": 4,
       "ret_5d": 0.91,
       "excess_5d": 2.24,
       "ret_10d": null,
@@ -435,6 +435,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 213500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "012750.KS",
+      "code": "012750",
+      "name": "에스원",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 102700.0,
       "score": 5,
       "origin": "live"
     },
@@ -1464,19 +1475,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 33,
-      "evaluated_5d": 33,
-      "hit_rate_5d_pct": 48.5,
-      "avg_ret_5d_pct": -1.55,
-      "avg_excess_5d_pct": -0.53,
-      "evaluated_10d": 29,
-      "hit_rate_10d_pct": 48.3,
-      "avg_ret_10d_pct": -3.61,
-      "avg_excess_10d_pct": -2.29,
-      "evaluated_20d": 20,
-      "hit_rate_20d_pct": 35.0,
-      "avg_ret_20d_pct": -8.44,
-      "avg_excess_20d_pct": -3.17
+      "count": 31,
+      "evaluated_5d": 31,
+      "hit_rate_5d_pct": 45.2,
+      "avg_ret_5d_pct": -2.06,
+      "avg_excess_5d_pct": -0.55,
+      "evaluated_10d": 27,
+      "hit_rate_10d_pct": 48.1,
+      "avg_ret_10d_pct": -3.65,
+      "avg_excess_10d_pct": -1.96,
+      "evaluated_20d": 19,
+      "hit_rate_20d_pct": 36.8,
+      "avg_ret_20d_pct": -8.19,
+      "avg_excess_20d_pct": -2.99
     },
     "6": {
       "count": 4,
