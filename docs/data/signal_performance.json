@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T09:38:00+09:00",
+  "generated_at": "2026-12-14T10:08:00+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 65,
       "hit_rate_pct": 41.5,
-      "avg_ret_pct": -3.79,
-      "avg_bench_pct": -4.15,
-      "avg_excess_pct": 0.36
+      "avg_ret_pct": -3.74,
+      "avg_bench_pct": -4.12,
+      "avg_excess_pct": 0.38
     }
   },
   "live_summary": {
-    "tracked": 104,
+    "tracked": 105,
     "evaluated_5d": 0,
     "hit_rate_5d_pct": null,
     "avg_ret_5d_pct": null
@@ -413,6 +413,17 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 1374.86,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "CMCSA",
+      "code": "CMCSA",
+      "name": "Comcast",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 26.38,
       "score": 5,
       "origin": "live"
     },
@@ -1431,19 +1442,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 28,
-      "evaluated_5d": 28,
-      "hit_rate_5d_pct": 57.1,
-      "avg_ret_5d_pct": -0.82,
-      "avg_excess_5d_pct": 0.61,
-      "evaluated_10d": 24,
-      "hit_rate_10d_pct": 45.8,
-      "avg_ret_10d_pct": -3.22,
-      "avg_excess_10d_pct": -0.97,
+      "count": 27,
+      "evaluated_5d": 27,
+      "hit_rate_5d_pct": 55.6,
+      "avg_ret_5d_pct": -1.1,
+      "avg_excess_5d_pct": 0.65,
+      "evaluated_10d": 23,
+      "hit_rate_10d_pct": 47.8,
+      "avg_ret_10d_pct": -2.8,
+      "avg_excess_10d_pct": -0.24,
       "evaluated_20d": 18,
       "hit_rate_20d_pct": 50.0,
-      "avg_ret_20d_pct": -6.44,
-      "avg_excess_20d_pct": -1.32
+      "avg_ret_20d_pct": -5.42,
+      "avg_excess_20d_pct": -0.39
     },
     "6": {
       "count": 6,
