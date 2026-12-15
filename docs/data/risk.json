@@ -1,29 +1,29 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T09:07:59+09:00",
+  "generated_at": "2026-12-15T09:18:27+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-15T09:07:59+09:00",
-    "signals_generated_at": "2026-12-15T09:07:59+09:00"
+    "sim_generated_at": "2026-12-15T09:18:27+09:00",
+    "signals_generated_at": "2026-12-15T09:18:27+09:00"
   },
   "totals": {
-    "sim_total_krw": 10133602,
+    "sim_total_krw": 10140381,
     "cash_krw": 1499119,
     "cash_pct": 14.8,
     "stock_pct": 85.2,
-    "usdkrw": 1323.8
+    "usdkrw": 1326.47
   },
   "exposure": {
     "by_market": {
-      "KR": 61.1,
-      "US": 38.9
+      "KR": 61.0,
+      "US": 39.0
     },
     "by_currency": {
       "KRW": 66.8,
       "USD": 33.2
     },
     "by_sector": {
-      "엔터": 20.9,
-      "건설": 20.3,
+      "엔터": 21.0,
+      "건설": 20.2,
       "물류": 19.9,
       "결제": 19.7,
       "소비재": 19.2
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 202672,
+    "budget_krw": 202808,
     "positions": [
       {
         "ticker": "035900.KQ",
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 14.8,
       "target_pct": 20.0,
-      "delta_krw": 527601,
+      "delta_krw": 528957,
       "text": "현금 14.8% → 20.0% (확대 53만원)"
     }
   ],

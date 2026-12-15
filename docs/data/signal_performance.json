@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T09:07:59+09:00",
+  "generated_at": "2026-12-15T09:18:27+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -14,24 +14,24 @@
   "summary": {
     "5d": {
       "count": 120,
-      "hit_rate_pct": 49.2,
-      "avg_ret_pct": -0.7,
-      "avg_bench_pct": -0.68,
-      "avg_excess_pct": -0.02
+      "hit_rate_pct": 47.5,
+      "avg_ret_pct": -0.9,
+      "avg_bench_pct": -0.76,
+      "avg_excess_pct": -0.13
     },
     "10d": {
-      "count": 104,
-      "hit_rate_pct": 46.2,
-      "avg_ret_pct": -2.08,
-      "avg_bench_pct": -1.28,
-      "avg_excess_pct": -0.8
+      "count": 103,
+      "hit_rate_pct": 43.7,
+      "avg_ret_pct": -2.21,
+      "avg_bench_pct": -1.32,
+      "avg_excess_pct": -0.89
     },
     "20d": {
-      "count": 64,
-      "hit_rate_pct": 37.5,
-      "avg_ret_pct": -4.44,
-      "avg_bench_pct": -4.19,
-      "avg_excess_pct": -0.25
+      "count": 63,
+      "hit_rate_pct": 34.9,
+      "avg_ret_pct": -4.95,
+      "avg_bench_pct": -4.46,
+      "avg_excess_pct": -0.5
     }
   },
   "live_summary": {
@@ -43,17 +43,17 @@
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 99,
-      "hit_rate_5d_pct": 44.4,
-      "avg_ret_5d_pct": -1.24,
-      "avg_excess_5d_pct": -0.11
+      "count": 100,
+      "hit_rate_5d_pct": 45.0,
+      "avg_ret_5d_pct": -1.16,
+      "avg_excess_5d_pct": -0.1
     },
     "buyline_hit": {
       "label": "매수선 도달",
-      "count": 21,
-      "hit_rate_5d_pct": 71.4,
-      "avg_ret_5d_pct": 1.85,
-      "avg_excess_5d_pct": 0.44
+      "count": 20,
+      "hit_rate_5d_pct": 60.0,
+      "avg_ret_5d_pct": 0.44,
+      "avg_excess_5d_pct": -0.26
     }
   },
   "recent": [
@@ -178,6 +178,21 @@
       "origin": "replay"
     },
     {
+      "date": "2026-12-04",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 30450.0,
+      "score": 3,
+      "ret_5d": -0.33,
+      "excess_5d": 0.89,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
       "date": "2026-12-03",
       "ticker": "ACN",
       "code": "ACN",
@@ -263,21 +278,6 @@
       "score": 5,
       "ret_5d": -6.38,
       "excess_5d": -4.39,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-01",
-      "ticker": "FDX",
-      "code": "FDX",
-      "name": "FedEx",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 322.5,
-      "score": -1,
-      "ret_5d": -4.47,
-      "excess_5d": -2.48,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -1585,19 +1585,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 32,
-      "evaluated_5d": 32,
-      "hit_rate_5d_pct": 50.0,
-      "avg_ret_5d_pct": -0.46,
-      "avg_excess_5d_pct": -0.06,
-      "evaluated_10d": 26,
-      "hit_rate_10d_pct": 53.8,
-      "avg_ret_10d_pct": -0.97,
-      "avg_excess_10d_pct": 0.46,
-      "evaluated_20d": 14,
-      "hit_rate_20d_pct": 57.1,
-      "avg_ret_20d_pct": -3.67,
-      "avg_excess_20d_pct": 0.36
+      "count": 31,
+      "evaluated_5d": 31,
+      "hit_rate_5d_pct": 48.4,
+      "avg_ret_5d_pct": -0.43,
+      "avg_excess_5d_pct": -0.02,
+      "evaluated_10d": 25,
+      "hit_rate_10d_pct": 52.0,
+      "avg_ret_10d_pct": -0.94,
+      "avg_excess_10d_pct": 0.32,
+      "evaluated_20d": 13,
+      "hit_rate_20d_pct": 53.8,
+      "avg_ret_20d_pct": -4.21,
+      "avg_excess_20d_pct": 0.21
     },
     "6": {
       "count": 4,
@@ -1655,6 +1655,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "035720": {
+      "name": "카카오",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "JEPI": {
       "name": "커버드콜 ETF",
       "market": "US",
@@ -1691,6 +1700,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "011200": {
       "name": "HMM",
       "market": "KR",
@@ -1702,15 +1720,6 @@
     },
     "021240": {
       "name": "코웨이",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "035720": {
-      "name": "카카오",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
@@ -1738,15 +1747,6 @@
     },
     "042660": {
       "name": "한화오션",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "068270": {
-      "name": "셀트리온",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
@@ -1880,26 +1880,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "000660": {
-      "name": "SK하이닉스",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "005070": {
       "name": "코스모신소재",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "005930": {
-      "name": "삼성전자",
       "market": "KR",
       "count": 1,
       "evaluated_5d": 1,
@@ -1997,8 +1979,26 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "068270": {
+      "name": "셀트리온",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "086280": {
       "name": "현대글로비스",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "086520": {
+      "name": "에코프로",
       "market": "KR",
       "count": 1,
       "evaluated_5d": 1,
