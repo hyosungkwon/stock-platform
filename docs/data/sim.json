@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-16T07:08:13+09:00",
+  "generated_at": "2026-12-16T07:38:13+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1340.05,
+  "usdkrw": 1340.18,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10085457,
+  "sim_total_krw": 10085779,
   "sim_cash_krw": 1499119,
-  "sim_stock_krw": 8586338,
-  "sim_pnl_krw": 85457,
-  "return_pct": 0.85,
+  "sim_stock_krw": 8586660,
+  "sim_pnl_krw": 85779,
+  "return_pct": 0.86,
   "cash_weight_pct": 14.9,
   "positions": [
     {
@@ -151,8 +151,8 @@
       "shares": 3,
       "avg_price": 428.69,
       "current_price": 417.06,
-      "eval_krw": 1676644,
-      "sim_pnl_krw": -46754,
+      "eval_krw": 1676806,
+      "sim_pnl_krw": -46759,
       "return_pct": -2.71,
       "entry_date": "2026-12-15",
       "weight_pct": 16.6,
@@ -169,8 +169,8 @@
       "shares": 12,
       "avg_price": 109.24,
       "current_price": 102.9,
-      "eval_krw": 1654694,
-      "sim_pnl_krw": -101951,
+      "eval_krw": 1654854,
+      "sim_pnl_krw": -101961,
       "return_pct": -5.8,
       "entry_date": "2026-12-08",
       "weight_pct": 16.4,
@@ -440,8 +440,8 @@
     },
     {
       "date": "2026-12-16",
-      "sim_total_krw": 10085457,
-      "return_pct": 0.85
+      "sim_total_krw": 10085779,
+      "return_pct": 0.86
     }
   ]
 }
