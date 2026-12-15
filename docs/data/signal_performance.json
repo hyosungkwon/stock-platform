@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T09:38:26+09:00",
+  "generated_at": "2026-12-15T10:08:15+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -14,28 +14,28 @@
   "summary": {
     "5d": {
       "count": 122,
-      "hit_rate_pct": 47.5,
-      "avg_ret_pct": -0.87,
-      "avg_bench_pct": -0.82,
-      "avg_excess_pct": -0.06
+      "hit_rate_pct": 49.2,
+      "avg_ret_pct": -0.74,
+      "avg_bench_pct": -0.75,
+      "avg_excess_pct": 0.01
     },
     "10d": {
-      "count": 102,
-      "hit_rate_pct": 43.1,
-      "avg_ret_pct": -2.31,
-      "avg_bench_pct": -1.32,
-      "avg_excess_pct": -1.0
+      "count": 103,
+      "hit_rate_pct": 45.6,
+      "avg_ret_pct": -1.85,
+      "avg_bench_pct": -1.25,
+      "avg_excess_pct": -0.6
     },
     "20d": {
-      "count": 64,
-      "hit_rate_pct": 35.9,
-      "avg_ret_pct": -4.73,
-      "avg_bench_pct": -4.22,
-      "avg_excess_pct": -0.51
+      "count": 65,
+      "hit_rate_pct": 40.0,
+      "avg_ret_pct": -4.14,
+      "avg_bench_pct": -4.2,
+      "avg_excess_pct": 0.06
     }
   },
   "live_summary": {
-    "tracked": 123,
+    "tracked": 130,
     "evaluated_5d": 2,
     "hit_rate_5d_pct": 50.0,
     "avg_ret_5d_pct": 0.79
@@ -44,9 +44,9 @@
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
       "count": 102,
-      "hit_rate_5d_pct": 45.1,
-      "avg_ret_5d_pct": -1.13,
-      "avg_excess_5d_pct": -0.02
+      "hit_rate_5d_pct": 47.1,
+      "avg_ret_5d_pct": -0.98,
+      "avg_excess_5d_pct": 0.06
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -95,54 +95,9 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 202000.0,
-      "score": 3,
-      "ret_5d": 4.7,
-      "excess_5d": 7.38,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-07",
-      "ticker": "TMUS",
-      "code": "TMUS",
-      "name": "T-Mobile",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 168.87,
-      "score": 5,
-      "ret_5d": -6.62,
-      "excess_5d": -3.33,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-07",
-      "ticker": "CMCSA",
-      "code": "CMCSA",
-      "name": "Comcast",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 25.16,
-      "score": 5,
-      "ret_5d": 3.78,
-      "excess_5d": 7.07,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-07",
-      "ticker": "ABT",
-      "code": "ABT",
-      "name": "Abbott",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 106.47,
       "score": 2,
-      "ret_5d": -2.63,
-      "excess_5d": 0.66,
+      "ret_5d": 1.24,
+      "excess_5d": 5.11,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -155,7 +110,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 232.6,
-      "score": 4,
+      "score": 5,
       "ret_5d": -4.4,
       "excess_5d": -1.27,
       "ret_10d": null,
@@ -170,7 +125,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 28.86,
-      "score": 1,
+      "score": 3,
       "ret_5d": -3.6,
       "excess_5d": -0.47,
       "ret_10d": null,
@@ -200,7 +155,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": 1,
+      "score": 5,
       "ret_5d": 2.37,
       "excess_5d": 3.59,
       "ret_10d": null,
@@ -215,7 +170,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 2,
+      "score": 1,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -230,7 +185,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 30450.0,
-      "score": 4,
+      "score": 1,
       "ret_5d": -0.33,
       "excess_5d": 0.89,
       "ret_10d": null,
@@ -245,7 +200,7 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 249.7,
-      "score": 4,
+      "score": 3,
       "ret_5d": -3.86,
       "excess_5d": 0.97,
       "ret_10d": null,
@@ -275,9 +230,54 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 320.43,
-      "score": 5,
+      "score": -1,
       "ret_5d": -2.72,
       "excess_5d": -0.81,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-02",
+      "ticker": "MCD",
+      "code": "MCD",
+      "name": "McDonald's",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 278.6,
+      "score": 2,
+      "ret_5d": 1.33,
+      "excess_5d": 3.24,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-02",
+      "ticker": "TMO",
+      "code": "TMO",
+      "name": "Thermo Fisher",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 702.5,
+      "score": 4,
+      "ret_5d": -0.87,
+      "excess_5d": 1.04,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
+    {
+      "date": "2026-12-01",
+      "ticker": "TXN",
+      "code": "TXN",
+      "name": "Texas Instruments",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 295.0,
+      "score": 1,
+      "ret_5d": -6.38,
+      "excess_5d": -4.39,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -336,6 +336,39 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 189100.0,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "LMT",
+      "code": "LMT",
+      "name": "Lockheed Martin",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 610.34,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "MA",
+      "code": "MA",
+      "name": "Mastercard",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 661.33,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "UPS",
+      "code": "UPS",
+      "name": "UPS",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 109.63,
       "score": 6,
       "origin": "live"
     },
@@ -447,6 +480,50 @@
       "source": "buy_signal",
       "entry_price": 180600.0,
       "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "293490.KQ",
+      "code": "293490",
+      "name": "카카오게임즈",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 13030.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "TGT",
+      "code": "TGT",
+      "name": "Target",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 164.3,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "META",
+      "code": "META",
+      "name": "Meta Platforms",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 687.34,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "068270.KS",
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 217500.0,
+      "score": 2,
       "origin": "live"
     },
     {
@@ -1646,31 +1723,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 24,
-      "evaluated_5d": 24,
-      "hit_rate_5d_pct": 37.5,
-      "avg_ret_5d_pct": -1.82,
-      "avg_excess_5d_pct": -0.8,
-      "evaluated_10d": 19,
-      "hit_rate_10d_pct": 42.1,
-      "avg_ret_10d_pct": -3.64,
-      "avg_excess_10d_pct": -1.22,
-      "evaluated_20d": 11,
-      "hit_rate_20d_pct": 36.4,
-      "avg_ret_20d_pct": -6.88,
-      "avg_excess_20d_pct": -1.56
+      "count": 28,
+      "evaluated_5d": 28,
+      "hit_rate_5d_pct": 53.6,
+      "avg_ret_5d_pct": -0.43,
+      "avg_excess_5d_pct": 1.06,
+      "evaluated_10d": 24,
+      "hit_rate_10d_pct": 50.0,
+      "avg_ret_10d_pct": -2.64,
+      "avg_excess_10d_pct": -0.78,
+      "evaluated_20d": 18,
+      "hit_rate_20d_pct": 38.9,
+      "avg_ret_20d_pct": -4.27,
+      "avg_excess_20d_pct": 0.08
     },
     "6": {
-      "count": 5,
-      "evaluated_5d": 5,
-      "hit_rate_5d_pct": 60.0,
-      "avg_ret_5d_pct": 0.67,
-      "avg_excess_5d_pct": 0.37,
-      "evaluated_10d": 2,
-      "hit_rate_10d_pct": null,
-      "avg_ret_10d_pct": null,
-      "avg_excess_10d_pct": null,
-      "evaluated_20d": 0,
+      "count": 7,
+      "evaluated_5d": 7,
+      "hit_rate_5d_pct": 57.1,
+      "avg_ret_5d_pct": 1.6,
+      "avg_excess_5d_pct": 0.51,
+      "evaluated_10d": 5,
+      "hit_rate_10d_pct": 80.0,
+      "avg_ret_10d_pct": 1.56,
+      "avg_excess_10d_pct": 1.53,
+      "evaluated_20d": 1,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1869,8 +1946,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "ABT": {
-      "name": "Abbott",
+    "ADI": {
+      "name": "Analog Devices",
       "market": "US",
       "count": 2,
       "evaluated_5d": 2,
@@ -1878,8 +1955,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "ADI": {
-      "name": "Analog Devices",
+    "COP": {
+      "name": "ConocoPhillips",
       "market": "US",
       "count": 2,
       "evaluated_5d": 2,
@@ -1916,6 +1993,15 @@
     },
     "IBM": {
       "name": "IBM",
+      "market": "US",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "KO": {
+      "name": "Coca-Cola",
       "market": "US",
       "count": 2,
       "evaluated_5d": 2,
@@ -2051,15 +2137,6 @@
     },
     "086520": {
       "name": "에코프로",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "096770": {
-      "name": "SK이노베이션",
       "market": "KR",
       "count": 1,
       "evaluated_5d": 1,
