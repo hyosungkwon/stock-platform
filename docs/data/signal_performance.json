@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T09:18:27+09:00",
+  "generated_at": "2026-12-15T09:38:26+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -13,40 +13,40 @@
   },
   "summary": {
     "5d": {
-      "count": 120,
+      "count": 122,
       "hit_rate_pct": 47.5,
-      "avg_ret_pct": -0.9,
-      "avg_bench_pct": -0.76,
-      "avg_excess_pct": -0.13
+      "avg_ret_pct": -0.87,
+      "avg_bench_pct": -0.82,
+      "avg_excess_pct": -0.06
     },
     "10d": {
-      "count": 103,
-      "hit_rate_pct": 43.7,
-      "avg_ret_pct": -2.21,
+      "count": 102,
+      "hit_rate_pct": 43.1,
+      "avg_ret_pct": -2.31,
       "avg_bench_pct": -1.32,
-      "avg_excess_pct": -0.89
+      "avg_excess_pct": -1.0
     },
     "20d": {
-      "count": 63,
-      "hit_rate_pct": 34.9,
-      "avg_ret_pct": -4.95,
-      "avg_bench_pct": -4.46,
-      "avg_excess_pct": -0.5
+      "count": 64,
+      "hit_rate_pct": 35.9,
+      "avg_ret_pct": -4.73,
+      "avg_bench_pct": -4.22,
+      "avg_excess_pct": -0.51
     }
   },
   "live_summary": {
-    "tracked": 118,
-    "evaluated_5d": 0,
-    "hit_rate_5d_pct": null,
-    "avg_ret_5d_pct": null
+    "tracked": 123,
+    "evaluated_5d": 2,
+    "hit_rate_5d_pct": 50.0,
+    "avg_ret_5d_pct": 0.79
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 100,
-      "hit_rate_5d_pct": 45.0,
-      "avg_ret_5d_pct": -1.16,
-      "avg_excess_5d_pct": -0.1
+      "count": 102,
+      "hit_rate_5d_pct": 45.1,
+      "avg_ret_5d_pct": -1.13,
+      "avg_excess_5d_pct": -0.02
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -57,6 +57,51 @@
     }
   },
   "recent": [
+    {
+      "date": "2026-12-08",
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 214000.0,
+      "score": 6,
+      "ret_5d": -0.47,
+      "excess_5d": 2.21,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-08",
+      "ticker": "068270.KS",
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 219500.0,
+      "score": 6,
+      "ret_5d": 2.05,
+      "excess_5d": 4.73,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-08",
+      "ticker": "145020.KQ",
+      "code": "145020",
+      "name": "휴젤",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 202000.0,
+      "score": 3,
+      "ret_5d": 4.7,
+      "excess_5d": 7.38,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "replay"
+    },
     {
       "date": "2026-12-07",
       "ticker": "TMUS",
@@ -155,7 +200,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": 5,
+      "score": 1,
       "ret_5d": 2.37,
       "excess_5d": 3.59,
       "ret_10d": null,
@@ -170,7 +215,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 1,
+      "score": 2,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -185,7 +230,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 30450.0,
-      "score": 3,
+      "score": 4,
       "ret_5d": -0.33,
       "excess_5d": 0.89,
       "ret_10d": null,
@@ -215,7 +260,7 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
-      "score": 4,
+      "score": 3,
       "ret_5d": 0.91,
       "excess_5d": 2.24,
       "ret_10d": null,
@@ -233,51 +278,6 @@
       "score": 5,
       "ret_5d": -2.72,
       "excess_5d": -0.81,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-02",
-      "ticker": "MCD",
-      "code": "MCD",
-      "name": "McDonald's",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 278.6,
-      "score": 6,
-      "ret_5d": 1.33,
-      "excess_5d": 3.24,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-02",
-      "ticker": "TMO",
-      "code": "TMO",
-      "name": "Thermo Fisher",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 702.5,
-      "score": 2,
-      "ret_5d": -0.87,
-      "excess_5d": 1.04,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "replay"
-    },
-    {
-      "date": "2026-12-01",
-      "ticker": "TXN",
-      "code": "TXN",
-      "name": "Texas Instruments",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 295.0,
-      "score": 5,
-      "ret_5d": -6.38,
-      "excess_5d": -4.39,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -391,6 +391,61 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 214500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "HON",
+      "code": "HON",
+      "name": "Honeywell",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 224.17,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "ABBV",
+      "code": "ABBV",
+      "name": "AbbVie",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 286.58,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "GE",
+      "code": "GE",
+      "name": "GE Aerospace",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 338.4,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "AMGN",
+      "code": "AMGN",
+      "name": "Amgen",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 474.83,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "003670.KS",
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 180600.0,
       "score": 5,
       "origin": "live"
     },
@@ -1503,7 +1558,10 @@
       "source": "buy_signal",
       "entry_price": 214000.0,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -0.47,
+      "bench_5d": -2.68,
+      "excess_5d": 2.21
     },
     {
       "date": "2026-12-08",
@@ -1558,7 +1616,10 @@
       "source": "buy_signal",
       "entry_price": 219500.0,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 2.05,
+      "bench_5d": -2.68,
+      "excess_5d": 4.73
     },
     {
       "date": "2026-12-08",
@@ -1585,31 +1646,31 @@
   ],
   "by_score": {
     "5": {
-      "count": 31,
-      "evaluated_5d": 31,
-      "hit_rate_5d_pct": 48.4,
-      "avg_ret_5d_pct": -0.43,
-      "avg_excess_5d_pct": -0.02,
-      "evaluated_10d": 25,
-      "hit_rate_10d_pct": 52.0,
-      "avg_ret_10d_pct": -0.94,
-      "avg_excess_10d_pct": 0.32,
-      "evaluated_20d": 13,
-      "hit_rate_20d_pct": 53.8,
-      "avg_ret_20d_pct": -4.21,
-      "avg_excess_20d_pct": 0.21
+      "count": 24,
+      "evaluated_5d": 24,
+      "hit_rate_5d_pct": 37.5,
+      "avg_ret_5d_pct": -1.82,
+      "avg_excess_5d_pct": -0.8,
+      "evaluated_10d": 19,
+      "hit_rate_10d_pct": 42.1,
+      "avg_ret_10d_pct": -3.64,
+      "avg_excess_10d_pct": -1.22,
+      "evaluated_20d": 11,
+      "hit_rate_20d_pct": 36.4,
+      "avg_ret_20d_pct": -6.88,
+      "avg_excess_20d_pct": -1.56
     },
     "6": {
-      "count": 4,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "avg_excess_5d_pct": null,
-      "evaluated_10d": 3,
+      "count": 5,
+      "evaluated_5d": 5,
+      "hit_rate_5d_pct": 60.0,
+      "avg_ret_5d_pct": 0.67,
+      "avg_excess_5d_pct": 0.37,
+      "evaluated_10d": 2,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
       "avg_excess_10d_pct": null,
-      "evaluated_20d": 1,
+      "evaluated_20d": 0,
       "hit_rate_20d_pct": null,
       "avg_ret_20d_pct": null,
       "avg_excess_20d_pct": null
@@ -1754,6 +1815,24 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "068270": {
+      "name": "셀트리온",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "086280": {
+      "name": "현대글로비스",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
@@ -1801,15 +1880,6 @@
     },
     "ADI": {
       "name": "Analog Devices",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "COP": {
-      "name": "ConocoPhillips",
       "market": "US",
       "count": 2,
       "evaluated_5d": 2,
@@ -1979,26 +2049,17 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "068270": {
-      "name": "셀트리온",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "086280": {
-      "name": "현대글로비스",
-      "market": "KR",
-      "count": 1,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "086520": {
       "name": "에코프로",
+      "market": "KR",
+      "count": 1,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "096770": {
+      "name": "SK이노베이션",
       "market": "KR",
       "count": 1,
       "evaluated_5d": 1,
@@ -2010,7 +2071,7 @@
   "calibration_meta": {
     "mode": "replay_seed",
     "min_n": 5,
-    "monotonic": false,
-    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+    "monotonic": true,
+    "note": "점수가 높을수록 5일 기대수익이 높습니다"
   }
 }
