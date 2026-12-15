@@ -1,34 +1,34 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T11:38:06+09:00",
+  "generated_at": "2026-12-15T12:08:10+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-15T11:38:06+09:00",
-    "signals_generated_at": "2026-12-15T11:38:06+09:00"
+    "sim_generated_at": "2026-12-15T12:08:10+09:00",
+    "signals_generated_at": "2026-12-15T12:08:10+09:00"
   },
   "totals": {
-    "sim_total_krw": 10069697,
+    "sim_total_krw": 10077204,
     "cash_krw": 1499119,
     "cash_pct": 14.9,
     "stock_pct": 85.1,
-    "usdkrw": 1331.32
+    "usdkrw": 1334.06
   },
   "exposure": {
     "by_market": {
-      "KR": 60.6,
-      "US": 39.4
+      "KR": 60.5,
+      "US": 39.5
     },
     "by_currency": {
       "KRW": 66.4,
       "USD": 33.6
     },
     "by_sector": {
-      "엔터": 20.3,
+      "엔터": 20.4,
       "건설": 20.3,
       "결제": 20.0,
-      "물류": 19.9,
+      "물류": 19.8,
       "소비재": 19.5
     },
-    "hhi_sector": 0.2,
+    "hhi_sector": 0.2001,
     "sector_top": "엔터"
   },
   "warnings": [],
@@ -45,26 +45,26 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 201394,
+    "budget_krw": 201544,
     "positions": [
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 44914.0,
-        "stop_distance_pct": 5.14,
-        "allowed_shares": 82,
+        "stop_price": 44919.0,
+        "stop_distance_pct": 5.23,
+        "allowed_shares": 81,
         "shares": 37,
-        "diff_shares": 45,
+        "diff_shares": 44,
         "verdict": "room"
       },
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 62880.0,
-        "stop_distance_pct": 2.21,
-        "allowed_shares": 141,
+        "stop_price": 62885.0,
+        "stop_distance_pct": 2.35,
+        "allowed_shares": 133,
         "shares": 27,
-        "diff_shares": 114,
+        "diff_shares": 106,
         "verdict": "room"
       },
       {
@@ -80,11 +80,11 @@
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 207878.0,
-        "stop_distance_pct": 2.29,
-        "allowed_shares": 41,
+        "stop_price": 207852.0,
+        "stop_distance_pct": 2.07,
+        "allowed_shares": 45,
         "shares": 8,
-        "diff_shares": 33,
+        "diff_shares": 37,
         "verdict": "room"
       },
       {
@@ -106,12 +106,12 @@
       "action": "확대",
       "current_pct": 14.9,
       "target_pct": 20.0,
-      "delta_krw": 514820,
-      "text": "현금 14.9% → 20.0% (확대 51만원)"
+      "delta_krw": 516322,
+      "text": "현금 14.9% → 20.0% (확대 52만원)"
     }
   ],
   "summary_lines": [
-    "현금 14.9% · 국내 61% · 엔터 20%",
+    "현금 14.9% · 국내 60% · 엔터 20%",
     "포트폴리오 변동성 23.3%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
