@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T12:38:05+09:00",
+  "generated_at": "2026-12-15T13:08:29+09:00",
   "summary": {
     "closed_trades": 2,
     "wins": 1,
     "losses": 1,
     "win_rate_pct": 50.0,
-    "realized_pnl_krw": 114441,
+    "realized_pnl_krw": 114408,
     "avg_return_pct": 3.36,
     "payoff": 1.76,
     "profit_factor": 1.8,
@@ -21,12 +21,12 @@
       "ticker": "GILD",
       "name": "Gilead",
       "return_pct": -8.78,
-      "net_pnl_krw": -143664
+      "net_pnl_krw": -143697
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": -38243,
-    "sim_total_krw": 10077622,
-    "total_return_pct": 0.78,
+    "open_unrealized_pnl_krw": -20281,
+    "sim_total_krw": 10095584,
+    "total_return_pct": 0.96,
     "closed_trades_total": 2,
     "realized_pnl_krw_total": 115865,
     "window_truncated": false,
@@ -39,7 +39,7 @@
       "wins": 1,
       "losses": 1,
       "win_rate_pct": 50.0,
-      "realized_pnl_krw": 114441,
+      "realized_pnl_krw": 114408,
       "avg_return_pct": 3.36,
       "payoff": 1.76,
       "profit_factor": 1.8,
@@ -56,12 +56,12 @@
         "ticker": "GILD",
         "name": "Gilead",
         "return_pct": -8.78,
-        "net_pnl_krw": -143664
+        "net_pnl_krw": -143697
       },
-      "sim_total_krw_end": 10077622,
-      "month_return_pct": 0.78,
+      "sim_total_krw_end": 10095584,
+      "month_return_pct": 0.96,
       "bench_pct": -5.68,
-      "excess_pct": 6.46
+      "excess_pct": 6.64
     }
   ],
   "round_trips": [
@@ -77,10 +77,10 @@
       "shares": 7,
       "hold_days": 8,
       "return_pct": -8.78,
-      "gross_pnl_krw": -143201,
+      "gross_pnl_krw": -143234,
       "fee_krw": 463,
       "tax_krw": 0,
-      "net_pnl_krw": -143664,
+      "net_pnl_krw": -143697,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-8.7% ≤ -7.0%) · 종합 62.8(손익비 88·리스크 85) · 손익비 12.6",
       "source": "auto"

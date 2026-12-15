@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T12:38:05+09:00",
+  "generated_at": "2026-12-15T13:08:29+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -17,7 +17,7 @@
       "hit_rate_pct": 47.5,
       "avg_ret_pct": -0.91,
       "avg_bench_pct": -0.83,
-      "avg_excess_pct": -0.08
+      "avg_excess_pct": -0.07
     },
     "10d": {
       "count": 102,
@@ -29,9 +29,9 @@
     "20d": {
       "count": 64,
       "hit_rate_pct": 35.9,
-      "avg_ret_pct": -4.79,
+      "avg_ret_pct": -4.77,
       "avg_bench_pct": -4.29,
-      "avg_excess_pct": -0.5
+      "avg_excess_pct": -0.48
     }
   },
   "live_summary": {
@@ -45,8 +45,8 @@
       "label": "매수 신호 (≥5점)",
       "count": 102,
       "hit_rate_5d_pct": 45.1,
-      "avg_ret_5d_pct": -1.18,
-      "avg_excess_5d_pct": -0.04
+      "avg_ret_5d_pct": -1.17,
+      "avg_excess_5d_pct": -0.03
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -96,8 +96,8 @@
       "source": "buy_signal",
       "entry_price": 202000.0,
       "score": 2,
-      "ret_5d": 0.25,
-      "excess_5d": 5.23,
+      "ret_5d": 0.99,
+      "excess_5d": 5.89,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -1800,19 +1800,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 28,
-      "evaluated_5d": 28,
-      "hit_rate_5d_pct": 46.4,
-      "avg_ret_5d_pct": -0.55,
-      "avg_excess_5d_pct": -0.33,
-      "evaluated_10d": 24,
+      "count": 26,
+      "evaluated_5d": 26,
+      "hit_rate_5d_pct": 42.3,
+      "avg_ret_5d_pct": -1.15,
+      "avg_excess_5d_pct": -0.41,
+      "evaluated_10d": 22,
       "hit_rate_10d_pct": 50.0,
-      "avg_ret_10d_pct": -1.19,
-      "avg_excess_10d_pct": -0.13,
-      "evaluated_20d": 13,
-      "hit_rate_20d_pct": 53.8,
-      "avg_ret_20d_pct": -2.83,
-      "avg_excess_20d_pct": 2.2
+      "avg_ret_10d_pct": -1.24,
+      "avg_excess_10d_pct": 0.22,
+      "evaluated_20d": 12,
+      "hit_rate_20d_pct": 50.0,
+      "avg_ret_20d_pct": -3.94,
+      "avg_excess_20d_pct": 1.6
     },
     "6": {
       "count": 5,
