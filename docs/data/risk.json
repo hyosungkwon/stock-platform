@@ -1,70 +1,70 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T10:38:17+09:00",
+  "generated_at": "2026-12-15T11:07:56+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-15T10:38:17+09:00",
-    "signals_generated_at": "2026-12-15T10:38:17+09:00"
+    "sim_generated_at": "2026-12-15T11:07:56+09:00",
+    "signals_generated_at": "2026-12-15T11:07:56+09:00"
   },
   "totals": {
-    "sim_total_krw": 10054343,
+    "sim_total_krw": 10067055,
     "cash_krw": 1499119,
     "cash_pct": 14.9,
     "stock_pct": 85.1,
-    "usdkrw": 1330.88
+    "usdkrw": 1330.27
   },
   "exposure": {
     "by_market": {
-      "KR": 60.8,
-      "US": 39.2
+      "KR": 60.9,
+      "US": 39.1
     },
     "by_currency": {
-      "KRW": 66.6,
-      "USD": 33.4
+      "KRW": 66.7,
+      "USD": 33.3
     },
     "by_sector": {
-      "엔터": 20.6,
-      "건설": 20.5,
+      "엔터": 20.8,
+      "건설": 20.4,
       "결제": 20.0,
       "물류": 19.7,
-      "소비재": 19.2
+      "소비재": 19.1
     },
-    "hhi_sector": 0.2001,
+    "hhi_sector": 0.2002,
     "sector_top": "엔터"
   },
   "warnings": [],
   "volatility": {
     "portfolio_annual_pct": 20.4,
     "positions": {
-      "035900.KQ": 58.2,
-      "028050.KS": 67.6,
+      "035900.KQ": 58.1,
+      "028050.KS": 67.7,
       "V": 23.0,
-      "086280.KS": 51.0,
+      "086280.KS": 50.9,
       "SBUX": 27.8
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 201087,
+    "budget_krw": 201341,
     "positions": [
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 44932.0,
-        "stop_distance_pct": 5.51,
-        "allowed_shares": 76,
+        "stop_price": 44958.0,
+        "stop_distance_pct": 6.14,
+        "allowed_shares": 68,
         "shares": 37,
-        "diff_shares": 39,
+        "diff_shares": 31,
         "verdict": "room"
       },
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 62910.0,
-        "stop_distance_pct": 3.07,
-        "allowed_shares": 101,
+        "stop_price": 62905.0,
+        "stop_distance_pct": 2.92,
+        "allowed_shares": 106,
         "shares": 27,
-        "diff_shares": 74,
+        "diff_shares": 79,
         "verdict": "room"
       },
       {
@@ -72,19 +72,19 @@
         "name": "Visa",
         "stop_price": 424.36,
         "stop_distance_pct": 1.17,
-        "allowed_shares": 29,
+        "allowed_shares": 30,
         "shares": 3,
-        "diff_shares": 26,
+        "diff_shares": 27,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 207790.0,
-        "stop_distance_pct": 1.52,
-        "allowed_shares": 62,
+        "stop_price": 207815.0,
+        "stop_distance_pct": 1.74,
+        "allowed_shares": 54,
         "shares": 8,
-        "diff_shares": 54,
+        "diff_shares": 46,
         "verdict": "room"
       },
       {
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 14.9,
       "target_pct": 20.0,
-      "delta_krw": 511750,
+      "delta_krw": 514292,
       "text": "현금 14.9% → 20.0% (확대 51만원)"
     }
   ],
