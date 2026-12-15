@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T07:38:05+09:00",
+  "generated_at": "2026-12-15T09:07:59+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-15T07:38:05+09:00",
-    "signals_generated_at": "2026-12-15T07:38:05+09:00"
+    "sim_generated_at": "2026-12-15T09:07:59+09:00",
+    "signals_generated_at": "2026-12-15T09:07:59+09:00"
   },
   "totals": {
-    "sim_total_krw": 10134770,
+    "sim_total_krw": 10133602,
     "cash_krw": 1499119,
     "cash_pct": 14.8,
     "stock_pct": 85.2,
-    "usdkrw": 1324.26
+    "usdkrw": 1323.8
   },
   "exposure": {
     "by_market": {
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 202695,
+    "budget_krw": 202672,
     "positions": [
       {
         "ticker": "035900.KQ",
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 14.8,
       "target_pct": 20.0,
-      "delta_krw": 527835,
+      "delta_krw": 527601,
       "text": "현금 14.8% → 20.0% (확대 53만원)"
     }
   ],
