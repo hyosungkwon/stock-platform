@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T12:08:10+09:00",
+  "generated_at": "2026-12-15T12:38:05+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 64,
       "hit_rate_pct": 35.9,
-      "avg_ret_pct": -4.77,
-      "avg_bench_pct": -4.28,
-      "avg_excess_pct": -0.49
+      "avg_ret_pct": -4.79,
+      "avg_bench_pct": -4.29,
+      "avg_excess_pct": -0.5
     }
   },
   "live_summary": {
-    "tracked": 134,
+    "tracked": 137,
     "evaluated_5d": 2,
     "hit_rate_5d_pct": 50.0,
     "avg_ret_5d_pct": 0.79
@@ -45,7 +45,7 @@
       "label": "매수 신호 (≥5점)",
       "count": 102,
       "hit_rate_5d_pct": 45.1,
-      "avg_ret_5d_pct": -1.17,
+      "avg_ret_5d_pct": -1.18,
       "avg_excess_5d_pct": -0.04
     },
     "buyline_hit": {
@@ -96,7 +96,7 @@
       "source": "buy_signal",
       "entry_price": 202000.0,
       "score": 2,
-      "ret_5d": 0.5,
+      "ret_5d": 0.25,
       "excess_5d": 5.23,
       "ret_10d": null,
       "ret_20d": null,
@@ -215,7 +215,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 1,
+      "score": 2,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -260,7 +260,7 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 65700.0,
-      "score": 2,
+      "score": 3,
       "ret_5d": 0.91,
       "excess_5d": 2.24,
       "ret_10d": null,
@@ -517,6 +517,17 @@
     },
     {
       "date": "2026-12-15",
+      "ticker": "259960.KS",
+      "code": "259960",
+      "name": "크래프톤",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 205500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
       "ticker": "068270.KS",
       "code": "068270",
       "name": "셀트리온",
@@ -550,6 +561,17 @@
     },
     {
       "date": "2026-12-15",
+      "ticker": "329180.KS",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 259500.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
       "ticker": "064350.KS",
       "code": "064350",
       "name": "현대로템",
@@ -567,6 +589,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 155000.0,
+      "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "034020.KS",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 46350.0,
       "score": 0,
       "origin": "live"
     },
@@ -1767,19 +1800,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 27,
-      "evaluated_5d": 27,
-      "hit_rate_5d_pct": 40.7,
-      "avg_ret_5d_pct": -0.98,
-      "avg_excess_5d_pct": -0.07,
-      "evaluated_10d": 23,
-      "hit_rate_10d_pct": 47.8,
-      "avg_ret_10d_pct": -1.41,
-      "avg_excess_10d_pct": 0.06,
-      "evaluated_20d": 12,
-      "hit_rate_20d_pct": 41.7,
-      "avg_ret_20d_pct": -4.46,
-      "avg_excess_20d_pct": 1.4
+      "count": 28,
+      "evaluated_5d": 28,
+      "hit_rate_5d_pct": 46.4,
+      "avg_ret_5d_pct": -0.55,
+      "avg_excess_5d_pct": -0.33,
+      "evaluated_10d": 24,
+      "hit_rate_10d_pct": 50.0,
+      "avg_ret_10d_pct": -1.19,
+      "avg_excess_10d_pct": -0.13,
+      "evaluated_20d": 13,
+      "hit_rate_20d_pct": 53.8,
+      "avg_ret_20d_pct": -2.83,
+      "avg_excess_20d_pct": 2.2
     },
     "6": {
       "count": 5,
