@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T10:08:15+09:00",
+  "generated_at": "2026-12-15T10:38:17+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -14,10 +14,10 @@
   "summary": {
     "5d": {
       "count": 122,
-      "hit_rate_pct": 49.2,
-      "avg_ret_pct": -0.74,
-      "avg_bench_pct": -0.75,
-      "avg_excess_pct": 0.01
+      "hit_rate_pct": 48.4,
+      "avg_ret_pct": -0.75,
+      "avg_bench_pct": -0.76,
+      "avg_excess_pct": 0.0
     },
     "10d": {
       "count": 103,
@@ -29,13 +29,13 @@
     "20d": {
       "count": 65,
       "hit_rate_pct": 40.0,
-      "avg_ret_pct": -4.14,
-      "avg_bench_pct": -4.2,
-      "avg_excess_pct": 0.06
+      "avg_ret_pct": -4.19,
+      "avg_bench_pct": -4.23,
+      "avg_excess_pct": 0.04
     }
   },
   "live_summary": {
-    "tracked": 130,
+    "tracked": 133,
     "evaluated_5d": 2,
     "hit_rate_5d_pct": 50.0,
     "avg_ret_5d_pct": 0.79
@@ -44,8 +44,8 @@
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
       "count": 102,
-      "hit_rate_5d_pct": 47.1,
-      "avg_ret_5d_pct": -0.98,
+      "hit_rate_5d_pct": 46.1,
+      "avg_ret_5d_pct": -0.99,
       "avg_excess_5d_pct": 0.06
     },
     "buyline_hit": {
@@ -95,9 +95,9 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 202000.0,
-      "score": 2,
-      "ret_5d": 1.24,
-      "excess_5d": 5.11,
+      "score": 3,
+      "ret_5d": 0.0,
+      "excess_5d": 4.68,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -140,7 +140,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 48750.0,
-      "score": 5,
+      "score": 1,
       "ret_5d": 3.38,
       "excess_5d": 4.6,
       "ret_10d": null,
@@ -155,7 +155,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": 5,
+      "score": 1,
       "ret_5d": 2.37,
       "excess_5d": 3.59,
       "ret_10d": null,
@@ -170,7 +170,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 1,
+      "score": 2,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -524,6 +524,39 @@
       "source": "buyline_hit",
       "entry_price": 217500.0,
       "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 30600.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "064350.KS",
+      "code": "064350",
+      "name": "현대로템",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 67700.0,
+      "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 155000.0,
+      "score": 0,
       "origin": "live"
     },
     {
@@ -1723,19 +1756,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 28,
-      "evaluated_5d": 28,
-      "hit_rate_5d_pct": 53.6,
-      "avg_ret_5d_pct": -0.43,
-      "avg_excess_5d_pct": 1.06,
-      "evaluated_10d": 24,
-      "hit_rate_10d_pct": 50.0,
-      "avg_ret_10d_pct": -2.64,
-      "avg_excess_10d_pct": -0.78,
-      "evaluated_20d": 18,
-      "hit_rate_20d_pct": 38.9,
-      "avg_ret_20d_pct": -4.27,
-      "avg_excess_20d_pct": 0.08
+      "count": 27,
+      "evaluated_5d": 27,
+      "hit_rate_5d_pct": 51.9,
+      "avg_ret_5d_pct": -0.68,
+      "avg_excess_5d_pct": 0.53,
+      "evaluated_10d": 25,
+      "hit_rate_10d_pct": 60.0,
+      "avg_ret_10d_pct": -1.24,
+      "avg_excess_10d_pct": -0.52,
+      "evaluated_20d": 17,
+      "hit_rate_20d_pct": 41.2,
+      "avg_ret_20d_pct": -4.65,
+      "avg_excess_20d_pct": 0.26
     },
     "6": {
       "count": 7,
