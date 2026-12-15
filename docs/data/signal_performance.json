@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T15:08:03+09:00",
+  "generated_at": "2026-12-15T15:38:10+09:00",
   "mode": "replay_seed",
   "horizons": [
     5,
@@ -16,7 +16,7 @@
       "count": 122,
       "hit_rate_pct": 47.5,
       "avg_ret_pct": -0.89,
-      "avg_bench_pct": -0.83,
+      "avg_bench_pct": -0.82,
       "avg_excess_pct": -0.06
     },
     "10d": {
@@ -29,13 +29,13 @@
     "20d": {
       "count": 64,
       "hit_rate_pct": 35.9,
-      "avg_ret_pct": -4.75,
-      "avg_bench_pct": -4.27,
-      "avg_excess_pct": -0.49
+      "avg_ret_pct": -4.74,
+      "avg_bench_pct": -4.25,
+      "avg_excess_pct": -0.48
     }
   },
   "live_summary": {
-    "tracked": 138,
+    "tracked": 139,
     "evaluated_5d": 2,
     "hit_rate_5d_pct": 50.0,
     "avg_ret_5d_pct": 0.79
@@ -95,9 +95,9 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 202000.0,
-      "score": 4,
-      "ret_5d": 3.47,
-      "excess_5d": 7.66,
+      "score": 3,
+      "ret_5d": 3.22,
+      "excess_5d": 7.02,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "replay"
@@ -200,7 +200,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 253500.0,
-      "score": 5,
+      "score": 1,
       "ret_5d": 2.37,
       "excess_5d": 3.59,
       "ret_10d": null,
@@ -215,7 +215,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 451000.0,
-      "score": 2,
+      "score": 1,
       "ret_5d": 0.55,
       "excess_5d": 1.77,
       "ret_10d": null,
@@ -230,7 +230,7 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 30450.0,
-      "score": 2,
+      "score": 1,
       "ret_5d": -0.33,
       "excess_5d": 0.89,
       "ret_10d": null,
@@ -523,6 +523,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 205500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "277810.KQ",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 606000.0,
       "score": 5,
       "origin": "live"
     },
@@ -1811,19 +1822,19 @@
   ],
   "by_score": {
     "5": {
-      "count": 28,
-      "evaluated_5d": 28,
-      "hit_rate_5d_pct": 42.9,
-      "avg_ret_5d_pct": -1.11,
-      "avg_excess_5d_pct": -0.68,
-      "evaluated_10d": 22,
-      "hit_rate_10d_pct": 45.5,
-      "avg_ret_10d_pct": -3.08,
-      "avg_excess_10d_pct": -1.35,
-      "evaluated_20d": 12,
-      "hit_rate_20d_pct": 33.3,
-      "avg_ret_20d_pct": -6.49,
-      "avg_excess_20d_pct": -1.93
+      "count": 26,
+      "evaluated_5d": 26,
+      "hit_rate_5d_pct": 38.5,
+      "avg_ret_5d_pct": -1.06,
+      "avg_excess_5d_pct": 0.57,
+      "evaluated_10d": 21,
+      "hit_rate_10d_pct": 47.6,
+      "avg_ret_10d_pct": -1.71,
+      "avg_excess_10d_pct": 1.01,
+      "evaluated_20d": 13,
+      "hit_rate_20d_pct": 46.2,
+      "avg_ret_20d_pct": -3.7,
+      "avg_excess_20d_pct": 1.35
     },
     "6": {
       "count": 4,
