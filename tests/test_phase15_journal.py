@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -100,7 +101,12 @@ def test_fifo_partial_sell_matches_ledger():
 
 
 def test_real_sim_and_history_monthly_and_open_positions():
-    """실제 docs/data/sim.json·sim_history.json 기준 2026-12 집계 및 보유 5종목 분리 검산."""
+    """실제 docs/data/sim.json·sim_history.json 기준 월별 집계·보유 분리 검산.
+
+    월별 청산 건수·손익 기대값을 상수로 박지 않고 **sim.json 원장에서 직접 유도**한다.
+    실제 모의투자 청산이 늘어도(예: 2026-12-08 삼성SDS 익절 → 2026-12-15 GILD 손절 추가)
+    테스트가 함께 따라가고, 원장과 일지 집계가 어긋나는 실제 버그만 잡는다.
+    """
     sim_doc = json.loads((ROOT / "docs" / "data" / "sim.json").read_text(encoding="utf-8"))
     hist_doc = json.loads((ROOT / "docs" / "data" / "sim_history.json").read_text(encoding="utf-8"))
 
@@ -109,15 +115,80 @@ def test_real_sim_and_history_monthly_and_open_positions():
     _validate_sim_journal(doc, errs)
     assert errs == []
 
-    # 12-08 삼성SDS 청산 1건 (+258,105원)
-    m_dec = next(m for m in doc["months"] if m["month"] == "2026-12")
-    assert m_dec["closed_trades"] == 1
-    assert m_dec["wins"] == 1
-    assert m_dec["win_rate_pct"] == 100.0
-    assert m_dec["realized_pnl_krw"] == 258_105
+    usdkrw = max(1.0, float(sim_doc.get("usdkrw") or 1400.0))
+    trades = [t for t in (sim_doc.get("trades") or []) if isinstance(t, dict)]
+    sells = [t for t in trades if str(t.get("action") or "").upper() == "SELL"]
+    assert sells, "원장에 매도 기록이 없으면 이 검산의 전제가 깨진다"
+
+    rts = doc["round_trips"]
+    uncapped = len(rts) < 200
+
+    # 1) 원장의 매도가 일지 라운드트립으로 빠짐없이 1회씩 반영(중복·누락 차단)
+    def _sell_key(t: dict) -> tuple[str, str]:
+        return (str(t.get("ticker")), str(t.get("date") or t.get("at"))[:10])
+
+    ledger_sells = {_sell_key(t) for t in sells}
+    assert {(r["ticker"], r["exit_date"]) for r in rts} == ledger_sells
+    # 매도 1건의 수량 = 그 매도를 구성하는 라운드트립 수량 합 (부분 청산 분할은 허용, 중복·누락 차단)
+    for key in ledger_sells:
+        assert sum(float(r["shares"]) for r in rts if (r["ticker"], r["exit_date"]) == key) == pytest.approx(
+            sum(float(t.get("shares") or 0) for t in sells if _sell_key(t) == key)
+        ), key
+
+    # 2) 라운드트립 산술 검산(환율·수수료·세금)과 보유일수
+    for r in rts:
+        fx = 1.0 if r["currency"] == "KRW" else usdkrw
+        gross = round(r["exit_price"] * r["shares"] * fx) - round(r["entry_price"] * r["shares"] * fx)
+        assert abs(r["gross_pnl_krw"] - gross) <= 2, r
+        assert r["net_pnl_krw"] == r["gross_pnl_krw"] - r["fee_krw"] - r["tax_krw"], r
+        basis = r["entry_price"] * r["shares"] * fx
+        assert r["return_pct"] == pytest.approx(round(r["net_pnl_krw"] / basis * 100.0, 2), abs=0.02), r
+        assert r["exit_date"] >= r["entry_date"] > "", r
+        assert r["hold_days"] == (date.fromisoformat(r["exit_date"]) - date.fromisoformat(r["entry_date"])).days, r
+        assert r["source"] in ("auto", "manual")
+
+    # 3) 월 집계 = 그 달에 청산된 라운드트립의 재집계
+    month_by_key = {m["month"]: m for m in doc["months"]}
+    assert [m["month"] for m in doc["months"]] == sorted(month_by_key, reverse=True)
+
+    trips_by_month: dict[str, list[dict]] = {}
+    for r in rts:
+        trips_by_month.setdefault(r["exit_date"][:7], []).append(r)
+    hist_months = {str(p.get("date"))[:7] for p in hist_doc["points"] if p.get("date")}
+    assert set(month_by_key) == set(trips_by_month) | hist_months
+
+    for ym, m in month_by_key.items():
+        m_trips = trips_by_month.get(ym, [])
+        wins = [t for t in m_trips if t["net_pnl_krw"] > 0]
+        assert m["closed_trades"] == len(m_trips), ym
+        assert m["wins"] == len(wins), ym
+        assert m["losses"] == len(m_trips) - len(wins), ym
+        assert m["realized_pnl_krw"] == sum(t["net_pnl_krw"] for t in m_trips), ym
+        if not m_trips:
+            assert m["win_rate_pct"] is None, ym
+            assert m["best"] is None and m["worst"] is None, ym
+        else:
+            assert m["win_rate_pct"] == round(len(wins) / len(m_trips) * 100.0, 1), ym
+            assert m["best"]["ticker"] == max(m_trips, key=lambda t: (t["return_pct"], t["net_pnl_krw"]))["ticker"]
+            assert m["worst"]["ticker"] == min(m_trips, key=lambda t: (t["return_pct"], t["net_pnl_krw"]))["ticker"]
+
+    # 4) sim_history 누적 청산 건수 = 그 시점까지 원장 매도의 누적 건수(중복 가산 차단)
+    #    (realized_pnl_krw 는 청산 시점 환율로 기록되므로 현재 환율 재계산값과는 소액 차이가 난다.)
+    truncated = bool(((sim_doc.get("stats") or {}).get("window") or {}).get("truncated"))
+    if uncapped and not truncated:
+        for p in hist_doc["points"]:
+            d = str(p.get("date"))[:10]
+            if len(d) != 10 or "closed_trades" not in p:
+                continue
+            assert p["closed_trades"] == len([r for r in rts if r["exit_date"] <= d]), d
+
     # 첫 달 month_return_pct는 sim_history 마지막 점 return_pct(초기 자본 대비)와 일치
-    expected_last_ret = hist_doc["points"][-1]["return_pct"]
-    assert m_dec["month_return_pct"] == pytest.approx(expected_last_ret, abs=0.01)
+    last_pt = max(hist_doc["points"], key=lambda p: str(p.get("date")))
+    oldest_month = doc["months"][-1]
+    assert oldest_month["month"] == str(last_pt["date"])[:7]
+    assert oldest_month["month_return_pct"] == pytest.approx(float(last_pt["return_pct"]), abs=0.01)
+    if last_pt.get("sim_total_krw") is not None:
+        assert oldest_month["sim_total_krw_end"] == int(round(float(last_pt["sim_total_krw"])))
 
     # 고정 4점 시뮬레이션에서 +3.81 검산
     fixed_hist = {
@@ -132,10 +203,24 @@ def test_real_sim_and_history_monthly_and_open_positions():
     doc_fixed = build_sim_journal(sim_doc, fixed_hist)
     assert doc_fixed["months"][0]["month_return_pct"] == 3.81
 
-    # 보유 중 5종목은 open_positions=5로 잡히고 청산 승률에 섞이지 않음
-    assert doc["summary"]["open_positions"] == 5
-    assert doc["summary"]["closed_trades"] == 1
-    assert doc["summary"]["win_rate_pct"] == 100.0
+    # 5) 전체 요약은 원장·보유 포지션 수와 일치(보유 종목은 청산 승률에 섞이지 않음)
+    s = doc["summary"]
+    positions = sim_doc.get("positions") or []
+    stats = sim_doc.get("stats") or {}
+    assert s["open_positions"] == len(positions)
+    if uncapped:
+        assert s["closed_trades"] == len(rts)
+        assert s["realized_pnl_krw"] == sum(t["net_pnl_krw"] for t in rts)
+        assert s["wins"] == len([t for t in rts if t["net_pnl_krw"] > 0])
+        assert s["losses"] == len([t for t in rts if t["net_pnl_krw"] <= 0])
+        if rts:
+            assert s["win_rate_pct"] == round(s["wins"] / len(rts) * 100.0, 1)
+    assert s["closed_trades"] == sum(m["closed_trades"] for m in doc["months"])
+    if stats.get("closed_trades_total") is not None:
+        assert s["closed_trades_total"] == int(stats["closed_trades_total"])
+    assert s["closed_trades_total"] >= s["closed_trades"]
+    assert s["sim_total_krw"] == int(round(float(sim_doc["sim_total_krw"])))
+    assert s["open_unrealized_pnl_krw"] == int(round(float(sim_doc["sim_pnl_krw"]))) - s["realized_pnl_krw_total"]
 
 
 def test_multi_month_return_diff_zero_closed_month_and_bench():
