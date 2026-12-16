@@ -1,70 +1,60 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T15:38:23+09:00",
+  "generated_at": "2026-12-17T07:08:21+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-16T15:38:23+09:00",
-    "signals_generated_at": "2026-12-16T15:38:23+09:00"
+    "sim_generated_at": "2026-12-17T07:08:21+09:00",
+    "signals_generated_at": "2026-12-17T07:08:21+09:00"
   },
   "totals": {
-    "sim_total_krw": 10107975,
-    "cash_krw": 1499119,
-    "cash_pct": 14.8,
-    "stock_pct": 85.2,
-    "usdkrw": 1349.88
+    "sim_total_krw": 10017340,
+    "cash_krw": 1622383,
+    "cash_pct": 16.2,
+    "stock_pct": 83.8,
+    "usdkrw": 1354.96
   },
   "exposure": {
     "by_market": {
-      "KR": 60.2,
-      "US": 39.8
+      "KR": 61.7,
+      "US": 38.3
     },
     "by_currency": {
-      "KRW": 66.1,
-      "USD": 33.9
+      "KRW": 67.9,
+      "USD": 32.1
     },
     "by_sector": {
-      "건설": 20.5,
-      "결제": 20.2,
-      "엔터": 19.9,
-      "물류": 19.8,
-      "소비재": 19.6
+      "건설": 20.9,
+      "엔터": 20.5,
+      "물류": 20.3,
+      "결제": 20.3,
+      "소비재": 18.0
     },
-    "hhi_sector": 0.2,
+    "hhi_sector": 0.2005,
     "sector_top": "건설"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 20.2,
+    "portfolio_annual_pct": 22.4,
     "positions": {
-      "028050.KS": 67.6,
-      "V": 23.0,
+      "028050.KS": 67.7,
       "035900.KQ": 58.5,
       "086280.KS": 50.9,
-      "SBUX": 27.9
+      "V": 23.3,
+      "MCD": 23.1
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 202159,
+    "budget_krw": 200347,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 62990.0,
-        "stop_distance_pct": 3.39,
-        "allowed_shares": 91,
+        "stop_price": 62980.0,
+        "stop_distance_pct": 3.11,
+        "allowed_shares": 99,
         "shares": 27,
-        "diff_shares": 64,
-        "verdict": "room"
-      },
-      {
-        "ticker": "V",
-        "name": "Visa",
-        "stop_price": 424.51,
-        "stop_distance_pct": 0.98,
-        "allowed_shares": 35,
-        "shares": 3,
-        "diff_shares": 32,
+        "diff_shares": 72,
         "verdict": "room"
       },
       {
@@ -72,29 +62,39 @@
         "name": "JYP Ent.",
         "stop_price": 44884.0,
         "stop_distance_pct": 3.27,
-        "allowed_shares": 133,
+        "allowed_shares": 132,
         "shares": 37,
-        "diff_shares": 96,
+        "diff_shares": 95,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 208490.0,
-        "stop_distance_pct": 2.12,
-        "allowed_shares": 44,
+        "stop_price": 208515.0,
+        "stop_distance_pct": 2.33,
+        "allowed_shares": 40,
         "shares": 8,
-        "diff_shares": 36,
+        "diff_shares": 32,
         "verdict": "room"
       },
       {
-        "ticker": "SBUX",
-        "name": "Starbucks",
-        "stop_price": 102.67,
-        "stop_distance_pct": 1.69,
-        "allowed_shares": 85,
-        "shares": 12,
-        "diff_shares": 73,
+        "ticker": "V",
+        "name": "Visa",
+        "stop_price": 402.54,
+        "stop_distance_pct": 3.92,
+        "allowed_shares": 9,
+        "shares": 3,
+        "diff_shares": 6,
+        "verdict": "room"
+      },
+      {
+        "ticker": "MCD",
+        "name": "McDonald's",
+        "stop_price": 269.32,
+        "stop_distance_pct": 3.47,
+        "allowed_shares": 15,
+        "shares": 4,
+        "diff_shares": 11,
         "verdict": "room"
       }
     ]
@@ -104,15 +104,15 @@
       "ticker": "CASH",
       "name": "현금",
       "action": "확대",
-      "current_pct": 14.8,
+      "current_pct": 16.2,
       "target_pct": 20.0,
-      "delta_krw": 522476,
-      "text": "현금 14.8% → 20.0% (확대 52만원)"
+      "delta_krw": 381085,
+      "text": "현금 16.2% → 20.0% (확대 38만원)"
     }
   ],
   "summary_lines": [
-    "현금 14.8% · 국내 60% · 건설 20%",
-    "포트폴리오 변동성 20.2%/년",
+    "현금 16.2% · 국내 62% · 건설 21%",
+    "포트폴리오 변동성 22.4%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
