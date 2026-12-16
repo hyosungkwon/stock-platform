@@ -475,20 +475,61 @@ export function calcDrawdown(arr) {
 }
 
 let _sheetTrigger = null;
+const _openSheetStack = [];
+let _ignorePopstateCount = 0;
+let _ignorePopstateUntil = 0;
+
+export function shouldIgnorePopstate() {
+  if (_ignorePopstateCount <= 0) return false;
+  if (Date.now() > _ignorePopstateUntil) {
+    _ignorePopstateCount = 0;
+    return false;
+  }
+  _ignorePopstateCount -= 1;
+  return true;
+}
+
+export function getTopOpenSheetId() {
+  while (_openSheetStack.length > 0) {
+    const id = _openSheetStack[_openSheetStack.length - 1];
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains("hidden")) return id;
+    _openSheetStack.pop();
+  }
+  const openEls = document.querySelectorAll(".sheet-backdrop:not(.hidden)");
+  if (openEls.length > 0) return openEls[openEls.length - 1].id || null;
+  return null;
+}
 
 export function openSheet(id, triggerEl = null) {
   const el = document.getElementById(id);
   if (!el) return;
+  const wasHidden = el.classList.contains("hidden");
   _sheetTrigger = triggerEl || document.activeElement;
   el.classList.remove("hidden");
+  if (wasHidden) {
+    const idx = _openSheetStack.indexOf(id);
+    if (idx >= 0) _openSheetStack.splice(idx, 1);
+    _openSheetStack.push(id);
+    if (typeof window !== "undefined" && window.history && window.history.state?.__sheetId !== id) {
+      window.history.pushState({ __backGuard: true, __sheetId: id }, "", window.location.href);
+    }
+  }
   const focusable = el.querySelector("input:not([disabled]), select:not([disabled]), button:not([disabled])");
   if (focusable) focusable.focus();
 }
 
-export function closeSheet(id) {
+export function closeSheet(id, opts = {}) {
   const el = document.getElementById(id);
   if (!el || el.classList.contains("hidden")) return;
   el.classList.add("hidden");
+  const idx = _openSheetStack.lastIndexOf(id);
+  if (idx >= 0) _openSheetStack.splice(idx, 1);
+  if (!opts.fromPopstate && typeof window !== "undefined" && window.history && window.history.state?.__sheetId === id) {
+    _ignorePopstateCount += 1;
+    _ignorePopstateUntil = Date.now() + 400;
+    window.history.back();
+  }
   if (_sheetTrigger && typeof _sheetTrigger.focus === "function") {
     _sheetTrigger.focus();
   }

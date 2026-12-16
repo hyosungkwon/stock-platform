@@ -1,8 +1,8 @@
 // Stock Platform ES Module Entry Point
 import { GH_ORDERS_LOG, WL_MAX_CAP } from "./js/constants.js";
 import { appActions, findSignal, getStoredPat, saveFavorites, setStoredGeminiKey, setStoredPat, state } from "./js/state.js";
-import { closeSheet, copyTextFeedback, fetchJson, fetchOptionalJson, openSheet } from "./js/utils.js";
-import { applyHashFromLocation, backToStockList, jumpToStockFilter, switchTab, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
+import { closeSheet, copyTextFeedback, fetchJson, fetchOptionalJson, getTopOpenSheetId, openSheet } from "./js/utils.js";
+import { applyHashFromLocation, backToStockList, handleHashChange, handlePopState, initBackNavGuard, jumpToStockFilter, switchTab, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
 import { runMonteCarlo } from "./js/charts.js";
 import { renderAiDebateSection, renderGeminiKeyModalState } from "./js/ai.js";
 import { applySelectedSuggestedLevels, buildTelegramAddSentence, buildTelegramDelSentence, dispatchSnapshotWorkflow, fetchWatchlistFromGithub, openSuggestLevelsModal, openWatchlistModal, readAndValidateWlForm, renderWlEditorState, resetWlForm, saveWatchlistToGithub, setWlFeedback, wlEditor } from "./js/watchlist.js";
@@ -519,16 +519,13 @@ function bindEvents() {
   });
 
   // Hash / history navigation & keyboard shortcuts
-  window.addEventListener("popstate", () => {
-    if (!applyHashFromLocation()) {
-      switchTab("market", { updateHash: false });
-    }
-  });
-  window.addEventListener("hashchange", () => applyHashFromLocation());
+  window.addEventListener("popstate", (e) => handlePopState(e));
+  window.addEventListener("hashchange", () => handleHashChange());
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      document.querySelectorAll(".sheet-backdrop:not(.hidden)").forEach((el) => closeSheet(el.id));
+      const topId = getTopOpenSheetId();
+      if (topId) closeSheet(topId);
       return;
     }
     const tag = (e.target && e.target.tagName) || "";
@@ -696,6 +693,7 @@ async function loadAllData(forceBust = false) {
 async function init() {
   updateTopbarHeightVar();
   bindEvents();
+  initBackNavGuard();
   await loadAllData(false);
   updateTopbarHeightVar();
   // 국내·미국 장 상태는 시간이 흐르면 바뀌므로 1분마다 갱신

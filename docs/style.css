@@ -2458,8 +2458,35 @@ textarea::placeholder {
   margin-left: 4px;
 }
 
+.back-exit-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom) + 14px);
+  transform: translateX(-50%) translateY(8px);
+  z-index: 100;
+  pointer-events: none;
+  max-width: calc(100vw - 32px);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-12);
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.back-exit-toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 @media (min-width: 768px) {
   .sim-form-grid { grid-template-columns: repeat(2, 1fr); }
+  .back-exit-toast { bottom: 24px; }
 }
 
 /* ── Footer & Bottom Nav ────────────────────────────────────── */
