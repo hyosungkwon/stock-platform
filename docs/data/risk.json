@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T09:07:59+09:00",
+  "generated_at": "2026-12-16T09:12:16+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-16T09:07:59+09:00",
-    "signals_generated_at": "2026-12-16T09:07:59+09:00"
+    "sim_generated_at": "2026-12-16T09:12:16+09:00",
+    "signals_generated_at": "2026-12-16T09:12:16+09:00"
   },
   "totals": {
-    "sim_total_krw": 10099701,
+    "sim_total_krw": 10097961,
     "cash_krw": 1499119,
     "cash_pct": 14.8,
     "stock_pct": 85.2,
-    "usdkrw": 1345.78
+    "usdkrw": 1345.08
   },
   "exposure": {
     "by_market": {
@@ -33,7 +33,7 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 23.9,
+    "portfolio_annual_pct": 24.0,
     "positions": {
       "028050.KS": 67.7,
       "035900.KQ": 58.2,
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 201994,
+    "budget_krw": 201959,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -106,13 +106,13 @@
       "action": "확대",
       "current_pct": 14.8,
       "target_pct": 20.0,
-      "delta_krw": 520821,
+      "delta_krw": 520473,
       "text": "현금 14.8% → 20.0% (확대 52만원)"
     }
   ],
   "summary_lines": [
     "현금 14.8% · 국내 61% · 건설 20%",
-    "포트폴리오 변동성 23.9%/년",
+    "포트폴리오 변동성 24.0%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
