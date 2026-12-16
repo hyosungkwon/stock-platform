@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T07:38:13+09:00",
+  "generated_at": "2026-12-16T09:07:59+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-16T07:38:13+09:00",
-    "signals_generated_at": "2026-12-16T07:38:13+09:00"
+    "sim_generated_at": "2026-12-16T09:07:59+09:00",
+    "signals_generated_at": "2026-12-16T09:07:59+09:00"
   },
   "totals": {
-    "sim_total_krw": 10085780,
+    "sim_total_krw": 10099701,
     "cash_krw": 1499119,
-    "cash_pct": 14.9,
-    "stock_pct": 85.1,
-    "usdkrw": 1340.18
+    "cash_pct": 14.8,
+    "stock_pct": 85.2,
+    "usdkrw": 1345.78
   },
   "exposure": {
     "by_market": {
-      "KR": 61.2,
-      "US": 38.8
+      "KR": 61.1,
+      "US": 38.9
     },
     "by_currency": {
-      "KRW": 67.0,
-      "USD": 33.0
+      "KRW": 66.9,
+      "USD": 33.1
     },
     "by_sector": {
-      "건설": 20.6,
+      "건설": 20.5,
       "엔터": 20.5,
       "물류": 20.1,
-      "결제": 19.5,
+      "결제": 19.6,
       "소비재": 19.3
     },
     "hhi_sector": 0.2001,
@@ -33,7 +33,7 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 24.0,
+    "portfolio_annual_pct": 23.9,
     "positions": {
       "028050.KS": 67.7,
       "035900.KQ": 58.2,
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 201716,
+    "budget_krw": 201994,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -92,9 +92,9 @@
         "name": "Starbucks",
         "stop_price": 102.03,
         "stop_distance_pct": 0.85,
-        "allowed_shares": 173,
+        "allowed_shares": 172,
         "shares": 12,
-        "diff_shares": 161,
+        "diff_shares": 160,
         "verdict": "room"
       }
     ]
@@ -104,15 +104,15 @@
       "ticker": "CASH",
       "name": "현금",
       "action": "확대",
-      "current_pct": 14.9,
+      "current_pct": 14.8,
       "target_pct": 20.0,
-      "delta_krw": 518037,
-      "text": "현금 14.9% → 20.0% (확대 52만원)"
+      "delta_krw": 520821,
+      "text": "현금 14.8% → 20.0% (확대 52만원)"
     }
   ],
   "summary_lines": [
-    "현금 14.9% · 국내 61% · 건설 21%",
-    "포트폴리오 변동성 24.0%/년",
+    "현금 14.8% · 국내 61% · 건설 20%",
+    "포트폴리오 변동성 23.9%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
