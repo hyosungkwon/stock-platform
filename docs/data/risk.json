@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T12:08:11+09:00",
+  "generated_at": "2026-12-16T12:38:22+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-16T12:08:11+09:00",
-    "signals_generated_at": "2026-12-16T12:08:11+09:00"
+    "sim_generated_at": "2026-12-16T12:38:22+09:00",
+    "signals_generated_at": "2026-12-16T12:38:22+09:00"
   },
   "totals": {
-    "sim_total_krw": 10143277,
+    "sim_total_krw": 10130114,
     "cash_krw": 1499119,
     "cash_pct": 14.8,
     "stock_pct": 85.2,
-    "usdkrw": 1351.22
+    "usdkrw": 1350.88
   },
   "exposure": {
     "by_market": {
@@ -18,17 +18,17 @@
       "US": 39.7
     },
     "by_currency": {
-      "KRW": 66.2,
-      "USD": 33.8
+      "KRW": 66.1,
+      "USD": 33.9
     },
     "by_sector": {
-      "건설": 20.5,
+      "건설": 20.6,
       "결제": 20.1,
-      "엔터": 19.9,
-      "물류": 19.9,
+      "엔터": 20.0,
+      "물류": 19.7,
       "소비재": 19.6
     },
-    "hhi_sector": 0.2,
+    "hhi_sector": 0.2001,
     "sector_top": "건설"
   },
   "warnings": [],
@@ -38,14 +38,14 @@
       "028050.KS": 67.6,
       "V": 23.0,
       "035900.KQ": 58.4,
-      "086280.KS": 50.8,
+      "086280.KS": 50.9,
       "SBUX": 27.9
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 202866,
+    "budget_krw": 202602,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -70,21 +70,21 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 44900.0,
-        "stop_distance_pct": 3.44,
-        "allowed_shares": 126,
+        "stop_price": 44915.0,
+        "stop_distance_pct": 3.62,
+        "allowed_shares": 120,
         "shares": 37,
-        "diff_shares": 89,
+        "diff_shares": 83,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 208565.0,
-        "stop_distance_pct": 2.77,
-        "allowed_shares": 34,
+        "stop_price": 208465.0,
+        "stop_distance_pct": 1.9,
+        "allowed_shares": 50,
         "shares": 8,
-        "diff_shares": 26,
+        "diff_shares": 42,
         "verdict": "room"
       },
       {
@@ -106,12 +106,12 @@
       "action": "확대",
       "current_pct": 14.8,
       "target_pct": 20.0,
-      "delta_krw": 529536,
+      "delta_krw": 526904,
       "text": "현금 14.8% → 20.0% (확대 53만원)"
     }
   ],
   "summary_lines": [
-    "현금 14.8% · 국내 60% · 건설 20%",
+    "현금 14.8% · 국내 60% · 건설 21%",
     "포트폴리오 변동성 20.2%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
