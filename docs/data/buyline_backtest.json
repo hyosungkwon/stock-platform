@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T09:38:12+09:00",
+  "generated_at": "2026-12-16T10:08:07+09:00",
   "window": {
     "bars": 360,
     "warmup": 120,
@@ -25,16 +25,16 @@
       "all": {
         "entries": 45,
         "win_rate_pct": 44.4,
-        "avg_ret_pct": 1.23,
+        "avg_ret_pct": 1.21,
         "avg_win_pct": 8.13,
-        "avg_loss_pct": -4.3,
-        "payoff": 1.89,
-        "profit_factor": 1.51,
-        "expectancy_pct": 1.23,
-        "mdd_pct": -28.79,
+        "avg_loss_pct": -4.33,
+        "payoff": 1.88,
+        "profit_factor": 1.5,
+        "expectancy_pct": 1.21,
+        "mdd_pct": -29.4,
         "avg_hold_days": 5.0,
-        "bench_pct": 1.06,
-        "excess_pct": 0.17,
+        "bench_pct": 1.16,
+        "excess_pct": 0.05,
         "confidence": "보통"
       },
       "train": {
@@ -55,16 +55,16 @@
       "test": {
         "entries": 35,
         "win_rate_pct": 40.0,
-        "avg_ret_pct": 0.72,
+        "avg_ret_pct": 0.7,
         "avg_win_pct": 7.97,
-        "avg_loss_pct": -4.11,
-        "payoff": 1.94,
-        "profit_factor": 1.29,
-        "expectancy_pct": 0.72,
-        "mdd_pct": -28.79,
+        "avg_loss_pct": -4.15,
+        "payoff": 1.92,
+        "profit_factor": 1.28,
+        "expectancy_pct": 0.7,
+        "mdd_pct": -29.4,
         "avg_hold_days": 5.7,
-        "bench_pct": 0.59,
-        "excess_pct": 0.13,
+        "bench_pct": 0.72,
+        "excess_pct": -0.02,
         "confidence": "보통"
       }
     },
@@ -127,7 +127,7 @@
       },
       "test": {
         "entries": 43,
-        "expectancy_pct": -0.59
+        "expectancy_pct": -0.57
       }
     },
     {
@@ -153,7 +153,7 @@
       },
       "test": {
         "entries": 41,
-        "expectancy_pct": -0.63
+        "expectancy_pct": -0.6
       }
     },
     {
@@ -179,7 +179,7 @@
       },
       "test": {
         "entries": 40,
-        "expectancy_pct": -0.26
+        "expectancy_pct": -0.23
       }
     },
     {
@@ -257,7 +257,7 @@
       },
       "test": {
         "entries": 35,
-        "expectancy_pct": 0.72
+        "expectancy_pct": 0.7
       }
     },
     {
@@ -598,8 +598,8 @@
         "expectancy_pct": 1.67,
         "mdd_pct": -7.76,
         "avg_hold_days": 9.5,
-        "bench_pct": -7.14,
-        "excess_pct": 8.81,
+        "bench_pct": -6.6,
+        "excess_pct": 8.27,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1368,12 +1368,12 @@
       "buy1": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -0.57,
-        "expectancy_pct": -0.57,
-        "mdd_pct": -7.73,
+        "avg_ret_pct": -0.77,
+        "expectancy_pct": -0.77,
+        "mdd_pct": -7.91,
         "avg_hold_days": 17.0,
-        "bench_pct": 3.47,
-        "excess_pct": -4.04,
+        "bench_pct": 4.68,
+        "excess_pct": -5.45,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1494,8 +1494,8 @@
         "expectancy_pct": 2.6,
         "mdd_pct": -4.76,
         "avg_hold_days": 3.7,
-        "bench_pct": 1.69,
-        "excess_pct": 0.91,
+        "bench_pct": 1.88,
+        "excess_pct": 0.72,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1790,12 +1790,12 @@
       "buy1": {
         "entries": 2,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -4.26,
-        "expectancy_pct": -4.26,
-        "mdd_pct": -10.39,
+        "avg_ret_pct": -4.57,
+        "expectancy_pct": -4.57,
+        "mdd_pct": -10.97,
         "avg_hold_days": 9.5,
-        "bench_pct": 1.56,
-        "excess_pct": -5.82,
+        "bench_pct": 2.17,
+        "excess_pct": -6.74,
         "confidence": "낮음"
       },
       "buy2": {

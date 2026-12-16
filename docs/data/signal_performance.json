@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T09:38:13+09:00",
+  "generated_at": "2026-12-16T10:08:08+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 155,
+    "tracked": 160,
     "evaluated_5d": 15,
     "hit_rate_5d_pct": 6.7,
     "avg_ret_5d_pct": -4.91
@@ -286,6 +286,17 @@
   "journal": [
     {
       "date": "2026-12-16",
+      "ticker": "112040.KQ",
+      "code": "112040",
+      "name": "위메이드",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 16310.0,
+      "score": 7,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
       "ticker": "PG",
       "code": "PG",
       "name": "Procter & Gamble",
@@ -440,6 +451,39 @@
     },
     {
       "date": "2026-12-16",
+      "ticker": "HON",
+      "code": "HON",
+      "name": "Honeywell",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 224.17,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "ABBV",
+      "code": "ABBV",
+      "name": "AbbVie",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 286.58,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "GE",
+      "code": "GE",
+      "name": "GE Aerospace",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 338.4,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
       "ticker": "068270.KS",
       "code": "068270",
       "name": "셀트리온",
@@ -447,6 +491,17 @@
       "source": "buyline_hit",
       "entry_price": 215000.0,
       "score": 4,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 30050.0,
+      "score": 2,
       "origin": "live"
     },
     {
@@ -2037,7 +2092,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 68,
+      "count": 71,
       "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
@@ -2067,7 +2122,7 @@
       "avg_excess_20d_pct": null
     },
     "7": {
-      "count": 2,
+      "count": 3,
       "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
@@ -2143,6 +2198,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "HON": {
+      "name": "Honeywell",
+      "market": "US",
+      "count": 5,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "LLY": {
       "name": "Eli Lilly",
       "market": "US",
@@ -2179,8 +2243,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "HON": {
-      "name": "Honeywell",
+    "SBUX": {
+      "name": "Starbucks",
       "market": "US",
       "count": 4,
       "evaluated_5d": 1,
@@ -2188,11 +2252,11 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "SBUX": {
-      "name": "Starbucks",
-      "market": "US",
+    "035720": {
+      "name": "카카오",
+      "market": "KR",
       "count": 4,
-      "evaluated_5d": 1,
+      "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -2209,6 +2273,15 @@
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
+      "count": 4,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "GE": {
+      "name": "GE Aerospace",
+      "market": "US",
       "count": 4,
       "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
@@ -2251,8 +2324,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "035720": {
-      "name": "카카오",
+    "042660": {
+      "name": "한화오션",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 0,
@@ -2260,9 +2333,9 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "042660": {
-      "name": "한화오션",
-      "market": "KR",
+    "ABBV": {
+      "name": "AbbVie",
+      "market": "US",
       "count": 3,
       "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
@@ -2280,15 +2353,6 @@
     },
     "COST": {
       "name": "Costco",
-      "market": "US",
-      "count": 3,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "GE": {
-      "name": "GE Aerospace",
       "market": "US",
       "count": 3,
       "evaluated_5d": 0,
@@ -2434,15 +2498,6 @@
     "277810": {
       "name": "레인보우로보틱스",
       "market": "KR",
-      "count": 2,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "ABBV": {
-      "name": "AbbVie",
-      "market": "US",
       "count": 2,
       "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
