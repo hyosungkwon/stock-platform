@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T09:12:16+09:00",
+  "generated_at": "2026-12-16T09:38:13+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 10,
-      "hit_rate_pct": 10.0,
-      "avg_ret_pct": -4.7,
-      "avg_bench_pct": -4.49,
-      "avg_excess_pct": -0.21
+      "count": 15,
+      "hit_rate_pct": 6.7,
+      "avg_ret_pct": -4.91,
+      "avg_bench_pct": -4.98,
+      "avg_excess_pct": 0.07
     },
     "10d": {
       "count": 0,
@@ -35,18 +35,18 @@
     }
   },
   "live_summary": {
-    "tracked": 151,
-    "evaluated_5d": 10,
-    "hit_rate_5d_pct": 10.0,
-    "avg_ret_5d_pct": -4.7
+    "tracked": 155,
+    "evaluated_5d": 15,
+    "hit_rate_5d_pct": 6.7,
+    "avg_ret_5d_pct": -4.91
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 10,
-      "hit_rate_5d_pct": 10.0,
-      "avg_ret_5d_pct": -4.7,
-      "avg_excess_5d_pct": -0.21
+      "count": 15,
+      "hit_rate_5d_pct": 6.7,
+      "avg_ret_5d_pct": -4.91,
+      "avg_excess_5d_pct": 0.07
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -57,6 +57,81 @@
     }
   },
   "recent": [
+    {
+      "date": "2026-12-09",
+      "ticker": "011200.KS",
+      "code": "011200",
+      "name": "HMM",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 24900.0,
+      "score": 7,
+      "ret_5d": -10.44,
+      "excess_5d": -4.48,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 214000.0,
+      "score": 6,
+      "ret_5d": -1.64,
+      "excess_5d": 4.32,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
+      "ticker": "012750.KS",
+      "code": "012750",
+      "name": "에스원",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 108100.0,
+      "score": 6,
+      "ret_5d": -5.46,
+      "excess_5d": 0.5,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 47500.0,
+      "score": 5,
+      "ret_5d": -2.84,
+      "excess_5d": 3.12,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-09",
+      "ticker": "326030.KS",
+      "code": "326030",
+      "name": "SK바이오팜",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 90200.0,
+      "score": 5,
+      "ret_5d": -6.21,
+      "excess_5d": -0.25,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
     {
       "date": "2026-12-08",
       "ticker": "SBUX",
@@ -316,6 +391,50 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 639.88,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "068270.KS",
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 209000.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "V",
+      "code": "V",
+      "name": "Visa",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 417.06,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "IBM",
+      "code": "IBM",
+      "name": "IBM",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 265.64,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "CMCSA",
+      "code": "CMCSA",
+      "name": "Comcast",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 25.79,
       "score": 5,
       "origin": "live"
     },
@@ -1604,7 +1723,10 @@
       "source": "buy_signal",
       "entry_price": 24900.0,
       "score": 7,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -10.44,
+      "bench_5d": -5.96,
+      "excess_5d": -4.48
     },
     {
       "date": "2026-12-09",
@@ -1681,7 +1803,10 @@
       "source": "buy_signal",
       "entry_price": 214000.0,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -1.64,
+      "bench_5d": -5.96,
+      "excess_5d": 4.32
     },
     {
       "date": "2026-12-09",
@@ -1692,7 +1817,10 @@
       "source": "buy_signal",
       "entry_price": 108100.0,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -5.46,
+      "bench_5d": -5.96,
+      "excess_5d": 0.5
     },
     {
       "date": "2026-12-09",
@@ -1703,7 +1831,10 @@
       "source": "buy_signal",
       "entry_price": 47500.0,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -2.84,
+      "bench_5d": -5.96,
+      "excess_5d": 3.12
     },
     {
       "date": "2026-12-09",
@@ -1736,7 +1867,10 @@
       "source": "buy_signal",
       "entry_price": 90200.0,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -6.21,
+      "bench_5d": -5.96,
+      "excess_5d": -0.25
     },
     {
       "date": "2026-12-09",
@@ -1903,8 +2037,8 @@
   ],
   "by_score": {
     "5": {
-      "count": 64,
-      "evaluated_5d": 0,
+      "count": 68,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "avg_excess_5d_pct": null,
@@ -1919,10 +2053,10 @@
     },
     "6": {
       "count": 58,
-      "evaluated_5d": 10,
-      "hit_rate_5d_pct": 10.0,
-      "avg_ret_5d_pct": -4.7,
-      "avg_excess_5d_pct": -0.21,
+      "evaluated_5d": 12,
+      "hit_rate_5d_pct": 8.3,
+      "avg_ret_5d_pct": -4.51,
+      "avg_excess_5d_pct": 0.23,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -1934,7 +2068,7 @@
     },
     "7": {
       "count": 2,
-      "evaluated_5d": 0,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "avg_excess_5d_pct": null,
@@ -1968,13 +2102,22 @@
       "name": "현대글로비스",
       "market": "KR",
       "count": 7,
-      "evaluated_5d": 1,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
     },
     "068270": {
       "name": "셀트리온",
+      "market": "KR",
+      "count": 7,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "012750": {
+      "name": "에스원",
       "market": "KR",
       "count": 6,
       "evaluated_5d": 1,
@@ -1991,11 +2134,11 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "012750": {
-      "name": "에스원",
+    "011200": {
+      "name": "HMM",
       "market": "KR",
-      "count": 6,
-      "evaluated_5d": 0,
+      "count": 5,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -2009,9 +2152,9 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "011200": {
-      "name": "HMM",
-      "market": "KR",
+    "CMCSA": {
+      "name": "Comcast",
+      "market": "US",
       "count": 5,
       "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
@@ -2020,6 +2163,15 @@
     },
     "TGT": {
       "name": "Target",
+      "market": "US",
+      "count": 5,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "V": {
+      "name": "Visa",
       "market": "US",
       "count": 5,
       "evaluated_5d": 0,
@@ -2063,26 +2215,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "CMCSA": {
-      "name": "Comcast",
-      "market": "US",
-      "count": 4,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "MA": {
       "name": "Mastercard",
-      "market": "US",
-      "count": 4,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "V": {
-      "name": "Visa",
       "market": "US",
       "count": 4,
       "evaluated_5d": 0,
@@ -2162,6 +2296,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "IBM": {
+      "name": "IBM",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "LMT": {
       "name": "Lockheed Martin",
       "market": "US",
@@ -2185,6 +2328,24 @@
       "market": "US",
       "count": 3,
       "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035900": {
+      "name": "JYP Ent.",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "326030": {
+      "name": "SK바이오팜",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -2252,15 +2413,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "035900": {
-      "name": "JYP Ent.",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "036460": {
       "name": "한국가스공사",
       "market": "KR",
@@ -2288,15 +2440,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "326030": {
-      "name": "SK바이오팜",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "ABBV": {
       "name": "AbbVie",
       "market": "US",
@@ -2308,15 +2451,6 @@
     },
     "COP": {
       "name": "ConocoPhillips",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "DHR": {
-      "name": "Danaher",
       "market": "US",
       "count": 2,
       "evaluated_5d": 0,
