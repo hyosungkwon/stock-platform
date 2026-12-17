@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T09:07:55+09:00",
+  "generated_at": "2026-12-17T09:17:36+09:00",
   "initial_capital_krw": 10000000,
   "points": [
     {
@@ -113,13 +113,13 @@
     },
     {
       "date": "2026-12-17",
-      "sim_total_krw": 10006947,
-      "return_pct": 0.07,
+      "sim_total_krw": 10005524,
+      "return_pct": 0.06,
       "realized_pnl_krw": -24959,
-      "unrealized_pnl_krw": -49181,
-      "other_pnl_krw": 81087,
+      "unrealized_pnl_krw": -49164,
+      "other_pnl_krw": 79647,
       "sim_cash_krw": 1622383,
-      "sim_stock_krw": 8384564,
+      "sim_stock_krw": 8383141,
       "positions": 5,
       "closed_trades": 3
     }

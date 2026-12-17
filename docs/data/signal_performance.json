@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T09:07:55+09:00",
+  "generated_at": "2026-12-17T09:17:36+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 174,
+    "tracked": 176,
     "evaluated_5d": 25,
     "hit_rate_5d_pct": 4.0,
     "avg_ret_5d_pct": -5.7
@@ -396,6 +396,17 @@
     },
     {
       "date": "2026-12-17",
+      "ticker": "000660.KS",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 1176000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
       "ticker": "035720.KS",
       "code": "035720",
       "name": "카카오",
@@ -414,6 +425,17 @@
       "source": "buyline_hit",
       "entry_price": 147700.0,
       "score": -2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "005930.KS",
+      "code": "005930",
+      "name": "삼성전자",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 174000.0,
+      "score": -3,
       "origin": "live"
     },
     {
@@ -2544,6 +2566,24 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "005930": {
+      "name": "삼성전자",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "012450": {
       "name": "한화에어로스페이스",
       "market": "KR",
@@ -2639,24 +2679,6 @@
       "market": "US",
       "count": 2,
       "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "000660": {
-      "name": "SK하이닉스",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "005930": {
-      "name": "삼성전자",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
