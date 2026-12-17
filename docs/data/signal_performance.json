@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T14:40:12+09:00",
+  "generated_at": "2026-12-17T15:08:12+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 183,
+    "tracked": 184,
     "evaluated_5d": 38,
     "hit_rate_5d_pct": 10.5,
     "avg_ret_5d_pct": -4.67
@@ -446,6 +446,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 181900.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "112040.KQ",
+      "code": "112040",
+      "name": "위메이드",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 15700.0,
       "score": 5,
       "origin": "live"
     },
@@ -2414,7 +2425,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 83,
+      "count": 84,
       "evaluated_5d": 8,
       "hit_rate_5d_pct": 0.0,
       "avg_ret_5d_pct": -5.9,
