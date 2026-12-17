@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T09:38:37+09:00",
+  "generated_at": "2026-12-17T10:08:33+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 177,
+    "tracked": 180,
     "evaluated_5d": 38,
     "hit_rate_5d_pct": 10.5,
     "avg_ret_5d_pct": -4.67
@@ -319,6 +319,28 @@
     },
     {
       "date": "2026-12-17",
+      "ticker": "DIS",
+      "code": "DIS",
+      "name": "Disney",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 129.72,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "LMT",
+      "code": "LMT",
+      "name": "Lockheed Martin",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 588.22,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
       "ticker": "RTX",
       "code": "RTX",
       "name": "RTX",
@@ -402,6 +424,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 558000.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "MA",
+      "code": "MA",
+      "name": "Mastercard",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 639.88,
       "score": 5,
       "origin": "live"
     },
@@ -2348,7 +2381,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 81,
+      "count": 82,
       "evaluated_5d": 8,
       "hit_rate_5d_pct": 0.0,
       "avg_ret_5d_pct": -5.9,
@@ -2363,7 +2396,7 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 61,
+      "count": 63,
       "evaluated_5d": 23,
       "hit_rate_5d_pct": 8.7,
       "avg_ret_5d_pct": -4.96,
@@ -2508,6 +2541,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "MA": {
+      "name": "Mastercard",
+      "market": "US",
+      "count": 5,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "SBUX": {
       "name": "Starbucks",
       "market": "US",
@@ -2562,8 +2604,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "MA": {
-      "name": "Mastercard",
+    "LMT": {
+      "name": "Lockheed Martin",
       "market": "US",
       "count": 4,
       "evaluated_5d": 0,
@@ -2618,6 +2660,15 @@
     },
     "COST": {
       "name": "Costco",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "DIS": {
+      "name": "Disney",
       "market": "US",
       "count": 3,
       "evaluated_5d": 1,
@@ -2688,15 +2739,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "LMT": {
-      "name": "Lockheed Martin",
-      "market": "US",
-      "count": 3,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "035900": {
       "name": "JYP Ent.",
       "market": "KR",
@@ -2735,15 +2777,6 @@
     },
     "COP": {
       "name": "ConocoPhillips",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "DIS": {
-      "name": "Disney",
       "market": "US",
       "count": 2,
       "evaluated_5d": 1,
