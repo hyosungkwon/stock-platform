@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T10:08:33+09:00",
+  "generated_at": "2026-12-17T10:38:24+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 180,
+    "tracked": 181,
     "evaluated_5d": 38,
     "hit_rate_5d_pct": 10.5,
     "avg_ret_5d_pct": -4.67
@@ -458,6 +458,17 @@
       "source": "buyline_hit",
       "entry_price": 29500.0,
       "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "012450.KS",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 638000.0,
+      "score": -1,
       "origin": "live"
     },
     {
@@ -2577,6 +2588,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "012450": {
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
@@ -2690,15 +2710,6 @@
       "market": "US",
       "count": 3,
       "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "012450": {
-      "name": "한화에어로스페이스",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
