@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T10:38:24+09:00",
+  "generated_at": "2026-12-17T11:08:10+09:00",
   "watchlist_updated_at": "2026-12-17T09:15:18+09:00",
   "counts": {
     "signals": 200,
@@ -14,7 +14,7 @@
     "sim_positions": 5,
     "sim_orders_pending": 0,
     "montecarlo": 21,
-    "rsi2_signals": 6
+    "rsi2_signals": 5
   },
   "files": [
     "meta.json",
