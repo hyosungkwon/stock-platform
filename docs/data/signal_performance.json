@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T13:38:12+09:00",
+  "generated_at": "2026-12-17T14:08:14+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 181,
+    "tracked": 183,
     "evaluated_5d": 38,
     "hit_rate_5d_pct": 10.5,
     "avg_ret_5d_pct": -4.67
@@ -440,6 +440,17 @@
     },
     {
       "date": "2026-12-17",
+      "ticker": "003670.KS",
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 181900.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
       "ticker": "000660.KS",
       "code": "000660",
       "name": "SK하이닉스",
@@ -457,6 +468,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 29500.0,
+      "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "329180.KS",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 258500.0,
       "score": 0,
       "origin": "live"
     },
@@ -2392,7 +2414,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 82,
+      "count": 83,
       "evaluated_5d": 8,
       "hit_rate_5d_pct": 0.0,
       "avg_ret_5d_pct": -5.9,
@@ -2804,8 +2826,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "032640": {
-      "name": "LG유플러스",
+    "003670": {
+      "name": "포스코퓨처엠",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 0,
