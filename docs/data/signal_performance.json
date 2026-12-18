@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T11:08:08+09:00",
+  "generated_at": "2026-12-18T11:38:28+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 204,
+    "tracked": 205,
     "evaluated_5d": 73,
     "hit_rate_5d_pct": 15.1,
     "avg_ret_5d_pct": -4.17
@@ -435,6 +435,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 71800.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "020150.KS",
+      "code": "020150",
+      "name": "롯데에너지머티리얼즈",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 47450.0,
       "score": 5,
       "origin": "live"
     },
@@ -2750,7 +2761,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 96,
+      "count": 97,
       "evaluated_5d": 25,
       "hit_rate_5d_pct": 8.0,
       "avg_ret_5d_pct": -4.74,
