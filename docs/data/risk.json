@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T14:38:19+09:00",
+  "generated_at": "2026-12-18T15:08:15+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-18T14:38:19+09:00",
-    "signals_generated_at": "2026-12-18T14:38:19+09:00"
+    "sim_generated_at": "2026-12-18T15:08:15+09:00",
+    "signals_generated_at": "2026-12-18T15:08:15+09:00"
   },
   "totals": {
-    "sim_total_krw": 10273888,
+    "sim_total_krw": 10263311,
     "cash_krw": 1622383,
     "cash_pct": 15.8,
     "stock_pct": 84.2,
-    "usdkrw": 1342.15
+    "usdkrw": 1343.08
   },
   "exposure": {
     "by_market": {
@@ -18,14 +18,14 @@
       "US": 37.1
     },
     "by_currency": {
-      "KRW": 68.8,
-      "USD": 31.2
+      "KRW": 68.7,
+      "USD": 31.3
     },
     "by_sector": {
       "건설": 22.5,
       "물류": 20.7,
-      "결제": 19.7,
-      "엔터": 19.7,
+      "결제": 19.8,
+      "엔터": 19.6,
       "소비재": 17.4
     },
     "hhi_sector": 0.2014,
@@ -33,7 +33,7 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 23.3,
+    "portfolio_annual_pct": 23.2,
     "positions": {
       "028050.KS": 69.0,
       "086280.KS": 51.4,
@@ -45,13 +45,13 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 205478,
+    "budget_krw": 205266,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 63830.0,
-        "stop_distance_pct": 11.72,
+        "stop_price": 63820.0,
+        "stop_distance_pct": 11.48,
         "allowed_shares": 24,
         "shares": 27,
         "diff_shares": -3,
@@ -80,11 +80,11 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 44540.0,
-        "stop_distance_pct": 3.07,
-        "allowed_shares": 145,
+        "stop_price": 44504.0,
+        "stop_distance_pct": 2.72,
+        "allowed_shares": 164,
         "shares": 37,
-        "diff_shares": 108,
+        "diff_shares": 127,
         "verdict": "room"
       },
       {
@@ -106,22 +106,13 @@
       "action": "확대",
       "current_pct": 15.8,
       "target_pct": 20.0,
-      "delta_krw": 432395,
+      "delta_krw": 430279,
       "text": "현금 15.8% → 20.0% (확대 43만원)"
-    },
-    {
-      "ticker": "028050.KS",
-      "name": "삼성E&A",
-      "action": "축소",
-      "current_pct": 19.0,
-      "target_pct": 16.0,
-      "delta_krw": -308278,
-      "text": "삼성E&A 19.0% → 16.0% (축소 31만원)"
     }
   ],
   "summary_lines": [
     "현금 15.8% · 국내 63% · 건설 22%",
-    "포트폴리오 변동성 23.3%/년",
+    "포트폴리오 변동성 23.2%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
