@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T09:08:18+09:00",
+  "generated_at": "2026-12-18T09:13:12+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 193,
+    "tracked": 197,
     "evaluated_5d": 53,
     "hit_rate_5d_pct": 11.3,
     "avg_ret_5d_pct": -4.65
@@ -370,6 +370,50 @@
       "source": "buy_signal",
       "entry_price": 25.54,
       "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "012330.KS",
+      "code": "012330",
+      "name": "현대모비스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 390000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "034020.KS",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 48800.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "329180.KS",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 259000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "042660.KS",
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 51600.0,
+      "score": 0,
       "origin": "live"
     },
     {
@@ -2774,6 +2818,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "042660": {
+      "name": "한화오션",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "097950": {
       "name": "CJ제일제당",
       "market": "KR",
@@ -2882,8 +2935,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "042660": {
-      "name": "한화오션",
+    "034020": {
+      "name": "두산에너빌리티",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 1,
@@ -2920,6 +2973,15 @@
     },
     "112040": {
       "name": "위메이드",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "329180": {
+      "name": "HD현대중공업",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 0,
@@ -2965,24 +3027,6 @@
     },
     "010120": {
       "name": "LS ELECTRIC",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "034020": {
-      "name": "두산에너빌리티",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "326030": {
-      "name": "SK바이오팜",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 1,
