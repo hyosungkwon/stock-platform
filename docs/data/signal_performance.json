@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T12:38:24+09:00",
+  "generated_at": "2026-12-21T13:08:11+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 227,
+    "tracked": 228,
     "evaluated_5d": 99,
     "hit_rate_5d_pct": 19.2,
     "avg_ret_5d_pct": -3.47
@@ -424,6 +424,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 48450.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "277810.KQ",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 547000.0,
       "score": 5,
       "origin": "live"
     },
@@ -3081,7 +3092,7 @@
   ],
   "by_score": {
     "5": {
-      "count": 102,
+      "count": 103,
       "evaluated_5d": 38,
       "hit_rate_5d_pct": 21.1,
       "avg_ret_5d_pct": -3.77,
@@ -3295,6 +3306,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "277810": {
+      "name": "레인보우로보틱스",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "SBUX": {
       "name": "Starbucks",
       "market": "US",
@@ -3396,15 +3416,6 @@
     },
     "035420": {
       "name": "NAVER",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "277810": {
-      "name": "레인보우로보틱스",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 0,
