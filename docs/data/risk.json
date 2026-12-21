@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T10:38:19+09:00",
+  "generated_at": "2026-12-21T11:08:21+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-21T10:38:19+09:00",
-    "signals_generated_at": "2026-12-21T10:38:19+09:00"
+    "sim_generated_at": "2026-12-21T11:08:21+09:00",
+    "signals_generated_at": "2026-12-21T11:08:21+09:00"
   },
   "totals": {
-    "sim_total_krw": 10358259,
+    "sim_total_krw": 10375176,
     "cash_krw": 1622383,
-    "cash_pct": 15.7,
-    "stock_pct": 84.3,
-    "usdkrw": 1339.58
+    "cash_pct": 15.6,
+    "stock_pct": 84.4,
+    "usdkrw": 1339.38
   },
   "exposure": {
     "by_market": {
@@ -33,10 +33,10 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 23.1,
+    "portfolio_annual_pct": 23.2,
     "positions": {
       "028050.KS": 68.3,
-      "086280.KS": 50.8,
+      "086280.KS": 50.9,
       "V": 23.2,
       "035900.KQ": 58.4,
       "MCD": 23.1
@@ -45,13 +45,13 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 207165,
+    "budget_krw": 207504,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 64700.0,
-        "stop_distance_pct": 11.85,
+        "stop_price": 64710.0,
+        "stop_distance_pct": 12.08,
         "allowed_shares": 23,
         "shares": 27,
         "diff_shares": -4,
@@ -60,11 +60,11 @@
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 211830.0,
-        "stop_distance_pct": 6.06,
-        "allowed_shares": 15,
+        "stop_price": 211905.0,
+        "stop_distance_pct": 6.65,
+        "allowed_shares": 13,
         "shares": 8,
-        "diff_shares": 7,
+        "diff_shares": 5,
         "verdict": "room"
       },
       {
@@ -104,24 +104,24 @@
       "ticker": "CASH",
       "name": "현금",
       "action": "확대",
-      "current_pct": 15.7,
+      "current_pct": 15.6,
       "target_pct": 20.0,
-      "delta_krw": 449269,
-      "text": "현금 15.7% → 20.0% (확대 45만원)"
+      "delta_krw": 452652,
+      "text": "현금 15.6% → 20.0% (확대 45만원)"
     },
     {
       "ticker": "028050.KS",
       "name": "삼성E&A",
       "action": "축소",
-      "current_pct": 19.1,
+      "current_pct": 19.2,
       "target_pct": 16.0,
-      "delta_krw": -324479,
-      "text": "삼성E&A 19.1% → 16.0% (축소 32만원)"
+      "delta_krw": -327172,
+      "text": "삼성E&A 19.2% → 16.0% (축소 33만원)"
     }
   ],
   "summary_lines": [
-    "현금 15.7% · 국내 63% · 건설 23%",
-    "포트폴리오 변동성 23.1%/년",
+    "현금 15.6% · 국내 63% · 건설 23%",
+    "포트폴리오 변동성 23.2%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
