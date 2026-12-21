@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T07:44:12+09:00",
+  "generated_at": "2026-12-21T09:08:29+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-21T07:44:12+09:00",
-    "signals_generated_at": "2026-12-21T07:44:12+09:00"
+    "sim_generated_at": "2026-12-21T09:08:29+09:00",
+    "signals_generated_at": "2026-12-21T09:08:29+09:00"
   },
   "totals": {
-    "sim_total_krw": 10280185,
+    "sim_total_krw": 10275862,
     "cash_krw": 1622383,
     "cash_pct": 15.8,
     "stock_pct": 84.2,
-    "usdkrw": 1344.27
+    "usdkrw": 1342.48
   },
   "exposure": {
     "by_market": {
@@ -22,18 +22,18 @@
       "USD": 31.6
     },
     "by_sector": {
-      "건설": 22.3,
+      "건설": 22.4,
       "물류": 20.6,
       "결제": 19.9,
       "엔터": 19.6,
-      "소비재": 17.6
+      "소비재": 17.5
     },
-    "hhi_sector": 0.2012,
+    "hhi_sector": 0.2013,
     "sector_top": "건설"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 23.0,
+    "portfolio_annual_pct": 23.1,
     "positions": {
       "028050.KS": 68.8,
       "086280.KS": 51.2,
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 205604,
+    "budget_krw": 205517,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -82,9 +82,9 @@
         "name": "JYP Ent.",
         "stop_price": 44504.0,
         "stop_distance_pct": 2.72,
-        "allowed_shares": 165,
+        "allowed_shares": 164,
         "shares": 37,
-        "diff_shares": 128,
+        "diff_shares": 127,
         "verdict": "room"
       },
       {
@@ -106,13 +106,13 @@
       "action": "확대",
       "current_pct": 15.8,
       "target_pct": 20.0,
-      "delta_krw": 433654,
+      "delta_krw": 432789,
       "text": "현금 15.8% → 20.0% (확대 43만원)"
     }
   ],
   "summary_lines": [
     "현금 15.8% · 국내 62% · 건설 22%",
-    "포트폴리오 변동성 23.0%/년",
+    "포트폴리오 변동성 23.1%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
