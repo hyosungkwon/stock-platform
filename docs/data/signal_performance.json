@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T09:08:29+09:00",
+  "generated_at": "2026-12-21T09:13:14+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -35,7 +35,7 @@
     }
   },
   "live_summary": {
-    "tracked": 220,
+    "tracked": 224,
     "evaluated_5d": 90,
     "hit_rate_5d_pct": 18.9,
     "avg_ret_5d_pct": -3.64
@@ -414,6 +414,50 @@
       "source": "buyline_hit",
       "entry_price": 211500.0,
       "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "034020.KS",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 50400.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "012330.KS",
+      "code": "012330",
+      "name": "현대모비스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 412000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 150900.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "035720.KS",
+      "code": "035720",
+      "name": "카카오",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 29250.0,
+      "score": 0,
       "origin": "live"
     },
     {
@@ -3110,6 +3154,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "035720": {
+      "name": "카카오",
+      "market": "KR",
+      "count": 6,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "AMGN": {
       "name": "Amgen",
       "market": "US",
@@ -3173,15 +3226,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "035720": {
-      "name": "카카오",
-      "market": "KR",
-      "count": 5,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "MA": {
       "name": "Mastercard",
       "market": "US",
@@ -3236,6 +3280,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "034020": {
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
@@ -3265,6 +3318,24 @@
     },
     "003670": {
       "name": "포스코퓨처엠",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "012330": {
+      "name": "현대모비스",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035420": {
+      "name": "NAVER",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 0,
@@ -3326,15 +3397,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "034020": {
-      "name": "두산에너빌리티",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "267260": {
       "name": "HD현대일렉트릭",
       "market": "KR",
@@ -3349,24 +3411,6 @@
       "market": "US",
       "count": 3,
       "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "012330": {
-      "name": "현대모비스",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "035420": {
-      "name": "NAVER",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 0,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
