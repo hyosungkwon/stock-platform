@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T10:08:31+09:00",
-  "usdkrw": 1341.98,
+  "generated_at": "2026-12-21T10:10:13+09:00",
+  "usdkrw": 1341.58,
   "indices": [
     {
       "key": "KOSPI",
       "symbol": "^KS11",
       "name": "KOSPI",
       "unit": "pt",
-      "price": 5186.74,
-      "change_pct_1d": 0.7,
-      "change_pct_1w": 1.08
+      "price": 5183.11,
+      "change_pct_1d": 0.63,
+      "change_pct_1w": 1.01
     },
     {
       "key": "KOSDAQ",
       "symbol": "^KQ11",
       "name": "KOSDAQ",
       "unit": "pt",
-      "price": 759.31,
-      "change_pct_1d": 1.66,
-      "change_pct_1w": 3.42
+      "price": 759.83,
+      "change_pct_1d": 1.73,
+      "change_pct_1w": 3.5
     },
     {
       "key": "SP500",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1341.98,
-      "change_pct_1d": 0.24,
-      "change_pct_1w": 1.41
+      "price": 1341.58,
+      "change_pct_1d": 0.21,
+      "change_pct_1w": 1.38
     },
     {
       "key": "VIX",
@@ -68,18 +68,18 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1341.98,
+    "usdkrw": 1341.58,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 46.6,
+      "index_rsi": 46.5,
       "index_ma_above": false,
-      "description": "KOSPI 중립 (RSI 47, 주간 1.1%)"
+      "description": "KOSPI 중립 (RSI 46, 주간 1.0%)"
     },
     "KOSDAQ": {
       "trend": "neutral",
-      "index_rsi": 56.8,
+      "index_rsi": 56.9,
       "index_ma_above": false,
-      "description": "KOSDAQ 중립 (RSI 57, 주간 3.4%)"
+      "description": "KOSDAQ 중립 (RSI 57, 주간 3.5%)"
     },
     "SPY": {
       "trend": "neutral",
@@ -185,20 +185,20 @@
         "code": "005380",
         "name": "현대차",
         "sector": "자동차",
-        "price": 295000.0,
-        "d1": 8.26,
-        "w1": 8.86,
-        "m1": 20.35
+        "price": 294000.0,
+        "d1": 7.89,
+        "w1": 8.49,
+        "m1": 19.95
       },
       {
         "ticker": "000270.KS",
         "code": "000270",
         "name": "기아",
         "sector": "자동차",
-        "price": 102400.0,
-        "d1": 6.33,
-        "w1": 3.02,
-        "m1": 18.52
+        "price": 101700.0,
+        "d1": 5.61,
+        "w1": 2.31,
+        "m1": 17.71
       },
       {
         "ticker": "003550.KS",
@@ -211,6 +211,16 @@
         "m1": 28.78
       },
       {
+        "ticker": "035720.KS",
+        "code": "035720",
+        "name": "카카오",
+        "sector": "IT",
+        "price": 30400.0,
+        "d1": 3.93,
+        "w1": -4.55,
+        "m1": 5.01
+      },
+      {
         "ticker": "035420.KS",
         "code": "035420",
         "name": "NAVER",
@@ -221,34 +231,34 @@
         "m1": 4.47
       },
       {
-        "ticker": "035720.KS",
-        "code": "035720",
-        "name": "카카오",
-        "sector": "IT",
-        "price": 30350.0,
-        "d1": 3.76,
-        "w1": -4.71,
-        "m1": 4.84
-      },
-      {
         "ticker": "051910.KS",
         "code": "051910",
         "name": "LG화학",
         "sector": "화학",
-        "price": 273000.0,
-        "d1": 2.25,
-        "w1": 4.4,
-        "m1": 41.74
+        "price": 272000.0,
+        "d1": 1.87,
+        "w1": 4.02,
+        "m1": 41.23
+      },
+      {
+        "ticker": "105560.KS",
+        "code": "105560",
+        "name": "KB금융",
+        "sector": "금융",
+        "price": 139900.0,
+        "d1": 1.75,
+        "w1": -3.05,
+        "m1": -2.64
       },
       {
         "ticker": "373220.KS",
         "code": "373220",
         "name": "LG에너지솔루션",
         "sector": "2차전지",
-        "price": 359000.0,
-        "d1": 1.84,
-        "w1": 3.76,
-        "m1": 23.16
+        "price": 358500.0,
+        "d1": 1.7,
+        "w1": 3.61,
+        "m1": 22.98
       },
       {
         "ticker": "005490.KS",
@@ -259,16 +269,6 @@
         "d1": 1.64,
         "w1": 0.36,
         "m1": 15.78
-      },
-      {
-        "ticker": "105560.KS",
-        "code": "105560",
-        "name": "KB금융",
-        "sector": "금융",
-        "price": 139600.0,
-        "d1": 1.53,
-        "w1": -3.26,
-        "m1": -2.85
       },
       {
         "ticker": "000810.KS",
@@ -285,50 +285,50 @@
         "code": "055550",
         "name": "신한지주",
         "sector": "금융",
-        "price": 83300.0,
-        "d1": 0.85,
-        "w1": -3.7,
-        "m1": 1.22
+        "price": 83400.0,
+        "d1": 0.97,
+        "w1": -3.58,
+        "m1": 1.34
       },
       {
         "ticker": "005930.KS",
         "code": "005930",
         "name": "삼성전자",
         "sector": "반도체",
-        "price": 178300.0,
-        "d1": 0.11,
-        "w1": 1.6,
-        "m1": 0.45
+        "price": 178100.0,
+        "d1": 0.0,
+        "w1": 1.48,
+        "m1": 0.34
       },
       {
         "ticker": "000660.KS",
         "code": "000660",
         "name": "SK하이닉스",
         "sector": "반도체",
-        "price": 1214000.0,
-        "d1": -0.9,
-        "w1": 1.93,
-        "m1": 14.06
-      },
-      {
-        "ticker": "207940.KS",
-        "code": "207940",
-        "name": "삼성바이오",
-        "sector": "바이오",
-        "price": 1359000.0,
-        "d1": -1.31,
-        "w1": -10.59,
-        "m1": 5.51
+        "price": 1212000.0,
+        "d1": -1.06,
+        "w1": 1.76,
+        "m1": 13.87
       },
       {
         "ticker": "068270.KS",
         "code": "068270",
         "name": "셀트리온",
         "sector": "바이오",
-        "price": 208500.0,
-        "d1": -1.42,
-        "w1": -7.95,
-        "m1": 3.22
+        "price": 209000.0,
+        "d1": -1.18,
+        "w1": -7.73,
+        "m1": 3.47
+      },
+      {
+        "ticker": "207940.KS",
+        "code": "207940",
+        "name": "삼성바이오",
+        "sector": "바이오",
+        "price": 1358000.0,
+        "d1": -1.38,
+        "w1": -10.66,
+        "m1": 5.43
       }
     ]
   },
@@ -443,12 +443,12 @@
       "name": "레인보우로보틱스",
       "market": "KR",
       "currency": "KRW",
-      "price": 551000,
-      "price_pct_1d": 4.55,
+      "price": 552000,
+      "price_pct_1d": 4.74,
       "final_score": 5,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 45.05
+      "rsi": 45.21
     },
     {
       "ticker": "BRK-B",
