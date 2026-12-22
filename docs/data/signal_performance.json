@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T13:08:41+09:00",
+  "generated_at": "2026-12-22T13:38:33+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 111,
-      "hit_rate_pct": 26.1,
+      "count": 110,
+      "hit_rate_pct": 26.4,
       "avg_ret_pct": -2.39,
-      "avg_bench_pct": 0.32,
-      "avg_excess_pct": -2.71
+      "avg_bench_pct": 0.38,
+      "avg_excess_pct": -2.76
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 111,
-    "hit_rate_5d_pct": 26.1,
+    "evaluated_5d": 110,
+    "hit_rate_5d_pct": 26.4,
     "avg_ret_5d_pct": -2.39
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 86,
-      "hit_rate_5d_pct": 18.6,
-      "avg_ret_5d_pct": -3.54,
-      "avg_excess_5d_pct": -4.24
+      "count": 85,
+      "hit_rate_5d_pct": 18.8,
+      "avg_ret_5d_pct": -3.55,
+      "avg_excess_5d_pct": -4.33
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -534,6 +534,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 442000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "042700.KS",
+      "code": "042700",
+      "name": "한미반도체",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 170100.0,
       "score": 1,
       "origin": "live"
     },
@@ -3242,29 +3253,15 @@
       "ret_5d": -5.46,
       "bench_5d": -5.96,
       "excess_5d": 0.5
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 47500.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -2.84,
-      "bench_5d": -5.96,
-      "excess_5d": 3.12
     }
   ],
   "by_score": {
     "5": {
-      "count": 104,
-      "evaluated_5d": 46,
-      "hit_rate_5d_pct": 23.9,
-      "avg_ret_5d_pct": -3.25,
-      "avg_excess_5d_pct": -4.84,
+      "count": 103,
+      "evaluated_5d": 45,
+      "hit_rate_5d_pct": 24.4,
+      "avg_ret_5d_pct": -3.26,
+      "avg_excess_5d_pct": -5.02,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
