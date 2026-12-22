@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T07:38:25+09:00",
+  "generated_at": "2026-12-22T09:08:35+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-22T07:38:25+09:00",
-    "signals_generated_at": "2026-12-22T07:38:25+09:00"
+    "sim_generated_at": "2026-12-22T09:08:35+09:00",
+    "signals_generated_at": "2026-12-22T09:08:35+09:00"
   },
   "totals": {
-    "sim_total_krw": 10309514,
+    "sim_total_krw": 10312763,
     "cash_krw": 1622383,
     "cash_pct": 15.7,
     "stock_pct": 84.3,
-    "usdkrw": 1332.44
+    "usdkrw": 1333.78
   },
   "exposure": {
     "by_market": {
@@ -18,14 +18,14 @@
       "US": 37.2
     },
     "by_currency": {
-      "KRW": 68.7,
-      "USD": 31.3
+      "KRW": 68.6,
+      "USD": 31.4
     },
     "by_sector": {
-      "건설": 22.4,
+      "건설": 22.5,
       "물류": 20.7,
       "결제": 19.9,
-      "엔터": 19.7,
+      "엔터": 19.6,
       "소비재": 17.3
     },
     "hhi_sector": 0.2014,
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 206190,
+    "budget_krw": 206255,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 15.7,
       "target_pct": 20.0,
-      "delta_krw": 439520,
+      "delta_krw": 440170,
       "text": "현금 15.7% → 20.0% (확대 44만원)"
     }
   ],
