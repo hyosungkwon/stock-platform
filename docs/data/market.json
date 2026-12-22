@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T12:08:16+09:00",
-  "usdkrw": 1337.88,
+  "generated_at": "2026-12-22T12:16:48+09:00",
+  "usdkrw": 1337.68,
   "indices": [
     {
       "key": "KOSPI",
       "symbol": "^KS11",
       "name": "KOSPI",
       "unit": "pt",
-      "price": 5202.36,
-      "change_pct_1d": -1.66,
-      "change_pct_1w": 3.84
+      "price": 5201.86,
+      "change_pct_1d": -1.67,
+      "change_pct_1w": 3.83
     },
     {
       "key": "KOSDAQ",
       "symbol": "^KQ11",
       "name": "KOSDAQ",
       "unit": "pt",
-      "price": 748.78,
-      "change_pct_1d": -1.37,
-      "change_pct_1w": 1.12
+      "price": 747.96,
+      "change_pct_1d": -1.48,
+      "change_pct_1w": 1.0
     },
     {
       "key": "SP500",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1337.88,
-      "change_pct_1d": -0.34,
-      "change_pct_1w": 1.11
+      "price": 1337.68,
+      "change_pct_1d": -0.35,
+      "change_pct_1w": 1.09
     },
     {
       "key": "VIX",
@@ -68,18 +68,18 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1337.88,
+    "usdkrw": 1337.68,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 45.4,
+      "index_rsi": 45.3,
       "index_ma_above": false,
       "description": "KOSPI 중립 (RSI 45, 주간 3.8%)"
     },
     "KOSDAQ": {
       "trend": "neutral",
-      "index_rsi": 53.9,
+      "index_rsi": 53.7,
       "index_ma_above": false,
-      "description": "KOSDAQ 중립 (RSI 54, 주간 1.1%)"
+      "description": "KOSDAQ 중립 (RSI 54, 주간 1.0%)"
     },
     "SPY": {
       "trend": "neutral",
@@ -195,30 +195,40 @@
         "code": "207940",
         "name": "삼성바이오",
         "sector": "바이오",
-        "price": 1410000.0,
-        "d1": 3.3,
-        "w1": -1.05,
-        "m1": 9.47
+        "price": 1409000.0,
+        "d1": 3.22,
+        "w1": -1.12,
+        "m1": 9.39
       },
       {
         "ticker": "068270.KS",
         "code": "068270",
         "name": "셀트리온",
         "sector": "바이오",
-        "price": 212000.0,
-        "d1": 2.17,
-        "w1": -1.4,
-        "m1": 4.95
+        "price": 211500.0,
+        "d1": 1.93,
+        "w1": -1.63,
+        "m1": 4.7
       },
       {
         "ticker": "035720.KS",
         "code": "035720",
         "name": "카카오",
         "sector": "IT",
-        "price": 30750.0,
-        "d1": 1.32,
-        "w1": -1.76,
-        "m1": 6.22
+        "price": 30700.0,
+        "d1": 1.15,
+        "w1": -1.92,
+        "m1": 6.04
+      },
+      {
+        "ticker": "105560.KS",
+        "code": "105560",
+        "name": "KB금융",
+        "sector": "금융",
+        "price": 141300.0,
+        "d1": 0.78,
+        "w1": 5.45,
+        "m1": -1.67
       },
       {
         "ticker": "003550.KS",
@@ -231,14 +241,24 @@
         "m1": 24.94
       },
       {
-        "ticker": "105560.KS",
-        "code": "105560",
-        "name": "KB금융",
+        "ticker": "055550.KS",
+        "code": "055550",
+        "name": "신한지주",
         "sector": "금융",
-        "price": 141100.0,
-        "d1": 0.64,
-        "w1": 5.3,
-        "m1": -1.81
+        "price": 84100.0,
+        "d1": 0.6,
+        "w1": 4.99,
+        "m1": 2.19
+      },
+      {
+        "ticker": "005490.KS",
+        "code": "005490",
+        "name": "POSCO홀딩스",
+        "sector": "철강",
+        "price": 275000.0,
+        "d1": 0.55,
+        "w1": 0.18,
+        "m1": 14.32
       },
       {
         "ticker": "051910.KS",
@@ -249,26 +269,6 @@
         "d1": 0.38,
         "w1": 4.31,
         "m1": 38.37
-      },
-      {
-        "ticker": "005490.KS",
-        "code": "005490",
-        "name": "POSCO홀딩스",
-        "sector": "철강",
-        "price": 274500.0,
-        "d1": 0.37,
-        "w1": 0.0,
-        "m1": 14.11
-      },
-      {
-        "ticker": "055550.KS",
-        "code": "055550",
-        "name": "신한지주",
-        "sector": "금융",
-        "price": 83900.0,
-        "d1": 0.36,
-        "w1": 4.74,
-        "m1": 1.94
       },
       {
         "ticker": "035420.KS",
@@ -305,30 +305,30 @@
         "code": "000810",
         "name": "삼성화재",
         "sector": "보험",
-        "price": 584000.0,
-        "d1": -0.51,
-        "w1": 14.29,
-        "m1": 21.16
+        "price": 583000.0,
+        "d1": -0.68,
+        "w1": 14.09,
+        "m1": 20.95
       },
       {
         "ticker": "005930.KS",
         "code": "005930",
         "name": "삼성전자",
         "sector": "반도체",
-        "price": 181000.0,
-        "d1": -2.48,
-        "w1": 5.42,
-        "m1": 1.97
+        "price": 180900.0,
+        "d1": -2.53,
+        "w1": 5.36,
+        "m1": 1.92
       },
       {
         "ticker": "000660.KS",
         "code": "000660",
         "name": "SK하이닉스",
         "sector": "반도체",
-        "price": 1193000.0,
-        "d1": -4.33,
-        "w1": 3.29,
-        "m1": 12.08
+        "price": 1194000.0,
+        "d1": -4.25,
+        "w1": 3.38,
+        "m1": 12.18
       }
     ]
   },
@@ -365,12 +365,12 @@
       "name": "위메이드",
       "market": "KR",
       "currency": "KRW",
-      "price": 16720,
-      "price_pct_1d": -0.18,
+      "price": 16710,
+      "price_pct_1d": -0.24,
       "final_score": 5,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 65.08
+      "rsi": 64.98
     },
     {
       "ticker": "HON",
@@ -412,19 +412,6 @@
       "rsi": 52.32
     },
     {
-      "ticker": "237690.KQ",
-      "code": "237690",
-      "name": "에스티팜",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 84000,
-      "price_pct_1d": 2.44,
-      "final_score": 4,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 52.34
-    },
-    {
       "ticker": "LMT",
       "code": "LMT",
       "name": "Lockheed Martin",
@@ -462,6 +449,19 @@
       "status": "관망 (중립)",
       "color": "gray",
       "rsi": 56.59
+    },
+    {
+      "ticker": "RTX",
+      "code": "RTX",
+      "name": "RTX",
+      "market": "US",
+      "currency": "USD",
+      "price": 205.41,
+      "price_pct_1d": 1.84,
+      "final_score": 4,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 58.1
     }
   ]
 }
