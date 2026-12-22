@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T10:38:52+09:00",
+  "generated_at": "2026-12-22T11:08:29+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-22T10:38:52+09:00",
-    "signals_generated_at": "2026-12-22T10:38:52+09:00"
+    "sim_generated_at": "2026-12-22T11:08:29+09:00",
+    "signals_generated_at": "2026-12-22T11:08:29+09:00"
   },
   "totals": {
-    "sim_total_krw": 10394549,
+    "sim_total_krw": 10416811,
     "cash_krw": 1622383,
     "cash_pct": 15.6,
     "stock_pct": 84.4,
-    "usdkrw": 1334.69
+    "usdkrw": 1338.67
   },
   "exposure": {
     "by_market": {
-      "KR": 63.3,
-      "US": 36.7
+      "KR": 63.2,
+      "US": 36.8
     },
     "by_currency": {
       "KRW": 69.0,
       "USD": 31.0
     },
     "by_sector": {
-      "건설": 22.3,
-      "물류": 20.9,
-      "엔터": 20.1,
-      "결제": 19.5,
+      "건설": 22.4,
+      "물류": 20.8,
+      "엔터": 20.0,
+      "결제": 19.6,
       "소비재": 17.2
     },
     "hhi_sector": 0.2014,
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 207891,
+    "budget_krw": 208336,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 65280.0,
-        "stop_distance_pct": 9.96,
-        "allowed_shares": 28,
+        "stop_price": 65300.0,
+        "stop_distance_pct": 10.43,
+        "allowed_shares": 27,
         "shares": 27,
-        "diff_shares": 1,
+        "diff_shares": 0,
         "verdict": "room"
       },
       {
@@ -70,11 +70,11 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 44700.0,
-        "stop_distance_pct": 5.99,
-        "allowed_shares": 72,
+        "stop_price": 44703.0,
+        "stop_distance_pct": 6.09,
+        "allowed_shares": 71,
         "shares": 37,
-        "diff_shares": 35,
+        "diff_shares": 34,
         "verdict": "room"
       },
       {
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 15.6,
       "target_pct": 20.0,
-      "delta_krw": 456527,
+      "delta_krw": 460979,
       "text": "현금 15.6% → 20.0% (확대 46만원)"
     }
   ],
