@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T07:13:39+09:00",
+  "generated_at": "2026-12-23T07:38:54+09:00",
   "kst_date": "2026-12-23",
   "provider": "rule",
   "model": "rule",
-  "calls_used": 3,
+  "calls_used": 0,
   "max_calls": 3,
   "selection": {
     "candidates": 21,
