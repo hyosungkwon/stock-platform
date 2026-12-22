@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T15:34:34+09:00",
+  "generated_at": "2026-12-22T15:38:33+09:00",
   "window": {
     "bars": 360,
     "warmup": 120,
@@ -110,8 +110,8 @@
         "expectancy_pct": -0.46,
         "mdd_pct": -22.97,
         "avg_hold_days": 2.4,
-        "bench_pct": -0.62,
-        "excess_pct": 0.16,
+        "bench_pct": -0.61,
+        "excess_pct": 0.15,
         "confidence": "보통"
       }
     }
@@ -1982,8 +1982,8 @@
         "expectancy_pct": 2.43,
         "mdd_pct": -0.23,
         "avg_hold_days": 1.0,
-        "bench_pct": -2.48,
-        "excess_pct": 4.91,
+        "bench_pct": -2.42,
+        "excess_pct": 4.85,
         "confidence": "낮음"
       },
       "warnings": []
