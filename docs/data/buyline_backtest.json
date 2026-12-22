@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T13:38:33+09:00",
+  "generated_at": "2026-12-22T14:08:31+09:00",
   "window": {
     "bars": 360,
     "warmup": 120,
@@ -80,8 +80,8 @@
         "expectancy_pct": -0.71,
         "mdd_pct": -34.74,
         "avg_hold_days": 2.5,
-        "bench_pct": -0.12,
-        "excess_pct": -0.59,
+        "bench_pct": -0.11,
+        "excess_pct": -0.6,
         "confidence": "보통"
       },
       "train": {
@@ -110,8 +110,8 @@
         "expectancy_pct": -0.5,
         "mdd_pct": -22.97,
         "avg_hold_days": 2.4,
-        "bench_pct": -0.61,
-        "excess_pct": 0.11,
+        "bench_pct": -0.59,
+        "excess_pct": 0.09,
         "confidence": "보통"
       }
     }
@@ -1982,8 +1982,8 @@
         "expectancy_pct": 1.65,
         "mdd_pct": -0.23,
         "avg_hold_days": 1.0,
-        "bench_pct": -2.39,
-        "excess_pct": 4.04,
+        "bench_pct": -2.11,
+        "excess_pct": 3.76,
         "confidence": "낮음"
       },
       "warnings": []
