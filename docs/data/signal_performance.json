@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T15:38:33+09:00",
+  "generated_at": "2026-12-23T07:08:36+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 109,
-      "hit_rate_pct": 26.6,
-      "avg_ret_pct": -2.36,
-      "avg_bench_pct": 0.44,
-      "avg_excess_pct": -2.79
+      "count": 111,
+      "hit_rate_pct": 34.2,
+      "avg_ret_pct": -1.64,
+      "avg_bench_pct": 1.6,
+      "avg_excess_pct": -3.24
     },
     "10d": {
       "count": 0,
@@ -36,27 +36,42 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 109,
-    "hit_rate_5d_pct": 26.6,
-    "avg_ret_5d_pct": -2.36
+    "evaluated_5d": 111,
+    "hit_rate_5d_pct": 34.2,
+    "avg_ret_5d_pct": -1.64
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 84,
-      "hit_rate_5d_pct": 19.0,
-      "avg_ret_5d_pct": -3.53,
-      "avg_excess_5d_pct": -4.39
+      "count": 89,
+      "hit_rate_5d_pct": 29.2,
+      "avg_ret_5d_pct": -2.54,
+      "avg_excess_5d_pct": -4.66
     },
     "buyline_hit": {
       "label": "매수선 도달",
-      "count": 25,
-      "hit_rate_5d_pct": 52.0,
-      "avg_ret_5d_pct": 1.57,
-      "avg_excess_5d_pct": 2.56
+      "count": 22,
+      "hit_rate_5d_pct": 54.5,
+      "avg_ret_5d_pct": 2.02,
+      "avg_excess_5d_pct": 2.5
     }
   },
   "recent": [
+    {
+      "date": "2026-12-15",
+      "ticker": "V",
+      "code": "V",
+      "name": "Visa",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 428.69,
+      "score": 6,
+      "ret_5d": 2.34,
+      "excess_5d": -3.83,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
     {
       "date": "2026-12-15",
       "ticker": "011200.KS",
@@ -89,6 +104,21 @@
     },
     {
       "date": "2026-12-15",
+      "ticker": "MCD",
+      "code": "MCD",
+      "name": "McDonald's",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 287.52,
+      "score": 6,
+      "ret_5d": -1.26,
+      "excess_5d": -7.43,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
       "ticker": "097950.KS",
       "code": "097950",
       "name": "CJ제일제당",
@@ -98,6 +128,66 @@
       "score": 6,
       "ret_5d": -4.55,
       "excess_5d": -5.24,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "LMT",
+      "code": "LMT",
+      "name": "Lockheed Martin",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 610.34,
+      "score": 6,
+      "ret_5d": 0.72,
+      "excess_5d": -5.45,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "MA",
+      "code": "MA",
+      "name": "Mastercard",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 661.33,
+      "score": 6,
+      "ret_5d": 1.29,
+      "excess_5d": -4.88,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "UPS",
+      "code": "UPS",
+      "name": "UPS",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 109.63,
+      "score": 6,
+      "ret_5d": 3.25,
+      "excess_5d": -2.92,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
+      "ticker": "PG",
+      "code": "PG",
+      "name": "Procter & Gamble",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 172.72,
+      "score": 5,
+      "ret_5d": 0.71,
+      "excess_5d": -5.46,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "live"
@@ -134,6 +224,21 @@
     },
     {
       "date": "2026-12-15",
+      "ticker": "CMCSA",
+      "code": "CMCSA",
+      "name": "Comcast",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 26.11,
+      "score": 5,
+      "ret_5d": 3.14,
+      "excess_5d": -3.03,
+      "ret_10d": null,
+      "ret_20d": null,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-15",
       "ticker": "086280.KS",
       "code": "086280",
       "name": "현대글로비스",
@@ -149,141 +254,157 @@
     },
     {
       "date": "2026-12-15",
-      "ticker": "003670.KS",
-      "code": "003670",
-      "name": "포스코퓨처엠",
-      "market": "KR",
+      "ticker": "HON",
+      "code": "HON",
+      "name": "Honeywell",
+      "market": "US",
       "source": "buy_signal",
-      "entry_price": 180600.0,
+      "entry_price": 224.17,
       "score": 5,
-      "ret_5d": -5.15,
-      "excess_5d": -5.84,
+      "ret_5d": 2.2,
+      "excess_5d": -3.97,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "live"
     },
     {
       "date": "2026-12-15",
-      "ticker": "293490.KQ",
-      "code": "293490",
-      "name": "카카오게임즈",
-      "market": "KR",
+      "ticker": "ABBV",
+      "code": "ABBV",
+      "name": "AbbVie",
+      "market": "US",
       "source": "buy_signal",
-      "entry_price": 13030.0,
+      "entry_price": 286.58,
       "score": 5,
-      "ret_5d": -8.75,
-      "excess_5d": -9.44,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "259960.KS",
-      "code": "259960",
-      "name": "크래프톤",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 205500.0,
-      "score": 5,
-      "ret_5d": -6.67,
-      "excess_5d": -7.36,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "277810.KQ",
-      "code": "277810",
-      "name": "레인보우로보틱스",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 606000.0,
-      "score": 5,
-      "ret_5d": -13.2,
-      "excess_5d": -13.89,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "068270.KS",
-      "code": "068270",
-      "name": "셀트리온",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 217500.0,
-      "score": 2,
-      "ret_5d": -4.14,
-      "excess_5d": -4.83,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "035720.KS",
-      "code": "035720",
-      "name": "카카오",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 30600.0,
-      "score": 1,
-      "ret_5d": -0.82,
-      "excess_5d": -1.51,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "012450.KS",
-      "code": "012450",
-      "name": "한화에어로스페이스",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 662000.0,
-      "score": 1,
-      "ret_5d": 9.21,
-      "excess_5d": 8.52,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "329180.KS",
-      "code": "329180",
-      "name": "HD현대중공업",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 259500.0,
-      "score": 1,
-      "ret_5d": 9.06,
-      "excess_5d": 8.37,
-      "ret_10d": null,
-      "ret_20d": null,
-      "origin": "live"
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "042660.KS",
-      "code": "042660",
-      "name": "한화오션",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 49500.0,
-      "score": 1,
-      "ret_5d": 6.46,
-      "excess_5d": 5.77,
+      "ret_5d": 0.55,
+      "excess_5d": -5.62,
       "ret_10d": null,
       "ret_20d": null,
       "origin": "live"
     }
   ],
   "journal": [
+    {
+      "date": "2026-12-23",
+      "ticker": "ABT",
+      "code": "ABT",
+      "name": "Abbott",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 105.98,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "267260.KS",
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 554000.0,
+      "score": 3,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "298040.KS",
+      "code": "298040",
+      "name": "효성중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 2207000.0,
+      "score": 3,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "010120.KS",
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 154000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "042660.KS",
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 52000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "034020.KS",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 51900.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "064350.KS",
+      "code": "064350",
+      "name": "현대로템",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 71500.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "006400.KS",
+      "code": "006400",
+      "name": "삼성SDI",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 441000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "000660.KS",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 1182000.0,
+      "score": 0,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "042700.KS",
+      "code": "042700",
+      "name": "한미반도체",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 168100.0,
+      "score": -1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "005930.KS",
+      "code": "005930",
+      "name": "삼성전자",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 178900.0,
+      "score": -2,
+      "origin": "live"
+    },
     {
       "date": "2026-12-22",
       "ticker": "DIS",
@@ -1591,7 +1712,10 @@
       "source": "buy_signal",
       "entry_price": 428.69,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 2.34,
+      "bench_5d": 6.17,
+      "excess_5d": -3.83
     },
     {
       "date": "2026-12-15",
@@ -1630,7 +1754,10 @@
       "source": "buy_signal",
       "entry_price": 287.52,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -1.26,
+      "bench_5d": 6.17,
+      "excess_5d": -7.43
     },
     {
       "date": "2026-12-15",
@@ -1655,7 +1782,10 @@
       "source": "buy_signal",
       "entry_price": 610.34,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 0.72,
+      "bench_5d": 6.17,
+      "excess_5d": -5.45
     },
     {
       "date": "2026-12-15",
@@ -1666,7 +1796,10 @@
       "source": "buy_signal",
       "entry_price": 661.33,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 1.29,
+      "bench_5d": 6.17,
+      "excess_5d": -4.88
     },
     {
       "date": "2026-12-15",
@@ -1677,7 +1810,10 @@
       "source": "buy_signal",
       "entry_price": 109.63,
       "score": 6,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 3.25,
+      "bench_5d": 6.17,
+      "excess_5d": -2.92
     },
     {
       "date": "2026-12-15",
@@ -1688,7 +1824,10 @@
       "source": "buy_signal",
       "entry_price": 172.72,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 0.71,
+      "bench_5d": 6.17,
+      "excess_5d": -5.46
     },
     {
       "date": "2026-12-15",
@@ -1727,7 +1866,10 @@
       "source": "buy_signal",
       "entry_price": 26.11,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 3.14,
+      "bench_5d": 6.17,
+      "excess_5d": -3.03
     },
     {
       "date": "2026-12-15",
@@ -1752,7 +1894,10 @@
       "source": "buy_signal",
       "entry_price": 224.17,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 2.2,
+      "bench_5d": 6.17,
+      "excess_5d": -3.97
     },
     {
       "date": "2026-12-15",
@@ -1763,7 +1908,10 @@
       "source": "buy_signal",
       "entry_price": 286.58,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 0.55,
+      "bench_5d": 6.17,
+      "excess_5d": -5.62
     },
     {
       "date": "2026-12-15",
@@ -1774,7 +1922,10 @@
       "source": "buy_signal",
       "entry_price": 338.4,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 2.81,
+      "bench_5d": 6.17,
+      "excess_5d": -3.36
     },
     {
       "date": "2026-12-15",
@@ -1785,7 +1936,10 @@
       "source": "buy_signal",
       "entry_price": 474.83,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -1.66,
+      "bench_5d": 6.17,
+      "excess_5d": -7.83
     },
     {
       "date": "2026-12-15",
@@ -1824,7 +1978,10 @@
       "source": "buy_signal",
       "entry_price": 164.3,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": -2.23,
+      "bench_5d": 6.17,
+      "excess_5d": -8.4
     },
     {
       "date": "2026-12-15",
@@ -1835,7 +1992,10 @@
       "source": "buy_signal",
       "entry_price": 687.34,
       "score": 5,
-      "origin": "live"
+      "origin": "live",
+      "ret_5d": 6.5,
+      "bench_5d": 6.17,
+      "excess_5d": 0.33
     },
     {
       "date": "2026-12-15",
@@ -3096,169 +3256,15 @@
       "ret_5d": 4.65,
       "bench_5d": -4.71,
       "excess_5d": 9.36
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "034020.KS",
-      "code": "034020",
-      "name": "두산에너빌리티",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 49250.0,
-      "score": 0,
-      "origin": "live",
-      "ret_5d": -1.62,
-      "bench_5d": -4.71,
-      "excess_5d": 3.09
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "042660.KS",
-      "code": "042660",
-      "name": "한화오션",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 51400.0,
-      "score": 0,
-      "origin": "live",
-      "ret_5d": 0.58,
-      "bench_5d": -4.71,
-      "excess_5d": 5.29
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "005930.KS",
-      "code": "005930",
-      "name": "삼성전자",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 185300.0,
-      "score": -3,
-      "origin": "live",
-      "ret_5d": -4.21,
-      "bench_5d": -4.71,
-      "excess_5d": 0.5
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "011200.KS",
-      "code": "011200",
-      "name": "HMM",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 24900.0,
-      "score": 7,
-      "origin": "live",
-      "ret_5d": -10.44,
-      "bench_5d": -5.96,
-      "excess_5d": -4.48
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "IBM",
-      "code": "IBM",
-      "name": "IBM",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 286.19,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -6.44,
-      "bench_5d": -3.95,
-      "excess_5d": -2.49
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "UPS",
-      "code": "UPS",
-      "name": "UPS",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 114.55,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -5.99,
-      "bench_5d": -3.95,
-      "excess_5d": -2.04
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "COST",
-      "code": "COST",
-      "name": "Costco",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 1085.86,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -6.66,
-      "bench_5d": -3.95,
-      "excess_5d": -2.71
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "TGT",
-      "code": "TGT",
-      "name": "Target",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 173.68,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -6.51,
-      "bench_5d": -3.95,
-      "excess_5d": -2.56
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "SBUX",
-      "code": "SBUX",
-      "name": "Starbucks",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 108.55,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -7.31,
-      "bench_5d": -3.95,
-      "excess_5d": -3.36
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "CMCSA",
-      "code": "CMCSA",
-      "name": "Comcast",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 27.31,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -6.3,
-      "bench_5d": -3.95,
-      "excess_5d": -2.35
-    },
-    {
-      "date": "2026-12-09",
-      "ticker": "086280.KS",
-      "code": "086280",
-      "name": "현대글로비스",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 214000.0,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -1.64,
-      "bench_5d": -5.96,
-      "excess_5d": 4.32
     }
   ],
   "by_score": {
     "5": {
-      "count": 104,
-      "evaluated_5d": 45,
-      "hit_rate_5d_pct": 24.4,
-      "avg_ret_5d_pct": -3.26,
-      "avg_excess_5d_pct": -5.02,
+      "count": 105,
+      "evaluated_5d": 53,
+      "hit_rate_5d_pct": 32.1,
+      "avg_ret_5d_pct": -2.54,
+      "avg_excess_5d_pct": -4.97,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3269,11 +3275,11 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 68,
-      "evaluated_5d": 37,
-      "hit_rate_5d_pct": 13.5,
-      "avg_ret_5d_pct": -3.66,
-      "avg_excess_5d_pct": -3.58,
+      "count": 61,
+      "evaluated_5d": 35,
+      "hit_rate_5d_pct": 25.7,
+      "avg_ret_5d_pct": -2.52,
+      "avg_excess_5d_pct": -4.16,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3284,8 +3290,8 @@
       "avg_excess_20d_pct": null
     },
     "7": {
-      "count": 4,
-      "evaluated_5d": 2,
+      "count": 3,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "avg_excess_5d_pct": null,
@@ -3324,28 +3330,28 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "086280": {
-      "name": "현대글로비스",
-      "market": "KR",
-      "count": 9,
-      "evaluated_5d": 5,
-      "hit_rate_5d_pct": 80.0,
-      "avg_ret_5d_pct": 2.47,
-      "grade": "A"
-    },
-    "CMCSA": {
-      "name": "Comcast",
-      "market": "US",
-      "count": 9,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "V": {
       "name": "Visa",
       "market": "US",
       "count": 9,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "086280": {
+      "name": "현대글로비스",
+      "market": "KR",
+      "count": 8,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "CMCSA": {
+      "name": "Comcast",
+      "market": "US",
+      "count": 8,
       "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
@@ -3364,7 +3370,7 @@
       "name": "Amgen",
       "market": "US",
       "count": 7,
-      "evaluated_5d": 2,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3373,19 +3379,10 @@
       "name": "McDonald's",
       "market": "US",
       "count": 7,
-      "evaluated_5d": 1,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
-    },
-    "011200": {
-      "name": "HMM",
-      "market": "KR",
-      "count": 6,
-      "evaluated_5d": 5,
-      "hit_rate_5d_pct": 20.0,
-      "avg_ret_5d_pct": -5.06,
-      "grade": "C"
     },
     "035720": {
       "name": "카카오",
@@ -3400,7 +3397,7 @@
       "name": "GE Aerospace",
       "market": "US",
       "count": 6,
-      "evaluated_5d": 2,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3423,6 +3420,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "011200": {
+      "name": "HMM",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "012750": {
       "name": "에스원",
       "market": "KR",
@@ -3432,20 +3438,20 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "TGT": {
-      "name": "Target",
+    "MA": {
+      "name": "Mastercard",
       "market": "US",
       "count": 5,
-      "evaluated_5d": 4,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "UPS": {
-      "name": "UPS",
-      "market": "US",
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KR",
       "count": 5,
-      "evaluated_5d": 4,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3454,7 +3460,7 @@
       "name": "한화오션",
       "market": "KR",
       "count": 5,
-      "evaluated_5d": 3,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3463,7 +3469,7 @@
       "name": "삼성전자",
       "market": "KR",
       "count": 5,
-      "evaluated_5d": 2,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3472,25 +3478,16 @@
       "name": "두산에너빌리티",
       "market": "KR",
       "count": 5,
-      "evaluated_5d": 2,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "IBM": {
-      "name": "IBM",
-      "market": "US",
+    "267260": {
+      "name": "HD현대일렉트릭",
+      "market": "KR",
       "count": 5,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "MA": {
-      "name": "Mastercard",
-      "market": "US",
-      "count": 5,
-      "evaluated_5d": 2,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3498,6 +3495,24 @@
     "097950": {
       "name": "CJ제일제당",
       "market": "KR",
+      "count": 4,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "TGT": {
+      "name": "Target",
+      "market": "US",
+      "count": 4,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "UPS": {
+      "name": "UPS",
+      "market": "US",
       "count": 4,
       "evaluated_5d": 4,
       "hit_rate_5d_pct": null,
@@ -3513,8 +3528,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "000660": {
-      "name": "SK하이닉스",
+    "010120": {
+      "name": "LS ELECTRIC",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 2,
@@ -3524,6 +3539,24 @@
     },
     "DHR": {
       "name": "Danaher",
+      "market": "US",
+      "count": 4,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "LMT": {
+      "name": "Lockheed Martin",
+      "market": "US",
+      "count": 4,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "PG": {
+      "name": "Procter & Gamble",
       "market": "US",
       "count": 4,
       "evaluated_5d": 2,
@@ -3549,15 +3582,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "267260": {
-      "name": "HD현대일렉트릭",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "329180": {
       "name": "HD현대중공업",
       "market": "KR",
@@ -3567,17 +3591,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "LMT": {
-      "name": "Lockheed Martin",
-      "market": "US",
-      "count": 4,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "PG": {
-      "name": "Procter & Gamble",
+    "IBM": {
+      "name": "IBM",
       "market": "US",
       "count": 4,
       "evaluated_5d": 1,
@@ -3612,15 +3627,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "COST": {
-      "name": "Costco",
-      "market": "US",
-      "count": 3,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "LLY": {
       "name": "Eli Lilly",
       "market": "US",
@@ -3630,29 +3636,11 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "SBUX": {
-      "name": "Starbucks",
-      "market": "US",
-      "count": 3,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "010120": {
-      "name": "LS ELECTRIC",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "ABBV": {
       "name": "AbbVie",
       "market": "US",
       "count": 3,
-      "evaluated_5d": 1,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3661,16 +3649,34 @@
       "name": "Honeywell",
       "market": "US",
       "count": 3,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "006400": {
+      "name": "삼성SDI",
+      "market": "KR",
+      "count": 3,
       "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "020150": {
-      "name": "롯데에너지머티리얼즈",
+    "042700": {
+      "name": "한미반도체",
       "market": "KR",
       "count": 3,
-      "evaluated_5d": 0,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "064350": {
+      "name": "현대로템",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3679,7 +3685,7 @@
   "calibration_meta": {
     "mode": "live",
     "min_n": 5,
-    "monotonic": false,
-    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
+    "monotonic": true,
+    "note": "점수가 높을수록 5일 기대수익이 높습니다"
   }
 }
