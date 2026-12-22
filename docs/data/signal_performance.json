@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T09:08:35+09:00",
+  "generated_at": "2026-12-22T09:16:51+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 108,
-      "hit_rate_pct": 20.4,
-      "avg_ret_pct": -3.18,
-      "avg_bench_pct": -0.4,
-      "avg_excess_pct": -2.78
+      "count": 106,
+      "hit_rate_pct": 20.8,
+      "avg_ret_pct": -3.12,
+      "avg_bench_pct": -0.32,
+      "avg_excess_pct": -2.8
     },
     "10d": {
       "count": 0,
@@ -35,18 +35,18 @@
     }
   },
   "live_summary": {
-    "tracked": 237,
-    "evaluated_5d": 108,
-    "hit_rate_5d_pct": 20.4,
-    "avg_ret_5d_pct": -3.18
+    "tracked": 240,
+    "evaluated_5d": 106,
+    "hit_rate_5d_pct": 20.8,
+    "avg_ret_5d_pct": -3.12
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 91,
-      "hit_rate_5d_pct": 16.5,
-      "avg_ret_5d_pct": -3.76,
-      "avg_excess_5d_pct": -3.61
+      "count": 89,
+      "hit_rate_5d_pct": 16.9,
+      "avg_ret_5d_pct": -3.69,
+      "avg_excess_5d_pct": -3.66
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -370,6 +370,61 @@
       "source": "buyline_hit",
       "entry_price": 207500.0,
       "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "042660.KS",
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 52000.0,
+      "score": 2,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "012450.KS",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 699000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "064350.KS",
+      "code": "064350",
+      "name": "현대로템",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 70000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "329180.KS",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 276000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "034020.KS",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 51900.0,
+      "score": 0,
       "origin": "live"
     },
     {
@@ -3186,34 +3241,6 @@
       "ret_5d": 2.05,
       "bench_5d": -2.68,
       "excess_5d": 4.73
-    },
-    {
-      "date": "2026-12-08",
-      "ticker": "HON",
-      "code": "HON",
-      "name": "Honeywell",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 230.25,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -5.63,
-      "bench_5d": -4.94,
-      "excess_5d": -0.69
-    },
-    {
-      "date": "2026-12-08",
-      "ticker": "UPS",
-      "code": "UPS",
-      "name": "UPS",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 116.07,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -7.67,
-      "bench_5d": -4.94,
-      "excess_5d": -2.73
     }
   ],
   "by_score": {
@@ -3233,11 +3260,11 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 74,
-      "evaluated_5d": 45,
-      "hit_rate_5d_pct": 11.1,
-      "avg_ret_5d_pct": -4.04,
-      "avg_excess_5d_pct": -2.8,
+      "count": 72,
+      "evaluated_5d": 43,
+      "hit_rate_5d_pct": 11.6,
+      "avg_ret_5d_pct": -3.92,
+      "avg_excess_5d_pct": -2.85,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3315,14 +3342,14 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "UPS": {
-      "name": "UPS",
-      "market": "US",
-      "count": 6,
-      "evaluated_5d": 5,
-      "hit_rate_5d_pct": 40.0,
-      "avg_ret_5d_pct": -2.97,
-      "grade": "C"
+    "012450": {
+      "name": "한화에어로스페이스",
+      "market": "KR",
+      "count": 7,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
     },
     "011200": {
       "name": "HMM",
@@ -3338,15 +3365,6 @@
       "market": "KR",
       "count": 6,
       "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "012450": {
-      "name": "한화에어로스페이스",
-      "market": "KR",
-      "count": 6,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3423,11 +3441,20 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "HON": {
-      "name": "Honeywell",
+    "UPS": {
+      "name": "UPS",
       "market": "US",
       "count": 5,
-      "evaluated_5d": 3,
+      "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "042660": {
+      "name": "한화오션",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3446,6 +3473,15 @@
       "market": "US",
       "count": 5,
       "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "034020": {
+      "name": "두산에너빌리티",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3477,15 +3513,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "042660": {
-      "name": "한화오션",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
@@ -3504,11 +3531,11 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "034020": {
-      "name": "두산에너빌리티",
-      "market": "KR",
+    "HON": {
+      "name": "Honeywell",
+      "market": "US",
       "count": 4,
-      "evaluated_5d": 1,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3560,6 +3587,15 @@
     },
     "112040": {
       "name": "위메이드",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "329180": {
+      "name": "HD현대중공업",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 0,
@@ -3623,15 +3659,6 @@
     },
     "020150": {
       "name": "롯데에너지머티리얼즈",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "329180": {
-      "name": "HD현대중공업",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 0,
