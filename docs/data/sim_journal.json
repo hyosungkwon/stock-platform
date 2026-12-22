@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T09:16:51+09:00",
+  "generated_at": "2026-12-22T09:38:41+09:00",
   "summary": {
     "closed_trades": 3,
     "wins": 1,
     "losses": 2,
     "win_rate_pct": 33.3,
-    "realized_pnl_krw": -23794,
+    "realized_pnl_krw": -24174,
     "avg_return_pct": -0.41,
     "payoff": 1.85,
-    "profit_factor": 0.92,
+    "profit_factor": 0.91,
     "avg_hold_days": 6.0,
     "best": {
       "ticker": "018260.KS",
@@ -21,12 +21,12 @@
       "ticker": "GILD",
       "name": "Gilead",
       "return_pct": -8.78,
-      "net_pnl_krw": -143290
+      "net_pnl_krw": -143483
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": 337236,
-    "sim_total_krw": 10312277,
-    "total_return_pct": 3.12,
+    "open_unrealized_pnl_krw": 394501,
+    "sim_total_krw": 10369542,
+    "total_return_pct": 3.7,
     "closed_trades_total": 3,
     "realized_pnl_krw_total": -24959,
     "window_truncated": false,
@@ -39,10 +39,10 @@
       "wins": 1,
       "losses": 2,
       "win_rate_pct": 33.3,
-      "realized_pnl_krw": -23794,
+      "realized_pnl_krw": -24174,
       "avg_return_pct": -0.41,
       "payoff": 1.85,
-      "profit_factor": 0.92,
+      "profit_factor": 0.91,
       "avg_hold_days": 6.0,
       "fees_krw": 1505,
       "taxes_krw": 3857,
@@ -56,12 +56,12 @@
         "ticker": "GILD",
         "name": "Gilead",
         "return_pct": -8.78,
-        "net_pnl_krw": -143290
+        "net_pnl_krw": -143483
       },
-      "sim_total_krw_end": 10312277,
-      "month_return_pct": 3.12,
-      "bench_pct": -1.74,
-      "excess_pct": 4.86
+      "sim_total_krw_end": 10369542,
+      "month_return_pct": 3.7,
+      "bench_pct": -0.33,
+      "excess_pct": 4.03
     }
   ],
   "round_trips": [
@@ -77,10 +77,10 @@
       "shares": 12,
       "hold_days": 9,
       "return_pct": -7.93,
-      "gross_pnl_krw": -138105,
+      "gross_pnl_krw": -138292,
       "fee_krw": 504,
       "tax_krw": 0,
-      "net_pnl_krw": -138609,
+      "net_pnl_krw": -138796,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-7.9% ≤ -7.0%) · 종합 58.4(리스크 85·손익비 68) · 손익비 1.6",
       "source": "auto"
@@ -97,10 +97,10 @@
       "shares": 7,
       "hold_days": 8,
       "return_pct": -8.78,
-      "gross_pnl_krw": -142827,
+      "gross_pnl_krw": -143020,
       "fee_krw": 463,
       "tax_krw": 0,
-      "net_pnl_krw": -143290,
+      "net_pnl_krw": -143483,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-8.7% ≤ -7.0%) · 종합 62.8(손익비 88·리스크 85) · 손익비 12.6",
       "source": "auto"
