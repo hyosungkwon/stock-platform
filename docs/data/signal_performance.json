@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T09:38:38+09:00",
+  "generated_at": "2026-12-23T10:08:19+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 121,
-      "hit_rate_pct": 35.5,
-      "avg_ret_pct": -1.62,
-      "avg_bench_pct": 1.77,
-      "avg_excess_pct": -3.39
+      "count": 118,
+      "hit_rate_pct": 36.4,
+      "avg_ret_pct": -1.57,
+      "avg_bench_pct": 1.88,
+      "avg_excess_pct": -3.45
     },
     "10d": {
       "count": 0,
@@ -36,24 +36,24 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 121,
-    "hit_rate_5d_pct": 35.5,
-    "avg_ret_5d_pct": -1.62
+    "evaluated_5d": 118,
+    "hit_rate_5d_pct": 36.4,
+    "avg_ret_5d_pct": -1.57
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 97,
-      "hit_rate_5d_pct": 30.9,
-      "avg_ret_5d_pct": -2.45,
-      "avg_excess_5d_pct": -4.63
+      "count": 96,
+      "hit_rate_5d_pct": 31.2,
+      "avg_ret_5d_pct": -2.42,
+      "avg_excess_5d_pct": -4.6
     },
     "buyline_hit": {
       "label": "매수선 도달",
-      "count": 24,
-      "hit_rate_5d_pct": 54.2,
-      "avg_ret_5d_pct": 1.75,
-      "avg_excess_5d_pct": 1.63
+      "count": 22,
+      "hit_rate_5d_pct": 59.1,
+      "avg_ret_5d_pct": 2.15,
+      "avg_excess_5d_pct": 1.59
     }
   },
   "recent": [
@@ -286,12 +286,45 @@
   "journal": [
     {
       "date": "2026-12-23",
+      "ticker": "GE",
+      "code": "GE",
+      "name": "GE Aerospace",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 349.22,
+      "score": 6,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
       "ticker": "ABT",
       "code": "ABT",
       "name": "Abbott",
       "market": "US",
       "source": "buy_signal",
       "entry_price": 105.98,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "TSLA",
+      "code": "TSLA",
+      "name": "Tesla",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 391.54,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "012330.KS",
+      "code": "012330",
+      "name": "현대모비스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 455500.0,
       "score": 5,
       "origin": "live"
     },
@@ -3244,57 +3277,15 @@
       "ret_5d": -7.08,
       "bench_5d": 2.22,
       "excess_5d": -9.3
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "SCHD",
-      "code": "SCHD",
-      "name": "배당 ETF",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 35.57,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -5.29,
-      "bench_5d": 2.22,
-      "excess_5d": -7.51
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "010120.KS",
-      "code": "010120",
-      "name": "LS ELECTRIC",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 152700.0,
-      "score": 1,
-      "origin": "live",
-      "ret_5d": -2.42,
-      "bench_5d": -4.71,
-      "excess_5d": 2.29
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "000660.KS",
-      "code": "000660",
-      "name": "SK하이닉스",
-      "market": "KR",
-      "source": "buyline_hit",
-      "entry_price": 1253000.0,
-      "score": 1,
-      "origin": "live",
-      "ret_5d": -2.95,
-      "bench_5d": -4.71,
-      "excess_5d": 1.76
     }
   ],
   "by_score": {
     "5": {
-      "count": 105,
-      "evaluated_5d": 58,
-      "hit_rate_5d_pct": 34.5,
-      "avg_ret_5d_pct": -2.34,
-      "avg_excess_5d_pct": -4.82,
+      "count": 106,
+      "evaluated_5d": 57,
+      "hit_rate_5d_pct": 35.1,
+      "avg_ret_5d_pct": -2.29,
+      "avg_excess_5d_pct": -4.77,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3305,7 +3296,7 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 61,
+      "count": 62,
       "evaluated_5d": 37,
       "hit_rate_5d_pct": 24.3,
       "avg_ret_5d_pct": -2.7,
@@ -3405,11 +3396,29 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "GE": {
+      "name": "GE Aerospace",
+      "market": "US",
+      "count": 7,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "MCD": {
       "name": "McDonald's",
       "market": "US",
       "count": 7,
       "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "012330": {
+      "name": "현대모비스",
+      "market": "KR",
+      "count": 7,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3423,29 +3432,11 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "GE": {
-      "name": "GE Aerospace",
-      "market": "US",
-      "count": 6,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "277810": {
       "name": "레인보우로보틱스",
       "market": "KR",
       "count": 6,
       "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "012330": {
-      "name": "현대모비스",
-      "market": "KR",
-      "count": 6,
-      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3473,15 +3464,6 @@
       "market": "US",
       "count": 5,
       "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "000660": {
-      "name": "SK하이닉스",
-      "market": "KR",
-      "count": 5,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3558,15 +3540,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "010120": {
-      "name": "LS ELECTRIC",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "035420": {
       "name": "NAVER",
       "market": "KR",
@@ -3599,6 +3572,15 @@
       "market": "US",
       "count": 4,
       "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "000660": {
+      "name": "SK하이닉스",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3686,6 +3668,15 @@
     },
     "006400": {
       "name": "삼성SDI",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "010120": {
+      "name": "LS ELECTRIC",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 1,
