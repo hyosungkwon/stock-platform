@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T07:08:17+09:00",
+  "generated_at": "2026-12-24T07:38:27+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-24T07:08:17+09:00",
-    "signals_generated_at": "2026-12-24T07:08:17+09:00"
+    "sim_generated_at": "2026-12-24T07:38:27+09:00",
+    "signals_generated_at": "2026-12-24T07:38:27+09:00"
   },
   "totals": {
-    "sim_total_krw": 10444565,
+    "sim_total_krw": 10444516,
     "cash_krw": 1622383,
     "cash_pct": 15.5,
     "stock_pct": 84.5,
-    "usdkrw": 1337.15
+    "usdkrw": 1337.13
   },
   "exposure": {
     "by_market": {
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 208891,
+    "budget_krw": 208890,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -106,7 +106,7 @@
       "action": "확대",
       "current_pct": 15.5,
       "target_pct": 20.0,
-      "delta_krw": 466530,
+      "delta_krw": 466520,
       "text": "현금 15.5% → 20.0% (확대 47만원)"
     }
   ],
