@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T14:51:11+09:00",
-  "usdkrw": 1338.83,
+  "generated_at": "2026-12-23T15:08:24+09:00",
+  "usdkrw": 1339.48,
   "indices": [
     {
       "key": "KOSPI",
       "symbol": "^KS11",
       "name": "KOSPI",
       "unit": "pt",
-      "price": 5218.37,
-      "change_pct_1d": -1.36,
-      "change_pct_1w": 4.16
+      "price": 5227.32,
+      "change_pct_1d": -1.19,
+      "change_pct_1w": 4.34
     },
     {
       "key": "KOSDAQ",
       "symbol": "^KQ11",
       "name": "KOSDAQ",
       "unit": "pt",
-      "price": 738.78,
-      "change_pct_1d": -2.69,
-      "change_pct_1w": -0.23
+      "price": 740.47,
+      "change_pct_1d": -2.47,
+      "change_pct_1w": -0.01
     },
     {
       "key": "SP500",
@@ -44,18 +44,18 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1338.83,
-      "change_pct_1d": 0.55,
-      "change_pct_1w": -0.15
+      "price": 1339.48,
+      "change_pct_1d": 0.6,
+      "change_pct_1w": -0.11
     },
     {
       "key": "VIX",
       "symbol": "^VIX",
       "name": "VIX",
       "unit": "pt",
-      "price": 17.35,
-      "change_pct_1d": 2.06,
-      "change_pct_1w": -31.69
+      "price": 17.0,
+      "change_pct_1d": -2.24,
+      "change_pct_1w": -30.92
     },
     {
       "key": "US10Y",
@@ -63,23 +63,23 @@
       "name": "미국 10Y",
       "unit": "%",
       "price": 5.01,
-      "change_pct_1d": 0.02,
-      "change_pct_1w": 3.55
+      "change_pct_1d": 0.62,
+      "change_pct_1w": 3.11
     }
   ],
   "regimes": {
-    "usdkrw": 1338.83,
+    "usdkrw": 1339.48,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 45.8,
+      "index_rsi": 46.1,
       "index_ma_above": false,
-      "description": "KOSPI 중립 (RSI 46, 주간 4.2%)"
+      "description": "KOSPI 중립 (RSI 46, 주간 4.3%)"
     },
     "KOSDAQ": {
       "trend": "neutral",
-      "index_rsi": 51.5,
+      "index_rsi": 51.9,
       "index_ma_above": false,
-      "description": "KOSDAQ 중립 (RSI 51, 주간 -0.2%)"
+      "description": "KOSDAQ 중립 (RSI 52, 주간 -0.0%)"
     },
     "SPY": {
       "trend": "neutral",
@@ -181,16 +181,6 @@
     ],
     "kr": [
       {
-        "ticker": "207940.KS",
-        "code": "207940",
-        "name": "삼성바이오",
-        "sector": "바이오",
-        "price": 1446000.0,
-        "d1": 2.92,
-        "w1": 3.29,
-        "m1": 12.27
-      },
-      {
         "ticker": "000270.KS",
         "code": "000270",
         "name": "기아",
@@ -211,14 +201,34 @@
         "m1": 24.27
       },
       {
+        "ticker": "207940.KS",
+        "code": "207940",
+        "name": "삼성바이오",
+        "sector": "바이오",
+        "price": 1442000.0,
+        "d1": 2.63,
+        "w1": 3.0,
+        "m1": 11.96
+      },
+      {
+        "ticker": "005490.KS",
+        "code": "005490",
+        "name": "POSCO홀딩스",
+        "sector": "철강",
+        "price": 279500.0,
+        "d1": 2.19,
+        "w1": 2.38,
+        "m1": 16.19
+      },
+      {
         "ticker": "055550.KS",
         "code": "055550",
         "name": "신한지주",
         "sector": "금융",
-        "price": 85800.0,
-        "d1": 2.26,
-        "w1": 5.93,
-        "m1": 4.25
+        "price": 85700.0,
+        "d1": 2.15,
+        "w1": 5.8,
+        "m1": 4.13
       },
       {
         "ticker": "003550.KS",
@@ -231,64 +241,54 @@
         "m1": 27.94
       },
       {
-        "ticker": "005490.KS",
-        "code": "005490",
-        "name": "POSCO홀딩스",
-        "sector": "철강",
-        "price": 279000.0,
-        "d1": 2.01,
-        "w1": 2.2,
-        "m1": 15.99
-      },
-      {
         "ticker": "105560.KS",
         "code": "105560",
         "name": "KB금융",
         "sector": "금융",
-        "price": 142700.0,
-        "d1": 1.86,
-        "w1": 5.16,
-        "m1": -0.7
-      },
-      {
-        "ticker": "035720.KS",
-        "code": "035720",
-        "name": "카카오",
-        "sector": "IT",
-        "price": 30700.0,
-        "d1": 0.99,
-        "w1": 4.07,
-        "m1": 6.04
+        "price": 142500.0,
+        "d1": 1.71,
+        "w1": 5.01,
+        "m1": -0.84
       },
       {
         "ticker": "068270.KS",
         "code": "068270",
         "name": "셀트리온",
         "sector": "바이오",
-        "price": 215000.0,
-        "d1": 0.7,
-        "w1": 1.18,
-        "m1": 6.44
-      },
-      {
-        "ticker": "035420.KS",
-        "code": "035420",
-        "name": "NAVER",
-        "sector": "IT",
-        "price": 156700.0,
-        "d1": 0.58,
-        "w1": 6.09,
-        "m1": 4.47
+        "price": 216000.0,
+        "d1": 1.17,
+        "w1": 1.65,
+        "m1": 6.93
       },
       {
         "ticker": "005930.KS",
         "code": "005930",
         "name": "삼성전자",
         "sector": "반도체",
-        "price": 179900.0,
-        "d1": 0.56,
-        "w1": 3.39,
-        "m1": 1.35
+        "price": 180600.0,
+        "d1": 0.95,
+        "w1": 3.79,
+        "m1": 1.75
+      },
+      {
+        "ticker": "035720.KS",
+        "code": "035720",
+        "name": "카카오",
+        "sector": "IT",
+        "price": 30600.0,
+        "d1": 0.66,
+        "w1": 3.73,
+        "m1": 5.7
+      },
+      {
+        "ticker": "035420.KS",
+        "code": "035420",
+        "name": "NAVER",
+        "sector": "IT",
+        "price": 156800.0,
+        "d1": 0.64,
+        "w1": 6.16,
+        "m1": 4.53
       },
       {
         "ticker": "373220.KS",
@@ -315,20 +315,20 @@
         "code": "000660",
         "name": "SK하이닉스",
         "sector": "반도체",
-        "price": 1176000.0,
-        "d1": -0.51,
-        "w1": 0.0,
-        "m1": 10.49
+        "price": 1180000.0,
+        "d1": -0.17,
+        "w1": 0.34,
+        "m1": 10.86
       },
       {
         "ticker": "051910.KS",
         "code": "051910",
         "name": "LG화학",
         "sector": "화학",
-        "price": 264500.0,
-        "d1": -0.75,
-        "w1": -1.12,
-        "m1": 37.33
+        "price": 265000.0,
+        "d1": -0.56,
+        "w1": -0.93,
+        "m1": 37.59
       }
     ]
   },
@@ -365,12 +365,38 @@
       "name": "위메이드",
       "market": "KR",
       "currency": "KRW",
-      "price": 16600,
-      "price_pct_1d": -0.36,
+      "price": 16590,
+      "price_pct_1d": -0.42,
       "final_score": 5,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 61.47
+      "rsi": 61.37
+    },
+    {
+      "ticker": "036460.KS",
+      "code": "036460",
+      "name": "한국가스공사",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 37400,
+      "price_pct_1d": 1.36,
+      "final_score": 5,
+      "status": "관망 (중립)",
+      "color": "gray",
+      "rsi": 62.94
+    },
+    {
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 231000,
+      "price_pct_1d": 1.32,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 67.26
     },
     {
       "ticker": "298040.KS",
@@ -378,12 +404,12 @@
       "name": "효성중공업",
       "market": "KR",
       "currency": "KRW",
-      "price": 2211000,
-      "price_pct_1d": 0.18,
+      "price": 2218000,
+      "price_pct_1d": 0.5,
       "final_score": 4,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 37.42
+      "rsi": 37.98
     },
     {
       "ticker": "267260.KS",
@@ -417,38 +443,12 @@
       "name": "롯데에너지머티리얼즈",
       "market": "KR",
       "currency": "KRW",
-      "price": 44400,
-      "price_pct_1d": -1.22,
+      "price": 45050,
+      "price_pct_1d": 0.22,
       "final_score": 4,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 46.34
-    },
-    {
-      "ticker": "032830.KS",
-      "code": "032830",
-      "name": "삼성생명",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 278000,
-      "price_pct_1d": 0.36,
-      "final_score": 4,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 49.04
-    },
-    {
-      "ticker": "006360.KS",
-      "code": "006360",
-      "name": "GS건설",
-      "market": "KR",
-      "currency": "KRW",
-      "price": 31850,
-      "price_pct_1d": 2.41,
-      "final_score": 4,
-      "status": "관망 (중립)",
-      "color": "gray",
-      "rsi": 50.53
+      "rsi": 47.88
     },
     {
       "ticker": "ABT",
