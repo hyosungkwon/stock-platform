@@ -22,6 +22,8 @@ venv/
 !docs/n8n/*.json
 !docs/manifest.json
 !hub/config/*.json
+!config/krx_holidays.json
+!logs/buyline_auto/*.json
 *.xlsx
 *.db
 !.env.example

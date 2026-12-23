@@ -107,6 +107,12 @@ python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
 ```
 
+## 📈 매수선 자동 재세팅 — 평일 09:15 KST ATR 자동 갱신 (2026-12-23)
+
+- **자동화 (`scripts/update_watchlist_buyline.py` · `.github/workflows/buyline-auto.yml` · `config/krx_holidays.json`)**: 평일 09:15 KST GitHub Actions가 `watchlist.json` 전 종목의 현재가(네이버 금융 실시간, 실패 시 yfinance 폴백)와 `docs/data/signals.json`의 `daily.snapshot.atr_ratio`(당일·90분 이내일 때만, 아니면 OHLCV ATR14 폴백)로 `buy1 = 현재가×(1−max(0.5×ATR, 1.2%))`·`buy2 = 현재가×(1−max(1.0×ATR, 2.5%))`를 KRX 2023 호가 단위로 내림해 갱신합니다. `tp_pct`·`sl_pct`·나머지 필드와 순서는 그대로 보존합니다.
+- **가드·안전장치**: 시초가 전일 종가 대비 `+2%` 이상 갭상승(`GAP_GUARD_PCT` · `chase_guard`)이면 `buy1` 상향만 금지합니다. 휴장일(`config/krx_holidays.json`, 2026~2027 KRX 휴장일)은 exit 0 무쓰기, 조회·ATR 실패 종목은 기존 값 보존하고 실패가 30%를 넘으면 exit 1 무쓰기, `--dry-run`은 파일을 쓰지 않습니다.
+- **로그·검증**: 변경 시 `logs/buyline_auto/YYYY-MM-DD.json`(종목별 price·atr_ratio·gap_open_pct·chase_guard·before/after·action·reason)과 Actions Job Summary 표를 남기며, `tests/test_phase20_buyline_auto.py`가 계산·불변식·가드·휴장일·30% 룰을 고정합니다.
+
 ## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 · RSI-2 눌림목 신호 (17-A·17-B·17-C 완료 · 2026-12-14)
 
 - **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 16종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
