@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-23T15:38:23+09:00",
+  "generated_at": "2026-12-24T07:08:17+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1339.2,
+  "usdkrw": 1337.15,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,12 +81,12 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10380202,
+  "sim_total_krw": 10444565,
   "sim_cash_krw": 1622383,
-  "sim_stock_krw": 8757819,
-  "sim_pnl_krw": 380202,
-  "return_pct": 3.8,
-  "cash_weight_pct": 15.6,
+  "sim_stock_krw": 8822182,
+  "sim_pnl_krw": 444565,
+  "return_pct": 4.45,
+  "cash_weight_pct": 15.5,
   "positions": [
     {
       "ticker": "028050.KS",
@@ -96,15 +96,15 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 71200.0,
-      "eval_krw": 1922400,
-      "sim_pnl_krw": 135000,
-      "return_pct": 7.55,
+      "current_price": 71700.0,
+      "eval_krw": 1935900,
+      "sim_pnl_krw": 148500,
+      "return_pct": 8.31,
       "entry_date": "2026-12-07",
       "weight_pct": 18.5,
       "peak_price": 73600.0,
       "entry_fee_krw": 268,
-      "hold_days": 16
+      "hold_days": 17
     },
     {
       "ticker": "086280.KS",
@@ -114,33 +114,15 @@
       "currency": "KRW",
       "shares": 8,
       "avg_price": 204500.0,
-      "current_price": 231000.0,
-      "eval_krw": 1848000,
-      "sim_pnl_krw": 212000,
-      "return_pct": 12.96,
+      "current_price": 231500.0,
+      "eval_krw": 1852000,
+      "sim_pnl_krw": 216000,
+      "return_pct": 13.2,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.8,
-      "peak_price": 231000.0,
+      "weight_pct": 17.7,
+      "peak_price": 231500.0,
       "entry_fee_krw": 245,
-      "hold_days": 16
-    },
-    {
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 37,
-      "avg_price": 47700.0,
-      "current_price": 47050.0,
-      "eval_krw": 1740850,
-      "sim_pnl_krw": -24050,
-      "return_pct": -1.36,
-      "entry_date": "2026-12-07",
-      "weight_pct": 16.8,
-      "peak_price": 48850.0,
-      "entry_fee_krw": 264,
-      "hold_days": 16
+      "hold_days": 17
     },
     {
       "ticker": "V",
@@ -150,15 +132,33 @@
       "currency": "USD",
       "shares": 3,
       "avg_price": 428.69,
-      "current_price": 432.7,
-      "eval_krw": 1738416,
-      "sim_pnl_krw": 16111,
-      "return_pct": 0.94,
+      "current_price": 440.76,
+      "eval_krw": 1768087,
+      "sim_pnl_krw": 48418,
+      "return_pct": 2.82,
       "entry_date": "2026-12-15",
-      "weight_pct": 16.7,
-      "peak_price": 438.72,
+      "weight_pct": 16.9,
+      "peak_price": 440.76,
       "entry_fee_krw": 255,
-      "hold_days": 8
+      "hold_days": 9
+    },
+    {
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 37,
+      "avg_price": 47700.0,
+      "current_price": 47100.0,
+      "eval_krw": 1742700,
+      "sim_pnl_krw": -22200,
+      "return_pct": -1.26,
+      "entry_date": "2026-12-07",
+      "weight_pct": 16.7,
+      "peak_price": 48850.0,
+      "entry_fee_krw": 264,
+      "hold_days": 17
     },
     {
       "ticker": "MCD",
@@ -168,15 +168,15 @@
       "currency": "USD",
       "shares": 4,
       "avg_price": 279.0,
-      "current_price": 281.54,
-      "eval_krw": 1508153,
-      "sim_pnl_krw": 13606,
-      "return_pct": 0.91,
+      "current_price": 284.84,
+      "eval_krw": 1523495,
+      "sim_pnl_krw": 31236,
+      "return_pct": 2.09,
       "entry_date": "2026-12-17",
-      "weight_pct": 14.5,
-      "peak_price": 283.91,
+      "weight_pct": 14.6,
+      "peak_price": 284.84,
       "entry_fee_krw": 226,
-      "hold_days": 6
+      "hold_days": 7
     }
   ],
   "trades": [
@@ -515,6 +515,11 @@
       "date": "2026-12-23",
       "sim_total_krw": 10380202,
       "return_pct": 3.8
+    },
+    {
+      "date": "2026-12-24",
+      "sim_total_krw": 10444565,
+      "return_pct": 4.45
     }
   ]
 }
