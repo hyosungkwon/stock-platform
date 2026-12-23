@@ -7,7 +7,7 @@
 // `python scripts/bump_sw_cache.py` 로 올려 주면(또는 배포 스크립트에서 호출) 새 워커가
 // 설치되면서 옛 캐시가 지워진다. 셸 자원을 Network-First 로 두어 버전을 올리지 않아도
 // 온라인 상태에서는 항상 새 app.js/style.css 가 내려오도록 했다(10분 지연 제거).
-const SW_VERSION = "2026-12-11a";
+const SW_VERSION = "2026-12-24a";
 const SHELL_CACHE = `stock-platform-shell-${SW_VERSION}`;
 const DATA_CACHE = "stock-platform-data-v1";
 const SHELL_ASSETS = [

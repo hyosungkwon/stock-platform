@@ -386,6 +386,94 @@ def _is_num_or_null(val: Any) -> bool:
     return val is None or (isinstance(val, (int, float)) and not isinstance(val, bool))
 
 
+def _validate_investor_flow(doc: dict, errors: list[str]) -> None:
+    """Phase 21 · 쓰론 1단계: 네이버 금융 투자자 매매동향 수급 캐시."""
+    if doc.get("schema") != 1:
+        errors.append("[investor_flow.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"]:
+        errors.append("[investor_flow.json] generated_at 누락")
+    if not re.fullmatch(r"\d{8}", str(doc.get("bizdate") or "")):
+        errors.append("[investor_flow.json] bizdate는 YYYYMMDD 문자열이어야 합니다.")
+    items = doc.get("items")
+    if not isinstance(items, dict):
+        errors.append("[investor_flow.json] items는 dict여야 합니다.")
+        return
+    for code, it in items.items():
+        label = f"[investor_flow.json] items.{code}"
+        if not isinstance(it, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        if str(it.get("code") or "") != str(code):
+            errors.append(f"{label}.code 가 키와 다릅니다.")
+        for k in ("foreign_net", "institution_net", "individual_net", "foreign_5d_net", "institution_5d_net"):
+            if k in it and not _is_num_or_null(it.get(k)):
+                errors.append(f"{label}.{k}는 숫자 또는 null이어야 합니다.")
+
+
+def _validate_dart_disclosures(doc: dict, errors: list[str]) -> None:
+    """Phase 21 · 쓰론 1단계: Open DART 공시 캐시(종목별 최근 5건)."""
+    if doc.get("schema") != 1:
+        errors.append("[dart_disclosures.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"]:
+        errors.append("[dart_disclosures.json] generated_at 누락")
+    items = doc.get("items")
+    if not isinstance(items, dict):
+        errors.append("[dart_disclosures.json] items는 dict여야 합니다.")
+        return
+    for code, it in items.items():
+        label = f"[dart_disclosures.json] items.{code}"
+        if not isinstance(it, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        discs = it.get("disclosures")
+        if not isinstance(discs, list):
+            errors.append(f"{label}.disclosures는 리스트여야 합니다.")
+            continue
+        if len(discs) > 5:
+            errors.append(f"{label}.disclosures는 최대 5건이어야 합니다: {len(discs)}")
+        for j, d in enumerate(discs):
+            if not isinstance(d, dict) or not str(d.get("rcept_no") or "").strip():
+                errors.append(f"{label}.disclosures[{j}].rcept_no 누락")
+
+
+def _validate_alerts_events(doc: dict, errors: list[str]) -> None:
+    """Phase 21 · 쓰론 1단계: 이벤트 감지 + 3줄 요약(“왜 움직였나”)."""
+    if doc.get("schema") != 1:
+        errors.append("[alerts_events.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"]:
+        errors.append("[alerts_events.json] generated_at 누락")
+    events = doc.get("events")
+    if not isinstance(events, list):
+        errors.append("[alerts_events.json] events는 리스트여야 합니다.")
+        return
+    if len(events) > 100:
+        errors.append(f"[alerts_events.json] events 길이 초과: {len(events)} > 100")
+    seen: set[str] = set()
+    valid_types = {"ma20_cross_up", "ma20_cross_down", "surge", "drop", "vol_surge", "dart"}
+    for i, ev in enumerate(events):
+        label = f"[alerts_events.json] events[{i}]"
+        if not isinstance(ev, dict):
+            errors.append(f"{label}는 dict여야 합니다.")
+            continue
+        eid = str(ev.get("event_id") or "")
+        if not eid:
+            errors.append(f"{label}.event_id 누락")
+        elif eid in seen:
+            errors.append(f"{label}.event_id 중복: {eid}")
+        seen.add(eid)
+        if ev.get("type") not in valid_types:
+            errors.append(f"{label}.type 허용 값 아님: {ev.get('type')!r}")
+        summary = ev.get("summary")
+        if not isinstance(summary, dict):
+            errors.append(f"{label}.summary 누락")
+            continue
+        lines = summary.get("lines")
+        if not isinstance(lines, list) or len(lines) != 3 or any(not str(x).strip() for x in lines):
+            errors.append(f"{label}.summary.lines는 정확히 3줄이어야 합니다.")
+        if summary.get("source") not in ("llm", "rule"):
+            errors.append(f"{label}.summary.source는 llm|rule이어야 합니다.")
+
+
 def _validate_buyline_backtest(doc: dict, errors: list[str]) -> None:
     if doc.get("schema") != 1:
         errors.append("[buyline_backtest.json] schema는 1이어야 합니다.")
@@ -1065,6 +1153,12 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
             errors.append("[networth_public.json] readiness_pct는 숫자여야 합니다.")
     if "stock_ai_briefs.json" in loaded:
         _validate_stock_ai_briefs(loaded["stock_ai_briefs.json"], errors)
+    if "investor_flow.json" in loaded:
+        _validate_investor_flow(loaded["investor_flow.json"], errors)
+    if "dart_disclosures.json" in loaded:
+        _validate_dart_disclosures(loaded["dart_disclosures.json"], errors)
+    if "alerts_events.json" in loaded:
+        _validate_alerts_events(loaded["alerts_events.json"], errors)
     if "sim_history.json" in loaded:
         _validate_sim_history(loaded["sim_history.json"], errors)
     if "backtest_strategies.json" in loaded:

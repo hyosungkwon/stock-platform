@@ -1,7 +1,7 @@
 import { appActions, findSignal, getWatchlistMap, state } from "./state.js";
 import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
 import { openTicker, pinPriority, syncHash } from "./nav.js";
-import { ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
+import { ensureAlertsData, ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
 import { renderDetailMonteCarlo } from "./montecarlo.js";
 import { getRsi2Item, isRsi2Signal, renderDetailRsi2Card, renderStockRowRsi2Badge } from "./rsi2.js";
@@ -244,7 +244,7 @@ export async function renderStockDetail() {
       detailWrap.setAttribute("aria-busy", "true");
     }
     try {
-      await Promise.all([ensureTickerDetail(sig), ensureChart(sig.ticker), ensureBacktest(sig.ticker)]);
+      await Promise.all([ensureTickerDetail(sig), ensureChart(sig.ticker), ensureBacktest(sig.ticker), ensureAlertsData()]);
     } finally {
       if (detailWrap) {
         detailWrap.classList.remove("is-loading");
@@ -348,6 +348,9 @@ export async function renderStockDetail() {
 
   // Per-Stock Public News Headlines (Phase 13-4)
   renderDetailNewsCard(sig);
+
+  // Phase 21 (쓰론 1단계): "왜 움직였나" 3줄 요약 · 최근 공시 · 외인/기관 수급
+  renderDetailEventCards(sig);
 
   // Metrics grid: 핵심 4개 노출 + 나머지 4개 <details>
   const coreMetrics = [
@@ -834,4 +837,160 @@ export function renderDetailNewsCard(sig) {
         )
         .join("")}
     </ul>`;
+}
+
+// ── Phase 21 (쓰론 벤치마킹 1단계): "왜 움직였나" 3줄 요약 · 최근 공시 · 외인/기관 수급 ──
+// 데이터 파일(alerts_events.json · dart_disclosures.json · investor_flow.json)이 없으면
+// 카드를 조용히 숨긴다(빈 카드 금지). 공개 데이터 요약이며 투자 권유가 아니다.
+const THRONE_EVENT_LABELS = {
+  ma20_cross_up: "20일선 상향 돌파",
+  ma20_cross_down: "20일선 하향 돌파",
+  surge: "급등",
+  drop: "급락",
+  vol_surge: "거래량 급증",
+  dart: "공시",
+};
+const THRONE_EVENT_BADGE = {
+  ma20_cross_up: "badge-up",
+  ma20_cross_down: "badge-down",
+  surge: "badge-up",
+  drop: "badge-down",
+  vol_surge: "badge-amber",
+  dart: "badge-emerald",
+};
+
+function fmtThroneStamp(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  try {
+    const parts = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(d);
+    const get = (t) => parts.find((p) => p.type === t)?.value || "";
+    return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")} KST`;
+  } catch {
+    return String(iso).slice(0, 16).replace("T", " ");
+  }
+}
+
+export function renderDetailEventCards(sig) {
+  renderDetailEventCard(sig);
+  renderDetailDartCard(sig);
+  renderDetailFlowCard(sig);
+}
+
+export function renderDetailEventCard(sig) {
+  const card = document.getElementById("detail-event-card");
+  if (!card || !sig) return;
+  const doc = state.alertsEvents;
+  const events = doc && Array.isArray(doc.events)
+    ? doc.events.filter((e) => e && String(e.code) === String(sig.code))
+    : [];
+  if (!events.length) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+  const shown = [...events]
+    .sort((a, b) => String(b.detected_at || "").localeCompare(String(a.detected_at || "")))
+    .slice(0, 3);
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div class="section-head compact">
+      <h3 class="card-title" style="margin-bottom:0">⚡ 왜 움직였나</h3>
+      <span class="hint">최근 이벤트 ${shown.length}건 · 공개 데이터 요약</span>
+    </div>
+    <ul class="detail-event-list">
+      ${shown
+        .map((ev) => {
+          const label = THRONE_EVENT_LABELS[ev.type] || ev.type || "이벤트";
+          const pctTxt = ev.price_pct_1d != null ? ` ${fmtPct(ev.price_pct_1d)}` : "";
+          const lines = Array.isArray(ev.summary?.lines) ? ev.summary.lines.slice(0, 3) : [];
+          const dartUrl = ev.signals?.dart?.[0]?.url;
+          const dartNm = ev.signals?.dart?.[0]?.report_nm || "공시 원문";
+          return `
+        <li class="detail-event-item">
+          <div class="detail-event-head">
+            <span class="badge ${THRONE_EVENT_BADGE[ev.type] || "badge-muted"}">${esc(label)}${esc(pctTxt)}</span>
+            <span class="detail-event-time">${esc(fmtThroneStamp(ev.detected_at))}</span>
+          </div>
+          <ol class="detail-event-lines">
+            ${lines.map((line) => `<li>${esc(line)}</li>`).join("")}
+          </ol>
+          ${dartUrl ? `<a class="detail-event-dart" href="${esc(dartUrl)}" target="_blank" rel="noopener noreferrer">📑 ${esc(dartNm)}</a>` : ""}
+        </li>`;
+        })
+        .join("")}
+    </ul>
+    <div class="detail-neg-note">공개 데이터(시세·수급·공시·뉴스) 요약 · 투자 권유 아님</div>`;
+}
+
+export function renderDetailDartCard(sig) {
+  const card = document.getElementById("detail-dart-card");
+  if (!card || !sig) return;
+  const entry = state.dartDisclosures?.items?.[String(sig.code)];
+  const items = Array.isArray(entry?.disclosures) ? entry.disclosures.slice(0, 5) : [];
+  if (!items.length) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div class="section-head compact">
+      <h3 class="card-title" style="margin-bottom:0">📑 최근 공시</h3>
+      <span class="hint">Open DART · ${items.length}건</span>
+    </div>
+    <ul class="detail-news-list">
+      ${items
+        .map(
+          (d) => `
+        <li>
+          <a class="detail-news-link" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="detail-news-title">${esc(d.report_nm)}</span>
+            <span class="detail-news-meta">${esc([d.rcept_dt, d.flr_nm].filter(Boolean).join(" · "))}</span>
+          </a>
+        </li>`
+        )
+        .join("")}
+    </ul>`;
+}
+
+export function renderDetailFlowCard(sig) {
+  const card = document.getElementById("detail-flow-card");
+  if (!card || !sig) return;
+  const it = state.investorFlow?.items?.[String(sig.code)];
+  if (!it) {
+    card.classList.add("hidden");
+    card.innerHTML = "";
+    return;
+  }
+  const signed = (v) => {
+    if (v === null || v === undefined || !Number.isFinite(Number(v))) return "—";
+    const n = Number(v);
+    return `${n > 0 ? "+" : ""}${fmtNum(n, 0)}주`;
+  };
+  const rawBiz = String(it.bizdate || "");
+  const biz = /^\d{8}$/.test(rawBiz) ? `${rawBiz.slice(0, 4)}-${rawBiz.slice(4, 6)}-${rawBiz.slice(6, 8)}` : rawBiz;
+  card.classList.remove("hidden");
+  card.innerHTML = `
+    <div class="section-head compact">
+      <h3 class="card-title" style="margin-bottom:0">🌐 외인·기관 수급</h3>
+      <span class="hint">${esc(biz)} 기준 · 장 마감 후 갱신</span>
+    </div>
+    <div class="detail-flow-grid">
+      <div class="detail-flow-item"><span>외국인 (당일)</span><strong class="${pctClass(it.foreign_net)}">${esc(signed(it.foreign_net))}</strong></div>
+      <div class="detail-flow-item"><span>기관 (당일)</span><strong class="${pctClass(it.institution_net)}">${esc(signed(it.institution_net))}</strong></div>
+      <div class="detail-flow-item"><span>개인 (당일)</span><strong class="${pctClass(it.individual_net)}">${esc(signed(it.individual_net))}</strong></div>
+      <div class="detail-flow-item"><span>외국인 5일 누적</span><strong class="${pctClass(it.foreign_5d_net)}">${esc(signed(it.foreign_5d_net))}</strong></div>
+      <div class="detail-flow-item"><span>기관 5일 누적</span><strong class="${pctClass(it.institution_5d_net)}">${esc(signed(it.institution_5d_net))}</strong></div>
+      ${it.foreign_hold_ratio != null ? `<div class="detail-flow-item"><span>외국인 보유율</span><strong>${esc(fmtNum(it.foreign_hold_ratio, 2))}%</strong></div>` : ""}
+    </div>`;
 }

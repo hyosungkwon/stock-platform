@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-24T06:09:48+09:00",
+  "market_date": "2026-12-24",
+  "events": [
+    {
+      "event_id": "2026-12-24:034020:VOL_SURGE",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "ticker": "034020.KS",
+      "type": "vol_surge",
+      "detected_at": "2026-12-24T06:05:38+09:00",
+      "last_seen_at": "2026-12-24T06:09:48+09:00",
+      "market_date": "2026-12-24",
+      "price": 55900,
+      "price_pct_1d": 7.71,
+      "metrics": {
+        "ma20": 49150.0,
+        "vol_ratio": 2.2,
+        "vol_surge": true,
+        "rsi": 53.41,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261223",
+          "foreign_net": 516835,
+          "institution_net": 916005,
+          "foreign_5d_net": 417790,
+          "institution_5d_net": 1821744
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZFVHYnRUYVlxd2xVYW90SjNmYWdvVHVVSVhrT0w5SHZLZ05Cdzk1ZlU3R1Z5Tm5nX2dSRXk0VzdnYWlIMU5uTWNvZE9Qdk1yN2NkR1RnT2lWNW5D?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "[특징주] 두산에너빌리티, AI 전력설비 기대에 '급등'.. VI 발동",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamxHLW5EajRMM1dLLWNUZVZGdmcycHhmdXZ2bF9XekROb0ZNYU9KYzRoVWZ0TmlMSTdkYktUODBNMGpRLU5nSWVvUHZMSU9XanhHOVVyNHZyRU5tNF9BUi13Y29oRnNURUVVaWNZWVVKMTdWdFFqUHVJV2tjc3NLTWU4UQ?oc=5",
+            "source": "글로벌이코노믹",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "[속보] 두산에너빌리티 주가 장초반 9% 급등…VI 발동까지",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GWmFkQmZUNmR5dnliUVV0VTMwQWlzSThfQjMwRDVJWkppNFhyT3UwRHJnYXVOTDJhYzU4U08zdExZUTNLQW9oRkxPTkxJajlRaFZMcTRVZnI2ZTFqOG1fM29OVGNFWWls?oc=5",
+            "source": "CBC뉴스",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "두산에너빌리티(034020) +7.71% · 거래량 급증 — 종가 55,900원, 20일선 49,150원, 거래량 2.20배",
+          "전일(20261223) 외국인 +516,835주 · 기관 +916,005주 (5일 누적 외국인 +417,790주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "3b08cc0564a186f3fc5f8216",
+        "generated_at": "2026-12-24T06:05:38+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-24:034020:SURGE",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "ticker": "034020.KS",
+      "type": "surge",
+      "detected_at": "2026-12-24T06:05:38+09:00",
+      "last_seen_at": "2026-12-24T06:09:48+09:00",
+      "market_date": "2026-12-24",
+      "price": 55900,
+      "price_pct_1d": 7.71,
+      "metrics": {
+        "ma20": 49150.0,
+        "vol_ratio": 2.2,
+        "rsi": 53.41,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261223",
+          "foreign_net": 516835,
+          "institution_net": 916005,
+          "foreign_5d_net": 417790,
+          "institution_5d_net": 1821744
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZFVHYnRUYVlxd2xVYW90SjNmYWdvVHVVSVhrT0w5SHZLZ05Cdzk1ZlU3R1Z5Tm5nX2dSRXk0VzdnYWlIMU5uTWNvZE9Qdk1yN2NkR1RnT2lWNW5D?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "[특징주] 두산에너빌리티, AI 전력설비 기대에 '급등'.. VI 발동",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamxHLW5EajRMM1dLLWNUZVZGdmcycHhmdXZ2bF9XekROb0ZNYU9KYzRoVWZ0TmlMSTdkYktUODBNMGpRLU5nSWVvUHZMSU9XanhHOVVyNHZyRU5tNF9BUi13Y29oRnNURUVVaWNZWVVKMTdWdFFqUHVJV2tjc3NLTWU4UQ?oc=5",
+            "source": "글로벌이코노믹",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "[속보] 두산에너빌리티 주가 장초반 9% 급등…VI 발동까지",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GWmFkQmZUNmR5dnliUVV0VTMwQWlzSThfQjMwRDVJWkppNFhyT3UwRHJnYXVOTDJhYzU4U08zdExZUTNLQW9oRkxPTkxJajlRaFZMcTRVZnI2ZTFqOG1fM29OVGNFWWls?oc=5",
+            "source": "CBC뉴스",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "두산에너빌리티(034020) +7.71% · 급등 — 종가 55,900원, 20일선 49,150원, 거래량 2.20배",
+          "전일(20261223) 외국인 +516,835주 · 기관 +916,005주 (5일 누적 외국인 +417,790주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "af12f160ee11118765b6a7cb",
+        "generated_at": "2026-12-24T06:05:38+09:00"
+      }
+    }
+  ]
+}

@@ -23,6 +23,7 @@ venv/
 !docs/manifest.json
 !hub/config/*.json
 !config/krx_holidays.json
+!config/dart_corp_codes.json
 !logs/buyline_auto/*.json
 *.xlsx
 *.db

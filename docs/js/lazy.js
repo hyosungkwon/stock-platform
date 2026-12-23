@@ -10,6 +10,33 @@ import { fetchOptionalJson } from "./utils.js";
 const detailPending = new Map();
 const chartPending = new Map();
 const btPending = new Map();
+let alertsPending = null;
+
+/**
+ * Phase 21 (쓰론 1단계): 종목 상세용 이벤트 · 공시 · 수급 JSON 을
+ * 상세 화면을 처음 열 때 1회만 내려받는다. 파일이 없어도 조용히 null 로 둔다.
+ */
+export async function ensureAlertsData() {
+  if (state.alertsLoaded) return state;
+  if (alertsPending) return alertsPending;
+  alertsPending = (async () => {
+    const [events, darts, flow] = await Promise.all([
+      fetchOptionalJson("data/alerts_events.json"),
+      fetchOptionalJson("data/dart_disclosures.json"),
+      fetchOptionalJson("data/investor_flow.json"),
+    ]);
+    state.alertsEvents = events && typeof events === "object" ? events : null;
+    state.dartDisclosures = darts && typeof darts === "object" ? darts : null;
+    state.investorFlow = flow && typeof flow === "object" ? flow : null;
+    state.alertsLoaded = true;
+    return state;
+  })();
+  try {
+    return await alertsPending;
+  } finally {
+    alertsPending = null;
+  }
+}
 
 function codeOf(obj) {
   return String((obj && obj.code) || "").toUpperCase().trim();
