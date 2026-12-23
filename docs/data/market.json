@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T09:08:32+09:00",
-  "usdkrw": 1337.62,
+  "generated_at": "2026-12-23T09:12:44+09:00",
+  "usdkrw": 1338.2,
   "indices": [
     {
       "key": "KOSPI",
@@ -26,9 +26,9 @@
       "symbol": "^GSPC",
       "name": "S&P 500",
       "unit": "pt",
-      "price": 7318.07,
-      "change_pct_1d": -0.42,
-      "change_pct_1w": 6.16
+      "price": 7349.16,
+      "change_pct_1d": 0.66,
+      "change_pct_1w": 5.22
     },
     {
       "key": "NASDAQ",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1337.62,
-      "change_pct_1d": 0.46,
-      "change_pct_1w": -0.24
+      "price": 1338.2,
+      "change_pct_1d": 0.5,
+      "change_pct_1w": -0.2
     },
     {
       "key": "VIX",
@@ -68,7 +68,7 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1337.62,
+    "usdkrw": 1338.2,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 50.2,
