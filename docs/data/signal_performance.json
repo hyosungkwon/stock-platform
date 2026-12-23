@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T10:08:19+09:00",
+  "generated_at": "2026-12-23T10:38:17+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 118,
-      "hit_rate_pct": 36.4,
-      "avg_ret_pct": -1.57,
+      "count": 117,
+      "hit_rate_pct": 36.8,
+      "avg_ret_pct": -1.52,
       "avg_bench_pct": 1.88,
-      "avg_excess_pct": -3.45
+      "avg_excess_pct": -3.4
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 118,
-    "hit_rate_5d_pct": 36.4,
-    "avg_ret_5d_pct": -1.57
+    "evaluated_5d": 117,
+    "hit_rate_5d_pct": 36.8,
+    "avg_ret_5d_pct": -1.52
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 96,
-      "hit_rate_5d_pct": 31.2,
-      "avg_ret_5d_pct": -2.42,
-      "avg_excess_5d_pct": -4.6
+      "count": 95,
+      "hit_rate_5d_pct": 31.6,
+      "avg_ret_5d_pct": -2.37,
+      "avg_excess_5d_pct": -4.55
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -325,6 +325,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 455500.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "112040.KQ",
+      "code": "112040",
+      "name": "위메이드",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 16630.0,
       "score": 5,
       "origin": "live"
     },
@@ -3263,29 +3274,15 @@
       "ret_5d": -6.96,
       "bench_5d": 2.22,
       "excess_5d": -9.18
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "COP",
-      "code": "COP",
-      "name": "ConocoPhillips",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 136.75,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -7.08,
-      "bench_5d": 2.22,
-      "excess_5d": -9.3
     }
   ],
   "by_score": {
     "5": {
       "count": 106,
-      "evaluated_5d": 57,
-      "hit_rate_5d_pct": 35.1,
-      "avg_ret_5d_pct": -2.29,
-      "avg_excess_5d_pct": -4.77,
+      "evaluated_5d": 56,
+      "hit_rate_5d_pct": 35.7,
+      "avg_ret_5d_pct": -2.21,
+      "avg_excess_5d_pct": -4.69,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3495,6 +3492,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "112040": {
+      "name": "위메이드",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "267260": {
       "name": "HD현대일렉트릭",
       "market": "KR",
@@ -3587,15 +3593,6 @@
     },
     "003670": {
       "name": "포스코퓨처엠",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "112040": {
-      "name": "위메이드",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 1,

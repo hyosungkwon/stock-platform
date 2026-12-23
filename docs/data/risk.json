@@ -1,32 +1,32 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T10:08:19+09:00",
+  "generated_at": "2026-12-23T10:38:17+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-23T10:08:19+09:00",
-    "signals_generated_at": "2026-12-23T10:08:19+09:00"
+    "sim_generated_at": "2026-12-23T10:38:17+09:00",
+    "signals_generated_at": "2026-12-23T10:38:17+09:00"
   },
   "totals": {
-    "sim_total_krw": 10388293,
+    "sim_total_krw": 10381117,
     "cash_krw": 1622383,
     "cash_pct": 15.6,
     "stock_pct": 84.4,
-    "usdkrw": 1334.7
+    "usdkrw": 1338.34
   },
   "exposure": {
     "by_market": {
-      "KR": 63.1,
-      "US": 36.9
+      "KR": 63.0,
+      "US": 37.0
     },
     "by_currency": {
-      "KRW": 68.9,
-      "USD": 31.1
+      "KRW": 68.7,
+      "USD": 31.3
     },
     "by_sector": {
-      "건설": 22.0,
-      "물류": 20.9,
-      "엔터": 20.2,
+      "건설": 22.2,
+      "물류": 20.8,
+      "엔터": 20.0,
       "결제": 19.8,
-      "소비재": 17.1
+      "소비재": 17.2
     },
     "hhi_sector": 0.2013,
     "sector_top": "건설"
@@ -36,8 +36,8 @@
     "portfolio_annual_pct": 20.7,
     "positions": {
       "028050.KS": 67.0,
-      "086280.KS": 50.7,
-      "035900.KQ": 58.5,
+      "086280.KS": 50.8,
+      "035900.KQ": 58.4,
       "V": 23.3,
       "MCD": 22.9
     }
@@ -45,36 +45,36 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 207766,
+    "budget_krw": 207622,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 65855.0,
-        "stop_distance_pct": 7.77,
-        "allowed_shares": 37,
+        "stop_price": 65875.0,
+        "stop_distance_pct": 8.25,
+        "allowed_shares": 35,
         "shares": 27,
-        "diff_shares": 10,
+        "diff_shares": 8,
         "verdict": "room"
       },
       {
         "ticker": "086280.KS",
         "name": "현대글로비스",
-        "stop_price": 214080.0,
-        "stop_distance_pct": 6.52,
-        "allowed_shares": 13,
+        "stop_price": 214005.0,
+        "stop_distance_pct": 5.93,
+        "allowed_shares": 15,
         "shares": 8,
-        "diff_shares": 5,
+        "diff_shares": 7,
         "verdict": "room"
       },
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
         "stop_price": 45500.0,
-        "stop_distance_pct": 4.91,
-        "allowed_shares": 88,
+        "stop_distance_pct": 4.11,
+        "allowed_shares": 106,
         "shares": 37,
-        "diff_shares": 51,
+        "diff_shares": 69,
         "verdict": "room"
       },
       {
@@ -106,8 +106,8 @@
       "action": "확대",
       "current_pct": 15.6,
       "target_pct": 20.0,
-      "delta_krw": 455276,
-      "text": "현금 15.6% → 20.0% (확대 46만원)"
+      "delta_krw": 453840,
+      "text": "현금 15.6% → 20.0% (확대 45만원)"
     }
   ],
   "summary_lines": [
