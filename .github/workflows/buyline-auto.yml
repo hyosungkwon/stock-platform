@@ -1,0 +1,71 @@
+name: Buyline Auto
+
+on:
+  schedule:
+    - cron: "15 0 * * 1-5"   # 09:15 KST 평일 (00:15 UTC)
+  workflow_dispatch:
+
+concurrency:
+  group: buyline-auto
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dow=$(TZ=Asia/Seoul date +%u)
+          hm=$(TZ=Asia/Seoul date +%H%M); h=$((10#${hm:0:2})); m=$((10#${hm:2:2})); t=$((h*60+m))
+          if [ "$dow" -le 5 ] && [ "$t" -ge 540 ] && [ "$t" -le 900 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"; echo "장외 $hm — 매수선 재세팅 생략"
+          fi
+
+  auto:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install snapshot dependencies
+        run: pip install -r requirements-snapshot.txt && pip install pytest fastapi httpx
+      - name: Recompute watchlist buy1/buy2 (-0.5/-1.0 ATR)
+        env:
+          GAP_GUARD_PCT: "2.0"
+        run: python scripts/update_watchlist_buyline.py --watchlist watchlist.json --signals docs/data/signals.json --log logs/buyline_auto
+      - name: Python syntax check (py_compile)
+        run: python -m py_compile core/*.py scripts/*.py
+      - name: Run unit & snapshot contract tests
+        run: pytest -q tests
+      - name: Validate public snapshot JSON
+        run: python scripts/validate_snapshot.py --dir docs/data
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watchlist.json
+          [ -d logs/buyline_auto ] && git add logs/buyline_auto || true
+          if git diff --quiet --cached; then echo "no change"; exit 0; fi
+          DATE=$(TZ=Asia/Seoul date +%F)
+          COUNTS=$(python -c "import json; s=json.load(open('logs/buyline_auto/${DATE}.json', encoding='utf-8'))['summary']; print(f\"갱신 {s['updated']} · 유지 {s['held']} · 보류 {s['skipped']}\")" 2>/dev/null || true)
+          MSG="chore(watchlist): ${DATE} 매수선 자동 재세팅 — 0.5/1.0 ATR"
+          [ -n "$COUNTS" ] && MSG="${MSG} (${COUNTS})"
+          git commit -m "$MSG"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash && git push; then echo "pushed"; exit 0; fi
+            echo "push retry $i"; git rebase --abort || true; sleep $((i*5))
+          done
+          echo "::warning::push failed after retries (다음 실행에서 재시도)"
