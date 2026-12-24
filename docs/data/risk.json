@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T14:08:05+09:00",
+  "generated_at": "2026-12-24T14:38:23+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-24T14:08:05+09:00",
-    "signals_generated_at": "2026-12-24T14:08:05+09:00"
+    "sim_generated_at": "2026-12-24T14:38:23+09:00",
+    "signals_generated_at": "2026-12-24T14:38:23+09:00"
   },
   "totals": {
-    "sim_total_krw": 10454667,
+    "sim_total_krw": 10450636,
     "cash_krw": 1802334,
     "cash_pct": 17.2,
     "stock_pct": 82.8,
-    "usdkrw": 1334.85
+    "usdkrw": 1334.04
   },
   "exposure": {
     "by_market": {
@@ -22,9 +22,9 @@
       "USD": 47.8
     },
     "by_sector": {
-      "건설": 22.0,
+      "건설": 22.1,
       "결제": 20.4,
-      "엔터": 20.2,
+      "엔터": 20.1,
       "헬스케어": 19.8,
       "소비재": 17.6
     },
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 209093,
+    "budget_krw": 209013,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 66570.0,
-        "stop_distance_pct": 5.97,
-        "allowed_shares": 49,
+        "stop_price": 66575.0,
+        "stop_distance_pct": 6.1,
+        "allowed_shares": 48,
         "shares": 27,
-        "diff_shares": 22,
+        "diff_shares": 21,
         "verdict": "room"
       },
       {
@@ -71,10 +71,10 @@
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
         "stop_price": 45500.0,
-        "stop_distance_pct": 3.5,
-        "allowed_shares": 126,
+        "stop_distance_pct": 3.29,
+        "allowed_shares": 134,
         "shares": 37,
-        "diff_shares": 89,
+        "diff_shares": 97,
         "verdict": "room"
       },
       {
