@@ -1,108 +1,108 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T11:26:59+09:00",
+  "generated_at": "2026-12-24T11:38:30+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-24T11:26:59+09:00",
-    "signals_generated_at": "2026-12-24T11:26:59+09:00"
+    "sim_generated_at": "2026-12-24T11:38:30+09:00",
+    "signals_generated_at": "2026-12-24T11:38:30+09:00"
   },
   "totals": {
-    "sim_total_krw": 10458152,
+    "sim_total_krw": 10473969,
     "cash_krw": 1802334,
     "cash_pct": 17.2,
     "stock_pct": 82.8,
-    "usdkrw": 1333.93
+    "usdkrw": 1334.65
   },
   "exposure": {
     "by_market": {
-      "US": 57.4,
-      "KR": 42.6
+      "US": 57.6,
+      "KR": 42.4
     },
     "by_currency": {
-      "KRW": 52.5,
-      "USD": 47.5
+      "KRW": 52.3,
+      "USD": 47.7
     },
     "by_sector": {
-      "건설": 22.3,
-      "결제": 20.3,
-      "엔터": 20.3,
-      "헬스케어": 19.6,
+      "건설": 22.2,
+      "결제": 20.4,
+      "엔터": 20.2,
+      "헬스케어": 19.7,
       "소비재": 17.5
     },
-    "hhi_sector": 0.2012,
+    "hhi_sector": 0.2011,
     "sector_top": "건설"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 17.8,
+    "portfolio_annual_pct": 18.6,
     "positions": {
       "028050.KS": 67.0,
-      "V": 23.3,
+      "V": 22.9,
       "035900.KQ": 58.3,
-      "ABT": 28.3,
-      "MCD": 22.9
+      "ABT": 27.9,
+      "MCD": 22.6
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 209163,
+    "budget_krw": 209479,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 66610.0,
-        "stop_distance_pct": 6.97,
-        "allowed_shares": 41,
+        "stop_price": 66590.0,
+        "stop_distance_pct": 6.47,
+        "allowed_shares": 45,
         "shares": 27,
-        "diff_shares": 14,
+        "diff_shares": 18,
         "verdict": "room"
       },
       {
         "ticker": "V",
         "name": "Visa",
-        "stop_price": 428.88,
-        "stop_distance_pct": 2.24,
-        "allowed_shares": 15,
+        "stop_price": 430.07,
+        "stop_distance_pct": 2.43,
+        "allowed_shares": 14,
         "shares": 3,
-        "diff_shares": 12,
+        "diff_shares": 11,
         "verdict": "room"
       },
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
         "stop_price": 45500.0,
-        "stop_distance_pct": 4.11,
-        "allowed_shares": 107,
+        "stop_distance_pct": 4.01,
+        "allowed_shares": 110,
         "shares": 37,
-        "diff_shares": 70,
+        "diff_shares": 73,
         "verdict": "room"
       },
       {
         "ticker": "ABT",
         "name": "Abbott",
-        "stop_price": 105.16,
-        "stop_distance_pct": 0.77,
-        "allowed_shares": 191,
+        "stop_price": 105.22,
+        "stop_distance_pct": 1.45,
+        "allowed_shares": 101,
         "shares": 12,
-        "diff_shares": 179,
+        "diff_shares": 89,
         "verdict": "room"
       },
       {
         "ticker": "MCD",
         "name": "McDonald's",
-        "stop_price": 281.36,
-        "stop_distance_pct": 0.9,
-        "allowed_shares": 61,
+        "stop_price": 281.67,
+        "stop_distance_pct": 1.11,
+        "allowed_shares": 49,
         "shares": 4,
-        "diff_shares": 57,
+        "diff_shares": 45,
         "verdict": "room"
       }
     ]
   },
   "rebalance": [],
   "summary_lines": [
-    "현금 17.2% · 미국 57% · 건설 22%",
-    "포트폴리오 변동성 17.8%/년",
+    "현금 17.2% · 미국 58% · 건설 22%",
+    "포트폴리오 변동성 18.6%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
