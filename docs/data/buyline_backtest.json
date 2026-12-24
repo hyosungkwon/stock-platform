@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T15:38:24+09:00",
+  "generated_at": "2026-12-24T18:58:41+09:00",
   "window": {
     "bars": 360,
     "warmup": 120,
@@ -25,16 +25,16 @@
       "all": {
         "entries": 47,
         "win_rate_pct": 44.7,
-        "avg_ret_pct": 1.1,
-        "avg_win_pct": 7.96,
+        "avg_ret_pct": 1.08,
+        "avg_win_pct": 7.93,
         "avg_loss_pct": -4.44,
-        "payoff": 1.79,
-        "profit_factor": 1.45,
-        "expectancy_pct": 1.1,
+        "payoff": 1.78,
+        "profit_factor": 1.44,
+        "expectancy_pct": 1.08,
         "mdd_pct": -34.42,
         "avg_hold_days": 5.0,
         "bench_pct": 1.63,
-        "excess_pct": -0.53,
+        "excess_pct": -0.55,
         "confidence": "보통"
       },
       "train": {
@@ -55,16 +55,16 @@
       "test": {
         "entries": 37,
         "win_rate_pct": 40.5,
-        "avg_ret_pct": 0.59,
-        "avg_win_pct": 7.74,
+        "avg_ret_pct": 0.57,
+        "avg_win_pct": 7.69,
         "avg_loss_pct": -4.29,
-        "payoff": 1.81,
-        "profit_factor": 1.23,
-        "expectancy_pct": 0.59,
+        "payoff": 1.79,
+        "profit_factor": 1.22,
+        "expectancy_pct": 0.57,
         "mdd_pct": -34.42,
         "avg_hold_days": 5.6,
-        "bench_pct": 1.35,
-        "excess_pct": -0.76,
+        "bench_pct": 1.34,
+        "excess_pct": -0.77,
         "confidence": "보통"
       }
     },
@@ -72,16 +72,16 @@
       "all": {
         "entries": 21,
         "win_rate_pct": 33.3,
-        "avg_ret_pct": -0.64,
-        "avg_win_pct": 8.27,
+        "avg_ret_pct": -0.65,
+        "avg_win_pct": 8.23,
         "avg_loss_pct": -5.1,
         "payoff": 1.62,
         "profit_factor": 0.81,
-        "expectancy_pct": -0.64,
+        "expectancy_pct": -0.65,
         "mdd_pct": -34.74,
         "avg_hold_days": 2.6,
-        "bench_pct": -0.03,
-        "excess_pct": -0.61,
+        "bench_pct": -0.05,
+        "excess_pct": -0.6,
         "confidence": "보통"
       },
       "train": {
@@ -102,16 +102,16 @@
       "test": {
         "entries": 18,
         "win_rate_pct": 33.3,
-        "avg_ret_pct": -0.42,
-        "avg_win_pct": 7.98,
+        "avg_ret_pct": -0.44,
+        "avg_win_pct": 7.93,
         "avg_loss_pct": -4.62,
-        "payoff": 1.73,
+        "payoff": 1.72,
         "profit_factor": 0.86,
-        "expectancy_pct": -0.42,
+        "expectancy_pct": -0.44,
         "mdd_pct": -22.97,
         "avg_hold_days": 2.6,
-        "bench_pct": -0.51,
-        "excess_pct": 0.09,
+        "bench_pct": -0.52,
+        "excess_pct": 0.08,
         "confidence": "보통"
       }
     }
@@ -153,7 +153,7 @@
       },
       "test": {
         "entries": 42,
-        "expectancy_pct": -0.69
+        "expectancy_pct": -0.71
       }
     },
     {
@@ -179,7 +179,7 @@
       },
       "test": {
         "entries": 41,
-        "expectancy_pct": -0.34
+        "expectancy_pct": -0.36
       }
     },
     {
@@ -231,7 +231,7 @@
       },
       "test": {
         "entries": 38,
-        "expectancy_pct": 0.45
+        "expectancy_pct": 0.43
       }
     },
     {
@@ -257,7 +257,7 @@
       },
       "test": {
         "entries": 37,
-        "expectancy_pct": 0.59
+        "expectancy_pct": 0.57
       }
     },
     {
@@ -655,12 +655,12 @@
       "buy1": {
         "entries": 1,
         "win_rate_pct": 100.0,
-        "avg_ret_pct": 4.62,
-        "expectancy_pct": 4.62,
+        "avg_ret_pct": 3.83,
+        "expectancy_pct": 3.83,
         "mdd_pct": -0.23,
         "avg_hold_days": 1.0,
-        "bench_pct": 0.78,
-        "excess_pct": 3.84,
+        "bench_pct": 0.44,
+        "excess_pct": 3.39,
         "confidence": "낮음"
       },
       "buy2": {
@@ -740,6 +740,37 @@
     "035720": {
       "name": "카카오",
       "ticker": "035720.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "warnings": [
+        "buy1: 진입 0건",
+        "buy2: 진입 0건"
+      ]
+    },
+    "277810": {
+      "name": "레인보우로보틱스",
+      "ticker": "277810.KQ",
       "market": "KR",
       "buy1": {
         "entries": 0,
@@ -1977,12 +2008,12 @@
       "buy2": {
         "entries": 1,
         "win_rate_pct": 100.0,
-        "avg_ret_pct": 3.11,
-        "expectancy_pct": 3.11,
-        "mdd_pct": -1.97,
+        "avg_ret_pct": 2.85,
+        "expectancy_pct": 2.85,
+        "mdd_pct": -2.22,
         "avg_hold_days": 3.0,
-        "bench_pct": -0.49,
-        "excess_pct": 3.6,
+        "bench_pct": -0.83,
+        "excess_pct": 3.68,
         "confidence": "낮음"
       },
       "warnings": []
@@ -2042,37 +2073,6 @@
         "confidence": "낮음"
       },
       "warnings": [
-        "buy2: 진입 0건"
-      ]
-    },
-    "035900": {
-      "name": "JYP Ent.",
-      "ticker": "035900.KQ",
-      "market": "KR",
-      "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "warnings": [
-        "buy1: 진입 0건",
         "buy2: 진입 0건"
       ]
     }

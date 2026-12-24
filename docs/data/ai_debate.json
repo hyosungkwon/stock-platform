@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T15:38:42+09:00",
+  "generated_at": "2026-12-24T19:03:12+09:00",
   "kst_date": "2026-12-24",
   "provider": "rule",
   "model": "rule",
-  "calls_used": 2,
+  "calls_used": 1,
   "max_calls": 3,
   "selection": {
-    "candidates": 21,
+    "candidates": 22,
     "rule": "score_max+score_min+holding_weight"
   },
   "disclaimer": "AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님",
@@ -32,23 +32,23 @@
       "generated_at": "2026-12-24T11:39:07+09:00"
     },
     {
-      "ticker": "006400.KS",
-      "code": "006400",
-      "name": "삼성SDI",
-      "price": 429000,
+      "ticker": "005930.KS",
+      "code": "005930",
+      "name": "삼성전자",
+      "price": 183700,
       "currency": "KRW",
-      "final_score": -2,
-      "composite": 40.2,
-      "blind_score": 4.0,
+      "final_score": -1,
+      "composite": 43.1,
+      "blind_score": 4.5,
       "selected_reason": "약세 대표",
-      "bull": "상위 팩터(손익비(88점): 손익비 8.50 (손절 -1.9% / 목표 +15.9%); 리스크(75점): ATR 3.1%)가 지지력을 제공합니다.",
+      "bull": "상위 팩터(리스크(85점): 저변동성 안정 (ATR 2.2%); 모멘텀(80점): OBV 20일 상승)가 지지력을 제공합니다.",
       "bear": "매도 관점에서는 추세(16점: 5<20<60 역배열) 부담으로 차익 실현이나 비중 축소 유인이 있습니다.",
-      "risk": "손절선 421,000원(현재가 대비 -1.9%) 이탈 시 손실 확대에 유의, 20일 손절 선도달 확률 81.5%.",
+      "risk": "손절선 168,355원(현재가 대비 -8.4%) 이탈 시 손실 확대에 유의, 20일 손절 선도달 확률 62.7%.",
       "stance": "watch",
       "stance_label": "관망",
       "source": "rule",
-      "cache_key": "214676ca70784eaba3247ad7",
-      "generated_at": "2026-12-24T15:38:42+09:00"
+      "cache_key": "a1f5b7db5edfa0e247720074",
+      "generated_at": "2026-12-24T19:03:12+09:00"
     },
     {
       "ticker": "028050.KS",
