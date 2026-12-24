@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T09:38:25+09:00",
+  "generated_at": "2026-12-24T10:08:31+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 125,
-      "hit_rate_pct": 49.6,
-      "avg_ret_pct": -0.09,
-      "avg_bench_pct": 2.62,
-      "avg_excess_pct": -2.71
+      "count": 123,
+      "hit_rate_pct": 50.4,
+      "avg_ret_pct": -0.02,
+      "avg_bench_pct": 2.63,
+      "avg_excess_pct": -2.65
     },
     "10d": {
       "count": 1,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 125,
-    "hit_rate_5d_pct": 49.6,
-    "avg_ret_5d_pct": -0.09
+    "evaluated_5d": 123,
+    "hit_rate_5d_pct": 50.4,
+    "avg_ret_5d_pct": -0.02
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 97,
-      "hit_rate_5d_pct": 44.3,
-      "avg_ret_5d_pct": -1.04,
-      "avg_excess_5d_pct": -4.12
+      "count": 95,
+      "hit_rate_5d_pct": 45.3,
+      "avg_ret_5d_pct": -0.98,
+      "avg_excess_5d_pct": -4.08
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -402,6 +402,28 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 23900.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "ABT",
+      "code": "ABT",
+      "name": "Abbott",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 105.98,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "112040.KQ",
+      "code": "112040",
+      "name": "위메이드",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 16650.0,
       "score": 5,
       "origin": "live"
     },
@@ -3273,39 +3295,11 @@
       "ret_10d": 8.88,
       "bench_10d": -1.75,
       "excess_10d": 10.63
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "GE",
-      "code": "GE",
-      "name": "GE Aerospace",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 346.12,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -4.12,
-      "bench_5d": 2.22,
-      "excess_5d": -6.34
-    },
-    {
-      "date": "2026-12-10",
-      "ticker": "UPS",
-      "code": "UPS",
-      "name": "UPS",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 113.8,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -4.08,
-      "bench_5d": 2.22,
-      "excess_5d": -6.3
     }
   ],
   "by_score": {
     "5": {
-      "count": 106,
+      "count": 108,
       "evaluated_5d": 60,
       "hit_rate_5d_pct": 48.3,
       "avg_ret_5d_pct": -0.88,
@@ -3320,11 +3314,11 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 60,
-      "evaluated_5d": 35,
-      "hit_rate_5d_pct": 37.1,
-      "avg_ret_5d_pct": -1.31,
-      "avg_excess_5d_pct": -4.11,
+      "count": 58,
+      "evaluated_5d": 33,
+      "hit_rate_5d_pct": 39.4,
+      "avg_ret_5d_pct": -1.14,
+      "avg_excess_5d_pct": -3.97,
       "evaluated_10d": 1,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3411,15 +3405,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "GE": {
-      "name": "GE Aerospace",
-      "market": "US",
-      "count": 8,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "AMGN": {
       "name": "Amgen",
       "market": "US",
@@ -3431,6 +3416,15 @@
     },
     "CMCSA": {
       "name": "Comcast",
+      "market": "US",
+      "count": 7,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "GE": {
+      "name": "GE Aerospace",
       "market": "US",
       "count": 7,
       "evaluated_5d": 3,
@@ -3461,6 +3455,15 @@
       "market": "KR",
       "count": 6,
       "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "112040": {
+      "name": "위메이드",
+      "market": "KR",
+      "count": 6,
+      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3510,15 +3513,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "112040": {
-      "name": "위메이드",
-      "market": "KR",
-      "count": 5,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "267260": {
       "name": "HD현대일렉트릭",
       "market": "KR",
@@ -3558,15 +3552,6 @@
     "293490": {
       "name": "카카오게임즈",
       "market": "KR",
-      "count": 4,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "UPS": {
-      "name": "UPS",
-      "market": "US",
       "count": 4,
       "evaluated_5d": 4,
       "hit_rate_5d_pct": null,
@@ -3674,6 +3659,15 @@
     },
     "TGT": {
       "name": "Target",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "UPS": {
+      "name": "UPS",
       "market": "US",
       "count": 3,
       "evaluated_5d": 3,
