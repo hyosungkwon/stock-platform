@@ -1,41 +1,41 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T11:38:30+09:00",
+  "generated_at": "2026-12-24T12:08:39+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-24T11:38:30+09:00",
-    "signals_generated_at": "2026-12-24T11:38:30+09:00"
+    "sim_generated_at": "2026-12-24T12:08:39+09:00",
+    "signals_generated_at": "2026-12-24T12:08:39+09:00"
   },
   "totals": {
-    "sim_total_krw": 10473969,
+    "sim_total_krw": 10464131,
     "cash_krw": 1802334,
     "cash_pct": 17.2,
     "stock_pct": 82.8,
-    "usdkrw": 1334.65
+    "usdkrw": 1334.68
   },
   "exposure": {
     "by_market": {
-      "US": 57.6,
-      "KR": 42.4
+      "US": 57.7,
+      "KR": 42.3
     },
     "by_currency": {
       "KRW": 52.3,
       "USD": 47.7
     },
     "by_sector": {
-      "건설": 22.2,
+      "건설": 22.1,
       "결제": 20.4,
       "엔터": 20.2,
       "헬스케어": 19.7,
-      "소비재": 17.5
+      "소비재": 17.6
     },
-    "hhi_sector": 0.2011,
+    "hhi_sector": 0.201,
     "sector_top": "건설"
   },
   "warnings": [],
   "volatility": {
     "portfolio_annual_pct": 18.6,
     "positions": {
-      "028050.KS": 67.0,
+      "028050.KS": 67.1,
       "V": 22.9,
       "035900.KQ": 58.3,
       "ABT": 27.9,
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 209479,
+    "budget_krw": 209283,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 66590.0,
-        "stop_distance_pct": 6.47,
-        "allowed_shares": 45,
+        "stop_price": 66575.0,
+        "stop_distance_pct": 6.1,
+        "allowed_shares": 48,
         "shares": 27,
-        "diff_shares": 18,
+        "diff_shares": 21,
         "verdict": "room"
       },
       {
@@ -71,10 +71,10 @@
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
         "stop_price": 45500.0,
-        "stop_distance_pct": 4.01,
-        "allowed_shares": 110,
+        "stop_distance_pct": 3.91,
+        "allowed_shares": 113,
         "shares": 37,
-        "diff_shares": 73,
+        "diff_shares": 76,
         "verdict": "room"
       },
       {
