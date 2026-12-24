@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-24T11:08:15+09:00",
+  "generated_at": "2026-12-24T11:26:59+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1335.29,
+  "usdkrw": 1333.93,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10484116,
+  "sim_total_krw": 10458152,
   "sim_cash_krw": 1802334,
-  "sim_stock_krw": 8681782,
-  "sim_pnl_krw": 484116,
-  "return_pct": 4.84,
+  "sim_stock_krw": 8655818,
+  "sim_pnl_krw": 458152,
+  "return_pct": 4.58,
   "cash_weight_pct": 17.2,
   "positions": [
     {
@@ -96,32 +96,14 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 72100.0,
-      "eval_krw": 1946700,
-      "sim_pnl_krw": 159300,
-      "return_pct": 8.91,
+      "current_price": 71600.0,
+      "eval_krw": 1933200,
+      "sim_pnl_krw": 145800,
+      "return_pct": 8.16,
       "entry_date": "2026-12-07",
-      "weight_pct": 18.6,
+      "weight_pct": 18.5,
       "peak_price": 73600.0,
       "entry_fee_krw": 268,
-      "hold_days": 17
-    },
-    {
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 37,
-      "avg_price": 47700.0,
-      "current_price": 47650.0,
-      "eval_krw": 1763050,
-      "sim_pnl_krw": -1850,
-      "return_pct": -0.1,
-      "entry_date": "2026-12-07",
-      "weight_pct": 16.8,
-      "peak_price": 48850.0,
-      "entry_fee_krw": 264,
       "hold_days": 17
     },
     {
@@ -133,14 +115,32 @@
       "shares": 3,
       "avg_price": 428.69,
       "current_price": 438.72,
-      "eval_krw": 1757455,
-      "sim_pnl_krw": 40179,
+      "eval_krw": 1755665,
+      "sim_pnl_krw": 40138,
       "return_pct": 2.34,
       "entry_date": "2026-12-15",
       "weight_pct": 16.8,
       "peak_price": 440.76,
       "entry_fee_krw": 255,
       "hold_days": 9
+    },
+    {
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 37,
+      "avg_price": 47700.0,
+      "current_price": 47450.0,
+      "eval_krw": 1755650,
+      "sim_pnl_krw": -9250,
+      "return_pct": -0.52,
+      "entry_date": "2026-12-07",
+      "weight_pct": 16.8,
+      "peak_price": 48850.0,
+      "entry_fee_krw": 264,
+      "hold_days": 17
     },
     {
       "ticker": "ABT",
@@ -151,7 +151,7 @@
       "shares": 12,
       "avg_price": 105.98,
       "current_price": 105.98,
-      "eval_krw": 1698168,
+      "eval_krw": 1696439,
       "sim_pnl_krw": 0,
       "return_pct": 0.0,
       "entry_date": "2026-12-24",
@@ -169,8 +169,8 @@
       "shares": 4,
       "avg_price": 279.0,
       "current_price": 283.91,
-      "eval_krw": 1516409,
-      "sim_pnl_krw": 26225,
+      "eval_krw": 1514864,
+      "sim_pnl_krw": 26198,
       "return_pct": 1.76,
       "entry_date": "2026-12-17",
       "weight_pct": 14.5,
@@ -566,8 +566,8 @@
     },
     {
       "date": "2026-12-24",
-      "sim_total_krw": 10484116,
-      "return_pct": 4.84
+      "sim_total_krw": 10458152,
+      "return_pct": 4.58
     }
   ]
 }
