@@ -1,6 +1,7 @@
 import { appActions, findSignal, getWatchlistMap, state } from "./state.js";
+import { FUTURE_2035_FILTER } from "./constants.js";
 import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
-import { openTicker, pinPriority, syncHash } from "./nav.js";
+import { future2035NoteText, openTicker, pinPriority, syncHash } from "./nav.js";
 import { ensureAlertsData, ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
 import { renderDetailMonteCarlo } from "./montecarlo.js";
@@ -9,10 +10,23 @@ import { renderDetailAiCard } from "./ai.js";
 import { openSuggestLevelsModal } from "./watchlist.js";
 import { findSimPosition, openSimOrderModal, updateSimOrderPreview } from "./orders.js";
 
+function future2035TickerSet() {
+  const doc = state.future2035Doc;
+  const set = new Set();
+  if (!doc || !Array.isArray(doc.tickers)) return set;
+  for (const t of doc.tickers) {
+    if (!t) continue;
+    if (t.symbol) set.add(String(t.symbol));
+    if (t.code) set.add(String(t.code));
+  }
+  return set;
+}
+
 export function getFilteredSignals() {
   const list = (state.signalsDoc && state.signalsDoc.signals) || [];
   const wlMap = getWatchlistMap();
   const q = state.search.trim().toLowerCase();
+  const futureSet = state.filter === FUTURE_2035_FILTER ? future2035TickerSet() : null;
 
   let out = list.filter((s) => {
     const snap = s.daily?.snapshot || {};
@@ -24,6 +38,7 @@ export function getFilteredSignals() {
     if (state.filter === "US" && s.market !== "US") return false;
     if (state.filter === "buy" && (s.final_score ?? 0) < 5) return false;
     if (state.filter === "rsi2" && !isRsi2Signal(s.ticker)) return false;
+    if (futureSet && !futureSet.has(String(s.ticker)) && !futureSet.has(String(s.code))) return false;
     if (state.filter === "aligned" && !snap.bullish_align) return false;
     if (state.filter === "oversold" && !(typeof s.rsi === "number" && s.rsi < 30)) return false;
     if (state.filter === "overbought" && !(typeof s.rsi === "number" && s.rsi > 70)) return false;
@@ -106,6 +121,13 @@ export function renderStockList() {
     countEl.textContent = state.search.trim()
       ? `${total} → ${items.length}${marketTxt}`
       : `${items.length} / ${total}종목${marketTxt}`;
+  }
+
+  const noteEl = document.getElementById("stock-future-note");
+  if (noteEl) {
+    const futureOn = state.filter === FUTURE_2035_FILTER && Boolean(state.future2035Doc);
+    noteEl.textContent = futureOn ? future2035NoteText() : "";
+    noteEl.classList.toggle("hidden", !futureOn);
   }
 
   if (!items.length) {
@@ -236,7 +258,7 @@ export async function renderStockDetail() {
   if (!sig) return;
 
   // 목록에는 가벼운 필드만 있으므로, 상세(요인·근거·전체 스냅샷)·차트·백테스트는
-  // 필요할 때 한 번만 받아 sig/state에 병합한다(200종목 초기 로딩 절감).
+  // 필요할 때 한 번만 받아 sig/state에 병합한다(전체 유니버스 초기 로딩 절감).
   const detailWrap = document.getElementById("stock-detail");
   if (!sig.__detailLoaded) {
     if (detailWrap) {

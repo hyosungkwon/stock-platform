@@ -1,8 +1,8 @@
 // Stock Platform ES Module Entry Point
-import { GH_ORDERS_LOG, WL_MAX_CAP } from "./js/constants.js";
+import { FUTURE_2035_DATA_URL, FUTURE_2035_FILTER, GH_ORDERS_LOG, WL_MAX_CAP } from "./js/constants.js";
 import { appActions, findSignal, getStoredPat, saveFavorites, setStoredGeminiKey, setStoredPat, state } from "./js/state.js";
 import { closeSheet, copyTextFeedback, fetchJson, fetchOptionalJson, getTopOpenSheetId, openSheet } from "./js/utils.js";
-import { applyHashFromLocation, backToStockList, handleHashChange, handlePopState, initBackNavGuard, jumpToStockFilter, switchTab, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
+import { applyHashFromLocation, backToStockList, handleHashChange, handlePopState, initBackNavGuard, jumpToStockFilter, switchTab, syncFuture2035Chip, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
 import { runMonteCarlo } from "./js/charts.js";
 import { renderAiDebateSection, renderGeminiKeyModalState } from "./js/ai.js";
 import { applySelectedSuggestedLevels, buildTelegramAddSentence, buildTelegramDelSentence, dispatchSnapshotWorkflow, fetchWatchlistFromGithub, openSuggestLevelsModal, openWatchlistModal, readAndValidateWlForm, renderWlEditorState, resetWlForm, saveWatchlistToGithub, setWlFeedback, wlEditor } from "./js/watchlist.js";
@@ -354,7 +354,7 @@ function bindEvents() {
     renderStockList();
   });
 
-  // 시장 구분(전체/국내/미국) — 200종목 유니버스에서 가장 자주 쓰는 필터
+  // 시장 구분(전체/국내/미국) — 전체 유니버스에서 가장 자주 쓰는 필터
   document.querySelectorAll("#stock-market-seg [data-market-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.marketFilter = btn.dataset.marketFilter;
@@ -374,8 +374,13 @@ function bindEvents() {
       const key = chip.dataset.filter;
       if (!key) return;
       state.filter = key;
+      // 「미래 산업 2035」는 국내+미국 테마라 시장 구분을 전체로 되돌려 24종목 전체를 보여 준다.
+      if (key === FUTURE_2035_FILTER && state.marketFilter !== "ALL") {
+        state.marketFilter = "ALL";
+        syncMarketSeg();
+      }
       state.listLimit = 40;
-      syncStockFilterChips();
+      syncFuture2035Chip();
       renderStockList();
     });
   });
@@ -604,7 +609,7 @@ async function loadAllData(forceBust = false) {
     const hasRsi2 = !metaFiles || metaFiles.has("rsi2_signals.json");
     const hasRsi2Bt = !metaFiles || metaFiles.has("rsi2_backtest.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc, rsi2Doc, rsi2BtDoc] = await Promise.all([
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc, rsi2Doc, rsi2BtDoc, future2035Doc] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -625,6 +630,7 @@ async function loadAllData(forceBust = false) {
       hasDebate ? fetchOptionalJson("data/ai_debate.json", forceBust) : Promise.resolve(null),
       hasRsi2 ? fetchOptionalJson(RSI2_SIGNALS_URL, forceBust) : Promise.resolve(null),
       hasRsi2Bt ? fetchOptionalJson(RSI2_BACKTEST_URL, forceBust) : Promise.resolve(null),
+      fetchOptionalJson(FUTURE_2035_DATA_URL, forceBust),
     ]);
 
     state.meta = meta;
@@ -647,10 +653,12 @@ async function loadAllData(forceBust = false) {
     state.aiDebate = aiDebateDoc;
     state.rsi2Signals = rsi2Doc;
     state.rsi2Backtest = rsi2BtDoc;
+    state.future2035Doc = future2035Doc || null;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);
     syncPinFavButtons();
+    syncFuture2035Chip();
     syncStockFilterChips();
 
     // Phase 11: 서버 목록을 기본 시드로 보관하고, 내 맞춤 목록이 있으면 그것으로 교체

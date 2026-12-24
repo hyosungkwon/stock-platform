@@ -256,6 +256,7 @@
             </div>
             <div class="chip-row" id="stock-filter-chips">
               <button class="chip active" data-filter="all" aria-pressed="true">전체</button>
+              <button type="button" class="chip hidden" id="stock-future-chip" data-filter="future2035" aria-pressed="false">🚀 미래 산업 2035</button>
               <button class="chip" data-filter="watchlist" aria-pressed="false">🎯 감시</button>
               <button class="chip" data-filter="fav" aria-pressed="false">⭐ 즐겨찾기</button>
               <button class="chip" data-filter="buy" aria-pressed="false">📈 매수신호</button>
@@ -263,6 +264,7 @@
               <button type="button" class="chip chip-extra hidden" id="stock-extra-chip" data-filter="" aria-pressed="false"></button>
               <button type="button" class="chip chip-more" id="stock-filter-more-btn" aria-haspopup="dialog">필터 더 ▾</button>
             </div>
+            <div id="stock-future-note" class="future-note hidden" role="note"></div>
             <div class="sort-row">
               <span class="hint" id="stock-count">—</span>
               <div class="wl-sort-group">
@@ -947,7 +949,7 @@
 
         <div class="wl-modal-section">
           <div class="wl-modal-sec-head">
-            <strong>종목 추가 (200종목 검색)</strong>
+            <strong>종목 추가 (<span id="my-watch-universe-count">221종목</span> 검색)</strong>
             <span class="hint">추가하면 제안 매수선으로 시작합니다</span>
           </div>
           <input type="search" id="my-watch-search" class="my-watch-search" placeholder="종목명 · 코드 · 티커 검색 (예: 삼성전자, 005930, NVDA)" autocomplete="off" />

@@ -33,6 +33,7 @@
     "backtest_strategies.json",
     "buyline_backtest.json",
     "ai_debate.json",
-    "rsi2_backtest.json"
+    "rsi2_backtest.json",
+    "future_2035.json"
   ]
 }

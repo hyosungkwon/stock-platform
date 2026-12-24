@@ -864,7 +864,7 @@ export async function runLocalBacktest() {
   const usdkrw = Number(state.market?.usdkrw || 1400);
   const wlCodes = new Set((state.signalsDoc.watchlist || []).map((w) => String(w.code)));
 
-  // 200종목 시대: 차트는 종목을 열 때만 받으므로, 백테스트 직전에 필요한 만큼만 모아 온다.
+  // 유니버스 확장 이후: 차트는 종목을 열 때만 받으므로, 백테스트 직전에 필요한 만큼만 모아 온다.
   const candidateSigs = state.signalsDoc.signals.filter((sig) => {
     if (cfg.universe === "KR") return sig.market === "KR";
     if (cfg.universe === "US") return sig.market === "US";

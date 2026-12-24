@@ -102,7 +102,7 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 | 주문 결과 | `docs/data/sim_orders_log.json` | 읽기(체결/거절 알림 발송) | 파일 쓰기 금지 — `core/orders.py` 산출물 |
 | 백테스트 | `docs/data/backtest_strategies.json` | 읽기(`test_win_rate_pct`·`excess_pct`로 알림 문구 보강) | 재계산·덮어쓰기 금지 — `scripts/backtest_strategies.py`가 단일 생성자 |
 
-### `signals.json` 필드 변경 (2026-12-07, 200종목 대응) — n8n 확인 사항
+### `signals.json` 필드 변경 (2026-12-07, 유니버스 200→221종목 대응) — n8n 확인 사항
 목록 파일이 가벼워졌습니다. **n8n이 읽는 키는 그대로 남아 있습니다.**
 
 | n8n 노드 | 읽는 키 | 상태 |

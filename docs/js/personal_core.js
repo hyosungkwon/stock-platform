@@ -124,7 +124,7 @@ export function guessTicker(code) {
 }
 
 /**
- * 개인 관심종목 + signals.json(200종목) → 관심 탭이 그대로 렌더할 수 있는 watchlist 배열.
+ * 개인 관심종목 + signals.json(전체 유니버스) → 관심 탭이 그대로 렌더할 수 있는 watchlist 배열.
  * 서버 watchlist 항목과 같은 필드(price·final_score·rsi·currency·ticker …)를 채운다.
  */
 export function enrichWatchlist(items, signals) {
@@ -153,7 +153,7 @@ export function enrichWatchlist(items, signals) {
   });
 }
 
-/** 200종목 검색(이름·코드·티커, 대소문자 무시). 빈 검색어는 빈 배열. */
+/** 유니버스 종목 검색(이름·코드·티커, 대소문자 무시). 빈 검색어는 빈 배열. */
 export function searchSignals(signals, query, limit = 12) {
   const q = String(query ?? "").trim().toLowerCase();
   if (!q) return [];

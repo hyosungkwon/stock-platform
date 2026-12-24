@@ -52,6 +52,7 @@ export const state = {
   meta: null,
   market: null,
   signalsDoc: null,
+  future2035Doc: null,
   chartsDoc: null,
   sim: null,
   simHistory: null,

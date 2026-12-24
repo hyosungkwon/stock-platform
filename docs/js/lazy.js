@@ -1,4 +1,4 @@
-// 지연 로딩(lazy load) 헬퍼 — 200종목 시대의 초기 로딩 절감.
+// 지연 로딩(lazy load) 헬퍼 — 유니버스 확장 이후의 초기 로딩 절감.
 // signals.json(목록)에는 가벼운 필드만 있고,
 //   data/detail/<code>.json  : 요인 점수·근거 문장·전체 스냅샷 등 상세
 //   data/charts/<code>.json  : 1년 일봉 {d, c}

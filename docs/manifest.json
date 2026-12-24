@@ -1,7 +1,7 @@
 {
   "name": "Stock Platform — 시장 · 기술적 신호 · 모의투자",
   "short_name": "Stock Platform",
-  "description": "국내·미국 200종목 기술적 신호, 전략 백테스트, 추천 매수선 및 가상 모의투자",
+  "description": "국내·미국 221종목 기술적 신호, 전략 백테스트, 추천 매수선 및 가상 모의투자",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

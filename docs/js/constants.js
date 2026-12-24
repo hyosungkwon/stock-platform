@@ -64,6 +64,13 @@ export const EXTRA_FILTER_LABELS = {
   overbought: "🔥 과매수",
 };
 
+// ── 「미래 산업 2035」 테마 필터 (docs/data/future_2035.json · 없으면 칩 숨김) ──
+export const FUTURE_2035_FILTER = "future2035";
+
+export const FUTURE_2035_CHIP_LABEL = "🚀 미래 산업 2035";
+
+export const FUTURE_2035_DATA_URL = "data/future_2035.json";
+
 export const REASON_META = {
   ENTRY_SCORE: { label: "종합 점수 편입", cls: "badge-reason-buy" },
   ENTRY_RR: { label: "손익비 통과 편입", cls: "badge-reason-buy" },

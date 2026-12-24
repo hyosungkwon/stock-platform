@@ -275,7 +275,7 @@ export function renderTopCandidates(el, tops, limit = 10) {
   });
 }
 
-/** 국내·미국 장 상태 시계 — 200종목(국내+해외) 유니버스에서 지금 어느 시장이 열려 있는지 명확히. */
+/** 국내·미국 장 상태 시계 — 국내+해외 유니버스에서 지금 어느 시장이 열려 있는지 명확히. */
 export function renderMarketClock() {
   const el = document.getElementById("market-clock");
   if (!el) return;

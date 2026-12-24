@@ -1091,6 +1091,74 @@ def _validate_rsi2_backtest(doc: dict, errors: list[str]) -> None:
         errors.append("[rsi2_backtest.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
 
 
+def _validate_future_2035(doc: dict, errors: list[str]) -> None:
+    """future_2035.json — 「미래 산업 2035」 필터 페이로드(활성 24 + 대기 1 · JPY 활성 목록 금지)."""
+    if doc.get("schema") != 1:
+        errors.append("[future_2035.json] schema는 1이어야 합니다.")
+    if doc.get("theme") != "future_2035":
+        errors.append("[future_2035.json] theme은 future_2035여야 합니다.")
+    counts = doc.get("counts")
+    if not isinstance(counts, dict):
+        errors.append("[future_2035.json] counts 누락")
+        counts = {}
+    tickers = doc.get("tickers")
+    pending = doc.get("pending")
+    if not isinstance(tickers, list) or not tickers:
+        errors.append("[future_2035.json] tickers는 비어 있지 않은 배열이어야 합니다.")
+        tickers = []
+    if not isinstance(pending, list):
+        errors.append("[future_2035.json] pending은 배열이어야 합니다.")
+        pending = []
+
+    total = counts.get("total")
+    active_n = counts.get("active")
+    pending_n = counts.get("pending")
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (total, active_n, pending_n)):
+        errors.append("[future_2035.json] counts.total/active/pending은 정수여야 합니다.")
+    else:
+        if active_n != len(tickers):
+            errors.append(f"[future_2035.json] counts.active({active_n}) != tickers({len(tickers)})")
+        if pending_n != len(pending):
+            errors.append(f"[future_2035.json] counts.pending({pending_n}) != pending({len(pending)})")
+        if total != active_n + pending_n:
+            errors.append(f"[future_2035.json] counts.total({total}) != active+pending({active_n + pending_n})")
+    if "by_market" in counts and not isinstance(counts["by_market"], dict):
+        errors.append("[future_2035.json] counts.by_market은 dict여야 합니다.")
+
+    seen: set[str] = set()
+    for i, t in enumerate(tickers):
+        if not isinstance(t, dict):
+            errors.append(f"[future_2035.json] tickers[{i}]는 dict여야 합니다.")
+            continue
+        for key in ("symbol", "code", "name_ko", "market", "currency"):
+            v = t.get(key)
+            if not isinstance(v, str) or not v.strip():
+                errors.append(f"[future_2035.json] tickers[{i}].{key} 누락")
+        if t.get("market") == "JP" or t.get("currency") == "JPY":
+            errors.append(f"[future_2035.json] 활성 목록에 일본(JPY) 종목이 포함되면 안 됩니다: {t.get('symbol')}")
+        if t.get("currency") not in ("KRW", "USD"):
+            errors.append(f"[future_2035.json] tickers[{i}].currency는 KRW/USD여야 합니다: {t.get('currency')}")
+        sym = str(t.get("symbol"))
+        if sym in seen:
+            errors.append(f"[future_2035.json] 중복 ticker: {sym}")
+        seen.add(sym)
+
+    for i, p in enumerate(pending):
+        if not isinstance(p, dict):
+            errors.append(f"[future_2035.json] pending[{i}]는 dict여야 합니다.")
+            continue
+        if not isinstance(p.get("symbol"), str) or not p["symbol"].strip():
+            errors.append(f"[future_2035.json] pending[{i}].symbol 누락")
+        if p.get("currency") != "JPY":
+            errors.append(f"[future_2035.json] pending[{i}].currency는 JPY여야 합니다.")
+        if p.get("symbol") in seen:
+            errors.append(f"[future_2035.json] pending 종목이 tickers에도 있습니다: {p.get('symbol')}")
+
+    note = doc.get("note")
+    if not isinstance(note, str) or not note.strip():
+        errors.append("[future_2035.json] note 누락")
+
+
 def validate_directory(data_dir: Path, max_kb: int = 250, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
@@ -1213,6 +1281,12 @@ def validate_directory(data_dir: Path, max_kb: int = 250, watchlist_path: Path =
             mfiles = loaded["meta.json"].get("files")
             if not isinstance(mfiles, list) or "rsi2_backtest.json" not in mfiles:
                 errors.append("[meta.json] files[]에 rsi2_backtest.json 누락")
+    if "future_2035.json" in loaded:
+        _validate_future_2035(loaded["future_2035.json"], errors)
+        if "meta.json" in loaded:
+            mfiles = loaded["meta.json"].get("files")
+            if not isinstance(mfiles, list) or "future_2035.json" not in mfiles:
+                errors.append("[meta.json] files[]에 future_2035.json 누락")
 
     return errors
 

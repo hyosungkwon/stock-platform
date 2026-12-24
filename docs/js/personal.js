@@ -144,7 +144,12 @@ export function openMyWatchModal(triggerEl = null) {
 export function renderMyWatchModal() {
   const listEl = byId("my-watch-items");
   const countEl = byId("my-watch-count");
+  const uniEl = byId("my-watch-universe-count");
   const items = watchItemsForModal();
+  if (uniEl) {
+    const n = signals().length;
+    if (n > 0) uniEl.textContent = `${n}종목`;
+  }
   if (countEl) {
     countEl.textContent = `${items.length} / ${PERSONAL_WATCH_CAP}`;
     countEl.className = `badge ${items.length >= PERSONAL_WATCH_CAP ? "badge-up" : items.length > 40 ? "badge-amber" : "badge-muted"}`;
@@ -178,8 +183,9 @@ export function renderMyWatchResults(query) {
   const el = byId("my-watch-results");
   if (!el) return;
   const q = String(query || "").trim();
+  const universeLabel = signals().length ? `${signals().length}종목` : "전체 종목";
   if (!q) {
-    el.innerHTML = `<div class="hint">종목명·코드·티커로 검색하세요 (200종목 유니버스).</div>`;
+    el.innerHTML = `<div class="hint">종목명·코드·티커로 검색하세요 (${universeLabel} 유니버스).</div>`;
     return;
   }
   const found = searchSignals(signals(), q, 8);
@@ -213,7 +219,8 @@ export function addPersonalStock(code) {
   if (items.some((x) => x.code === String(code))) return;
   const sig = signals().find((s) => String(s.code) === String(code));
   if (!sig) {
-    setFeedback("my-watch-feedback", "200종목 유니버스에서 종목을 찾지 못했습니다.", "error");
+    const universeLabel = signals().length ? `${signals().length}종목` : "전체 종목";
+    setFeedback("my-watch-feedback", `${universeLabel} 유니버스에서 종목을 찾지 못했습니다.`, "error");
     return;
   }
   const levels = defaultBuyLevels(sig);

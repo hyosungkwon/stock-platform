@@ -1,4 +1,4 @@
-import { EXTRA_FILTER_LABELS } from "./constants.js";
+import { EXTRA_FILTER_LABELS, FUTURE_2035_CHIP_LABEL, FUTURE_2035_FILTER } from "./constants.js";
 import { appActions, findSignal, state } from "./state.js";
 import {
   closeSheet,
@@ -316,6 +316,47 @@ export function syncStockFilterChips() {
     c.classList.toggle("active", on);
     c.setAttribute("aria-pressed", String(on));
   });
+}
+
+/** 「미래 산업 2035」 필터가 켜졌을 때 보여 줄 한 줄 안내(페이로드 note 우선). */
+export function future2035NoteText() {
+  const doc = state.future2035Doc;
+  if (!doc) return "";
+  if (typeof doc.note === "string" && doc.note.trim()) return doc.note.trim();
+  const tickers = Array.isArray(doc.tickers) ? doc.tickers : [];
+  const pending = Array.isArray(doc.pending) ? doc.pending : [];
+  const active = Number(doc.counts?.active ?? tickers.length);
+  const total = Number(doc.counts?.total ?? active + pending.length);
+  if (pending.length) {
+    const p = pending[0];
+    if (pending.length === 1) {
+      return `일본 ${p.symbol || p.code}(${p.name_ko || ""})는 엔화 표시 지원 전 1종 제외 ·\u00a0${active}/${total}\u00a0표시`;
+    }
+    return `엔화 표시 지원 전 ${pending.length}종 제외 ·\u00a0${active}/${total}\u00a0표시`;
+  }
+  return `미래 산업 2035 후보 ${active}종목`;
+}
+
+/** docs/data/future_2035.json 유무에 따라 칩을 보이거나 숨기고, 상태를 동기화한다. */
+export function syncFuture2035Chip() {
+  const doc = state.future2035Doc;
+  const ok = Boolean(doc && Array.isArray(doc.tickers) && doc.tickers.length);
+  const chip = document.getElementById("stock-future-chip");
+  if (chip) {
+    chip.classList.toggle("hidden", !ok);
+    if (ok) {
+      chip.textContent = FUTURE_2035_CHIP_LABEL;
+      chip.dataset.filter = FUTURE_2035_FILTER;
+    }
+  }
+  if (!ok && state.filter === FUTURE_2035_FILTER) state.filter = "all";
+  const note = document.getElementById("stock-future-note");
+  if (note) {
+    const on = ok && state.filter === FUTURE_2035_FILTER;
+    note.classList.toggle("hidden", !on);
+    note.textContent = on ? future2035NoteText() : "";
+  }
+  syncStockFilterChips();
 }
 
 export function pinPriority(ticker, holding) {

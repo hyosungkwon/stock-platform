@@ -1231,6 +1231,18 @@ textarea::placeholder {
   color: #061322;
 }
 
+/* 「미래 산업 2035」 필터 활성 시 한 줄 안내(24/25 표시 · 6324.T 제외 사유) */
+.future-note {
+  width: 100%;
+  font-size: var(--fs-11);
+  line-height: 1.45;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.future-note.hidden { display: none; }
+
 .sort-row {
   width: 100%;
   display: flex;
@@ -2729,7 +2741,7 @@ textarea::placeholder {
   #updated-at { max-width: none; overflow: visible; text-overflow: clip; }
 }
 
-/* ── 200종목 유니버스 UI (2026-12-07): 시장 구분·장 상태 시계 ───── */
+/* ── 종목 유니버스 UI (2026-12-07): 시장 구분·장 상태 시계 ───── */
 .market-seg {
   width: 100%;
   display: grid;

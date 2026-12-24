@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "theme": "future_2035",
+  "chip_label": "미래 산업 2035",
+  "title": "미래 산업 지도 2035 · 후보 주식 25",
+  "updated_at": "2026-12-24T18:51:33+09:00",
+  "counts": {
+    "total": 25,
+    "active": 24,
+    "pending": 1,
+    "by_market": {
+      "KR": 2,
+      "US": 22,
+      "JP": 1
+    }
+  },
+  "tickers": [
+    {
+      "symbol": "ALAB",
+      "code": "ALAB",
+      "name_ko": "아스테라 랩스",
+      "name_en": "Astera Labs",
+      "market": "US",
+      "currency": "USD",
+      "category": "AI·반도체",
+      "role": "AI 연결 칩"
+    },
+    {
+      "symbol": "ARM",
+      "code": "ARM",
+      "name_ko": "ARM",
+      "name_en": "Arm Holdings",
+      "market": "US",
+      "currency": "USD",
+      "category": "AI·반도체",
+      "role": "저전력 칩 설계"
+    },
+    {
+      "symbol": "SNPS",
+      "code": "SNPS",
+      "name_ko": "시놉시스",
+      "name_en": "Synopsys",
+      "market": "US",
+      "currency": "USD",
+      "category": "AI·반도체",
+      "role": "반도체 설계 SW"
+    },
+    {
+      "symbol": "CRDO",
+      "code": "CRDO",
+      "name_ko": "크레도",
+      "name_en": "Credo Technology",
+      "market": "US",
+      "currency": "USD",
+      "category": "AI·반도체",
+      "role": "고속 연결"
+    },
+    {
+      "symbol": "COHR",
+      "code": "COHR",
+      "name_ko": "코히런트",
+      "name_en": "Coherent",
+      "market": "US",
+      "currency": "USD",
+      "category": "AI·반도체",
+      "role": "광통신·레이저"
+    },
+    {
+      "symbol": "SYM",
+      "code": "SYM",
+      "name_ko": "심보틱",
+      "name_en": "Symbotic",
+      "market": "US",
+      "currency": "USD",
+      "category": "로봇·자동화",
+      "role": "물류 자동화"
+    },
+    {
+      "symbol": "TER",
+      "code": "TER",
+      "name_ko": "테라다인",
+      "name_en": "Teradyne",
+      "market": "US",
+      "currency": "USD",
+      "category": "로봇·자동화",
+      "role": "검사장비·협동로봇"
+    },
+    {
+      "symbol": "277810.KQ",
+      "code": "277810",
+      "name_ko": "레인보우로보틱스",
+      "name_en": "Rainbow Robotics",
+      "market": "KR",
+      "currency": "KRW",
+      "category": "로봇·자동화",
+      "role": "휴머노이드"
+    },
+    {
+      "symbol": "AUR",
+      "code": "AUR",
+      "name_ko": "오로라",
+      "name_en": "Aurora Innovation",
+      "market": "US",
+      "currency": "USD",
+      "category": "로봇·자동화",
+      "role": "자율주행 트럭"
+    },
+    {
+      "symbol": "VRT",
+      "code": "VRT",
+      "name_ko": "버티브",
+      "name_en": "Vertiv",
+      "market": "US",
+      "currency": "USD",
+      "category": "에너지·전력",
+      "role": "데이터센터 전력"
+    },
+    {
+      "symbol": "GEV",
+      "code": "GEV",
+      "name_ko": "GE 버노바",
+      "name_en": "GE Vernova",
+      "market": "US",
+      "currency": "USD",
+      "category": "에너지·전력",
+      "role": "발전·전력망"
+    },
+    {
+      "symbol": "CCJ",
+      "code": "CCJ",
+      "name_ko": "카메코",
+      "name_en": "Cameco",
+      "market": "US",
+      "currency": "USD",
+      "category": "에너지·전력",
+      "role": "우라늄"
+    },
+    {
+      "symbol": "OKLO",
+      "code": "OKLO",
+      "name_ko": "오클로",
+      "name_en": "Oklo",
+      "market": "US",
+      "currency": "USD",
+      "category": "에너지·전력",
+      "role": "소형 원자로"
+    },
+    {
+      "symbol": "267260.KS",
+      "code": "267260",
+      "name_ko": "HD현대일렉트릭",
+      "name_en": "HD Hyundai Electric",
+      "market": "KR",
+      "currency": "KRW",
+      "category": "에너지·전력",
+      "role": "초고압 변압기"
+    },
+    {
+      "symbol": "RKLB",
+      "code": "RKLB",
+      "name_ko": "로켓랩",
+      "name_en": "Rocket Lab",
+      "market": "US",
+      "currency": "USD",
+      "category": "우주·모빌리티·방산",
+      "role": "로켓·위성"
+    },
+    {
+      "symbol": "ASTS",
+      "code": "ASTS",
+      "name_ko": "AST 스페이스모바일",
+      "name_en": "AST SpaceMobile",
+      "market": "US",
+      "currency": "USD",
+      "category": "우주·모빌리티·방산",
+      "role": "위성 직접 통신"
+    },
+    {
+      "symbol": "PL",
+      "code": "PL",
+      "name_ko": "플래닛 랩스",
+      "name_en": "Planet Labs",
+      "market": "US",
+      "currency": "USD",
+      "category": "우주·모빌리티·방산",
+      "role": "지구 관측"
+    },
+    {
+      "symbol": "JOBY",
+      "code": "JOBY",
+      "name_ko": "조비 에비에이션",
+      "name_en": "Joby Aviation",
+      "market": "US",
+      "currency": "USD",
+      "category": "우주·모빌리티·방산",
+      "role": "eVTOL"
+    },
+    {
+      "symbol": "KTOS",
+      "code": "KTOS",
+      "name_ko": "크라토스",
+      "name_en": "Kratos Defense",
+      "market": "US",
+      "currency": "USD",
+      "category": "우주·모빌리티·방산",
+      "role": "무인기·방산"
+    },
+    {
+      "symbol": "CRSP",
+      "code": "CRSP",
+      "name_ko": "크리스퍼",
+      "name_en": "CRISPR Therapeutics",
+      "market": "US",
+      "currency": "USD",
+      "category": "바이오·보안·양자",
+      "role": "유전자 편집"
+    },
+    {
+      "symbol": "RXRX",
+      "code": "RXRX",
+      "name_ko": "리커전",
+      "name_en": "Recursion Pharmaceuticals",
+      "market": "US",
+      "currency": "USD",
+      "category": "바이오·보안·양자",
+      "role": "AI 신약"
+    },
+    {
+      "symbol": "TEM",
+      "code": "TEM",
+      "name_ko": "템퍼스 AI",
+      "name_en": "Tempus AI",
+      "market": "US",
+      "currency": "USD",
+      "category": "바이오·보안·양자",
+      "role": "AI 정밀의료"
+    },
+    {
+      "symbol": "NET",
+      "code": "NET",
+      "name_ko": "클라우드플레어",
+      "name_en": "Cloudflare",
+      "market": "US",
+      "currency": "USD",
+      "category": "바이오·보안·양자",
+      "role": "인터넷 보안"
+    },
+    {
+      "symbol": "IONQ",
+      "code": "IONQ",
+      "name_ko": "아이온큐",
+      "name_en": "IonQ",
+      "market": "US",
+      "currency": "USD",
+      "category": "바이오·보안·양자",
+      "role": "양자컴퓨터"
+    }
+  ],
+  "pending": [
+    {
+      "symbol": "6324.T",
+      "code": "6324",
+      "name_ko": "하모닉 드라이브",
+      "name_en": "Harmonic Drive Systems",
+      "market": "JP",
+      "currency": "JPY",
+      "category": "로봇·자동화",
+      "role": "로봇 감속기",
+      "reason": "JPY display support pending"
+    }
+  ],
+  "note": "일본 6324.T(하모닉 드라이브)는 엔화 표시 지원 전 1종 제외 · 24/25 표시"
+}
