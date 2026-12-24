@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-07T01:40:00+09:00",
+  "updated_at": "2026-12-24T18:51:33+09:00",
   "note": "공개 분석 유니버스(감시 종목 우선 + 아래 순서). .github/workflows의 --max-tickers 값보다 이 파일의 max_tickers가 우선한다(single source of truth).",
-  "max_tickers": 200,
+  "max_tickers": 225,
   "markets": {
     "KR": {
       "label": "국내",
@@ -1013,6 +1013,111 @@
       "symbol": "JEPI",
       "name": "커버드콜 ETF",
       "sector": "ETF"
+    },
+    {
+      "symbol": "ALAB",
+      "name": "Astera Labs",
+      "sector": "AI·반도체"
+    },
+    {
+      "symbol": "SNPS",
+      "name": "Synopsys",
+      "sector": "AI·반도체"
+    },
+    {
+      "symbol": "CRDO",
+      "name": "Credo Technology",
+      "sector": "AI·반도체"
+    },
+    {
+      "symbol": "COHR",
+      "name": "Coherent",
+      "sector": "AI·반도체"
+    },
+    {
+      "symbol": "SYM",
+      "name": "Symbotic",
+      "sector": "로봇·자동화"
+    },
+    {
+      "symbol": "TER",
+      "name": "Teradyne",
+      "sector": "로봇·자동화"
+    },
+    {
+      "symbol": "AUR",
+      "name": "Aurora Innovation",
+      "sector": "로봇·자동화"
+    },
+    {
+      "symbol": "VRT",
+      "name": "Vertiv",
+      "sector": "에너지·전력"
+    },
+    {
+      "symbol": "GEV",
+      "name": "GE Vernova",
+      "sector": "에너지·전력"
+    },
+    {
+      "symbol": "CCJ",
+      "name": "Cameco",
+      "sector": "에너지·전력"
+    },
+    {
+      "symbol": "OKLO",
+      "name": "Oklo",
+      "sector": "에너지·전력"
+    },
+    {
+      "symbol": "RKLB",
+      "name": "Rocket Lab",
+      "sector": "우주·방산"
+    },
+    {
+      "symbol": "ASTS",
+      "name": "AST SpaceMobile",
+      "sector": "우주·방산"
+    },
+    {
+      "symbol": "PL",
+      "name": "Planet Labs",
+      "sector": "우주·방산"
+    },
+    {
+      "symbol": "JOBY",
+      "name": "Joby Aviation",
+      "sector": "우주·방산"
+    },
+    {
+      "symbol": "KTOS",
+      "name": "Kratos Defense",
+      "sector": "우주·방산"
+    },
+    {
+      "symbol": "CRSP",
+      "name": "CRISPR Therapeutics",
+      "sector": "바이오·보안·양자"
+    },
+    {
+      "symbol": "RXRX",
+      "name": "Recursion Pharmaceuticals",
+      "sector": "바이오·보안·양자"
+    },
+    {
+      "symbol": "TEM",
+      "name": "Tempus AI",
+      "sector": "바이오·보안·양자"
+    },
+    {
+      "symbol": "NET",
+      "name": "Cloudflare",
+      "sector": "바이오·보안·양자"
+    },
+    {
+      "symbol": "IONQ",
+      "name": "IonQ",
+      "sector": "바이오·보안·양자"
     }
   ]
 }

@@ -1091,7 +1091,7 @@ def _validate_rsi2_backtest(doc: dict, errors: list[str]) -> None:
         errors.append("[rsi2_backtest.json] disclaimer는 비어있지 않은 문자열이어야 합니다.")
 
 
-def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
+def validate_directory(data_dir: Path, max_kb: int = 250, watchlist_path: Path = Path("watchlist.json")) -> list[str]:
     errors: list[str] = []
     max_bytes = max_kb * 1024
 
@@ -1220,7 +1220,7 @@ def validate_directory(data_dir: Path, max_kb: int = 200, watchlist_path: Path =
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate generated public snapshot JSON files.")
     parser.add_argument("--dir", default="docs/data", help="검증 대상 디렉터리 (기본: docs/data)")
-    parser.add_argument("--max-kb", type=int, default=200, help="파일당 최대 크기 KB (기본: 200)")
+    parser.add_argument("--max-kb", type=int, default=250, help="파일당 최대 크기 KB (기본: 250 — 221종목 유니버스 signals.json 약 211KB 수용)")
     parser.add_argument("--watchlist", default="watchlist.json", help="watchlist.json 경로")
     return parser.parse_args(argv)
 

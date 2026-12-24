@@ -14,6 +14,7 @@ venv/
 !watchlist.json
 !sim_config.json
 !universe.json
+!global_watchlist.json
 !docs/data/*.json
 !docs/data/detail/*.json
 !docs/data/charts/*.json
