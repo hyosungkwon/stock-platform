@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T19:03:12+09:00",
-  "kst_date": "2026-12-24",
+  "generated_at": "2026-12-25T07:11:23+09:00",
+  "kst_date": "2026-12-25",
   "provider": "rule",
   "model": "rule",
-  "calls_used": 1,
+  "calls_used": 3,
   "max_calls": 3,
   "selection": {
     "candidates": 22,
@@ -16,20 +16,20 @@
       "ticker": "V",
       "code": "V",
       "name": "Visa",
-      "price": 440.76,
+      "price": 447.41,
       "currency": "USD",
-      "final_score": 7,
-      "composite": 82.9,
-      "blind_score": 8.5,
+      "final_score": 6,
+      "composite": 81.3,
+      "blind_score": 8.0,
       "selected_reason": "매수 우위 대표",
       "bull": "상위 팩터(모멘텀(95점): OBV 20일 상승; 추세(92점): 5>20>60 정배열)가 지지력을 제공합니다.",
-      "bear": "매도 관점에서는 거래량(44점: 거래량 부진 (0.58배)) 부담으로 차익 실현이나 비중 축소 유인이 있습니다.",
-      "risk": "손절선 $430.07(현재가 대비 -2.4%) 이탈 시 손실 확대에 유의, 20일 손절 선도달 확률 43.1%.",
+      "bear": "매도 관점에서는 거래량(36점: 거래량 미동반 반등 (0.32배)) 부담으로 차익 실현이나 비중 축소 유인이 있습니다.",
+      "risk": "손절선 $431.23(현재가 대비 -3.6%) 이탈 시 손실 확대에 유의, 20일 손절 선도달 확률 29.4%.",
       "stance": "buy",
       "stance_label": "매수 우위",
       "source": "rule",
-      "cache_key": "353831aae573f8ce0af3db19",
-      "generated_at": "2026-12-24T11:39:07+09:00"
+      "cache_key": "fa1ea4fae7296471978eb151",
+      "generated_at": "2026-12-25T07:11:23+09:00"
     },
     {
       "ticker": "005930.KS",
@@ -47,8 +47,8 @@
       "stance": "watch",
       "stance_label": "관망",
       "source": "rule",
-      "cache_key": "a1f5b7db5edfa0e247720074",
-      "generated_at": "2026-12-24T19:03:12+09:00"
+      "cache_key": "ae65ecb610d053c0a1477666",
+      "generated_at": "2026-12-25T07:11:23+09:00"
     },
     {
       "ticker": "028050.KS",
@@ -60,14 +60,14 @@
       "composite": 60.0,
       "blind_score": 6.0,
       "selected_reason": "보유 비중 최대",
-      "bull": "상위 팩터(추세(92점): 5>20>60 정배열; 상대강도(86점): KOSPI 대비 20일 +13.5%p)가 지지력을 제공합니다.",
+      "bull": "상위 팩터(추세(92점): 5>20>60 정배열; 상대강도(86점): KOSPI 대비 20일 +14.0%p)가 지지력을 제공합니다.",
       "bear": "매도 관점에서는 손익비(25점: 손익비 0.60 (손절 -6.4% / 목표 +3.8%)) 부담으로 차익 실현이나 비중 축소 유인이 있습니다.",
       "risk": "손절선 66,585원(현재가 대비 -6.4%) 이탈 시 손실 확대에 유의, 20일 손절 선도달 확률 38.1%.",
       "stance": "watch",
       "stance_label": "관망",
       "source": "rule",
-      "cache_key": "b483046656d1e477708d5f97",
-      "generated_at": "2026-12-24T15:38:42+09:00"
+      "cache_key": "57a1317377ddedc049337368",
+      "generated_at": "2026-12-25T07:11:23+09:00"
     }
   ]
 }
