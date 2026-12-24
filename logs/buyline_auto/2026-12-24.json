@@ -1,0 +1,318 @@
+{
+  "executed_at": "2026-12-24T14:56:59.604409+09:00",
+  "rows": [
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "price": 1184000.0,
+      "atr_ratio": 0.0284,
+      "gap_open_pct": 2.04,
+      "source": "naver",
+      "chase_guard": true,
+      "before": {
+        "buy1": 1166000,
+        "buy2": 1147000
+      },
+      "after": {
+        "buy1": 1166000,
+        "buy2": 1147000
+      },
+      "action": "held",
+      "reason": "chase_guard: gap 2.04% >= 2.0% · buy1 상향 금지"
+    },
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "price": 184500.0,
+      "atr_ratio": 0.0221,
+      "gap_open_pct": 1.83,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 178300,
+        "buy2": 176000
+      },
+      "after": {
+        "buy1": 182200,
+        "buy2": 179800
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "price": 551000.0,
+      "atr_ratio": 0.0284,
+      "gap_open_pct": 3.27,
+      "source": "naver",
+      "chase_guard": true,
+      "before": {
+        "buy1": 535000,
+        "buy2": 525000
+      },
+      "after": {
+        "buy1": 535000,
+        "buy2": 525000
+      },
+      "action": "held",
+      "reason": "chase_guard: gap 3.27% >= 2.0% · buy1 상향 금지"
+    },
+    {
+      "code": "298040",
+      "name": "효성중공업",
+      "price": 2199000.0,
+      "atr_ratio": 0.0175,
+      "gap_open_pct": 1.58,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 2172000,
+        "buy2": 2145000
+      },
+      "after": {
+        "buy1": 2172000,
+        "buy2": 2144000
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "price": 156200.0,
+      "atr_ratio": 0.0153,
+      "gap_open_pct": 1.61,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 153000,
+        "buy2": 151000
+      },
+      "after": {
+        "buy1": 154300,
+        "buy2": 152200
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "price": 55100.0,
+      "atr_ratio": 0.0172,
+      "gap_open_pct": 0.18,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 55200,
+        "buy2": 54500
+      },
+      "after": {
+        "buy1": 54400,
+        "buy2": 53700
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "price": 735000.0,
+      "atr_ratio": 0.0229,
+      "gap_open_pct": 0.67,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 730000,
+        "buy2": 721000
+      },
+      "after": {
+        "buy1": 726000,
+        "buy2": 716000
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "064350",
+      "name": "현대로템",
+      "price": 73000.0,
+      "atr_ratio": 0.0165,
+      "gap_open_pct": 1.92,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 71300,
+        "buy2": 70300
+      },
+      "after": {
+        "buy1": 72100,
+        "buy2": 71100
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "price": 279000.0,
+      "atr_ratio": 0.0163,
+      "gap_open_pct": 0.18,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 276000,
+        "buy2": 272500
+      },
+      "after": {
+        "buy1": 275500,
+        "buy2": 272000
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "042660",
+      "name": "한화오션",
+      "price": 52300.0,
+      "atr_ratio": 0.0169,
+      "gap_open_pct": 0.95,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 51800,
+        "buy2": 51100
+      },
+      "after": {
+        "buy1": 51600,
+        "buy2": 50900
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "price": 213000.0,
+      "atr_ratio": 0.0171,
+      "gap_open_pct": 0.0,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 210500,
+        "buy2": 208000
+      },
+      "after": {
+        "buy1": 210000,
+        "buy2": 207500
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "035420",
+      "name": "NAVER",
+      "price": 158600.0,
+      "atr_ratio": 0.0157,
+      "gap_open_pct": 0.83,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 154500,
+        "buy2": 152400
+      },
+      "after": {
+        "buy1": 156600,
+        "buy2": 154600
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "012330",
+      "name": "현대모비스",
+      "price": 463000.0,
+      "atr_ratio": 0.0252,
+      "gap_open_pct": 1.01,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 438500,
+        "buy2": 433000
+      },
+      "after": {
+        "buy1": 457000,
+        "buy2": 451000
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "price": 165900.0,
+      "atr_ratio": 0.0263,
+      "gap_open_pct": 1.66,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 165400,
+        "buy2": 162800
+      },
+      "after": {
+        "buy1": 163700,
+        "buy2": 161500
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "price": 427500.0,
+      "atr_ratio": 0.031,
+      "gap_open_pct": 0.46,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 422500,
+        "buy2": 415000
+      },
+      "after": {
+        "buy1": 420500,
+        "buy2": 414000
+      },
+      "action": "updated",
+      "reason": ""
+    },
+    {
+      "code": "035720",
+      "name": "카카오",
+      "price": 31100.0,
+      "atr_ratio": 0.0226,
+      "gap_open_pct": 0.16,
+      "source": "naver",
+      "chase_guard": false,
+      "before": {
+        "buy1": 30000,
+        "buy2": 29600
+      },
+      "after": {
+        "buy1": 30700,
+        "buy2": 30300
+      },
+      "action": "updated",
+      "reason": ""
+    }
+  ],
+  "summary": {
+    "updated": 14,
+    "held": 2,
+    "skipped": 0
+  },
+  "signal_generated_at": "2026-12-24T14:55:29+09:00",
+  "sources": [
+    "naver"
+  ]
+}
