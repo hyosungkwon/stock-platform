@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T10:38:05+09:00",
+  "generated_at": "2026-12-24T11:08:15+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-24T10:38:05+09:00",
-    "signals_generated_at": "2026-12-24T10:38:05+09:00"
+    "sim_generated_at": "2026-12-24T11:08:15+09:00",
+    "signals_generated_at": "2026-12-24T11:08:15+09:00"
   },
   "totals": {
-    "sim_total_krw": 10481752,
+    "sim_total_krw": 10484116,
     "cash_krw": 1802334,
     "cash_pct": 17.2,
     "stock_pct": 82.8,
-    "usdkrw": 1335.38
+    "usdkrw": 1335.29
   },
   "exposure": {
     "by_market": {
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 209635,
+    "budget_krw": 209682,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 66630.0,
-        "stop_distance_pct": 7.46,
-        "allowed_shares": 39,
+        "stop_price": 66635.0,
+        "stop_distance_pct": 7.58,
+        "allowed_shares": 38,
         "shares": 27,
-        "diff_shares": 12,
+        "diff_shares": 11,
         "verdict": "room"
       },
       {
