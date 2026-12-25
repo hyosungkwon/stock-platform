@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T09:38:30+09:00",
+  "generated_at": "2026-12-25T10:08:06+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 123,
-      "hit_rate_pct": 54.5,
-      "avg_ret_pct": 0.49,
-      "avg_bench_pct": 2.91,
-      "avg_excess_pct": -2.41
+      "count": 120,
+      "hit_rate_pct": 55.8,
+      "avg_ret_pct": 0.63,
+      "avg_bench_pct": 2.97,
+      "avg_excess_pct": -2.34
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 123,
-    "hit_rate_5d_pct": 54.5,
-    "avg_ret_5d_pct": 0.49
+    "evaluated_5d": 120,
+    "hit_rate_5d_pct": 55.8,
+    "avg_ret_5d_pct": 0.63
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 103,
-      "hit_rate_5d_pct": 50.5,
-      "avg_ret_5d_pct": -0.29,
-      "avg_excess_5d_pct": -3.5
+      "count": 100,
+      "hit_rate_5d_pct": 52.0,
+      "avg_ret_5d_pct": -0.14,
+      "avg_excess_5d_pct": -3.45
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -391,6 +391,39 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 115.13,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-25",
+      "ticker": "PEP",
+      "code": "PEP",
+      "name": "PepsiCo",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 139.7,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-25",
+      "ticker": "ISRG",
+      "code": "ISRG",
+      "name": "Intuitive Surgical",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 436.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-25",
+      "ticker": "112040.KQ",
+      "code": "112040",
+      "name": "위메이드",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 16640.0,
       "score": 5,
       "origin": "live"
     },
@@ -3250,57 +3283,15 @@
       "ret_5d": 0.93,
       "bench_5d": 0.26,
       "excess_5d": 0.67
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "032640.KS",
-      "code": "032640",
-      "name": "LG유플러스",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 15370.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -5.07,
-      "bench_5d": 0.26,
-      "excess_5d": -5.33
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "011200.KS",
-      "code": "011200",
-      "name": "HMM",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 23750.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -6.11,
-      "bench_5d": 0.26,
-      "excess_5d": -6.37
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "097950.KS",
-      "code": "097950",
-      "name": "CJ제일제당",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 188300.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -3.93,
-      "bench_5d": 0.26,
-      "excess_5d": -4.19
     }
   ],
   "by_score": {
     "5": {
       "count": 112,
-      "evaluated_5d": 67,
-      "hit_rate_5d_pct": 53.7,
-      "avg_ret_5d_pct": -0.19,
-      "avg_excess_5d_pct": -3.46,
+      "evaluated_5d": 64,
+      "hit_rate_5d_pct": 56.2,
+      "avg_ret_5d_pct": 0.04,
+      "avg_excess_5d_pct": -3.37,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3438,6 +3429,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "112040": {
+      "name": "위메이드",
+      "market": "KR",
+      "count": 7,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "MA": {
       "name": "Mastercard",
       "market": "US",
@@ -3447,29 +3447,11 @@
       "avg_ret_5d_pct": 2.27,
       "grade": "A"
     },
-    "011200": {
-      "name": "HMM",
-      "market": "KR",
-      "count": 6,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "277810": {
       "name": "레인보우로보틱스",
       "market": "KR",
       "count": 6,
       "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "112040": {
-      "name": "위메이드",
-      "market": "KR",
-      "count": 6,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3506,6 +3488,15 @@
       "market": "KR",
       "count": 5,
       "evaluated_5d": 4,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "011200": {
+      "name": "HMM",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3627,15 +3618,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "097950": {
-      "name": "CJ제일제당",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "ABBV": {
       "name": "AbbVie",
       "market": "US",
@@ -3710,6 +3692,15 @@
     },
     "020150": {
       "name": "롯데에너지머티리얼즈",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "042700": {
+      "name": "한미반도체",
       "market": "KR",
       "count": 3,
       "evaluated_5d": 0,
