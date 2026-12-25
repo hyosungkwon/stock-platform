@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T14:47:14+09:00",
+  "generated_at": "2026-12-25T15:08:44+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-25T14:47:14+09:00",
-    "signals_generated_at": "2026-12-25T14:47:14+09:00"
+    "sim_generated_at": "2026-12-25T15:08:44+09:00",
+    "signals_generated_at": "2026-12-25T15:08:44+09:00"
   },
   "totals": {
-    "sim_total_krw": 10507133,
+    "sim_total_krw": 10509784,
     "cash_krw": 1802334,
-    "cash_pct": 17.2,
-    "stock_pct": 82.8,
-    "usdkrw": 1333.07
+    "cash_pct": 17.1,
+    "stock_pct": 82.9,
+    "usdkrw": 1333.77
   },
   "exposure": {
     "by_market": {
@@ -18,8 +18,8 @@
       "KR": 42.0
     },
     "by_currency": {
-      "KRW": 52.0,
-      "USD": 48.0
+      "KRW": 51.9,
+      "USD": 48.1
     },
     "by_sector": {
       "건설": 21.9,
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 210143,
+    "budget_krw": 210196,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -101,7 +101,7 @@
   },
   "rebalance": [],
   "summary_lines": [
-    "현금 17.2% · 미국 58% · 건설 22%",
+    "현금 17.1% · 미국 58% · 건설 22%",
     "포트폴리오 변동성 18.1%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
