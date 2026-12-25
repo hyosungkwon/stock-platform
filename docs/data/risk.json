@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T10:38:13+09:00",
+  "generated_at": "2026-12-25T11:08:11+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-25T10:38:13+09:00",
-    "signals_generated_at": "2026-12-25T10:38:13+09:00"
+    "sim_generated_at": "2026-12-25T11:08:11+09:00",
+    "signals_generated_at": "2026-12-25T11:08:11+09:00"
   },
   "totals": {
     "sim_total_krw": 10448668,
