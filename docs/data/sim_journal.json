@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T13:38:39+09:00",
+  "generated_at": "2026-12-25T14:08:28+09:00",
   "summary": {
     "closed_trades": 4,
     "wins": 2,
     "losses": 2,
     "win_rate_pct": 50.0,
-    "realized_pnl_krw": 220030,
+    "realized_pnl_krw": 220031,
     "avg_return_pct": 3.42,
     "payoff": 1.82,
     "profit_factor": 1.78,
@@ -24,8 +24,8 @@
       "net_pnl_krw": -143229
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": 288198,
-    "sim_total_krw": 10506944,
+    "open_unrealized_pnl_krw": 288160,
+    "sim_total_krw": 10506906,
     "total_return_pct": 5.07,
     "closed_trades_total": 4,
     "realized_pnl_krw_total": 218746,
@@ -39,7 +39,7 @@
       "wins": 2,
       "losses": 2,
       "win_rate_pct": 50.0,
-      "realized_pnl_krw": 220030,
+      "realized_pnl_krw": 220031,
       "avg_return_pct": 3.42,
       "payoff": 1.82,
       "profit_factor": 1.78,
@@ -58,7 +58,7 @@
         "return_pct": -8.78,
         "net_pnl_krw": -143229
       },
-      "sim_total_krw_end": 10506944,
+      "sim_total_krw_end": 10506906,
       "month_return_pct": 5.07,
       "bench_pct": 0.09,
       "excess_pct": 4.98
@@ -97,10 +97,10 @@
       "shares": 12,
       "hold_days": 9,
       "return_pct": -7.93,
-      "gross_pnl_krw": -138047,
+      "gross_pnl_krw": -138046,
       "fee_krw": 504,
       "tax_krw": 0,
-      "net_pnl_krw": -138551,
+      "net_pnl_krw": -138550,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-7.9% ≤ -7.0%) · 종합 58.4(리스크 85·손익비 68) · 손익비 1.6",
       "source": "auto"
