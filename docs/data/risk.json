@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T14:38:06+09:00",
+  "generated_at": "2026-12-25T14:47:14+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-25T14:38:06+09:00",
-    "signals_generated_at": "2026-12-25T14:38:06+09:00"
+    "sim_generated_at": "2026-12-25T14:47:14+09:00",
+    "signals_generated_at": "2026-12-25T14:47:14+09:00"
   },
   "totals": {
-    "sim_total_krw": 10507474,
+    "sim_total_krw": 10507133,
     "cash_krw": 1802334,
     "cash_pct": 17.2,
     "stock_pct": 82.8,
-    "usdkrw": 1333.16
+    "usdkrw": 1333.07
   },
   "exposure": {
     "by_market": {
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 210149,
+    "budget_krw": 210143,
     "positions": [
       {
         "ticker": "028050.KS",
