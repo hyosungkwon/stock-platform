@@ -74,6 +74,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
         run: python scripts/build_ai_debate.py --dir docs/data --max-calls 3
+            - name: Build investor flow (after-close, once/day, graceful)
+        run: python scripts/build_investor_flow.py --dir docs/data
+      - name: Build event alerts & 3-line summaries (cached, graceful fallback)
+        env:
+          LLM_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.6-flash' }}
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python scripts/build_event_alerts.py --dir docs/data --watchlist watchlist.json --max-calls 10
       - name: Validate snapshots (schema, NaN, size, L2 guard)
         run: python scripts/validate_snapshot.py --dir docs/data
       - name: Commit if changed
