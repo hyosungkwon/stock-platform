@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T07:13:28+09:00",
+  "generated_at": "2026-12-28T07:39:08+09:00",
   "market_date": "2026-12-28",
   "events": [
     {
@@ -10,7 +10,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T07:13:28+09:00",
-      "last_seen_at": "2026-12-28T07:13:28+09:00",
+      "last_seen_at": "2026-12-28T07:39:08+09:00",
       "market_date": "2026-12-28",
       "price": 30900,
       "price_pct_1d": 0.65,
@@ -73,7 +73,7 @@
       "ticker": "012330.KS",
       "type": "surge",
       "detected_at": "2026-12-28T07:13:28+09:00",
-      "last_seen_at": "2026-12-28T07:13:28+09:00",
+      "last_seen_at": "2026-12-28T07:39:08+09:00",
       "market_date": "2026-12-28",
       "price": 460500,
       "price_pct_1d": 3.6,
