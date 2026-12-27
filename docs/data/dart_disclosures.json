@@ -1,0 +1,707 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-28T07:13:28+09:00",
+  "bizdate": "20261228",
+  "source": "opendart_list",
+  "status": "ok",
+  "calls": 16,
+  "items": {
+    "000660": {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "corp_code": "00164779",
+      "disclosures": [
+        {
+          "rcept_no": "20261224800001",
+          "report_nm": "투자판단관련주요경영사항",
+          "rcept_dt": "20261224",
+          "flr_nm": "SK하이닉스",
+          "corp_name": "SK하이닉스",
+          "stock_code": "000660",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800001"
+        },
+        {
+          "rcept_no": "20261224000239",
+          "report_nm": "동일인등출자계열회사와의상품ㆍ용역거래",
+          "rcept_dt": "20261224",
+          "flr_nm": "SK하이닉스",
+          "corp_name": "SK하이닉스",
+          "stock_code": "000660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000239"
+        },
+        {
+          "rcept_no": "20261224000228",
+          "report_nm": "특수관계인과의내부거래",
+          "rcept_dt": "20261224",
+          "flr_nm": "SK하이닉스",
+          "corp_name": "SK하이닉스",
+          "stock_code": "000660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000228"
+        },
+        {
+          "rcept_no": "20261224000217",
+          "report_nm": "동일인등출자계열회사와의상품ㆍ용역거래",
+          "rcept_dt": "20261224",
+          "flr_nm": "SK하이닉스",
+          "corp_name": "SK하이닉스",
+          "stock_code": "000660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000217"
+        },
+        {
+          "rcept_no": "20261224000206",
+          "report_nm": "특수관계인과의내부거래",
+          "rcept_dt": "20261224",
+          "flr_nm": "SK하이닉스",
+          "corp_name": "SK하이닉스",
+          "stock_code": "000660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000206"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "005930": {
+      "code": "005930",
+      "name": "삼성전자",
+      "corp_code": "00126380",
+      "disclosures": [
+        {
+          "rcept_no": "20261218000460",
+          "report_nm": "주식등의대량보유상황보고서(일반)",
+          "rcept_dt": "20261218",
+          "flr_nm": "삼성물산",
+          "corp_name": "삼성전자",
+          "stock_code": "005930",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000460"
+        },
+        {
+          "rcept_no": "20261215000185",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261215",
+          "flr_nm": "임봉근",
+          "corp_name": "삼성전자",
+          "stock_code": "005930",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000185"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "267260": {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "corp_code": "01205851",
+      "disclosures": [
+        {
+          "rcept_no": "20261215801543",
+          "report_nm": "신규시설투자등",
+          "rcept_dt": "20261215",
+          "flr_nm": "HD현대일렉트릭",
+          "corp_name": "HD현대일렉트릭",
+          "stock_code": "267260",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801543"
+        },
+        {
+          "rcept_no": "20261215801540",
+          "report_nm": "신규시설투자등",
+          "rcept_dt": "20261215",
+          "flr_nm": "HD현대일렉트릭",
+          "corp_name": "HD현대일렉트릭",
+          "stock_code": "267260",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801540"
+        },
+        {
+          "rcept_no": "20261215801498",
+          "report_nm": "주주명부폐쇄기간또는기준일설정",
+          "rcept_dt": "20261215",
+          "flr_nm": "HD현대일렉트릭",
+          "corp_name": "HD현대일렉트릭",
+          "stock_code": "267260",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215801498"
+        },
+        {
+          "rcept_no": "20261215000394",
+          "report_nm": "동일인등출자계열회사와의상품ㆍ용역거래",
+          "rcept_dt": "20261215",
+          "flr_nm": "HD현대일렉트릭",
+          "corp_name": "HD현대일렉트릭",
+          "stock_code": "267260",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000394"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "298040": {
+      "code": "298040",
+      "name": "효성중공업",
+      "corp_code": "01316245",
+      "disclosures": [
+        {
+          "rcept_no": "20261222800781",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261222",
+          "flr_nm": "효성중공업",
+          "corp_name": "효성중공업",
+          "stock_code": "298040",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800781"
+        },
+        {
+          "rcept_no": "20261218800784",
+          "report_nm": "단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261218",
+          "flr_nm": "효성중공업",
+          "corp_name": "효성중공업",
+          "stock_code": "298040",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "010120": {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "corp_code": "00105855",
+      "disclosures": [
+        {
+          "rcept_no": "20261223800475",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261223",
+          "flr_nm": "엘에스일렉트릭",
+          "corp_name": "엘에스일렉트릭",
+          "stock_code": "010120",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800475"
+        },
+        {
+          "rcept_no": "20261221800125",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261221",
+          "flr_nm": "엘에스일렉트릭",
+          "corp_name": "엘에스일렉트릭",
+          "stock_code": "010120",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "034020": {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "corp_code": "00159616",
+      "disclosures": [
+        {
+          "rcept_no": "20261223800588",
+          "report_nm": "단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261223",
+          "flr_nm": "두산에너빌리티",
+          "corp_name": "두산에너빌리티",
+          "stock_code": "034020",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800588"
+        },
+        {
+          "rcept_no": "20261223800550",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261223",
+          "flr_nm": "두산에너빌리티",
+          "corp_name": "두산에너빌리티",
+          "stock_code": "034020",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800550"
+        },
+        {
+          "rcept_no": "20261222000421",
+          "report_nm": "[기재정정]동일인등출자계열회사와의상품ㆍ용역거래",
+          "rcept_dt": "20261222",
+          "flr_nm": "두산에너빌리티",
+          "corp_name": "두산에너빌리티",
+          "stock_code": "034020",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000421"
+        },
+        {
+          "rcept_no": "20261221000371",
+          "report_nm": "특수관계인과의내부거래",
+          "rcept_dt": "20261221",
+          "flr_nm": "두산에너빌리티",
+          "corp_name": "두산에너빌리티",
+          "stock_code": "034020",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000371"
+        },
+        {
+          "rcept_no": "20261216801488",
+          "report_nm": "주주명부폐쇄기간또는기준일설정",
+          "rcept_dt": "20261216",
+          "flr_nm": "두산에너빌리티",
+          "corp_name": "두산에너빌리티",
+          "stock_code": "034020",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801488"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "012450": {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "corp_code": "00126566",
+      "disclosures": [
+        {
+          "rcept_no": "20261223800731",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800731"
+        },
+        {
+          "rcept_no": "20261223800658",
+          "report_nm": "타인에대한채무보증결정",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800658"
+        },
+        {
+          "rcept_no": "20261223000583",
+          "report_nm": "주요사항보고서(자기주식처분결정)",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
+        },
+        {
+          "rcept_no": "20261223000564",
+          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000564"
+        },
+        {
+          "rcept_no": "20261223000557",
+          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000557"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "064350": {
+      "code": "064350",
+      "name": "현대로템",
+      "corp_code": "00302926",
+      "disclosures": [
+        {
+          "rcept_no": "20261222800660",
+          "report_nm": "기타경영사항(자율공시)",
+          "rcept_dt": "20261222",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800660"
+        },
+        {
+          "rcept_no": "20261222800612",
+          "report_nm": "단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261222",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800612"
+        },
+        {
+          "rcept_no": "20261221000126",
+          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+          "rcept_dt": "20261221",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000126"
+        },
+        {
+          "rcept_no": "20261218800695",
+          "report_nm": "단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261218",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695"
+        },
+        {
+          "rcept_no": "20261214800916",
+          "report_nm": "주주명부폐쇄기간또는기준일설정",
+          "rcept_dt": "20261214",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800916"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "329180": {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "corp_code": "01390344",
+      "disclosures": [
+        {
+          "rcept_no": "20261224800462",
+          "report_nm": "[기재정정]유형자산처분결정",
+          "rcept_dt": "20261224",
+          "flr_nm": "HD현대중공업",
+          "corp_name": "HD현대중공업",
+          "stock_code": "329180",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800462"
+        },
+        {
+          "rcept_no": "20261218800375",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261218",
+          "flr_nm": "HD현대중공업",
+          "corp_name": "HD현대중공업",
+          "stock_code": "329180",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800375"
+        },
+        {
+          "rcept_no": "20261217800315",
+          "report_nm": "조회공시요구(풍문또는보도)에대한답변(미확정)",
+          "rcept_dt": "20261217",
+          "flr_nm": "HD현대중공업",
+          "corp_name": "HD현대중공업",
+          "stock_code": "329180",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800315"
+        },
+        {
+          "rcept_no": "20261216801175",
+          "report_nm": "영업(잠정)실적(공정공시)",
+          "rcept_dt": "20261216",
+          "flr_nm": "HD현대중공업",
+          "corp_name": "HD현대중공업",
+          "stock_code": "329180",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801175"
+        },
+        {
+          "rcept_no": "20261216800451",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261216",
+          "flr_nm": "HD현대중공업",
+          "corp_name": "HD현대중공업",
+          "stock_code": "329180",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800451"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "042660": {
+      "code": "042660",
+      "name": "한화오션",
+      "corp_code": "00111704",
+      "disclosures": [
+        {
+          "rcept_no": "20261223000519",
+          "report_nm": "[기재정정]주요사항보고서(전환사채권발행결정)",
+          "rcept_dt": "20261223",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000519"
+        },
+        {
+          "rcept_no": "20261221000227",
+          "report_nm": "특수관계인에대한출자",
+          "rcept_dt": "20261221",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000227"
+        },
+        {
+          "rcept_no": "20261221000219",
+          "report_nm": "주요사항보고서(자기주식처분결정)",
+          "rcept_dt": "20261221",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
+        },
+        {
+          "rcept_no": "20261221000213",
+          "report_nm": "동일인등출자계열회사와의상품ㆍ용역거래",
+          "rcept_dt": "20261221",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000213"
+        },
+        {
+          "rcept_no": "20261221000208",
+          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
+          "rcept_dt": "20261221",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000208"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "068270": {
+      "code": "068270",
+      "name": "셀트리온",
+      "corp_code": "00413046",
+      "disclosures": [
+        {
+          "rcept_no": "20261218000320",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261218",
+          "flr_nm": "윤사룡",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000320"
+        },
+        {
+          "rcept_no": "20261218000316",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261218",
+          "flr_nm": "마민지",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000316"
+        },
+        {
+          "rcept_no": "20261214800501",
+          "report_nm": "풍문또는보도에대한해명(미확정)",
+          "rcept_dt": "20261214",
+          "flr_nm": "셀트리온",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800501"
+        },
+        {
+          "rcept_no": "20261214800005",
+          "report_nm": "투자판단관련주요경영사항              (CTP6 SC(허쥬마 피하주사 제형) 유럽의약품청(EMA) 산하 약물사용자문위원회(CHMP) 판매 승인 권고 획득)",
+          "rcept_dt": "20261214",
+          "flr_nm": "셀트리온",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800005"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "035420": {
+      "code": "035420",
+      "name": "NAVER",
+      "corp_code": "00266961",
+      "disclosures": [
+        {
+          "rcept_no": "20261217000401",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261217",
+          "flr_nm": "김희철",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000401"
+        },
+        {
+          "rcept_no": "20261217000396",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261217",
+          "flr_nm": "박준성",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000396"
+        },
+        {
+          "rcept_no": "20261217000391",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261217",
+          "flr_nm": "이정안",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000391"
+        },
+        {
+          "rcept_no": "20261217000387",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261217",
+          "flr_nm": "유봉석",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000387"
+        },
+        {
+          "rcept_no": "20261217000379",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261217",
+          "flr_nm": "현동석",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000379"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "012330": {
+      "code": "012330",
+      "name": "현대모비스",
+      "corp_code": "00164788",
+      "disclosures": [
+        {
+          "rcept_no": "20261221000061",
+          "report_nm": "자기주식처분결과보고서",
+          "rcept_dt": "20261221",
+          "flr_nm": "현대모비스",
+          "corp_name": "현대모비스",
+          "stock_code": "012330",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000061"
+        },
+        {
+          "rcept_no": "20261218800355",
+          "report_nm": "[기재정정]주주총회소집결의",
+          "rcept_dt": "20261218",
+          "flr_nm": "현대모비스",
+          "corp_name": "현대모비스",
+          "stock_code": "012330",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800355"
+        },
+        {
+          "rcept_no": "20261218000058",
+          "report_nm": "주요사항보고서(자기주식처분결정)",
+          "rcept_dt": "20261218",
+          "flr_nm": "현대모비스",
+          "corp_name": "현대모비스",
+          "stock_code": "012330",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058"
+        },
+        {
+          "rcept_no": "20261218000022",
+          "report_nm": "[기재정정]주요사항보고서(회사분할결정)",
+          "rcept_dt": "20261218",
+          "flr_nm": "현대모비스",
+          "corp_name": "현대모비스",
+          "stock_code": "012330",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "042700": {
+      "code": "042700",
+      "name": "한미반도체",
+      "corp_code": "00161383",
+      "disclosures": [
+        {
+          "rcept_no": "20261215800156",
+          "report_nm": "주주명부폐쇄기간또는기준일설정",
+          "rcept_dt": "20261215",
+          "flr_nm": "한미반도체",
+          "corp_name": "한미반도체",
+          "stock_code": "042700",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800156"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "006400": {
+      "code": "006400",
+      "name": "삼성SDI",
+      "corp_code": "00126362",
+      "disclosures": [],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    },
+    "035720": {
+      "code": "035720",
+      "name": "카카오",
+      "corp_code": "00258801",
+      "disclosures": [
+        {
+          "rcept_no": "20261223800117",
+          "report_nm": "회사분할결정(종속회사의주요경영사항)",
+          "rcept_dt": "20261223",
+          "flr_nm": "카카오",
+          "corp_name": "카카오",
+          "stock_code": "035720",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800117"
+        },
+        {
+          "rcept_no": "20261218000376",
+          "report_nm": "특수관계인에대한주식의처분",
+          "rcept_dt": "20261218",
+          "flr_nm": "카카오",
+          "corp_name": "카카오",
+          "stock_code": "035720",
+          "rm": "공",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000376"
+        },
+        {
+          "rcept_no": "20261216800180",
+          "report_nm": "주주명부폐쇄기간또는기준일설정",
+          "rcept_dt": "20261216",
+          "flr_nm": "카카오",
+          "corp_name": "카카오",
+          "stock_code": "035720",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800180"
+        }
+      ],
+      "fetched_at": "2026-12-28T07:13:28+09:00"
+    }
+  }
+}
