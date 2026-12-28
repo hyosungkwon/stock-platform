@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T07:39:08+09:00",
+  "generated_at": "2026-12-28T09:08:29+09:00",
   "bizdate": "20261228",
   "source": "opendart_list",
   "status": "ok",
@@ -62,7 +62,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000206"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "005930": {
       "code": "005930",
@@ -90,7 +90,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000185"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "267260": {
       "code": "267260",
@@ -138,7 +138,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000394"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "298040": {
       "code": "298040",
@@ -166,7 +166,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "010120": {
       "code": "010120",
@@ -194,7 +194,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "034020": {
       "code": "034020",
@@ -252,7 +252,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801488"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "012450": {
       "code": "012450",
@@ -310,13 +310,23 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000557"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "064350": {
       "code": "064350",
       "name": "현대로템",
       "corp_code": "00302926",
       "disclosures": [
+        {
+          "rcept_no": "20261228800027",
+          "report_nm": "단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261228",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800027"
+        },
         {
           "rcept_no": "20261222800660",
           "report_nm": "기타경영사항(자율공시)",
@@ -356,19 +366,9 @@
           "stock_code": "064350",
           "rm": "유",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695"
-        },
-        {
-          "rcept_no": "20261214800916",
-          "report_nm": "주주명부폐쇄기간또는기준일설정",
-          "rcept_dt": "20261214",
-          "flr_nm": "현대로템",
-          "corp_name": "현대로템",
-          "stock_code": "064350",
-          "rm": "유",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800916"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "329180": {
       "code": "329180",
@@ -426,7 +426,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800451"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "042660": {
       "code": "042660",
@@ -484,7 +484,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000208"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "068270": {
       "code": "068270",
@@ -532,7 +532,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800005"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "035420": {
       "code": "035420",
@@ -590,7 +590,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000379"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "012330": {
       "code": "012330",
@@ -638,7 +638,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "042700": {
       "code": "042700",
@@ -656,14 +656,14 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800156"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "006400": {
       "code": "006400",
       "name": "삼성SDI",
       "corp_code": "00126362",
       "disclosures": [],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     },
     "035720": {
       "code": "035720",
@@ -701,7 +701,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800180"
         }
       ],
-      "fetched_at": "2026-12-28T07:39:08+09:00"
+      "fetched_at": "2026-12-28T09:08:29+09:00"
     }
   }
 }
