@@ -1,8 +1,197 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T13:38:43+09:00",
+  "generated_at": "2026-12-28T14:08:32+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:329180:DROP",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "ticker": "329180.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T14:08:32+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
+      "market_date": "2026-12-28",
+      "price": 271000,
+      "price_pct_1d": -2.69,
+      "metrics": {
+        "ma20": 266200.0,
+        "vol_ratio": 0.34,
+        "rsi": 63.57,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -20131,
+          "institution_net": 9804,
+          "foreign_5d_net": -90387,
+          "institution_5d_net": 105455
+        },
+        "news": [
+          {
+            "title": "“삼성전자 다음은 HD현대중공업”…블룸버그의 선택, 주가도 오를까 [이슈+]",
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jUUFmWW04ajQtUDF2RkFFY1ZjLWdLVXVaWV9SVEVrcWlyTm53bEc0LVB2VHZhdWV4LXJfSWd4QzNzWU5LbzdRZ181c3hGS29nZWxnM19PV0F3TlU?oc=5",
+            "source": "에너지경제신문",
+            "published": "2026-12-08"
+          },
+          {
+            "title": "현대중공업 주가 하락 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9QYkFKajI3UG8zOHRoTkY0VzRrS184Y0dIc1Q3RnBzTU1hemRWTHVwMUxmbE5lTnpRT1Q5ZmEyb0lsZ29vTXRJVkNOdzRaNDk4N2ttTGlIQVlqWDN4?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "HD현대중공업 수주는 넘치는데…주가는 27만원대로 밀렸다",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBiSEI5MGFueWxiQk45ZlF1ak1WS1pzQkZoVDIxOFVkMmtHdE45SHdDSGlxWm1DS0RtZ3dONzVsSzhEWVpQZl9UblV0MW12SnI0ZEJoUmExU3RUcFVlVEhrUmQzUHExa1E?oc=5",
+            "source": "자본시장뉴스",
+            "published": "2026-12-07"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "HD현대중공업(329180) -2.69% · 급락 — 종가 271,000원, 20일선 266,200원, 거래량 0.34배",
+          "전일(20261224) 외국인 -20,131주 · 기관 +9,804주 (5일 누적 외국인 -90,387주)",
+          "당일 공시 없음 · 뉴스: “삼성전자 다음은 HD현대중공업”…블룸버그의 선택, 주가도 오를까 [이슈+]"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "cd47ecb77bc568ff36ffcd1e",
+        "generated_at": "2026-12-28T14:08:32+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:064350:DROP",
+      "code": "064350",
+      "name": "현대로템",
+      "ticker": "064350.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T14:08:32+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
+      "market_date": "2026-12-28",
+      "price": 71100,
+      "price_pct_1d": -2.6,
+      "metrics": {
+        "ma20": 69700.0,
+        "vol_ratio": 0.35,
+        "rsi": 54.14,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [
+          {
+            "rcept_no": "20261228800027",
+            "report_nm": "단일판매ㆍ공급계약체결",
+            "rcept_dt": "20261228",
+            "flr_nm": "현대로템",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800027",
+            "rm": "유"
+          }
+        ],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -3943,
+          "institution_net": 20623,
+          "foreign_5d_net": -240925,
+          "institution_5d_net": 220137
+        },
+        "news": [
+          {
+            "title": "현대로템 주가 하락 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE03bm5ZZWNpdW5zWFpPc1BvT3ZlUkxZa0s1ckFQUEdjVEFNTHlCMnJUOGJGRW1NZ2p3dGs5RTN4ZjJkRTNYbW1pVDUtQmFoWUQ2NWF4c0tEeDVTVHBq?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] 현대로템, 외국인/기관 동시 순매수… 주가 +10.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYeDZuUk0yVi10OGMtc19Ca1h6eEQtdEt6STlEV0dqTDg4MktzREowTlFRaWpkZGl4ZjFlaVdSWDJnMGFyeUNXSktNWmtpSWZXanNfVVVELVpaZVFx?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-03"
+          },
+          {
+            "title": "“수주시점 아직 불확실”…한투, 현대로템 목표주가 29% 낮췄다",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oNG92bi03SmtKZHpVVUd5al8yOXY5N1VyM0hvX3c4MVVDYjZBTmVSYkg5elk2bU11VmUwZFdGYWlOUEg0TnJsNzJWbzJRM0c0a3c?oc=5",
+            "source": "매일경제 마켓",
+            "published": "2026-10-13"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "현대로템(064350) -2.60% · 급락 — 종가 71,100원, 20일선 69,700원, 거래량 0.35배",
+          "전일(20261224) 외국인 -3,943주 · 기관 +20,623주 (5일 누적 외국인 -240,925주)",
+          "공시: 단일판매ㆍ공급계약체결 (20261228)"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "e7e25e3f19ad7b8b272d03e8",
+        "generated_at": "2026-12-28T14:08:32+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:034020:DROP",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "ticker": "034020.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T14:08:32+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
+      "market_date": "2026-12-28",
+      "price": 53400,
+      "price_pct_1d": -2.73,
+      "metrics": {
+        "ma20": 50345.0,
+        "vol_ratio": 0.38,
+        "rsi": 62.96,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -489806,
+          "institution_net": 118617,
+          "foreign_5d_net": -15528,
+          "institution_5d_net": 1766374
+        },
+        "news": [
+          {
+            "title": "두산에너빌리티 주가 하락 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE85aVd3VUJJdGVMNG9oRDBPYjVDQ2ZrZGk1Nk00bm0yM1NGaGVtUllOUGxkZHRWbWpreE9aNG8ta3I1cXY1YUpZYjg5WmtaWmN6b25vc0ZaMXdmcDJ3?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[특징주] 두산에너빌리티, AI 전력설비 기대에 '급등'.. VI 발동",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamxHLW5EajRMM1dLLWNUZVZGdmcycHhmdXZ2bF9XekROb0ZNYU9KYzRoVWZ0TmlMSTdkYktUODBNMGpRLU5nSWVvUHZMSU9XanhHOVVyNHZyRU5tNF9BUi13Y29oRnNURUVVaWNZWVVKMTdWdFFqUHVJV2tjc3NLTWU4UQ?oc=5",
+            "source": "글로벌이코노믹",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "실트론 인수 나선 두산, 에너빌리티 지분 절반 묶인다…주가 급락 탓 물량 불어",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYjQzaXVtX2lnU3g1NVRjY1d3NHZYUDZPMlFycUU0dVZTa1F6YV9ZX2xGS1RsUFg1cnQtTHoyVENyc2d2VE5CejhkZ1lUQi1aeGdTNF9TSmFlbFc0eGIxR0xYbS1sWW1hN0ZtUnlaVE41Y2oweGhWcG14X0piRHZYcG5uRQ?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-12-16"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "두산에너빌리티(034020) -2.73% · 급락 — 종가 53,400원, 20일선 50,345원, 거래량 0.38배",
+          "전일(20261224) 외국인 -489,806주 · 기관 +118,617주 (5일 누적 외국인 -15,528주)",
+          "당일 공시 없음 · 뉴스: 두산에너빌리티 주가 하락 중"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "b17c3c8f43bda12dd0d12185",
+        "generated_at": "2026-12-28T14:08:32+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:042660:MA20_DOWN",
       "code": "042660",
@@ -10,7 +199,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_down",
       "detected_at": "2026-12-28T11:08:53+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 50800,
       "price_pct_1d": -2.68,
@@ -73,7 +262,7 @@
       "ticker": "042660.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:08:53+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 50800,
       "price_pct_1d": -2.68,
@@ -133,7 +322,7 @@
       "ticker": "042700.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 160200,
       "price_pct_1d": -2.97,
@@ -202,7 +391,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 1146000,
       "price_pct_1d": -2.72,
@@ -325,7 +514,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -385,7 +574,7 @@
       "ticker": "068270.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -571,7 +760,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T13:38:43+09:00",
+      "last_seen_at": "2026-12-28T14:08:32+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,
