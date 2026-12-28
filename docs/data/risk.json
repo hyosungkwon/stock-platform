@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T09:08:20+09:00",
+  "generated_at": "2026-12-28T09:16:02+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-28T09:08:20+09:00",
-    "signals_generated_at": "2026-12-28T09:08:20+09:00"
+    "sim_generated_at": "2026-12-28T09:16:02+09:00",
+    "signals_generated_at": "2026-12-28T09:16:02+09:00"
   },
   "totals": {
-    "sim_total_krw": 10518531,
+    "sim_total_krw": 10510920,
     "cash_krw": 1802334,
     "cash_pct": 17.1,
     "stock_pct": 82.9,
-    "usdkrw": 1336.08
+    "usdkrw": 1334.07
   },
   "exposure": {
     "by_market": {
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 210371,
+    "budget_krw": 210218,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -72,9 +72,9 @@
         "name": "JYP Ent.",
         "stop_price": 45500.0,
         "stop_distance_pct": 3.09,
-        "allowed_shares": 145,
+        "allowed_shares": 144,
         "shares": 37,
-        "diff_shares": 108,
+        "diff_shares": 107,
         "verdict": "room"
       },
       {
