@@ -1,8 +1,71 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T09:16:16+09:00",
+  "generated_at": "2026-12-28T09:41:29+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:035720:MA20_DOWN",
+      "code": "035720",
+      "name": "카카오",
+      "ticker": "035720.KS",
+      "type": "ma20_cross_down",
+      "detected_at": "2026-12-28T09:41:29+09:00",
+      "last_seen_at": "2026-12-28T09:41:29+09:00",
+      "market_date": "2026-12-28",
+      "price": 30750,
+      "price_pct_1d": -0.49,
+      "metrics": {
+        "ma20": 30782.0,
+        "ma20_prev": 30797.5,
+        "prev_close": 30900,
+        "close": 30750,
+        "vol_ratio": 0.08,
+        "rsi": 49.47,
+        "surgePct": 3.0,
+        "dropPct": -3.0
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": 137933,
+          "institution_net": 79016,
+          "foreign_5d_net": 922476,
+          "institution_5d_net": 433486
+        },
+        "news": [
+          {
+            "title": "카카오 주가 17만원→3만원…김범수, 요즘 사석서 꺼내는 말",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4b203NGE1Zmh3c2tNTWQyOC1IM3V5NHhBY25LYTV0OWpOdURmek9XSnNwR0MwVXJRaG5iWnUzSU1HMER3M09NaDljQnBia2Ryb0d1NmZ3?oc=5",
+            "source": "중앙일보",
+            "published": "2026-11-29"
+          },
+          {
+            "title": "[장중수급포착] 카카오, 외국인 5일 연속 순매수행진... 주가 +1.95%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1taFFXRmYzOWZDSklRMjV2RDF3dXNDaFYzQngxUUpUaE0yQkd1a1JYd1JpTU9kaEVVZnN4amdMV19QWkwzRC1SX0FZZkVqUlRpS0tLbWxRR3E5Ymxu?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "몸값 높일 카드라더니 주가만 하락…정신아의 카카오 인적분할 난항",
+            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CRk9ZWEEwbTVaRFF2ZElqMzV0RWtfaV9RMVZhZm00cU1sM3h0ZmxXcHJ2ZEtvV203NHQtMlBHWUU0UmE1STJhT21qdF9zRGV6MWs2b0gwd1FGLVNWdzNxM1lncWpEdw?oc=5",
+            "source": "일요신문",
+            "published": "2026-12-24"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "2026년 12월 28일 기준 카카오 주가는 30,750원(-0.49%)으로 20일 이동평균선(30,782원)을 하향 돌파했습니다.",
+          "별도 공시는 없었으나, 인적분할 난항 및 주가 하락 우려 등 관련 뉴스 헤드라인이 보도된 바 있습니다.",
+          "12월 24일 수급은 외국인(+137,933주)과 기관(+79,016주)이 동반 순매수했고 외국인은 5일 연속 순매수를 기록했습니다."
+        ],
+        "source": "llm",
+        "model": "gemini-3.6-flash",
+        "cache_key": "185af08228707bea81636d52",
+        "generated_at": "2026-12-28T09:41:29+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:064350:DART:20261228800027",
       "code": "064350",
@@ -10,7 +73,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T09:16:16+09:00",
+      "last_seen_at": "2026-12-28T09:41:29+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,
