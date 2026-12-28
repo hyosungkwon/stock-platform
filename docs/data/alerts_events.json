@@ -1,8 +1,137 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T10:38:57+09:00",
+  "generated_at": "2026-12-28T11:06:07+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:042700:DROP",
+      "code": "042700",
+      "name": "한미반도체",
+      "ticker": "042700.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "market_date": "2026-12-28",
+      "price": 160200,
+      "price_pct_1d": -2.97,
+      "metrics": {
+        "ma20": 170365.0,
+        "vol_ratio": 0.22,
+        "rsi": 44.38,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [
+          {
+            "rcept_no": "20261228800075",
+            "report_nm": "기업설명회(IR)개최(안내공시)",
+            "rcept_dt": "20261228",
+            "flr_nm": "한미반도체",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800075",
+            "rm": "유"
+          }
+        ],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -65630,
+          "institution_net": -29710,
+          "foreign_5d_net": -131891,
+          "institution_5d_net": -62760
+        },
+        "news": [
+          {
+            "title": "[반도체 기업분석] 한미반도체 주가 전망, HBM4 이후에도 독점적 수익성을 유지할 수 있을까?",
+            "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcmN1NE5hdkhKZkFic1hubDg5RUxPeVRBMHRRbi1sN2tmem5KODFKQXFiUGVXRmptZG1SQzVpRUQwX0JXT01teU94ZHNBMjN6bm53UmExcmxtaVlOMkR4dGtqeTc2TlBTeFlhT01nZ2pIcjFVMjZRa1BzbkhYcHFySjdZazRPb0EzZXVEZkNLTXRYQQ?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "한미반도체, 오너 이어 회사도 주식 산다",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBBcjRxdkZYYUoxRTVpbDhVQk5KS042NHh5TkdYc2I5aS13aHZ6NlZNdjBtVUhOc1hZVDBncFJnSWQwNFdCYTR5cmd3WHctTF9ZTDQxc1Q1ck0xbU96WHI3cXhldHNpZ3MtVmc?oc=5",
+            "source": "더스탁(The Stock)",
+            "published": "2026-12-11"
+          },
+          {
+            "title": "한미반도체 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5kajk0X0o1bFlpd3lGcFlkZzNCWWZnMEx4V3lIOWFYREdLUkJNaG5RVHctMWtLMG82TFBCYUNEeUpMN1BzYWxOeXh3d1Q0QUJUVmt2MFdjV3ZnOE9jTnFVaEIyMGpoc0pFNGNCRVlJMG5ROWxu?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-24"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한미반도체(042700) -2.97% · 급락 — 종가 160,200원, 20일선 170,365원, 거래량 0.22배",
+          "전일(20261224) 외국인 -65,630주 · 기관 -29,710주 (5일 누적 외국인 -131,891주)",
+          "공시: 기업설명회(IR)개최(안내공시) (20261228)"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "89a7c1ac2aefe6e50b365e54",
+        "generated_at": "2026-12-28T11:06:07+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:000660:DROP",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "ticker": "000660.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "market_date": "2026-12-28",
+      "price": 1146000,
+      "price_pct_1d": -2.72,
+      "metrics": {
+        "ma20": 1222250.0,
+        "vol_ratio": 0.18,
+        "rsi": 40.76,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -125529,
+          "institution_net": 386821,
+          "foreign_5d_net": -335545,
+          "institution_5d_net": 863237
+        },
+        "news": [
+          {
+            "title": "하다하다 코인까지 SK하이닉스 주가 괴롭혀…무기한 선물, 현물의 80% 육박 [투자360]",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB6VkpnZ2h6bkdQTnh5c2FSZFBVX25YS1oxUFZwYnd1RlE3c0d5Yjl3QVFRdExWNU5Db0dxa0x5RWNTcmRVUWw1c0didVVsZUhaYlhLMVZn?oc=5",
+            "source": "헤럴드경제",
+            "published": "2026-12-27"
+          },
+          {
+            "title": "하이닉스 ADR, 국내 본주보다 40% 비싸…괴리율 확대 왜?",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAxeTVaT0dpUXpIQ1c3VFhnUkd5amNhbHdjUWRFUC1kODEtTHJOUW9xeF9WYVY2VFdzWWRVNVAxaEF6MjBiNFg2ZmNNN3FvNlRxVGc?oc=5",
+            "source": "매일경제 마켓",
+            "published": "2026-12-27"
+          },
+          {
+            "title": "SK하이닉스, 삼성전자 폭락 신호 발생?",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcnFzRWhsTE54WTJOdWEzWHR4ZGxzVlRnLVBScm9uVl9JMTRxTlY3Q1A1V1ZuTURwMXFIM2dXWmVYeU93VklILXRhWjdhZDBCLXFZZkxLMU1pVG8xMnBjU2cxamc0ZG9sTVlNOFBkT2dUbTdCVlpRRTQtZHFWb2tfN3dTTHcwb29STTJF?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-27"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "SK하이닉스(000660) -2.72% · 급락 — 종가 1,146,000원, 20일선 1,222,250원, 거래량 0.18배",
+          "전일(20261224) 외국인 -125,529주 · 기관 +386,821주 (5일 누적 외국인 -335,545주)",
+          "당일 공시 없음 · 뉴스: 하다하다 코인까지 SK하이닉스 주가 괴롭혀…무기한 선물, 현물의 80% 육박 [투자360]"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "f721eb64e96d17ace504000d",
+        "generated_at": "2026-12-28T11:06:07+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:277810:MA20_UP",
       "code": "277810",
@@ -73,7 +202,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T10:38:57+09:00",
+      "last_seen_at": "2026-12-28T11:06:07+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -133,7 +262,7 @@
       "ticker": "068270.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T10:38:57+09:00",
+      "last_seen_at": "2026-12-28T11:06:07+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -319,7 +448,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T10:38:57+09:00",
+      "last_seen_at": "2026-12-28T11:06:07+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,

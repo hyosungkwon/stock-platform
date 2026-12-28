@@ -1,43 +1,43 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T10:38:24+09:00",
+  "generated_at": "2026-12-28T11:05:05+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-28T10:38:24+09:00",
-    "signals_generated_at": "2026-12-28T10:38:24+09:00"
+    "sim_generated_at": "2026-12-28T11:05:05+09:00",
+    "signals_generated_at": "2026-12-28T11:05:05+09:00"
   },
   "totals": {
-    "sim_total_krw": 10534612,
+    "sim_total_krw": 10550468,
     "cash_krw": 1802334,
     "cash_pct": 17.1,
     "stock_pct": 82.9,
-    "usdkrw": 1338.28
+    "usdkrw": 1336.38
   },
   "exposure": {
     "by_market": {
-      "US": 58.0,
-      "KR": 42.0
+      "US": 57.8,
+      "KR": 42.2
     },
     "by_currency": {
-      "KRW": 51.9,
-      "USD": 48.1
+      "KRW": 52.0,
+      "USD": 48.0
     },
     "by_sector": {
-      "건설": 21.4,
-      "결제": 20.6,
-      "엔터": 20.5,
-      "헬스케어": 19.9,
-      "소비재": 17.6
+      "건설": 21.5,
+      "엔터": 20.7,
+      "결제": 20.5,
+      "헬스케어": 19.8,
+      "소비재": 17.5
     },
-    "hhi_sector": 0.2008,
+    "hhi_sector": 0.2009,
     "sector_top": "건설"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 18.5,
+    "portfolio_annual_pct": 18.6,
     "positions": {
       "028050.KS": 67.3,
+      "035900.KQ": 58.9,
       "V": 23.0,
-      "035900.KQ": 58.6,
       "ABT": 27.6,
       "MCD": 22.7
     }
@@ -45,16 +45,26 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 210692,
+    "budget_krw": 211009,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 67125.0,
-        "stop_distance_pct": 3.28,
-        "allowed_shares": 92,
+        "stop_price": 67130.0,
+        "stop_distance_pct": 3.41,
+        "allowed_shares": 89,
         "shares": 27,
-        "diff_shares": 65,
+        "diff_shares": 62,
+        "verdict": "room"
+      },
+      {
+        "ticker": "035900.KQ",
+        "name": "JYP Ent.",
+        "stop_price": 47832.0,
+        "stop_distance_pct": 2.28,
+        "allowed_shares": 188,
+        "shares": 37,
+        "diff_shares": 151,
         "verdict": "room"
       },
       {
@@ -65,16 +75,6 @@
         "allowed_shares": 9,
         "shares": 3,
         "diff_shares": 6,
-        "verdict": "room"
-      },
-      {
-        "ticker": "035900.KQ",
-        "name": "JYP Ent.",
-        "stop_price": 47805.0,
-        "stop_distance_pct": 1.23,
-        "allowed_shares": 354,
-        "shares": 37,
-        "diff_shares": 317,
         "verdict": "room"
       },
       {
@@ -92,17 +92,17 @@
         "name": "McDonald's",
         "stop_price": 281.94,
         "stop_distance_pct": 1.77,
-        "allowed_shares": 30,
+        "allowed_shares": 31,
         "shares": 4,
-        "diff_shares": 26,
+        "diff_shares": 27,
         "verdict": "room"
       }
     ]
   },
   "rebalance": [],
   "summary_lines": [
-    "현금 17.1% · 미국 58% · 건설 21%",
-    "포트폴리오 변동성 18.5%/년",
+    "현금 17.1% · 미국 58% · 건설 22%",
+    "포트폴리오 변동성 18.6%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
