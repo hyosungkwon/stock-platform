@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T14:08:14+09:00",
+  "generated_at": "2026-12-28T14:38:12+09:00",
   "summary": {
     "closed_trades": 4,
     "wins": 2,
     "losses": 2,
     "win_rate_pct": 50.0,
-    "realized_pnl_krw": 219350,
+    "realized_pnl_krw": 219279,
     "avg_return_pct": 3.42,
     "payoff": 1.82,
     "profit_factor": 1.78,
@@ -21,12 +21,12 @@
       "ticker": "GILD",
       "name": "Gilead",
       "return_pct": -8.78,
-      "net_pnl_krw": -143575
+      "net_pnl_krw": -143611
     },
     "open_positions": 5,
-    "open_unrealized_pnl_krw": 303741,
-    "sim_total_krw": 10522487,
-    "total_return_pct": 5.22,
+    "open_unrealized_pnl_krw": 305029,
+    "sim_total_krw": 10523775,
+    "total_return_pct": 5.24,
     "closed_trades_total": 4,
     "realized_pnl_krw_total": 218746,
     "window_truncated": false,
@@ -39,7 +39,7 @@
       "wins": 2,
       "losses": 2,
       "win_rate_pct": 50.0,
-      "realized_pnl_krw": 219350,
+      "realized_pnl_krw": 219279,
       "avg_return_pct": 3.42,
       "payoff": 1.82,
       "profit_factor": 1.78,
@@ -56,12 +56,12 @@
         "ticker": "GILD",
         "name": "Gilead",
         "return_pct": -8.78,
-        "net_pnl_krw": -143575
+        "net_pnl_krw": -143611
       },
-      "sim_total_krw_end": 10522487,
-      "month_return_pct": 5.22,
-      "bench_pct": -1.53,
-      "excess_pct": 6.75
+      "sim_total_krw_end": 10523775,
+      "month_return_pct": 5.24,
+      "bench_pct": -1.94,
+      "excess_pct": 7.18
     }
   ],
   "round_trips": [
@@ -97,10 +97,10 @@
       "shares": 12,
       "hold_days": 9,
       "return_pct": -7.93,
-      "gross_pnl_krw": -138381,
+      "gross_pnl_krw": -138416,
       "fee_krw": 504,
       "tax_krw": 0,
-      "net_pnl_krw": -138885,
+      "net_pnl_krw": -138920,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-7.9% ≤ -7.0%) · 종합 58.4(리스크 85·손익비 68) · 손익비 1.6",
       "source": "auto"
@@ -117,10 +117,10 @@
       "shares": 7,
       "hold_days": 8,
       "return_pct": -8.78,
-      "gross_pnl_krw": -143112,
+      "gross_pnl_krw": -143148,
       "fee_krw": 463,
       "tax_krw": 0,
-      "net_pnl_krw": -143575,
+      "net_pnl_krw": -143611,
       "reason_code": "EXIT_STOP",
       "reason": "손절 라인 (-8.7% ≤ -7.0%) · 종합 62.8(손익비 88·리스크 85) · 손익비 12.6",
       "source": "auto"

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T14:08:14+09:00",
+  "generated_at": "2026-12-28T14:38:12+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,18 +13,18 @@
   },
   "summary": {
     "5d": {
-      "count": 113,
-      "hit_rate_pct": 61.1,
-      "avg_ret_pct": 1.59,
-      "avg_bench_pct": 2.83,
-      "avg_excess_pct": -1.25
+      "count": 111,
+      "hit_rate_pct": 62.2,
+      "avg_ret_pct": 1.7,
+      "avg_bench_pct": 2.85,
+      "avg_excess_pct": -1.16
     },
     "10d": {
-      "count": 1,
-      "hit_rate_pct": 0.0,
-      "avg_ret_pct": -7.32,
-      "avg_bench_pct": 0.62,
-      "avg_excess_pct": -7.94
+      "count": 0,
+      "hit_rate_pct": null,
+      "avg_ret_pct": null,
+      "avg_bench_pct": null,
+      "avg_excess_pct": null
     },
     "20d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 113,
-    "hit_rate_5d_pct": 61.1,
-    "avg_ret_5d_pct": 1.59
+    "evaluated_5d": 111,
+    "hit_rate_5d_pct": 62.2,
+    "avg_ret_5d_pct": 1.7
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 85,
-      "hit_rate_5d_pct": 56.5,
-      "avg_ret_5d_pct": 0.44,
-      "avg_excess_5d_pct": -2.93
+      "count": 83,
+      "hit_rate_5d_pct": 57.8,
+      "avg_ret_5d_pct": 0.56,
+      "avg_excess_5d_pct": -2.84
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -436,6 +436,28 @@
       "source": "buy_signal",
       "entry_price": 273000.0,
       "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "010130.KS",
+      "code": "010130",
+      "name": "고려아연",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 992000.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "267260.KS",
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 541000.0,
+      "score": 4,
       "origin": "live"
     },
     {
@@ -3234,42 +3256,11 @@
       "ret_5d": -0.3,
       "bench_5d": 3.47,
       "excess_5d": -3.77
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "COST",
-      "code": "COST",
-      "name": "Costco",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 1072.38,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -2.92,
-      "bench_5d": 3.47,
-      "excess_5d": -6.39
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "012750.KS",
-      "code": "012750",
-      "name": "에스원",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 106500.0,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -6.1,
-      "bench_5d": 0.26,
-      "excess_5d": -6.36,
-      "ret_10d": -7.32,
-      "bench_10d": 0.62,
-      "excess_10d": -7.94
     }
   ],
   "by_score": {
     "5": {
-      "count": 105,
+      "count": 106,
       "evaluated_5d": 56,
       "hit_rate_5d_pct": 58.9,
       "avg_ret_5d_pct": 0.43,
@@ -3284,12 +3275,12 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 61,
-      "evaluated_5d": 28,
-      "hit_rate_5d_pct": 50.0,
-      "avg_ret_5d_pct": 0.43,
-      "avg_excess_5d_pct": -2.94,
-      "evaluated_10d": 1,
+      "count": 59,
+      "evaluated_5d": 26,
+      "hit_rate_5d_pct": 53.8,
+      "avg_ret_5d_pct": 0.81,
+      "avg_excess_5d_pct": -2.67,
+      "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
       "avg_excess_10d_pct": null,
@@ -3510,20 +3501,20 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "VZ": {
-      "name": "Verizon",
-      "market": "US",
+    "267260": {
+      "name": "HD현대일렉트릭",
+      "market": "KR",
       "count": 5,
       "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "012750": {
-      "name": "에스원",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 4,
+    "VZ": {
+      "name": "Verizon",
+      "market": "US",
+      "count": 5,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3600,20 +3591,20 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "267260": {
-      "name": "HD현대일렉트릭",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 1,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "042700": {
       "name": "한미반도체",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "012750": {
+      "name": "에스원",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
