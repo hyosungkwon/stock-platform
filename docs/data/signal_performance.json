@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T11:05:05+09:00",
+  "generated_at": "2026-12-28T11:08:10+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,18 +13,18 @@
   },
   "summary": {
     "5d": {
-      "count": 120,
-      "hit_rate_pct": 58.3,
-      "avg_ret_pct": 1.24,
-      "avg_bench_pct": 2.79,
-      "avg_excess_pct": -1.55
+      "count": 119,
+      "hit_rate_pct": 58.8,
+      "avg_ret_pct": 1.27,
+      "avg_bench_pct": 2.81,
+      "avg_excess_pct": -1.54
     },
     "10d": {
-      "count": 4,
-      "hit_rate_pct": 25.0,
-      "avg_ret_pct": -4.37,
+      "count": 3,
+      "hit_rate_pct": 0.0,
+      "avg_ret_pct": -6.09,
       "avg_bench_pct": 0.62,
-      "avg_excess_pct": -4.99
+      "avg_excess_pct": -6.71
     },
     "20d": {
       "count": 0,
@@ -36,16 +36,16 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 120,
-    "hit_rate_5d_pct": 58.3,
-    "avg_ret_5d_pct": 1.24
+    "evaluated_5d": 119,
+    "hit_rate_5d_pct": 58.8,
+    "avg_ret_5d_pct": 1.27
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 92,
-      "hit_rate_5d_pct": 53.3,
-      "avg_ret_5d_pct": 0.07,
+      "count": 91,
+      "hit_rate_5d_pct": 53.8,
+      "avg_ret_5d_pct": 0.1,
       "avg_excess_5d_pct": -3.2
     },
     "buyline_hit": {
@@ -446,6 +446,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 212000.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-28",
+      "ticker": "042660.KS",
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 50800.0,
       "score": 1,
       "origin": "live"
     },
@@ -3278,23 +3289,6 @@
       "ret_5d": -1.93,
       "bench_5d": 3.47,
       "excess_5d": -5.4
-    },
-    {
-      "date": "2026-12-11",
-      "ticker": "036460.KS",
-      "code": "036460",
-      "name": "한국가스공사",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 36750.0,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -2.72,
-      "bench_5d": 0.26,
-      "excess_5d": -2.98,
-      "ret_10d": 0.82,
-      "bench_10d": 0.62,
-      "excess_10d": 0.2
     }
   ],
   "by_score": {
@@ -3314,12 +3308,12 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 68,
-      "evaluated_5d": 35,
-      "hit_rate_5d_pct": 42.9,
-      "avg_ret_5d_pct": -0.53,
-      "avg_excess_5d_pct": -3.64,
-      "evaluated_10d": 4,
+      "count": 67,
+      "evaluated_5d": 34,
+      "hit_rate_5d_pct": 44.1,
+      "avg_ret_5d_pct": -0.47,
+      "avg_excess_5d_pct": -3.66,
+      "evaluated_10d": 3,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
       "avg_excess_10d_pct": null,
@@ -3522,6 +3516,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "042660": {
+      "name": "한화오션",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "VZ": {
       "name": "Verizon",
       "market": "US",
@@ -3603,15 +3606,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "042660": {
-      "name": "한화오션",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "UPS": {
       "name": "UPS",
       "market": "US",
@@ -3635,15 +3629,6 @@
       "market": "US",
       "count": 3,
       "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "036460": {
-      "name": "한국가스공사",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3713,6 +3698,15 @@
     },
     "097950": {
       "name": "CJ제일제당",
+      "market": "KR",
+      "count": 2,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "259960": {
+      "name": "크래프톤",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,

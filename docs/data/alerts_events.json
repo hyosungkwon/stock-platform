@@ -1,8 +1,131 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T11:06:07+09:00",
+  "generated_at": "2026-12-28T11:08:53+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:042660:MA20_DOWN",
+      "code": "042660",
+      "name": "한화오션",
+      "ticker": "042660.KS",
+      "type": "ma20_cross_down",
+      "detected_at": "2026-12-28T11:08:53+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
+      "market_date": "2026-12-28",
+      "price": 50800,
+      "price_pct_1d": -2.68,
+      "metrics": {
+        "ma20": 50852.0,
+        "ma20_prev": 50545.0,
+        "prev_close": 52200,
+        "close": 50800,
+        "vol_ratio": 0.27,
+        "rsi": 57.09,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -39014,
+          "institution_net": 7699,
+          "foreign_5d_net": 20715,
+          "institution_5d_net": 229855
+        },
+        "news": [
+          {
+            "title": "고선가 선박에 '바다 위 원전'까지…한화오션 목표주가 7만원 넘을까",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ga1d5YThYaE1zaEh4SkdJYkp0SXlqNHdpRHdaQ0R4S2MwU0YwdXF0VmhXTnBqZ2dyQThvaFVGQllMeS1DQnkyZGpyR2w0bHd1S2xYNXpCTHpudw?oc=5",
+            "source": "한국경제",
+            "published": "2026-12-22"
+          },
+          {
+            "title": "[단독] 수은, 한화오션 공적자금 회수 시동거나…1.3조 영구채 분할요청",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zZGtpSVl4RkZsbXdLU090ZmVXMHNUMHJETDlXdWJuOV9NUlFlRnRTZXlhTkZwV1FqXzEyaTJKTnNRTGhpUGdOSkY0MTJiU3FUWWc?oc=5",
+            "source": "매일경제",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[장중수급포착] 한화오션, 외국인/기관 동시 순매수… 주가 +1.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zQ0w1b0owZExRV1JZb1NiM25zd1JIa2Y0QTZoWkFLY0tkbmpRV2c1T19uUXBUOFhlcFJlVTFHZDMyNE1mTzV3dEZMYXVOQ0kzTF9TZURjSHFNOVBG?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화오션(042660) -2.68% · 20일선 하향 돌파 — 종가 50,800원, 20일선 50,852원, 거래량 0.27배",
+          "전일(20261224) 외국인 -39,014주 · 기관 +7,699주 (5일 누적 외국인 +20,715주)",
+          "당일 공시 없음 · 뉴스: 고선가 선박에 '바다 위 원전'까지…한화오션 목표주가 7만원 넘을까"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "1abd6ee07ca5a591bd6d29b8",
+        "generated_at": "2026-12-28T11:08:53+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:042660:DROP",
+      "code": "042660",
+      "name": "한화오션",
+      "ticker": "042660.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T11:08:53+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
+      "market_date": "2026-12-28",
+      "price": 50800,
+      "price_pct_1d": -2.68,
+      "metrics": {
+        "ma20": 50852.0,
+        "vol_ratio": 0.27,
+        "rsi": 57.09,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -39014,
+          "institution_net": 7699,
+          "foreign_5d_net": 20715,
+          "institution_5d_net": 229855
+        },
+        "news": [
+          {
+            "title": "고선가 선박에 '바다 위 원전'까지…한화오션 목표주가 7만원 넘을까",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ga1d5YThYaE1zaEh4SkdJYkp0SXlqNHdpRHdaQ0R4S2MwU0YwdXF0VmhXTnBqZ2dyQThvaFVGQllMeS1DQnkyZGpyR2w0bHd1S2xYNXpCTHpudw?oc=5",
+            "source": "한국경제",
+            "published": "2026-12-22"
+          },
+          {
+            "title": "[단독] 수은, 한화오션 공적자금 회수 시동거나…1.3조 영구채 분할요청",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zZGtpSVl4RkZsbXdLU090ZmVXMHNUMHJETDlXdWJuOV9NUlFlRnRTZXlhTkZwV1FqXzEyaTJKTnNRTGhpUGdOSkY0MTJiU3FUWWc?oc=5",
+            "source": "매일경제",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[장중수급포착] 한화오션, 외국인/기관 동시 순매수… 주가 +1.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zQ0w1b0owZExRV1JZb1NiM25zd1JIa2Y0QTZoWkFLY0tkbmpRV2c1T19uUXBUOFhlcFJlVTFHZDMyNE1mTzV3dEZMYXVOQ0kzTF9TZURjSHFNOVBG?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화오션(042660) -2.68% · 급락 — 종가 50,800원, 20일선 50,852원, 거래량 0.27배",
+          "전일(20261224) 외국인 -39,014주 · 기관 +7,699주 (5일 누적 외국인 +20,715주)",
+          "당일 공시 없음 · 뉴스: 고선가 선박에 '바다 위 원전'까지…한화오션 목표주가 7만원 넘을까"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "cb79f8502ecc32bfd2ad4edc",
+        "generated_at": "2026-12-28T11:08:53+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:042700:DROP",
       "code": "042700",
@@ -10,7 +133,7 @@
       "ticker": "042700.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
       "market_date": "2026-12-28",
       "price": 160200,
       "price_pct_1d": -2.97,
@@ -79,7 +202,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
       "market_date": "2026-12-28",
       "price": 1146000,
       "price_pct_1d": -2.72,
@@ -202,7 +325,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -262,7 +385,7 @@
       "ticker": "068270.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -448,7 +571,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T11:06:07+09:00",
+      "last_seen_at": "2026-12-28T11:08:53+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,

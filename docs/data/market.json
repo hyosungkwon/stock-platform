@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T11:05:05+09:00",
-  "usdkrw": 1336.38,
+  "generated_at": "2026-12-28T11:08:10+09:00",
+  "usdkrw": 1336.52,
   "indices": [
     {
       "key": "KOSPI",
       "symbol": "^KS11",
       "name": "KOSPI",
       "unit": "pt",
-      "price": 5185.95,
-      "change_pct_1d": -1.15,
-      "change_pct_1w": 0.69
+      "price": 5180.61,
+      "change_pct_1d": -1.25,
+      "change_pct_1w": 0.58
     },
     {
       "key": "KOSDAQ",
       "symbol": "^KQ11",
       "name": "KOSDAQ",
       "unit": "pt",
-      "price": 741.3,
-      "change_pct_1d": 0.55,
-      "change_pct_1w": -0.75
+      "price": 740.62,
+      "change_pct_1d": 0.46,
+      "change_pct_1w": -0.84
     },
     {
       "key": "SP500",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1336.38,
-      "change_pct_1d": 0.01,
-      "change_pct_1w": -0.18
+      "price": 1336.52,
+      "change_pct_1d": 0.02,
+      "change_pct_1w": -0.17
     },
     {
       "key": "VIX",
@@ -68,16 +68,16 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1336.38,
+    "usdkrw": 1336.52,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 48.5,
+      "index_rsi": 48.3,
       "index_ma_above": false,
-      "description": "KOSPI 중립 (RSI 49, 주간 0.7%)"
+      "description": "KOSPI 중립 (RSI 48, 주간 0.6%)"
     },
     "KOSDAQ": {
       "trend": "neutral",
-      "index_rsi": 60.9,
+      "index_rsi": 60.8,
       "index_ma_above": false,
       "description": "KOSDAQ 중립 (RSI 61, 주간 -0.8%)"
     },
@@ -195,70 +195,50 @@
         "code": "051910",
         "name": "LG화학",
         "sector": "화학",
-        "price": 273500.0,
-        "d1": 4.39,
-        "w1": 2.43,
-        "m1": 22.37
+        "price": 272500.0,
+        "d1": 4.01,
+        "w1": 2.06,
+        "m1": 21.92
       },
       {
         "ticker": "207940.KS",
         "code": "207940",
         "name": "삼성바이오",
         "sector": "바이오",
-        "price": 1485000.0,
-        "d1": 4.14,
-        "w1": 7.84,
-        "m1": 10.82
+        "price": 1483000.0,
+        "d1": 4.0,
+        "w1": 7.7,
+        "m1": 10.67
       },
       {
         "ticker": "373220.KS",
         "code": "373220",
         "name": "LG에너지솔루션",
         "sector": "2차전지",
-        "price": 347000.0,
-        "d1": 2.51,
-        "w1": -1.56,
-        "m1": 8.1
-      },
-      {
-        "ticker": "005490.KS",
-        "code": "005490",
-        "name": "POSCO홀딩스",
-        "sector": "철강",
-        "price": 281500.0,
-        "d1": 1.26,
-        "w1": 2.74,
-        "m1": 8.48
-      },
-      {
-        "ticker": "000810.KS",
-        "code": "000810",
-        "name": "삼성화재",
-        "sector": "보험",
-        "price": 605000.0,
-        "d1": 1.17,
-        "w1": 6.14,
-        "m1": 9.01
+        "price": 345500.0,
+        "d1": 2.07,
+        "w1": -1.99,
+        "m1": 7.63
       },
       {
         "ticker": "105560.KS",
         "code": "105560",
         "name": "KB금융",
         "sector": "금융",
-        "price": 144900.0,
-        "d1": 0.98,
-        "w1": 5.38,
-        "m1": -0.34
+        "price": 145000.0,
+        "d1": 1.05,
+        "w1": 5.45,
+        "m1": -0.28
       },
       {
-        "ticker": "035720.KS",
-        "code": "035720",
-        "name": "카카오",
-        "sector": "IT",
-        "price": 31200.0,
-        "d1": 0.97,
-        "w1": 6.67,
-        "m1": -0.95
+        "ticker": "000810.KS",
+        "code": "000810",
+        "name": "삼성화재",
+        "sector": "보험",
+        "price": 604000.0,
+        "d1": 1.0,
+        "w1": 5.96,
+        "m1": 8.83
       },
       {
         "ticker": "055550.KS",
@@ -271,54 +251,74 @@
         "m1": 1.64
       },
       {
+        "ticker": "005490.KS",
+        "code": "005490",
+        "name": "POSCO홀딩스",
+        "sector": "철강",
+        "price": 280500.0,
+        "d1": 0.9,
+        "w1": 2.37,
+        "m1": 8.09
+      },
+      {
+        "ticker": "035720.KS",
+        "code": "035720",
+        "name": "카카오",
+        "sector": "IT",
+        "price": 31150.0,
+        "d1": 0.81,
+        "w1": 6.5,
+        "m1": -1.11
+      },
+      {
         "ticker": "003550.KS",
         "code": "003550",
         "name": "LG",
         "sector": "지주사",
-        "price": 107700.0,
-        "d1": -0.37,
-        "w1": 5.48,
-        "m1": 14.21
+        "price": 107400.0,
+        "d1": -0.65,
+        "w1": 5.19,
+        "m1": 13.89
       },
       {
         "ticker": "035420.KS",
         "code": "035420",
         "name": "NAVER",
         "sector": "IT",
-        "price": 156900.0,
-        "d1": -1.01,
-        "w1": 3.98,
-        "m1": -4.45
+        "price": 156800.0,
+        "d1": -1.07,
+        "w1": 3.91,
+        "m1": -4.51
       },
       {
         "ticker": "000270.KS",
         "code": "000270",
         "name": "기아",
         "sector": "자동차",
-        "price": 110300.0,
-        "d1": -1.08,
-        "w1": 14.54,
-        "m1": 11.41
+        "price": 110200.0,
+        "d1": -1.17,
+        "w1": 14.43,
+        "m1": 11.31
       },
       {
         "ticker": "005930.KS",
         "code": "005930",
         "name": "삼성전자",
         "sector": "반도체",
-        "price": 180400.0,
-        "d1": -1.8,
-        "w1": 1.29,
-        "m1": -5.89
+        "price": 180100.0,
+        "d1": -1.96,
+        "w1": 1.12,
+        "m1": -6.05
       },
       {
         "ticker": "000660.KS",
         "code": "000660",
         "name": "SK하이닉스",
         "sector": "반도체",
-        "price": 1146000.0,
-        "d1": -2.72,
-        "w1": -6.45,
-        "m1": -7.36
+        "price": 1144000.0,
+        "d1": -2.89,
+        "w1": -6.61,
+        "m1": -7.52
       },
       {
         "ticker": "005380.KS",
@@ -339,12 +339,12 @@
       "name": "HMM",
       "market": "KR",
       "currency": "KRW",
-      "price": 23700,
-      "price_pct_1d": -0.84,
+      "price": 23650,
+      "price_pct_1d": -1.05,
       "final_score": 6,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 43.65
+      "rsi": 43.31
     },
     {
       "ticker": "RTX",
@@ -456,12 +456,12 @@
       "name": "고려아연",
       "market": "KR",
       "currency": "KRW",
-      "price": 987000,
-      "price_pct_1d": 0.61,
+      "price": 984000,
+      "price_pct_1d": 0.31,
       "final_score": 5,
       "status": "관망 (중립)",
       "color": "gray",
-      "rsi": 47.23
+      "rsi": 46.71
     }
   ]
 }
