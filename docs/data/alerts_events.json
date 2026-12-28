@@ -1,8 +1,254 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T09:41:29+09:00",
+  "generated_at": "2026-12-28T10:09:30+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:277810:MA20_UP",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "ticker": "277810.KQ",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-28T10:09:30+09:00",
+      "last_seen_at": "2026-12-28T10:09:30+09:00",
+      "market_date": "2026-12-28",
+      "price": 551000,
+      "price_pct_1d": 2.8,
+      "metrics": {
+        "ma20": 549600.0,
+        "ma20_prev": 548600.0,
+        "prev_close": 536000,
+        "close": 551000,
+        "vol_ratio": 0.19,
+        "rsi": 56.8,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": 9390,
+          "institution_net": 477,
+          "foreign_5d_net": 48819,
+          "institution_5d_net": -99498
+        },
+        "news": [
+          {
+            "title": "레인보우로보틱스(277810)눌릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략.",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCSnpKMlc1anhGTTZraFZJVHl6V3I3SjROZnctb2tfNGxYbkdMNUtNeWlpYkdpNmFCeE42NzM5OVRmdl9BOFhkUndHOWRpT3BTTjJOQ1NHU3VaTDhu?oc=5",
+            "source": "ThinkPool",
+            "published": "2026-12-27"
+          },
+          {
+            "title": "[모닝 리포트] 에스피지, 레인보우로보틱스 수혜…\"목표주가 17만원\"",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMUxkZkNpNzBVUk9wYzg3RGstWDBwUGcwXzkzNGU5cWk0eGFQaGpFSXlCNUozTUNfY05tWGxEU2QwR1NOd3hGcFZWS2lhOEVaU2FRc2QyRlBISWlo?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-10"
+          },
+          {
+            "title": "레인보우로보틱스 | 삼성전자와의 협력 강화, 개발 용역에서 로봇 양산으로 전환",
+            "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-24"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "레인보우로보틱스(277810) +2.80% · 20일선 상향 돌파 — 종가 551,000원, 20일선 549,600원, 거래량 0.19배",
+          "전일(20261224) 외국인 +9,390주 · 기관 +477주 (5일 누적 외국인 +48,819주)",
+          "당일 공시 없음 · 뉴스: 레인보우로보틱스(277810)눌릴때마다 물량 모아둘 기회로 보이며 이후 전망 및 대응전략."
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "c214220e290d09b48c9b5de2",
+        "generated_at": "2026-12-28T10:09:30+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:068270:SURGE",
+      "code": "068270",
+      "name": "셀트리온",
+      "ticker": "068270.KS",
+      "type": "surge",
+      "detected_at": "2026-12-28T10:09:30+09:00",
+      "last_seen_at": "2026-12-28T10:09:30+09:00",
+      "market_date": "2026-12-28",
+      "price": 221000,
+      "price_pct_1d": 4.25,
+      "metrics": {
+        "ma20": 217475.0,
+        "vol_ratio": 0.37,
+        "rsi": 52.89,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": 34023,
+          "institution_net": -26196,
+          "foreign_5d_net": 341310,
+          "institution_5d_net": -209619
+        },
+        "news": [
+          {
+            "title": "셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5Iam5tVzdBNC1lV0NqYXlPbkhVNlh3eGVxOVpXdDBCZ2tZTGFCeTNoOVdWOW5NeXVHUmI2UzFvTGt6czlYNVc1YTVQVlAzZ1JUWU5GZTBBZms4UE96?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "셀트리온, 국내증시의 부진에도 주가 선방... 비만 신약물질 미국 임상계획 1월 제출",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yY1B4azk1am40ZDRkWUc0Sng2NWtJYmJmSi1Ja3BoT0stcUZfN2xRRXRtWFI2QUF0UzA1Zklkc1Z1dkhqZ0VfSHhKYXZZYlM4UURfTUlmbFJjc295V0U5VQ?oc=5",
+            "source": "증권일보",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "올해 232조 판 외국인이 가장 많이 담은 종목, 셀트리온…적정주가까지 남은 거리는 3%",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ReENFSFk1VE12M1QwcHdNTFdPNXRFdk94ZGZOWmNmbUswd05hSW1wS3haTkFyNE85U2U4SzZIamtvRDZIZHhYdkYySTNzUG1OQ2JyWWY0NUFKZWNieGFRSjNNdmdSNXdMc2hhUHR3TlI?oc=5",
+            "source": "Investing.com 한국어",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "셀트리온(068270) +4.25% · 급등 — 종가 221,000원, 20일선 217,475원, 거래량 0.37배",
+          "전일(20261224) 외국인 +34,023주 · 기관 -26,196주 (5일 누적 외국인 +341,310주)",
+          "당일 공시 없음 · 뉴스: 셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "8505b2ca36b58846761a11de",
+        "generated_at": "2026-12-28T10:09:30+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:068270:MA20_UP",
+      "code": "068270",
+      "name": "셀트리온",
+      "ticker": "068270.KS",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-28T10:09:30+09:00",
+      "last_seen_at": "2026-12-28T10:09:30+09:00",
+      "market_date": "2026-12-28",
+      "price": 221000,
+      "price_pct_1d": 4.25,
+      "metrics": {
+        "ma20": 217475.0,
+        "ma20_prev": 217475.0,
+        "prev_close": 212000,
+        "close": 221000,
+        "vol_ratio": 0.37,
+        "rsi": 52.89,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": 34023,
+          "institution_net": -26196,
+          "foreign_5d_net": 341310,
+          "institution_5d_net": -209619
+        },
+        "news": [
+          {
+            "title": "셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5Iam5tVzdBNC1lV0NqYXlPbkhVNlh3eGVxOVpXdDBCZ2tZTGFCeTNoOVdWOW5NeXVHUmI2UzFvTGt6czlYNVc1YTVQVlAzZ1JUWU5GZTBBZms4UE96?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "셀트리온, 국내증시의 부진에도 주가 선방... 비만 신약물질 미국 임상계획 1월 제출",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yY1B4azk1am40ZDRkWUc0Sng2NWtJYmJmSi1Ja3BoT0stcUZfN2xRRXRtWFI2QUF0UzA1Zklkc1Z1dkhqZ0VfSHhKYXZZYlM4UURfTUlmbFJjc295V0U5VQ?oc=5",
+            "source": "증권일보",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "올해 232조 판 외국인이 가장 많이 담은 종목, 셀트리온…적정주가까지 남은 거리는 3%",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ReENFSFk1VE12M1QwcHdNTFdPNXRFdk94ZGZOWmNmbUswd05hSW1wS3haTkFyNE85U2U4SzZIamtvRDZIZHhYdkYySTNzUG1OQ2JyWWY0NUFKZWNieGFRSjNNdmdSNXdMc2hhUHR3TlI?oc=5",
+            "source": "Investing.com 한국어",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "셀트리온(068270) +4.25% · 20일선 상향 돌파 — 종가 221,000원, 20일선 217,475원, 거래량 0.37배",
+          "전일(20261224) 외국인 +34,023주 · 기관 -26,196주 (5일 누적 외국인 +341,310주)",
+          "당일 공시 없음 · 뉴스: 셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "9570b13fd884ddc79c3be39f",
+        "generated_at": "2026-12-28T10:09:30+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-28:012330:DROP",
+      "code": "012330",
+      "name": "현대모비스",
+      "ticker": "012330.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T10:09:30+09:00",
+      "last_seen_at": "2026-12-28T10:09:30+09:00",
+      "market_date": "2026-12-28",
+      "price": 446000,
+      "price_pct_1d": -3.15,
+      "metrics": {
+        "ma20": 388325.0,
+        "vol_ratio": 0.24,
+        "rsi": 79.43,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": -60045,
+          "institution_net": 125670,
+          "foreign_5d_net": -269469,
+          "institution_5d_net": 721355
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xdDlBODhyeWp2MFhzN2hVeW5Dd3VNTV9BT1pGemN4R2VVb3hqNmhsRV9kTGYxOU5ZWGtRZHFMQU5aWEVQQlBDZl9DZUYtQU1FallsOG43elAycDRn?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[현대모비스 주가 전망] 신고가 727,000원에서 -20.22% 큰 갭 4일 만에 폭락 자율주행 SDV 미래 모빌리티 #현대모비스주가전망 #현대모비스목표가 #현대모비스 Cycling",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBiNjNSQU5YMElScjB0SDZVeEVNNlBEenVZVGd4TmlTci1MQW5VRWNNc1VmaVk0RjZxcXA0Ml8ydHBEODI2YXJITHFhUkRDbEE0NWs2WE5xdVVETXJy?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-27"
+          },
+          {
+            "title": "1조6000억원 주식매수청구 폭탄에도 밀어붙였다…현대모비스의 승부수",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xRk1uaFRzc193Q2xaN2JqMlhsdDFTbXEwQzRzdDVWVlJ0c1R5VnVCSmNjRnRCSnNseEdWVDlfZFBxelp3cHE5b1kwY3lnZjNXaExaMlF2cWxGTlRPRFJOcmdWbU5fZnNvR0tkdjZNZHFkYXPSAXdBVV95cUxQS01YWU9rVU1iaWhfNzE3andBZWMwT1VQMzhfTFBuMGJEeXFYUDBzS0Z0YXcyckRqQXlGVXlWNUdaWUVOU3JvQ2xWQ3lGVTNEZmkwT2NGVW9WQmhOTUhsQXVVb0dMWjhBcmctanZXY3ptOHMyNEE4NA?oc=5",
+            "source": "핀포인트뉴스",
+            "published": "2026-12-28"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "현대모비스(012330) -3.15% · 급락 — 종가 446,000원, 20일선 388,325원, 거래량 0.24배",
+          "전일(20261224) 외국인 -60,045주 · 기관 +125,670주 (5일 누적 외국인 -269,469주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "717f7eebd6fdc39e9dffe732",
+        "generated_at": "2026-12-28T10:09:30+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:035720:MA20_DOWN",
       "code": "035720",
@@ -73,7 +319,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T09:41:29+09:00",
+      "last_seen_at": "2026-12-28T10:09:30+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,
