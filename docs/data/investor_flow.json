@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T07:13:14+09:00",
+  "generated_at": "2026-12-28T15:38:40+09:00",
   "bizdate": "20261224",
   "source": "naver_finance_investor_deal_trend",
   "unit": "shares",
@@ -14,12 +14,12 @@
       "individual_net": -255937,
       "foreign_5d_net": -335545,
       "institution_5d_net": 863237,
-      "foreign_hold_ratio": 49.02,
-      "foreign_hold_shares": 346467051,
+      "foreign_hold_ratio": 49.03,
+      "foreign_hold_shares": 346565693,
       "foreign_streak": -1,
       "institution_streak": 2,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "005930": {
       "code": "005930",
@@ -31,11 +31,11 @@
       "foreign_5d_net": -4224576,
       "institution_5d_net": 7338293,
       "foreign_hold_ratio": 45.55,
-      "foreign_hold_shares": 2662789358,
+      "foreign_hold_shares": 2663159290,
       "foreign_streak": -1,
       "institution_streak": 4,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "267260": {
       "code": "267260",
@@ -47,11 +47,11 @@
       "foreign_5d_net": -15447,
       "institution_5d_net": 27887,
       "foreign_hold_ratio": 32.86,
-      "foreign_hold_shares": 11843292,
+      "foreign_hold_shares": 11846475,
       "foreign_streak": -3,
       "institution_streak": 8,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "298040": {
       "code": "298040",
@@ -62,12 +62,12 @@
       "individual_net": 2928,
       "foreign_5d_net": -426,
       "institution_5d_net": 3740,
-      "foreign_hold_ratio": 25.95,
-      "foreign_hold_shares": 2419966,
+      "foreign_hold_ratio": 25.91,
+      "foreign_hold_shares": 2416223,
       "foreign_streak": -2,
       "institution_streak": 2,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "010120": {
       "code": "010120",
@@ -79,11 +79,11 @@
       "foreign_5d_net": 114440,
       "institution_5d_net": 131570,
       "foreign_hold_ratio": 18.57,
-      "foreign_hold_shares": 27860835,
+      "foreign_hold_shares": 27854476,
       "foreign_streak": 1,
       "institution_streak": 2,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "034020": {
       "code": "034020",
@@ -94,12 +94,12 @@
       "individual_net": 351612,
       "foreign_5d_net": -15528,
       "institution_5d_net": 1766374,
-      "foreign_hold_ratio": 21.56,
-      "foreign_hold_shares": 138124753,
+      "foreign_hold_ratio": 21.5,
+      "foreign_hold_shares": 137722000,
       "foreign_streak": -1,
       "institution_streak": 9,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "012450": {
       "code": "012450",
@@ -110,12 +110,12 @@
       "individual_net": -1160,
       "foreign_5d_net": 29305,
       "institution_5d_net": 33827,
-      "foreign_hold_ratio": 45.1,
-      "foreign_hold_shares": 23252594,
+      "foreign_hold_ratio": 45.09,
+      "foreign_hold_shares": 23252491,
       "foreign_streak": -2,
       "institution_streak": 4,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "064350": {
       "code": "064350",
@@ -126,12 +126,12 @@
       "individual_net": -5695,
       "foreign_5d_net": -240925,
       "institution_5d_net": 220137,
-      "foreign_hold_ratio": 38.46,
-      "foreign_hold_shares": 41976345,
+      "foreign_hold_ratio": 38.45,
+      "foreign_hold_shares": 41960981,
       "foreign_streak": -3,
       "institution_streak": 4,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "329180": {
       "code": "329180",
@@ -142,12 +142,12 @@
       "individual_net": 13760,
       "foreign_5d_net": -90387,
       "institution_5d_net": 105455,
-      "foreign_hold_ratio": 13.26,
-      "foreign_hold_shares": 13912808,
+      "foreign_hold_ratio": 13.23,
+      "foreign_hold_shares": 13887950,
       "foreign_streak": -10,
       "institution_streak": 3,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "042660": {
       "code": "042660",
@@ -158,12 +158,12 @@
       "individual_net": 36413,
       "foreign_5d_net": 20715,
       "institution_5d_net": 229855,
-      "foreign_hold_ratio": 9.68,
-      "foreign_hold_shares": 29652076,
+      "foreign_hold_ratio": 9.67,
+      "foreign_hold_shares": 29642611,
       "foreign_streak": -1,
       "institution_streak": 3,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "068270": {
       "code": "068270",
@@ -174,12 +174,12 @@
       "individual_net": -13996,
       "foreign_5d_net": 341310,
       "institution_5d_net": -209619,
-      "foreign_hold_ratio": 26.39,
-      "foreign_hold_shares": 61252275,
+      "foreign_hold_ratio": 26.3,
+      "foreign_hold_shares": 61052243,
       "foreign_streak": 7,
       "institution_streak": -1,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "035420": {
       "code": "035420",
@@ -190,12 +190,12 @@
       "individual_net": -83537,
       "foreign_5d_net": 268295,
       "institution_5d_net": 271799,
-      "foreign_hold_ratio": 34.82,
-      "foreign_hold_shares": 55256967,
+      "foreign_hold_ratio": 34.84,
+      "foreign_hold_shares": 55287244,
       "foreign_streak": 5,
       "institution_streak": 5,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "012330": {
       "code": "012330",
@@ -206,12 +206,12 @@
       "individual_net": -63403,
       "foreign_5d_net": -269469,
       "institution_5d_net": 721355,
-      "foreign_hold_ratio": 36.21,
-      "foreign_hold_shares": 32523881,
+      "foreign_hold_ratio": 36.23,
+      "foreign_hold_shares": 32542369,
       "foreign_streak": -2,
       "institution_streak": 10,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "042700": {
       "code": "042700",
@@ -222,12 +222,12 @@
       "individual_net": 94818,
       "foreign_5d_net": -131891,
       "institution_5d_net": -62760,
-      "foreign_hold_ratio": 7.12,
-      "foreign_hold_shares": 6786422,
+      "foreign_hold_ratio": 7.1,
+      "foreign_hold_shares": 6765653,
       "foreign_streak": -4,
       "institution_streak": -1,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "006400": {
       "code": "006400",
@@ -239,11 +239,11 @@
       "foreign_5d_net": -8874,
       "institution_5d_net": -629558,
       "foreign_hold_ratio": 25.69,
-      "foreign_hold_shares": 19850292,
+      "foreign_hold_shares": 19849409,
       "foreign_streak": 2,
       "institution_streak": -7,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "035720": {
       "code": "035720",
@@ -254,12 +254,12 @@
       "individual_net": -221005,
       "foreign_5d_net": 922476,
       "institution_5d_net": 433486,
-      "foreign_hold_ratio": 28.51,
-      "foreign_hold_shares": 126288265,
+      "foreign_hold_ratio": 28.83,
+      "foreign_hold_shares": 126290023,
       "foreign_streak": 5,
       "institution_streak": 1,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     },
     "277810": {
       "code": "277810",
@@ -270,12 +270,12 @@
       "individual_net": -9676,
       "foreign_5d_net": 48819,
       "institution_5d_net": -99498,
-      "foreign_hold_ratio": 5.7,
-      "foreign_hold_shares": 1105335,
+      "foreign_hold_ratio": 5.74,
+      "foreign_hold_shares": 1113322,
       "foreign_streak": 4,
       "institution_streak": 1,
       "days": 10,
-      "fetched_at": "2026-12-28T07:13:14+09:00"
+      "fetched_at": "2026-12-28T15:38:40+09:00"
     }
   }
 }

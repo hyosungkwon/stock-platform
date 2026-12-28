@@ -1,8 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T15:06:38+09:00",
+  "generated_at": "2026-12-28T15:38:57+09:00",
   "market_date": "2026-12-28",
   "events": [
+    {
+      "event_id": "2026-12-28:035420:DROP",
+      "code": "035420",
+      "name": "NAVER",
+      "ticker": "035420.KS",
+      "type": "drop",
+      "detected_at": "2026-12-28T15:38:57+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
+      "market_date": "2026-12-28",
+      "price": 154400,
+      "price_pct_1d": -2.59,
+      "metrics": {
+        "ma20": 159180.0,
+        "vol_ratio": 0.58,
+        "rsi": 40.85,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261224",
+          "foreign_net": 19608,
+          "institution_net": 68620,
+          "foreign_5d_net": 268295,
+          "institution_5d_net": 271799
+        },
+        "news": [
+          {
+            "title": "NAVER 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9XOUc4bFVMNjZ3MXRZdE80aTUzVEFZMS14ZUdsUTN3N24zREV4T01XN0tRMDlJRnBvdTVBVjZYYmd3cjVDbF94dDVRd0ZwOFg2OFNUQ2FEOFk4YTJT?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] NAVER, 외국인 5일 연속 순매수행진... 주가 +2.30%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE45MEdwTnBJUlZabmxUbng4eW9xUTJWZlhDUEhVLXp3WTV5cWlGZ1FlVEFWang1NWgtOENTU3RyQU5CSi0xM2ZNcUJOZEFWOTNjaFpCY3dYdFdTckpy?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "46만5000원에서 15만원대로…67% 추락한 네이버, 지금이 바닥일까?",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nMl9vWUVoUTh1LXBKeUtpd0taNU9ybmNjSUJ6ZVhoeWJqd29pU0JaYlFmeGxVUXRGSlBWMENVSmZiMFE5VUw4WV9URWthSGhSY2pJYnE1eFJqSkFMU3ZGZA?oc=5",
+            "source": "www.theconnectmoney.com",
+            "published": "2026-12-28"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "NAVER(035420) -2.59% · 급락 — 종가 154,400원, 20일선 159,180원, 거래량 0.58배",
+          "전일(20261224) 외국인 +19,608주 · 기관 +68,620주 (5일 누적 외국인 +268,295주)",
+          "당일 공시 없음 · 뉴스: NAVER 주가 상승 중"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "d620e31d25a4a53297e3c064",
+        "generated_at": "2026-12-28T15:38:57+09:00"
+      }
+    },
     {
       "event_id": "2026-12-28:329180:DROP",
       "code": "329180",
@@ -10,7 +70,7 @@
       "ticker": "329180.KS",
       "type": "drop",
       "detected_at": "2026-12-28T14:08:32+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 271000,
       "price_pct_1d": -2.69,
@@ -70,7 +130,7 @@
       "ticker": "064350.KS",
       "type": "drop",
       "detected_at": "2026-12-28T14:08:32+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 71100,
       "price_pct_1d": -2.6,
@@ -139,7 +199,7 @@
       "ticker": "034020.KS",
       "type": "drop",
       "detected_at": "2026-12-28T14:08:32+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 53400,
       "price_pct_1d": -2.73,
@@ -199,7 +259,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_down",
       "detected_at": "2026-12-28T11:08:53+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 50800,
       "price_pct_1d": -2.68,
@@ -262,7 +322,7 @@
       "ticker": "042660.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:08:53+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 50800,
       "price_pct_1d": -2.68,
@@ -322,7 +382,7 @@
       "ticker": "042700.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 160200,
       "price_pct_1d": -2.97,
@@ -391,7 +451,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 1146000,
       "price_pct_1d": -2.72,
@@ -514,7 +574,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -574,7 +634,7 @@
       "ticker": "068270.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -760,7 +820,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
+      "last_seen_at": "2026-12-28T15:38:57+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,
