@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T12:38:40+09:00",
+  "generated_at": "2026-12-28T13:08:17+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-28T12:38:40+09:00",
-    "signals_generated_at": "2026-12-28T12:38:40+09:00"
+    "sim_generated_at": "2026-12-28T13:08:17+09:00",
+    "signals_generated_at": "2026-12-28T13:08:17+09:00"
   },
   "totals": {
-    "sim_total_krw": 10544874,
+    "sim_total_krw": 10541596,
     "cash_krw": 1802334,
     "cash_pct": 17.1,
     "stock_pct": 82.9,
-    "usdkrw": 1335.88
+    "usdkrw": 1336.48
   },
   "exposure": {
     "by_market": {
@@ -23,10 +23,10 @@
     },
     "by_sector": {
       "건설": 21.5,
-      "엔터": 20.7,
+      "엔터": 20.6,
       "결제": 20.5,
       "헬스케어": 19.8,
-      "소비재": 17.5
+      "소비재": 17.6
     },
     "hhi_sector": 0.2009,
     "sector_top": "건설"
@@ -36,7 +36,7 @@
     "portfolio_annual_pct": 18.5,
     "positions": {
       "028050.KS": 67.3,
-      "035900.KQ": 58.8,
+      "035900.KQ": 58.7,
       "V": 23.0,
       "ABT": 27.6,
       "MCD": 22.7
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 210897,
+    "budget_krw": 210832,
     "positions": [
       {
         "ticker": "028050.KS",
@@ -60,11 +60,11 @@
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 47828.0,
-        "stop_distance_pct": 2.09,
-        "allowed_shares": 206,
+        "stop_price": 47820.0,
+        "stop_distance_pct": 1.81,
+        "allowed_shares": 239,
         "shares": 37,
-        "diff_shares": 169,
+        "diff_shares": 202,
         "verdict": "room"
       },
       {
@@ -92,9 +92,9 @@
         "name": "McDonald's",
         "stop_price": 281.94,
         "stop_distance_pct": 1.77,
-        "allowed_shares": 31,
+        "allowed_shares": 30,
         "shares": 4,
-        "diff_shares": 27,
+        "diff_shares": 26,
         "verdict": "room"
       }
     ]
