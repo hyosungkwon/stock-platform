@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T15:38:57+09:00",
-  "bizdate": "20261228",
+  "generated_at": "2026-12-29T07:14:41+09:00",
+  "bizdate": "20261229",
   "source": "opendart_list",
   "status": "ok",
   "calls": 16,
@@ -62,7 +62,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000206"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "005930": {
       "code": "005930",
@@ -100,13 +100,23 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000185"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "267260": {
       "code": "267260",
       "name": "HD현대일렉트릭",
       "corp_code": "01205851",
       "disclosures": [
+        {
+          "rcept_no": "20261228800598",
+          "report_nm": "타인에대한채무보증결정",
+          "rcept_dt": "20261228",
+          "flr_nm": "HD현대일렉트릭",
+          "corp_name": "HD현대일렉트릭",
+          "stock_code": "267260",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800598"
+        },
         {
           "rcept_no": "20261215801543",
           "report_nm": "신규시설투자등",
@@ -148,7 +158,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000394"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "298040": {
       "code": "298040",
@@ -176,7 +186,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "010120": {
       "code": "010120",
@@ -204,7 +214,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "034020": {
       "code": "034020",
@@ -262,13 +272,33 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801488"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "012450": {
       "code": "012450",
       "name": "한화에어로스페이스",
       "corp_code": "00126566",
       "disclosures": [
+        {
+          "rcept_no": "20261228800696",
+          "report_nm": "중대재해발생(종속회사의주요경영사항)",
+          "rcept_dt": "20261228",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800696"
+        },
+        {
+          "rcept_no": "20261228800686",
+          "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
+          "rcept_dt": "20261228",
+          "flr_nm": "한화에어로스페이스",
+          "corp_name": "한화에어로스페이스",
+          "stock_code": "012450",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800686"
+        },
         {
           "rcept_no": "20261223800731",
           "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
@@ -298,29 +328,9 @@
           "stock_code": "012450",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
-        },
-        {
-          "rcept_no": "20261223000564",
-          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-          "rcept_dt": "20261223",
-          "flr_nm": "한화에어로스페이스",
-          "corp_name": "한화에어로스페이스",
-          "stock_code": "012450",
-          "rm": "공",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000564"
-        },
-        {
-          "rcept_no": "20261223000557",
-          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-          "rcept_dt": "20261223",
-          "flr_nm": "한화에어로스페이스",
-          "corp_name": "한화에어로스페이스",
-          "stock_code": "012450",
-          "rm": "공",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000557"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "064350": {
       "code": "064350",
@@ -378,7 +388,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "329180": {
       "code": "329180",
@@ -436,13 +446,33 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800451"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "042660": {
       "code": "042660",
       "name": "한화오션",
       "corp_code": "00111704",
       "disclosures": [
+        {
+          "rcept_no": "20261228800750",
+          "report_nm": "생산중단",
+          "rcept_dt": "20261228",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800750"
+        },
+        {
+          "rcept_no": "20261228800613",
+          "report_nm": "중대재해발생",
+          "rcept_dt": "20261228",
+          "flr_nm": "한화오션",
+          "corp_name": "한화오션",
+          "stock_code": "042660",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800613"
+        },
         {
           "rcept_no": "20261223000519",
           "report_nm": "[기재정정]주요사항보고서(전환사채권발행결정)",
@@ -472,29 +502,9 @@
           "stock_code": "042660",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
-        },
-        {
-          "rcept_no": "20261221000213",
-          "report_nm": "동일인등출자계열회사와의상품ㆍ용역거래",
-          "rcept_dt": "20261221",
-          "flr_nm": "한화오션",
-          "corp_name": "한화오션",
-          "stock_code": "042660",
-          "rm": "공",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000213"
-        },
-        {
-          "rcept_no": "20261221000208",
-          "report_nm": "약관에의한금융거래시계열금융회사의거래상대방의공시",
-          "rcept_dt": "20261221",
-          "flr_nm": "한화오션",
-          "corp_name": "한화오션",
-          "stock_code": "042660",
-          "rm": "공",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000208"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "068270": {
       "code": "068270",
@@ -520,29 +530,9 @@
           "stock_code": "068270",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000316"
-        },
-        {
-          "rcept_no": "20261214800501",
-          "report_nm": "풍문또는보도에대한해명(미확정)",
-          "rcept_dt": "20261214",
-          "flr_nm": "셀트리온",
-          "corp_name": "셀트리온",
-          "stock_code": "068270",
-          "rm": "유",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800501"
-        },
-        {
-          "rcept_no": "20261214800005",
-          "report_nm": "투자판단관련주요경영사항              (CTP6 SC(허쥬마 피하주사 제형) 유럽의약품청(EMA) 산하 약물사용자문위원회(CHMP) 판매 승인 권고 획득)",
-          "rcept_dt": "20261214",
-          "flr_nm": "셀트리온",
-          "corp_name": "셀트리온",
-          "stock_code": "068270",
-          "rm": "유",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214800005"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "035420": {
       "code": "035420",
@@ -600,7 +590,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000379"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "012330": {
       "code": "012330",
@@ -648,7 +638,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "042700": {
       "code": "042700",
@@ -676,14 +666,14 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800156"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "006400": {
       "code": "006400",
       "name": "삼성SDI",
       "corp_code": "00126362",
       "disclosures": [],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     },
     "035720": {
       "code": "035720",
@@ -721,7 +711,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800180"
         }
       ],
-      "fetched_at": "2026-12-28T15:38:57+09:00"
+      "fetched_at": "2026-12-29T07:14:41+09:00"
     }
   }
 }
