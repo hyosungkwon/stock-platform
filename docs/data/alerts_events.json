@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T11:39:52+09:00",
+  "generated_at": "2026-12-28T12:09:17+09:00",
   "market_date": "2026-12-28",
   "events": [
     {
@@ -133,7 +133,7 @@
       "ticker": "042700.KS",
       "type": "drop",
       "detected_at": "2026-12-28T11:06:07+09:00",
-      "last_seen_at": "2026-12-28T11:39:52+09:00",
+      "last_seen_at": "2026-12-28T12:09:17+09:00",
       "market_date": "2026-12-28",
       "price": 160200,
       "price_pct_1d": -2.97,
@@ -325,7 +325,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T11:39:52+09:00",
+      "last_seen_at": "2026-12-28T12:09:17+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -385,7 +385,7 @@
       "ticker": "068270.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T11:39:52+09:00",
+      "last_seen_at": "2026-12-28T12:09:17+09:00",
       "market_date": "2026-12-28",
       "price": 221000,
       "price_pct_1d": 4.25,
@@ -571,7 +571,7 @@
       "ticker": "064350.KS",
       "type": "dart",
       "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T11:39:52+09:00",
+      "last_seen_at": "2026-12-28T12:09:17+09:00",
       "market_date": "2026-12-28",
       "price": 73000,
       "price_pct_1d": 0.14,

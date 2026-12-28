@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T11:38:36+09:00",
+  "generated_at": "2026-12-28T12:08:29+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-28T11:38:36+09:00",
-    "signals_generated_at": "2026-12-28T11:38:36+09:00"
+    "sim_generated_at": "2026-12-28T12:08:29+09:00",
+    "signals_generated_at": "2026-12-28T12:08:29+09:00"
   },
   "totals": {
-    "sim_total_krw": 10554351,
+    "sim_total_krw": 10558767,
     "cash_krw": 1802334,
     "cash_pct": 17.1,
     "stock_pct": 82.9,
-    "usdkrw": 1335.94
+    "usdkrw": 1335.68
   },
   "exposure": {
     "by_market": {
@@ -22,8 +22,8 @@
       "USD": 47.9
     },
     "by_sector": {
-      "건설": 21.4,
-      "엔터": 20.8,
+      "건설": 21.5,
+      "엔터": 20.7,
       "결제": 20.5,
       "헬스케어": 19.8,
       "소비재": 17.5
@@ -35,7 +35,7 @@
   "volatility": {
     "portfolio_annual_pct": 18.6,
     "positions": {
-      "028050.KS": 67.3,
+      "028050.KS": 67.2,
       "035900.KQ": 59.0,
       "V": 23.0,
       "ABT": 27.6,
@@ -45,16 +45,16 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 211087,
+    "budget_krw": 211175,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 67130.0,
-        "stop_distance_pct": 3.41,
-        "allowed_shares": 89,
+        "stop_price": 67140.0,
+        "stop_distance_pct": 3.67,
+        "allowed_shares": 82,
         "shares": 27,
-        "diff_shares": 62,
+        "diff_shares": 55,
         "verdict": "room"
       },
       {
@@ -101,7 +101,7 @@
   },
   "rebalance": [],
   "summary_lines": [
-    "현금 17.1% · 미국 58% · 건설 21%",
+    "현금 17.1% · 미국 58% · 건설 22%",
     "포트폴리오 변동성 18.6%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
