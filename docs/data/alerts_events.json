@@ -1,8 +1,129 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T14:38:45+09:00",
+  "generated_at": "2026-12-29T15:08:47+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:042700:SURGE",
+      "code": "042700",
+      "name": "한미반도체",
+      "ticker": "042700.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T15:08:47+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
+      "market_date": "2026-12-29",
+      "price": 163300,
+      "price_pct_1d": 3.16,
+      "metrics": {
+        "ma20": 170040.0,
+        "vol_ratio": 0.48,
+        "rsi": 44.36,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 44104,
+          "institution_net": -82515,
+          "foreign_5d_net": -132441,
+          "institution_5d_net": -146822
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] 한미반도체, 외국인/기관 동시 순매수… 주가 +1.96%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zV1VLRmtXanY5QW0yRjRJUF9fRXBoaXF1R2h4OVNhZWxUVmcza0luVVkydFNGQWtaVzNkS0J6RDdkSjFiQkdWWl8zREczZG9pdzl4Rkc0S2stVWNP?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "[반도체 기업분석] 한미반도체 주가 전망, HBM4 이후에도 독점적 수익성을 유지할 수 있을까?",
+            "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcmN1NE5hdkhKZkFic1hubDg5RUxPeVRBMHRRbi1sN2tmem5KODFKQXFiUGVXRmptZG1SQzVpRUQwX0JXT01teU94ZHNBMjN6bm53UmExcmxtaVlOMkR4dGtqeTc2TlBTeFlhT01nZ2pIcjFVMjZRa1BzbkhYcHFySjdZazRPb0EzZXVEZkNLTXRYQQ?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "한미반도체 주가 6,800원 하락 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGcHRYNUc2RzVueWtDMTdQSU5qVksyWk9BRDhpRHBrT3R6ZHd3LVI0OU5EYlBpNlJ3R3hzQjY0Sy1TTmxtakIwWWwwd1dzT0tEX1ZFNFdhZXFITVBqaTFmcU8zeTBMcGdRaWhxVTltSWh6Q081?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한미반도체(042700) +3.16% · 급등 — 종가 163,300원, 20일선 170,040원, 거래량 0.48배",
+          "전일(20261228) 외국인 +44,104주 · 기관 -82,515주 (5일 누적 외국인 -132,441주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] 한미반도체, 외국인/기관 동시 순매수… 주가 +1.96%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "a8b2cc446ab7795ff3223930",
+        "generated_at": "2026-12-29T15:08:47+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:006400:VOL_SURGE",
+      "code": "006400",
+      "name": "삼성SDI",
+      "ticker": "006400.KS",
+      "type": "vol_surge",
+      "detected_at": "2026-12-29T15:08:47+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
+      "market_date": "2026-12-29",
+      "price": 469000,
+      "price_pct_1d": 11.53,
+      "metrics": {
+        "ma20": 461250.0,
+        "vol_ratio": 1.57,
+        "vol_surge": true,
+        "rsi": 48.64,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 54020,
+          "institution_net": -62825,
+          "foreign_5d_net": 42164,
+          "institution_5d_net": -650424
+        },
+        "news": [
+          {
+            "title": "삼성SDI 주가 장중 7%대 올라, 중국 '배터리 생산능력 조절' 기대감에 2차전지주 강세",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE55OWJ3a1h4Ql83eFRUYzlkS054NFZaTllYeHRNTDZjSkJkeEdxR0ZUS0ZGVzNSVFRqR3FnTjEzVHN0ZDFRek8tbXNBbDI5YmxjWjZxU2VmNEJtLWRSS0VvNy1SdnJFc2JGM2dvaXc3WDVGcHc?oc=5",
+            "source": "비즈니스포스트",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "삼성SDI 주가 10% 급등…중국 배터리 수출 환급 폐지, ESS 수익성 개선 기대",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBqMWpZN01lLXNYLXgtR3BycGNMMzB6cWgyMllCWjZ2QmhJd0Njb0o1aGIwQzgxYi1Pei1OLURJRDkxQ3BmMUM0NGNzMmRYNmRTZHRxSE1EQ0dvYTY4cnd0ZnhlUVZjTFd5SEtKNXpQeXB3QQ?oc=5",
+            "source": "톱스타뉴스",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "#삼성SDI주가 : 걷기부자 투자리서치 : 네이버 프리미엄 콘텐츠",
+            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS3V6NlotWERnc2VLYTBZeWc4S2RVeGZmdmF2ZUJDNDdqU1dpRGtLTEZGOGF6XzlaUGlaS1IzY1Y3MWlRMmhONnMwSjVUT1pKTWxNc2pqaW5EbjU4LURHdFZGWk4xX0JuRlRJcG1IXzRmZmdnTjRXblJFS0pWQlU3WDd6YV9tYlF1Y0pnUlFNZUtiMkw3U19uTEc2OHFFaTZ1SkRTeU1CWnc?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-26"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "삼성SDI(006400) +11.53% · 거래량 급증 — 종가 469,000원, 20일선 461,250원, 거래량 1.57배",
+          "전일(20261228) 외국인 +54,020주 · 기관 -62,825주 (5일 누적 외국인 +42,164주)",
+          "당일 공시 없음 · 뉴스: 삼성SDI 주가 장중 7%대 올라, 중국 '배터리 생산능력 조절' 기대감에 2차전지주 강세"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "a18b593bde58bcc27ccc7379",
+        "generated_at": "2026-12-29T15:08:47+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:329180:SURGE",
       "code": "329180",
@@ -10,7 +131,7 @@
       "ticker": "329180.KS",
       "type": "surge",
       "detected_at": "2026-12-29T13:11:38+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 280500,
       "price_pct_1d": 3.31,
@@ -70,7 +191,7 @@
       "ticker": "006400.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T12:38:55+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 463500,
       "price_pct_1d": 10.23,
@@ -133,7 +254,7 @@
       "ticker": "042660.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 52000,
       "price_pct_1d": 3.38,
@@ -193,7 +314,7 @@
       "ticker": "012450.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 760000,
       "price_pct_1d": 3.4,
@@ -253,7 +374,7 @@
       "ticker": "064350.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 73500,
       "price_pct_1d": 3.67,
@@ -313,7 +434,7 @@
       "ticker": "034020.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 54900,
       "price_pct_1d": 3.0,
@@ -373,7 +494,7 @@
       "ticker": "010120.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 158500,
       "price_pct_1d": 3.46,
@@ -433,7 +554,7 @@
       "ticker": "298040.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 2235000,
       "price_pct_1d": 3.14,
@@ -493,7 +614,7 @@
       "ticker": "267260.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 561000,
       "price_pct_1d": 3.7,
@@ -553,7 +674,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 51200,
       "price_pct_1d": 1.79,
@@ -616,7 +737,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -679,7 +800,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T14:38:45+09:00",
+      "last_seen_at": "2026-12-29T15:08:47+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,
