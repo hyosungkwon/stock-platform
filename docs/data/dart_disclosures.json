@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T15:08:47+09:00",
+  "generated_at": "2026-12-29T15:39:03+09:00",
   "bizdate": "20261229",
   "source": "opendart_list",
   "status": "ok",
@@ -62,7 +62,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000206"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "005930": {
       "code": "005930",
@@ -110,7 +110,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000185"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "267260": {
       "code": "267260",
@@ -168,7 +168,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000394"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "298040": {
       "code": "298040",
@@ -196,7 +196,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "010120": {
       "code": "010120",
@@ -224,7 +224,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "034020": {
       "code": "034020",
@@ -282,7 +282,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801488"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "012450": {
       "code": "012450",
@@ -340,7 +340,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "064350": {
       "code": "064350",
@@ -398,7 +398,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800695"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "329180": {
       "code": "329180",
@@ -456,7 +456,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800451"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "042660": {
       "code": "042660",
@@ -514,7 +514,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "068270": {
       "code": "068270",
@@ -542,13 +542,33 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000316"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "035420": {
       "code": "035420",
       "name": "NAVER",
       "corp_code": "00266961",
       "disclosures": [
+        {
+          "rcept_no": "20261229000487",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261229",
+          "flr_nm": "하재영",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000487"
+        },
+        {
+          "rcept_no": "20261229000479",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261229",
+          "flr_nm": "이정안",
+          "corp_name": "NAVER",
+          "stock_code": "035420",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000479"
+        },
         {
           "rcept_no": "20261217000401",
           "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
@@ -578,29 +598,9 @@
           "stock_code": "035420",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000391"
-        },
-        {
-          "rcept_no": "20261217000387",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261217",
-          "flr_nm": "유봉석",
-          "corp_name": "NAVER",
-          "stock_code": "035420",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000387"
-        },
-        {
-          "rcept_no": "20261217000379",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261217",
-          "flr_nm": "현동석",
-          "corp_name": "NAVER",
-          "stock_code": "035420",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000379"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "012330": {
       "code": "012330",
@@ -648,7 +648,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "042700": {
       "code": "042700",
@@ -676,14 +676,14 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215800156"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "006400": {
       "code": "006400",
       "name": "삼성SDI",
       "corp_code": "00126362",
       "disclosures": [],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     },
     "035720": {
       "code": "035720",
@@ -721,7 +721,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216800180"
         }
       ],
-      "fetched_at": "2026-12-29T15:08:47+09:00"
+      "fetched_at": "2026-12-29T15:39:03+09:00"
     }
   }
 }
