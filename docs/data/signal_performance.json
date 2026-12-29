@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T13:08:31+09:00",
+  "generated_at": "2026-12-29T13:38:16+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 99,
-      "hit_rate_pct": 73.7,
-      "avg_ret_pct": 2.66,
-      "avg_bench_pct": 2.66,
-      "avg_excess_pct": -0.0
+      "count": 98,
+      "hit_rate_pct": 74.5,
+      "avg_ret_pct": 2.74,
+      "avg_bench_pct": 2.68,
+      "avg_excess_pct": 0.06
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 99,
-    "hit_rate_5d_pct": 73.7,
-    "avg_ret_5d_pct": 2.66
+    "evaluated_5d": 98,
+    "hit_rate_5d_pct": 74.5,
+    "avg_ret_5d_pct": 2.74
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 75,
-      "hit_rate_5d_pct": 69.3,
-      "avg_ret_5d_pct": 1.57,
-      "avg_excess_5d_pct": -1.54
+      "count": 74,
+      "hit_rate_5d_pct": 70.3,
+      "avg_ret_5d_pct": 1.66,
+      "avg_excess_5d_pct": -1.48
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -512,6 +512,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 289000.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "011200.KS",
+      "code": "011200",
+      "name": "HMM",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 23700.0,
       "score": 5,
       "origin": "live"
     },
@@ -3206,29 +3217,15 @@
       "ret_5d": -1.66,
       "bench_5d": 6.17,
       "excess_5d": -7.83
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "003670.KS",
-      "code": "003670",
-      "name": "포스코퓨처엠",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 180600.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -5.15,
-      "bench_5d": 0.69,
-      "excess_5d": -5.84
     }
   ],
   "by_score": {
     "5": {
       "count": 104,
-      "evaluated_5d": 52,
-      "hit_rate_5d_pct": 67.3,
-      "avg_ret_5d_pct": 1.55,
-      "avg_excess_5d_pct": -1.44,
+      "evaluated_5d": 51,
+      "hit_rate_5d_pct": 68.6,
+      "avg_ret_5d_pct": 1.69,
+      "avg_excess_5d_pct": -1.35,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3402,6 +3399,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "011200": {
+      "name": "HMM",
+      "market": "KR",
+      "count": 6,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "267260": {
       "name": "HD현대일렉트릭",
       "market": "KR",
@@ -3447,15 +3453,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "011200": {
-      "name": "HMM",
-      "market": "KR",
-      "count": 5,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "329180": {
       "name": "HD현대중공업",
       "market": "KR",
@@ -3488,15 +3485,6 @@
       "market": "KR",
       "count": 5,
       "evaluated_5d": 0,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "003670": {
-      "name": "포스코퓨처엠",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 4,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3542,6 +3530,15 @@
       "market": "KR",
       "count": 4,
       "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "003670": {
+      "name": "포스코퓨처엠",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 3,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
@@ -3649,7 +3646,7 @@
   "calibration_meta": {
     "mode": "live",
     "min_n": 5,
-    "monotonic": true,
-    "note": "점수가 높을수록 5일 기대수익이 높습니다"
+    "monotonic": false,
+    "note": "점수와 성과가 단조롭지 않습니다 — 표본을 더 모읍니다"
   }
 }
