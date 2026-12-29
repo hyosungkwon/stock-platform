@@ -1,8 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T12:38:55+09:00",
+  "generated_at": "2026-12-29T13:11:38+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:329180:SURGE",
+      "code": "329180",
+      "name": "HD현대중공업",
+      "ticker": "329180.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T13:11:38+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
+      "market_date": "2026-12-29",
+      "price": 280500,
+      "price_pct_1d": 3.31,
+      "metrics": {
+        "ma20": 267425.0,
+        "vol_ratio": 0.35,
+        "rsi": 64.29,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": -5124,
+          "institution_net": 3527,
+          "foreign_5d_net": -89966,
+          "institution_5d_net": 54158
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] HD현대중공업, 기관 5일 연속 순매수행진... 주가 +1.47%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBoY241Yml0TDVEb1Q1cnE4SXpuM0REUlBSdHVWcWZod0RfWm95MW1lZkJXSnR0NTZqUElwa0JwakRhY0lxcm05Q2FBZ2RkTzRxT2xPSUllaDNRQzBw?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "“삼성전자 다음은 HD현대중공업”…블룸버그의 선택, 주가도 오를까 [이슈+]",
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jUUFmWW04ajQtUDF2RkFFY1ZjLWdLVXVaWV9SVEVrcWlyTm53bEc0LVB2VHZhdWV4LXJfSWd4QzNzWU5LbzdRZ181c3hGS29nZWxnM19PV0F3TlU?oc=5",
+            "source": "에너지경제신문",
+            "published": "2026-12-08"
+          },
+          {
+            "title": "HD현대중공업 수주는 넘치는데…주가는 27만원대로 밀렸다",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBiSEI5MGFueWxiQk45ZlF1ak1WS1pzQkZoVDIxOFVkMmtHdE45SHdDSGlxWm1DS0RtZ3dONzVsSzhEWVpQZl9UblV0MW12SnI0ZEJoUmExU3RUcFVlVEhrUmQzUHExa1E?oc=5",
+            "source": "자본시장뉴스",
+            "published": "2026-12-07"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "HD현대중공업(329180) +3.31% · 급등 — 종가 280,500원, 20일선 267,425원, 거래량 0.35배",
+          "전일(20261228) 외국인 -5,124주 · 기관 +3,527주 (5일 누적 외국인 -89,966주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] HD현대중공업, 기관 5일 연속 순매수행진... 주가 +1.47%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "a92ad584f4ae86de90d940ca",
+        "generated_at": "2026-12-29T13:11:38+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:006400:MA20_UP",
       "code": "006400",
@@ -10,7 +70,7 @@
       "ticker": "006400.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T12:38:55+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 463500,
       "price_pct_1d": 10.23,
@@ -73,7 +133,7 @@
       "ticker": "042660.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 52000,
       "price_pct_1d": 3.38,
@@ -133,7 +193,7 @@
       "ticker": "012450.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 760000,
       "price_pct_1d": 3.4,
@@ -193,7 +253,7 @@
       "ticker": "064350.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 73500,
       "price_pct_1d": 3.67,
@@ -253,7 +313,7 @@
       "ticker": "034020.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 54900,
       "price_pct_1d": 3.0,
@@ -313,7 +373,7 @@
       "ticker": "010120.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 158500,
       "price_pct_1d": 3.46,
@@ -373,7 +433,7 @@
       "ticker": "298040.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 2235000,
       "price_pct_1d": 3.14,
@@ -433,7 +493,7 @@
       "ticker": "267260.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 561000,
       "price_pct_1d": 3.7,
@@ -493,7 +553,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 51200,
       "price_pct_1d": 1.79,
@@ -556,7 +616,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -619,7 +679,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,
@@ -679,7 +739,7 @@
       "ticker": "000660.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T13:11:38+09:00",
       "market_date": "2026-12-29",
       "price": 1172000,
       "price_pct_1d": 3.35,

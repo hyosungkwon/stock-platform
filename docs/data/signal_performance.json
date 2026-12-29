@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T12:38:38+09:00",
+  "generated_at": "2026-12-29T13:08:31+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 100,
-      "hit_rate_pct": 73.0,
-      "avg_ret_pct": 2.55,
-      "avg_bench_pct": 2.64,
-      "avg_excess_pct": -0.1
+      "count": 99,
+      "hit_rate_pct": 73.7,
+      "avg_ret_pct": 2.66,
+      "avg_bench_pct": 2.66,
+      "avg_excess_pct": -0.0
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 100,
-    "hit_rate_5d_pct": 73.0,
-    "avg_ret_5d_pct": 2.55
+    "evaluated_5d": 99,
+    "hit_rate_5d_pct": 73.7,
+    "avg_ret_5d_pct": 2.66
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 76,
-      "hit_rate_5d_pct": 68.4,
-      "avg_ret_5d_pct": 1.43,
-      "avg_excess_5d_pct": -1.64
+      "count": 75,
+      "hit_rate_5d_pct": 69.3,
+      "avg_ret_5d_pct": 1.57,
+      "avg_excess_5d_pct": -1.54
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -501,6 +501,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 36650.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "018260.KS",
+      "code": "018260",
+      "name": "삼성SDS",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 289000.0,
       "score": 5,
       "origin": "live"
     },
@@ -3209,29 +3220,15 @@
       "ret_5d": -5.15,
       "bench_5d": 0.69,
       "excess_5d": -5.84
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "293490.KQ",
-      "code": "293490",
-      "name": "카카오게임즈",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 13030.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -8.75,
-      "bench_5d": 0.69,
-      "excess_5d": -9.44
     }
   ],
   "by_score": {
     "5": {
       "count": 104,
-      "evaluated_5d": 53,
-      "hit_rate_5d_pct": 66.0,
-      "avg_ret_5d_pct": 1.36,
-      "avg_excess_5d_pct": -1.59,
+      "evaluated_5d": 52,
+      "hit_rate_5d_pct": 67.3,
+      "avg_ret_5d_pct": 1.55,
+      "avg_excess_5d_pct": -1.44,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3639,9 +3636,9 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "293490": {
-      "name": "카카오게임즈",
-      "market": "KR",
+    "ABBV": {
+      "name": "AbbVie",
+      "market": "US",
       "count": 2,
       "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
