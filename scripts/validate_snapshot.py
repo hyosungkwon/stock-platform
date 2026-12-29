@@ -410,6 +410,76 @@ def _validate_investor_flow(doc: dict, errors: list[str]) -> None:
                 errors.append(f"{label}.{k}는 숫자 또는 null이어야 합니다.")
 
 
+def _validate_macro(doc: dict, errors: list[str]) -> None:
+    """FRED·ECOS 거시지표 스냅샷(선택 파일, docs/data/macro.json).
+
+    us/kr 는 {지표키: {value: 숫자|null, ...}} dict, spreads 는 {스프레드키: 숫자|null} dict.
+    value·spread 는 유한한 숫자 또는 null 만 허용한다(NaN/Infinity 금지).
+    """
+    if doc.get("schema") != 1:
+        errors.append("[macro.json] schema는 1이어야 합니다.")
+    if not isinstance(doc.get("generated_at"), str) or not doc["generated_at"].strip():
+        errors.append("[macro.json] generated_at 누락")
+    mode = doc.get("mode")
+    if not isinstance(mode, dict):
+        errors.append("[macro.json] mode는 dict여야 합니다.")
+    else:
+        if mode.get("fred") not in ("api", "csv_fallback", "preserved", "unavailable"):
+            errors.append(f"[macro.json] mode.fred 허용값 오류: {mode.get('fred')!r}")
+        if mode.get("ecos") not in ("api", "sample", "preserved", "unavailable"):
+            errors.append(f"[macro.json] mode.ecos 허용값 오류: {mode.get('ecos')!r}")
+    err_list = doc.get("errors")
+    if not isinstance(err_list, list) or any(not isinstance(e, str) for e in err_list):
+        errors.append("[macro.json] errors는 문자열 리스트여야 합니다.")
+
+    def _finite_or_null(v: Any) -> bool:
+        if v is None:
+            return True
+        if isinstance(v, bool) or not isinstance(v, (int, float)):
+            return False
+        return math.isfinite(float(v))
+
+    for section in ("us", "kr"):
+        block = doc.get(section)
+        if not isinstance(block, dict):
+            errors.append(f"[macro.json] {section}는 dict여야 합니다.")
+            continue
+        for key, item in block.items():
+            label = f"[macro.json] {section}.{key}"
+            if not isinstance(item, dict):
+                errors.append(f"{label}는 dict여야 합니다.")
+                continue
+            if "value" not in item:
+                errors.append(f"{label}.value 누락")
+            elif not _finite_or_null(item.get("value")):
+                errors.append(f"{label}.value는 숫자 또는 null이어야 합니다.")
+            for nk in ("yoy_pct",):
+                if nk in item and not _finite_or_null(item.get(nk)):
+                    errors.append(f"{label}.{nk}는 숫자 또는 null이어야 합니다.")
+            hist = item.get("history")
+            if hist is not None:
+                if not isinstance(hist, list):
+                    errors.append(f"{label}.history는 list여야 합니다.")
+                else:
+                    for j, pt in enumerate(hist):
+                        if (
+                            not isinstance(pt, dict)
+                            or "value" not in pt
+                            or not isinstance(pt.get("date"), str)
+                            or not _finite_or_null(pt.get("value"))
+                        ):
+                            errors.append(f"{label}.history[{j}]는 date(문자열)·value(숫자|null)여야 합니다.")
+                            break
+
+    spreads = doc.get("spreads")
+    if not isinstance(spreads, dict):
+        errors.append("[macro.json] spreads는 dict여야 합니다.")
+    else:
+        for key, val in spreads.items():
+            if not _finite_or_null(val):
+                errors.append(f"[macro.json] spreads.{key}는 숫자 또는 null이어야 합니다.")
+
+
 def _validate_dart_disclosures(doc: dict, errors: list[str]) -> None:
     """Phase 21 · 쓰론 1단계: Open DART 공시 캐시(종목별 최근 5건)."""
     if doc.get("schema") != 1:
@@ -1225,6 +1295,8 @@ def validate_directory(data_dir: Path, max_kb: int = 250, watchlist_path: Path =
         _validate_investor_flow(loaded["investor_flow.json"], errors)
     if "dart_disclosures.json" in loaded:
         _validate_dart_disclosures(loaded["dart_disclosures.json"], errors)
+    if "macro.json" in loaded:
+        _validate_macro(loaded["macro.json"], errors)
     if "alerts_events.json" in loaded:
         _validate_alerts_events(loaded["alerts_events.json"], errors)
     if "sim_history.json" in loaded:
