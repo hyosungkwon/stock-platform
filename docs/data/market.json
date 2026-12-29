@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T10:22:06+09:00",
-  "usdkrw": 1334.7,
+  "generated_at": "2026-12-29T10:38:11+09:00",
+  "usdkrw": 1333.93,
   "indices": [
     {
       "key": "KOSPI",
       "symbol": "^KS11",
       "name": "KOSPI",
       "unit": "pt",
-      "price": 5182.43,
-      "change_pct_1d": -1.22,
-      "change_pct_1w": 0.62
+      "price": 5199.95,
+      "change_pct_1d": -0.89,
+      "change_pct_1w": 0.96
     },
     {
       "key": "KOSDAQ",
       "symbol": "^KQ11",
       "name": "KOSDAQ",
       "unit": "pt",
-      "price": 743.54,
-      "change_pct_1d": 0.86,
-      "change_pct_1w": -0.45
+      "price": 747.91,
+      "change_pct_1d": 1.45,
+      "change_pct_1w": 0.13
     },
     {
       "key": "SP500",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1334.7,
-      "change_pct_1d": 0.11,
-      "change_pct_1w": -0.57
+      "price": 1333.93,
+      "change_pct_1d": 0.05,
+      "change_pct_1w": -0.63
     },
     {
       "key": "VIX",
@@ -68,18 +68,18 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1334.7,
+    "usdkrw": 1333.93,
     "KOSPI": {
       "trend": "neutral",
-      "index_rsi": 48.4,
+      "index_rsi": 49.0,
       "index_ma_above": false,
-      "description": "KOSPI 중립 (RSI 48, 주간 0.6%)"
+      "description": "KOSPI 중립 (RSI 49, 주간 1.0%)"
     },
     "KOSDAQ": {
-      "trend": "neutral",
-      "index_rsi": 61.5,
+      "trend": "bullish",
+      "index_rsi": 62.5,
       "index_ma_above": false,
-      "description": "KOSDAQ 중립 (RSI 61, 주간 -0.5%)"
+      "description": "KOSDAQ 강세 (RSI 63, 주간 0.1%)"
     },
     "SPY": {
       "trend": "neutral",
@@ -181,104 +181,114 @@
     ],
     "kr": [
       {
-        "ticker": "035420.KS",
-        "code": "035420",
-        "name": "NAVER",
-        "sector": "IT",
-        "price": 158300.0,
-        "d1": 2.39,
-        "w1": 1.09,
-        "m1": -3.59
+        "ticker": "005380.KS",
+        "code": "005380",
+        "name": "현대차",
+        "sector": "자동차",
+        "price": 319500.0,
+        "d1": 2.73,
+        "w1": 1.75,
+        "m1": 13.3
       },
       {
         "ticker": "000660.KS",
         "code": "000660",
         "name": "SK하이닉스",
         "sector": "반도체",
-        "price": 1160000.0,
-        "d1": 2.29,
-        "w1": -6.98,
-        "m1": -6.22
+        "price": 1164000.0,
+        "d1": 2.65,
+        "w1": -6.66,
+        "m1": -5.9
       },
       {
-        "ticker": "035720.KS",
-        "code": "035720",
-        "name": "카카오",
+        "ticker": "035420.KS",
+        "code": "035420",
+        "name": "NAVER",
         "sector": "IT",
-        "price": 31250.0,
-        "d1": 1.63,
-        "w1": 2.97,
-        "m1": -0.79
-      },
-      {
-        "ticker": "005380.KS",
-        "code": "005380",
-        "name": "현대차",
-        "sector": "자동차",
-        "price": 315000.0,
-        "d1": 1.29,
-        "w1": 0.32,
-        "m1": 11.7
-      },
-      {
-        "ticker": "055550.KS",
-        "code": "055550",
-        "name": "신한지주",
-        "sector": "금융",
-        "price": 86600.0,
-        "d1": 0.58,
-        "w1": 3.59,
-        "m1": 1.41
-      },
-      {
-        "ticker": "005930.KS",
-        "code": "005930",
-        "name": "삼성전자",
-        "sector": "반도체",
-        "price": 179700.0,
-        "d1": 0.56,
-        "w1": -3.18,
-        "m1": -6.26
+        "price": 158600.0,
+        "d1": 2.59,
+        "w1": 1.28,
+        "m1": -3.41
       },
       {
         "ticker": "051910.KS",
         "code": "051910",
         "name": "LG화학",
         "sector": "화학",
-        "price": 269500.0,
-        "d1": 0.56,
-        "w1": 1.51,
-        "m1": 20.58
-      },
-      {
-        "ticker": "105560.KS",
-        "code": "105560",
-        "name": "KB금융",
-        "sector": "금융",
-        "price": 143800.0,
-        "d1": 0.21,
-        "w1": 2.57,
-        "m1": -1.1
+        "price": 273000.0,
+        "d1": 1.87,
+        "w1": 2.82,
+        "m1": 22.15
       },
       {
         "ticker": "373220.KS",
         "code": "373220",
         "name": "LG에너지솔루션",
         "sector": "2차전지",
-        "price": 342000.0,
-        "d1": 0.0,
-        "w1": -2.84,
-        "m1": 6.54
+        "price": 347500.0,
+        "d1": 1.61,
+        "w1": -1.28,
+        "m1": 8.26
+      },
+      {
+        "ticker": "035720.KS",
+        "code": "035720",
+        "name": "카카오",
+        "sector": "IT",
+        "price": 31200.0,
+        "d1": 1.46,
+        "w1": 2.8,
+        "m1": -0.95
+      },
+      {
+        "ticker": "005930.KS",
+        "code": "005930",
+        "name": "삼성전자",
+        "sector": "반도체",
+        "price": 180100.0,
+        "d1": 0.78,
+        "w1": -2.96,
+        "m1": -6.05
+      },
+      {
+        "ticker": "055550.KS",
+        "code": "055550",
+        "name": "신한지주",
+        "sector": "금융",
+        "price": 86500.0,
+        "d1": 0.46,
+        "w1": 3.47,
+        "m1": 1.29
+      },
+      {
+        "ticker": "105560.KS",
+        "code": "105560",
+        "name": "KB금융",
+        "sector": "금융",
+        "price": 144100.0,
+        "d1": 0.42,
+        "w1": 2.78,
+        "m1": -0.89
       },
       {
         "ticker": "005490.KS",
         "code": "005490",
         "name": "POSCO홀딩스",
         "sector": "철강",
-        "price": 276500.0,
-        "d1": -0.18,
-        "w1": 1.1,
-        "m1": 6.55
+        "price": 278000.0,
+        "d1": 0.36,
+        "w1": 1.65,
+        "m1": 7.13
+      },
+      {
+        "ticker": "000270.KS",
+        "code": "000270",
+        "name": "기아",
+        "sector": "자동차",
+        "price": 109000.0,
+        "d1": 0.09,
+        "w1": 5.62,
+        "m1": 10.1
       },
       {
         "ticker": "000810.KS",
@@ -289,16 +299,6 @@
         "d1": -0.33,
         "w1": 2.39,
         "m1": 8.29
-      },
-      {
-        "ticker": "000270.KS",
-        "code": "000270",
-        "name": "기아",
-        "sector": "자동차",
-        "price": 108500.0,
-        "d1": -0.37,
-        "w1": 5.14,
-        "m1": 9.6
       },
       {
         "ticker": "068270.KS",
@@ -315,20 +315,20 @@
         "code": "003550",
         "name": "LG",
         "sector": "지주사",
-        "price": 105300.0,
-        "d1": -1.03,
-        "w1": 1.84,
-        "m1": 11.66
+        "price": 105000.0,
+        "d1": -1.32,
+        "w1": 1.55,
+        "m1": 11.35
       },
       {
         "ticker": "207940.KS",
         "code": "207940",
         "name": "삼성바이오",
         "sector": "바이오",
-        "price": 1444000.0,
-        "d1": -1.37,
-        "w1": 5.79,
-        "m1": 7.76
+        "price": 1441000.0,
+        "d1": -1.57,
+        "w1": 5.57,
+        "m1": 7.54
       }
     ]
   },
@@ -443,12 +443,12 @@
       "name": "LG",
       "market": "KR",
       "currency": "KRW",
-      "price": 105200,
-      "price_pct_1d": -1.13,
+      "price": 105000,
+      "price_pct_1d": -1.32,
       "final_score": 5,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 43.58
+      "rsi": 43.18
     },
     {
       "ticker": "028260.KS",
@@ -456,12 +456,12 @@
       "name": "삼성물산",
       "market": "KR",
       "currency": "KRW",
-      "price": 307000,
-      "price_pct_1d": -2.38,
+      "price": 309000,
+      "price_pct_1d": -1.75,
       "final_score": 5,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 47.14
+      "rsi": 48.06
     }
   ]
 }

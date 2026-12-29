@@ -1,8 +1,188 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T10:23:08+09:00",
+  "generated_at": "2026-12-29T10:38:23+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:064350:SURGE",
+      "code": "064350",
+      "name": "현대로템",
+      "ticker": "064350.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T10:38:23+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
+      "market_date": "2026-12-29",
+      "price": 73500,
+      "price_pct_1d": 3.67,
+      "metrics": {
+        "ma20": 70030.0,
+        "vol_ratio": 0.22,
+        "rsi": 61.39,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 4130,
+          "institution_net": -16366,
+          "foreign_5d_net": -188899,
+          "institution_5d_net": 218084
+        },
+        "news": [
+          {
+            "title": "현대로템 주가 하락 중",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5icl9IX0xxSUduVXFsX1VsLTYxbUN2bVBHSTB5OFhxMktmNTd3cTVGV1BOeS1pQ01mNnZ2SUhVV0V4a05kMVlHZnpMVVVuT3pzSDA1M3ZPU1laUTMyM3Zlb2hWYXlaVXE5c2U5dTB5anNPNjBm?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] 현대로템, 외국인/기관 동시 순매수… 주가 +10.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYeDZuUk0yVi10OGMtc19Ca1h6eEQtdEt6STlEV0dqTDg4MktzREowTlFRaWpkZGl4ZjFlaVdSWDJnMGFyeUNXSktNWmtpSWZXanNfVVVELVpaZVFx?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-03"
+          },
+          {
+            "title": "유임 이용배 현대로템 대표, 내년 ‘수주회복·주가반등’ 미션 넘는다",
+            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE94dW9uZkxWUTlldGxwUEZVUFYtNTZzc1BiSC1lMUlFNW1BZXNuM0dVWGI5QTZUTUdYVC1KTE1rbkJuT1pjc0hsWHFSWG9NVmFicFNqUnhlOHNpQXpYbzB1Z29Jdk02VTZYZGk4dDJqdW9tNVJhZjRQVl91b9IBgAFBVV95cUxPeEd3VUNTOWFPUTVfTDZzcHVGaExKTjY1SEYtZ0xQYlh3WlVkdW1lU1VrZXBKTDJWajhJUkFuYWFQNGtmM2tjVXdnMWJreldITFJFRUFQRi1SWVJ1TURjbTR5RFMta2FiNmVaQlVsc0ZsMkRHV2wxODE1N0c3OWlVdA?oc=5",
+            "source": "뉴데일리 경제",
+            "published": "2026-11-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "현대로템(064350) +3.67% · 급등 — 종가 73,500원, 20일선 70,030원, 거래량 0.22배",
+          "전일(20261228) 외국인 +4,130주 · 기관 -16,366주 (5일 누적 외국인 -188,899주)",
+          "당일 공시 없음 · 뉴스: 현대로템 주가 하락 중"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "8dec0fedc4c1d3a1dbec4f07",
+        "generated_at": "2026-12-29T10:38:23+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:034020:SURGE",
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "ticker": "034020.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T10:38:23+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
+      "market_date": "2026-12-29",
+      "price": 54900,
+      "price_pct_1d": 3.0,
+      "metrics": {
+        "ma20": 50745.0,
+        "vol_ratio": 0.19,
+        "rsi": 65.85,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 171205,
+          "institution_net": 96945,
+          "foreign_5d_net": -89690,
+          "institution_5d_net": 1470209
+        },
+        "news": [
+          {
+            "title": "두산에너빌리티, 고점 대비 주가 '반토막'…증권가도 목표가 잇단 하향",
+            "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQRWR5M1UtSHZ1cEFVQ2kzZjdIR09IWEdQQUo0XzY1VERwc0dsREI3T3h6U3c4MjZzc2dXQXNVa091bWVmRXEwYmxWQjJkdHBSUVZxQWRvNXk5dE13cjkwSXVkMlRvN014TTF5TjM1empXZ1dlZzVDa2VCVE9PYU5OdFpLUnA?oc=5",
+            "source": "글로벌이코노믹",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "실트론 인수 나선 두산, 에너빌리티 지분 절반 묶인다…주가 급락 탓 물량 불어",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYjQzaXVtX2lnU3g1NVRjY1d3NHZYUDZPMlFycUU0dVZTa1F6YV9ZX2xGS1RsUFg1cnQtTHoyVENyc2d2VE5CejhkZ1lUQi1aeGdTNF9TSmFlbFc0eGIxR0xYbS1sWW1hN0ZtUnlaVE41Y2oweGhWcG14X0piRHZYcG5uRQ?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-12-16"
+          },
+          {
+            "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZFVHYnRUYVlxd2xVYW90SjNmYWdvVHVVSVhrT0w5SHZLZ05Cdzk1ZlU3R1Z5Tm5nX2dSRXk0VzdnYWlIMU5uTWNvZE9Qdk1yN2NkR1RnT2lWNW5D?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "두산에너빌리티(034020) +3.00% · 급등 — 종가 54,900원, 20일선 50,745원, 거래량 0.19배",
+          "전일(20261228) 외국인 +171,205주 · 기관 +96,945주 (5일 누적 외국인 -89,690주)",
+          "당일 공시 없음 · 뉴스: 두산에너빌리티, 고점 대비 주가 '반토막'…증권가도 목표가 잇단 하향"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "17882ef422c141d6f670d80f",
+        "generated_at": "2026-12-29T10:38:23+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:010120:SURGE",
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "ticker": "010120.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T10:38:23+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
+      "market_date": "2026-12-29",
+      "price": 158500,
+      "price_pct_1d": 3.46,
+      "metrics": {
+        "ma20": 152680.0,
+        "vol_ratio": 0.21,
+        "rsi": 56.66,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": -324,
+          "institution_net": 69592,
+          "foreign_5d_net": 17813,
+          "institution_5d_net": 145208
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +2.08%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NY0pjV0U4MmphVFBqT1JnbzlVVVZwcml2N2RwZWNFMXR4emIyVG5nRXpSaFFGNHM3Y01BdWxSWjl3VEpOUkZJUHhjSnRCUHcxbWxmUWk5SnZ4VUY0?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "12월 4주차 LS ELECTRIC 주가 소폭 오름세 보이며 15만원대 마감",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1NZWV6UmRhTHVUT1Bhc2RFeGxtZDdDbUh0cWhYNzVIVlVYV2xJOEFJblpGVzdqdFkwODB4THE2bzB1M0NfWW81V3NkajE0LWhwY2p4Wmo1U01HVkVRS05UODRIWUJiV2d4YUlqTF9Gbm8tZw?oc=5",
+            "source": "중앙이코노미뉴스",
+            "published": "2026-12-26"
+          },
+          {
+            "title": "[오늘의 증권가 콜] 전력기기 목표주가 희비 교차 ... LS일렉트릭 美 데이터센터 수주, HD현대일렉트릭 '밸류 하향'",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00WjgtRjJPaE5qcWFZcFhYb2R1QW00cTRpTVhCQ3h0QTQ3RlBLSkxMczF5RU91dGVrcndLYTN6MEkxdmdzLVc2N0pKcElYUmwxQTV0Mk14X3A4QQ?oc=5",
+            "source": "한국경제",
+            "published": "2026-12-03"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "LS ELECTRIC(010120) +3.46% · 급등 — 종가 158,500원, 20일선 152,680원, 거래량 0.21배",
+          "전일(20261228) 외국인 -324주 · 기관 +69,592주 (5일 누적 외국인 +17,813주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +2.08%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "5fe4619254514a8388d6f633",
+        "generated_at": "2026-12-29T10:38:23+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:298040:SURGE",
       "code": "298040",
@@ -10,7 +190,7 @@
       "ticker": "298040.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
       "market_date": "2026-12-29",
       "price": 2235000,
       "price_pct_1d": 3.14,
@@ -70,7 +250,7 @@
       "ticker": "267260.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
       "market_date": "2026-12-29",
       "price": 561000,
       "price_pct_1d": 3.7,
@@ -130,7 +310,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
       "market_date": "2026-12-29",
       "price": 51200,
       "price_pct_1d": 1.79,
@@ -193,7 +373,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -256,7 +436,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:38:23+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,
