@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T09:08:38+09:00",
-  "as_of": "261228",
+  "generated_at": "2026-12-29T09:19:56+09:00",
+  "as_of": "261229",
   "params": {
     "trend_ma": 200,
     "rsi_period": 2,

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T09:08:38+09:00",
+  "generated_at": "2026-12-29T09:19:56+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 103,
-      "hit_rate_pct": 70.9,
-      "avg_ret_pct": 2.34,
-      "avg_bench_pct": 2.93,
-      "avg_excess_pct": -0.58
+      "count": 99,
+      "hit_rate_pct": 72.7,
+      "avg_ret_pct": 2.46,
+      "avg_bench_pct": 2.9,
+      "avg_excess_pct": -0.44
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 103,
-    "hit_rate_5d_pct": 70.9,
-    "avg_ret_5d_pct": 2.34
+    "evaluated_5d": 99,
+    "hit_rate_5d_pct": 72.7,
+    "avg_ret_5d_pct": 2.46
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 78,
-      "hit_rate_5d_pct": 67.9,
-      "avg_ret_5d_pct": 1.33,
-      "avg_excess_5d_pct": -2.04
+      "count": 74,
+      "hit_rate_5d_pct": 70.3,
+      "avg_ret_5d_pct": 1.43,
+      "avg_excess_5d_pct": -1.93
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -385,6 +385,28 @@
     },
     {
       "date": "2026-12-29",
+      "ticker": "298040.KS",
+      "code": "298040",
+      "name": "효성중공업",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 2167000.0,
+      "score": 4,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "010120.KS",
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 153200.0,
+      "score": 4,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
       "ticker": "012330.KS",
       "code": "012330",
       "name": "현대모비스",
@@ -440,12 +462,34 @@
     },
     {
       "date": "2026-12-29",
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 154600.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
       "ticker": "000660.KS",
       "code": "000660",
       "name": "SK하이닉스",
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 1134000.0,
+      "score": -1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "006400.KS",
+      "code": "006400",
+      "name": "삼성SDI",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 420500.0,
       "score": -1,
       "origin": "live"
     },
@@ -3176,62 +3220,6 @@
       "ret_5d": 14.13,
       "bench_5d": 0.69,
       "excess_5d": 13.44
-    },
-    {
-      "date": "2026-12-14",
-      "ticker": "LMT",
-      "code": "LMT",
-      "name": "Lockheed Martin",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 610.34,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -0.09,
-      "bench_5d": 5.22,
-      "excess_5d": -5.31
-    },
-    {
-      "date": "2026-12-14",
-      "ticker": "036460.KS",
-      "code": "036460",
-      "name": "한국가스공사",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 36700.0,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -4.22,
-      "bench_5d": -1.37,
-      "excess_5d": -2.85
-    },
-    {
-      "date": "2026-12-14",
-      "ticker": "MA",
-      "code": "MA",
-      "name": "Mastercard",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 661.33,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": -0.35,
-      "bench_5d": 5.22,
-      "excess_5d": -5.57
-    },
-    {
-      "date": "2026-12-14",
-      "ticker": "UPS",
-      "code": "UPS",
-      "name": "UPS",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 109.63,
-      "score": 6,
-      "origin": "live",
-      "ret_5d": 2.47,
-      "bench_5d": 5.22,
-      "excess_5d": -2.75
     }
   ],
   "by_score": {
@@ -3251,11 +3239,11 @@
       "avg_excess_20d_pct": null
     },
     "6": {
-      "count": 60,
-      "evaluated_5d": 23,
-      "hit_rate_5d_pct": 65.2,
-      "avg_ret_5d_pct": 1.38,
-      "avg_excess_5d_pct": -2.44,
+      "count": 56,
+      "evaluated_5d": 19,
+      "hit_rate_5d_pct": 73.7,
+      "avg_ret_5d_pct": 1.79,
+      "avg_excess_5d_pct": -2.09,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3396,15 +3384,6 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "MA": {
-      "name": "Mastercard",
-      "market": "US",
-      "count": 6,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "MCD": {
       "name": "McDonald's",
       "market": "US",
@@ -3459,8 +3438,26 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "035420": {
+      "name": "NAVER",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "AMGN": {
       "name": "Amgen",
+      "market": "US",
+      "count": 5,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "MA": {
+      "name": "Mastercard",
       "market": "US",
       "count": 5,
       "evaluated_5d": 3,
@@ -3471,15 +3468,6 @@
     "011200": {
       "name": "HMM",
       "market": "KR",
-      "count": 5,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "UPS": {
-      "name": "UPS",
-      "market": "US",
       "count": 5,
       "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
@@ -3522,26 +3510,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "LMT": {
-      "name": "Lockheed Martin",
-      "market": "US",
-      "count": 4,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "003670": {
       "name": "포스코퓨처엠",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "035420": {
-      "name": "NAVER",
       "market": "KR",
       "count": 4,
       "evaluated_5d": 3,
@@ -3576,8 +3546,26 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "UPS": {
+      "name": "UPS",
+      "market": "US",
+      "count": 4,
+      "evaluated_5d": 1,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "IBM": {
       "name": "IBM",
+      "market": "US",
+      "count": 3,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "LMT": {
+      "name": "Lockheed Martin",
       "market": "US",
       "count": 3,
       "evaluated_5d": 3,
@@ -3603,6 +3591,33 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "006400": {
+      "name": "삼성SDI",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "010120": {
+      "name": "LS ELECTRIC",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "298040": {
+      "name": "효성중공업",
+      "market": "KR",
+      "count": 3,
+      "evaluated_5d": 0,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "TMO": {
       "name": "Thermo Fisher",
       "market": "US",
@@ -3624,33 +3639,6 @@
     "259960": {
       "name": "크래프톤",
       "market": "KR",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "293490": {
-      "name": "카카오게임즈",
-      "market": "KR",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "ABBV": {
-      "name": "AbbVie",
-      "market": "US",
-      "count": 2,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "DHR": {
-      "name": "Danaher",
-      "market": "US",
       "count": 2,
       "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
