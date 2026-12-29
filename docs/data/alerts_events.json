@@ -1,8 +1,191 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T09:38:56+09:00",
+  "generated_at": "2026-12-29T10:23:08+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:298040:SURGE",
+      "code": "298040",
+      "name": "효성중공업",
+      "ticker": "298040.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "market_date": "2026-12-29",
+      "price": 2235000,
+      "price_pct_1d": 3.14,
+      "metrics": {
+        "ma20": 2168800.0,
+        "vol_ratio": 0.25,
+        "rsi": 53.39,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 2876,
+          "institution_net": -958,
+          "foreign_5d_net": 968,
+          "institution_5d_net": -1186
+        },
+        "news": [
+          {
+            "title": "효성중공업 주가 29,000원 하락 후 마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WbzlMQlFUdW00VS1tdHJNRmppdkJ1bHdhT3Q4Y2JRUEhrekwzZExucFhBNUdNN0hEdGJhVkwwWUxnU1lkQS1HanNESm5DSlE5RHF3Vnhjb3p3b243dGZ6OFhhbHRDRUZrVTN3VGtBMnNUS3M4?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTVpteEpjVnFocWdVZmFqQnhZZXYwUE0xQkk1M2IyUlFsd1M3TTZTYWJneThNaWtIWWllV0NPTnlMRjFiYzBTbVpOQ29UMTgwbkZ3b19hMWl5SUpGbXVyR3FJVnZrWVZyNkpEcXZpQ2FuZVJWUFRJelJJMG1KejNGWTdCbw?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-11-24"
+          },
+          {
+            "title": "[장중수급포착] 효성중공업, 외국인 6일 연속 순매수행진... 주가 +12.62%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAtcUZhSVMwX1dlQ0d4ZUNPM0FIOXRQTVpWejBnSXdmc3RzSkg0VUQ3WHpfREdkVi1yQi1QTDBmdnRPdUZFSlFDOWJZdzc1T2NsZzJ3NlF5bTliSWlj?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-03"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "효성중공업(298040) +3.14% · 급등 — 종가 2,235,000원, 20일선 2,168,800원, 거래량 0.25배",
+          "전일(20261228) 외국인 +2,876주 · 기관 -958주 (5일 누적 외국인 +968주)",
+          "당일 공시 없음 · 뉴스: 효성중공업 주가 29,000원 하락 후 마감"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "1008666ac11cecb9eb4ee3f5",
+        "generated_at": "2026-12-29T10:23:08+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:267260:SURGE",
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "ticker": "267260.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "market_date": "2026-12-29",
+      "price": 561000,
+      "price_pct_1d": 3.7,
+      "metrics": {
+        "ma20": 536050.0,
+        "vol_ratio": 0.15,
+        "rsi": 54.07,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 9703,
+          "institution_net": -3164,
+          "foreign_5d_net": -6947,
+          "institution_5d_net": 15574
+        },
+        "news": [
+          {
+            "title": "[오늘의 증권가 콜] 전력기기 목표주가 희비 교차 ... LS일렉트릭 美 데이터센터 수주, HD현대일렉트릭 '밸류 하향'",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00WjgtRjJPaE5qcWFZcFhYb2R1QW00cTRpTVhCQ3h0QTQ3RlBLSkxMczF5RU91dGVrcndLYTN6MEkxdmdzLVc2N0pKcElYUmwxQTV0Mk14X3A4QQ?oc=5",
+            "source": "한국경제",
+            "published": "2026-12-03"
+          },
+          {
+            "title": "[모닝 리포트] \"HD현대일렉트릭, 3년 뒤 변압기 생산능력 30% 이상↑\"",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1qMHhWS0NtZ1VMM09oblZUdGx3ZFZBSmtQeVlDbnBnMXFlOXdlZU1LSTlvbW1fOEkxeTJxWG90UTI4dHEwSTNGLTg0a0VnVGpJQkxsVDUweFB3SGVN?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-22"
+          },
+          {
+            "title": "목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTVpteEpjVnFocWdVZmFqQnhZZXYwUE0xQkk1M2IyUlFsd1M3TTZTYWJneThNaWtIWWllV0NPTnlMRjFiYzBTbVpOQ29UMTgwbkZ3b19hMWl5SUpGbXVyR3FJVnZrWVZyNkpEcXZpQ2FuZVJWUFRJelJJMG1KejNGWTdCbw?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-11-24"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "HD현대일렉트릭(267260) +3.70% · 급등 — 종가 561,000원, 20일선 536,050원, 거래량 0.15배",
+          "전일(20261228) 외국인 +9,703주 · 기관 -3,164주 (5일 누적 외국인 -6,947주)",
+          "당일 공시 없음 · 뉴스: [오늘의 증권가 콜] 전력기기 목표주가 희비 교차 ... LS일렉트릭 美 데이터센터 수주, HD현대일렉트릭 '밸류 하향'"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "b7157c0b8ec7b14e6010d6b1",
+        "generated_at": "2026-12-29T10:23:08+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:042660:MA20_UP",
+      "code": "042660",
+      "name": "한화오션",
+      "ticker": "042660.KS",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-29T10:23:08+09:00",
+      "last_seen_at": "2026-12-29T10:23:08+09:00",
+      "market_date": "2026-12-29",
+      "price": 51200,
+      "price_pct_1d": 1.79,
+      "metrics": {
+        "ma20": 51068.0,
+        "ma20_prev": 50827.5,
+        "prev_close": 50300,
+        "close": 51200,
+        "vol_ratio": 0.15,
+        "rsi": 52.59,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 45447,
+          "institution_net": -123972,
+          "foreign_5d_net": 163774,
+          "institution_5d_net": -129661
+        },
+        "news": [
+          {
+            "title": "\"영구CB 13개로 분할\"…수은, 한화오션 공적자금 회수 스타트",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB0c0dlT0hpVXRzaXhDQnVPbVBIZFU0dWtGN3lNY1gxUVVsVlFxSmVpbTVmOElXOGoyTElsMGhtLVFadi1YR3VndjVtU1phYk9EdU1TQ0p0WEU4X250bERtd203X2xkZWcwSTVuckhBSmE?oc=5",
+            "source": "연합인포맥스",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[단독] 수은, 한화오션 공적자금 회수 시동거나…1.3조 영구채 분할요청",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zZGtpSVl4RkZsbXdLU090ZmVXMHNUMHJETDlXdWJuOV9NUlFlRnRTZXlhTkZwV1FqXzEyaTJKTnNRTGhpUGdOSkY0MTJiU3FUWWc?oc=5",
+            "source": "매일경제",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[장중수급포착] 한화오션, 외국인/기관 동시 순매수… 주가 +1.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zQ0w1b0owZExRV1JZb1NiM25zd1JIa2Y0QTZoWkFLY0tkbmpRV2c1T19uUXBUOFhlcFJlVTFHZDMyNE1mTzV3dEZMYXVOQ0kzTF9TZURjSHFNOVBG?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화오션(042660) +1.79% · 20일선 상향 돌파 — 종가 51,200원, 20일선 51,068원, 거래량 0.15배",
+          "전일(20261228) 외국인 +45,447주 · 기관 -123,972주 (5일 누적 외국인 +163,774주)",
+          "당일 공시 없음 · 뉴스: \"영구CB 13개로 분할\"…수은, 한화오션 공적자금 회수 스타트"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "c5f1909a80cfe977564df725",
+        "generated_at": "2026-12-29T10:23:08+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:035720:MA20_UP",
       "code": "035720",
@@ -10,7 +193,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T09:38:56+09:00",
+      "last_seen_at": "2026-12-29T10:23:08+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -73,7 +256,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T09:38:56+09:00",
+      "last_seen_at": "2026-12-29T10:23:08+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,
