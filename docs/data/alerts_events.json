@@ -1,8 +1,128 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:08:31+09:00",
+  "generated_at": "2026-12-29T11:38:45+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:042660:SURGE",
+      "code": "042660",
+      "name": "한화오션",
+      "ticker": "042660.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T11:38:45+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
+      "market_date": "2026-12-29",
+      "price": 52000,
+      "price_pct_1d": 3.38,
+      "metrics": {
+        "ma20": 51108.0,
+        "vol_ratio": 0.32,
+        "rsi": 55.24,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 45447,
+          "institution_net": -123972,
+          "foreign_5d_net": 163774,
+          "institution_5d_net": -129661
+        },
+        "news": [
+          {
+            "title": "\"영구CB 13개로 분할\"…수은, 한화오션 공적자금 회수 스타트",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB0c0dlT0hpVXRzaXhDQnVPbVBIZFU0dWtGN3lNY1gxUVVsVlFxSmVpbTVmOElXOGoyTElsMGhtLVFadi1YR3VndjVtU1phYk9EdU1TQ0p0WEU4X250bERtd203X2xkZWcwSTVuckhBSmE?oc=5",
+            "source": "연합인포맥스",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[단독] 수은, 한화오션 공적자금 회수 시동거나…1.3조 영구채 분할요청",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE4zZGtpSVl4RkZsbXdLU090ZmVXMHNUMHJETDlXdWJuOV9NUlFlRnRTZXlhTkZwV1FqXzEyaTJKTnNRTGhpUGdOSkY0MTJiU3FUWWc?oc=5",
+            "source": "매일경제",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[장중수급포착] 한화오션, 외국인/기관 동시 순매수… 주가 +1.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1zQ0w1b0owZExRV1JZb1NiM25zd1JIa2Y0QTZoWkFLY0tkbmpRV2c1T19uUXBUOFhlcFJlVTFHZDMyNE1mTzV3dEZMYXVOQ0kzTF9TZURjSHFNOVBG?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화오션(042660) +3.38% · 급등 — 종가 52,000원, 20일선 51,108원, 거래량 0.32배",
+          "전일(20261228) 외국인 +45,447주 · 기관 -123,972주 (5일 누적 외국인 +163,774주)",
+          "당일 공시 없음 · 뉴스: \"영구CB 13개로 분할\"…수은, 한화오션 공적자금 회수 스타트"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "3a5401e4017ba9cf6d948025",
+        "generated_at": "2026-12-29T11:38:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-29:012450:SURGE",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "ticker": "012450.KS",
+      "type": "surge",
+      "detected_at": "2026-12-29T11:38:45+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
+      "market_date": "2026-12-29",
+      "price": 760000,
+      "price_pct_1d": 3.4,
+      "metrics": {
+        "ma20": 705350.0,
+        "vol_ratio": 0.26,
+        "rsi": 58.87,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": -1401,
+          "institution_net": 6837,
+          "foreign_5d_net": 16550,
+          "institution_5d_net": 54607
+        },
+        "news": [
+          {
+            "title": "한화에어로스페이스 주가 2,000원 하락 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45MXhOUzJEanpSVEd3YlZ4blRsdHF2Q0dZV0FVVFQ2NE5LMk5WVFRPWUktNUl2Z25kcjVYY1JSQnZVaHlORUY5ZkV5Y1huYkt0aVJXeEVOLUZzUHhDczduOU1saEllWl9JTmRiQVZuNGs5LWtD?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] 한화에어로스페이스, 외국인 6일 연속 순매수행진... 주가 +3.17%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBlVnFkZ1l4VG4tdGtTcGlHQ3VlLXZhbkF0a1ZNUmRUNFpoR0FtQlZMd1l4T2U4elFiazlpMFhFbnFUNEd0VGdtVjM2SHVldW1sa3lSRC05b3QtZlhK?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "한화에어로스페이스·LIG디펜스 애프터마켓 반등…방산주 정규장은 약세 우위",
+            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NQWZDUjk0VXRhaVZXb0luWmp2LThQNk5WTkJpMmthZFRoaUt1blhvOHd5VFpEOGlqTEUweXkyUjJUaElTNDJqTGZmdEpTLVBuQzNJWEpTMElqdW5DeWFYNXRnbnhyREt6?oc=5",
+            "source": "CBC뉴스",
+            "published": "2026-12-29"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화에어로스페이스(012450) +3.40% · 급등 — 종가 760,000원, 20일선 705,350원, 거래량 0.26배",
+          "전일(20261228) 외국인 -1,401주 · 기관 +6,837주 (5일 누적 외국인 +16,550주)",
+          "당일 공시 없음 · 뉴스: 한화에어로스페이스 주가 2,000원 하락 후 장마감"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "e78898841e78aee07a8d71fc",
+        "generated_at": "2026-12-29T11:38:45+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:064350:SURGE",
       "code": "064350",
@@ -10,7 +130,7 @@
       "ticker": "064350.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 73500,
       "price_pct_1d": 3.67,
@@ -130,7 +250,7 @@
       "ticker": "010120.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 158500,
       "price_pct_1d": 3.46,
@@ -190,7 +310,7 @@
       "ticker": "298040.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 2235000,
       "price_pct_1d": 3.14,
@@ -250,7 +370,7 @@
       "ticker": "267260.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 561000,
       "price_pct_1d": 3.7,
@@ -310,7 +430,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 51200,
       "price_pct_1d": 1.79,
@@ -373,7 +493,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -436,7 +556,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T11:08:31+09:00",
+      "last_seen_at": "2026-12-29T11:38:45+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:08:13+09:00",
+  "generated_at": "2026-12-29T11:38:30+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 102,
-      "hit_rate_pct": 72.5,
-      "avg_ret_pct": 2.54,
-      "avg_bench_pct": 2.71,
-      "avg_excess_pct": -0.17
+      "count": 101,
+      "hit_rate_pct": 72.3,
+      "avg_ret_pct": 2.5,
+      "avg_bench_pct": 2.68,
+      "avg_excess_pct": -0.18
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 102,
-    "hit_rate_5d_pct": 72.5,
-    "avg_ret_5d_pct": 2.54
+    "evaluated_5d": 101,
+    "hit_rate_5d_pct": 72.3,
+    "avg_ret_5d_pct": 2.5
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 78,
-      "hit_rate_5d_pct": 67.9,
-      "avg_ret_5d_pct": 1.45,
-      "avg_excess_5d_pct": -1.71
+      "count": 77,
+      "hit_rate_5d_pct": 67.5,
+      "avg_ret_5d_pct": 1.38,
+      "avg_excess_5d_pct": -1.73
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -479,6 +479,17 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 360.12,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "271560.KS",
+      "code": "271560",
+      "name": "오리온",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 117900.0,
       "score": 5,
       "origin": "live"
     },
@@ -3215,29 +3226,15 @@
       "ret_5d": -2.23,
       "bench_5d": 6.17,
       "excess_5d": -8.4
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "META",
-      "code": "META",
-      "name": "Meta Platforms",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 687.34,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": 6.5,
-      "bench_5d": 6.17,
-      "excess_5d": 0.33
     }
   ],
   "by_score": {
     "5": {
       "count": 104,
-      "evaluated_5d": 55,
-      "hit_rate_5d_pct": 65.5,
-      "avg_ret_5d_pct": 1.39,
-      "avg_excess_5d_pct": -1.68,
+      "evaluated_5d": 54,
+      "hit_rate_5d_pct": 64.8,
+      "avg_ret_5d_pct": 1.29,
+      "avg_excess_5d_pct": -1.71,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
