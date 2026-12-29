@@ -1,8 +1,71 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T12:10:28+09:00",
+  "generated_at": "2026-12-29T12:38:55+09:00",
   "market_date": "2026-12-29",
   "events": [
+    {
+      "event_id": "2026-12-29:006400:MA20_UP",
+      "code": "006400",
+      "name": "삼성SDI",
+      "ticker": "006400.KS",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-29T12:38:55+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
+      "market_date": "2026-12-29",
+      "price": 463500,
+      "price_pct_1d": 10.23,
+      "metrics": {
+        "ma20": 460975.0,
+        "ma20_prev": 461325.0,
+        "prev_close": 420500,
+        "close": 463500,
+        "vol_ratio": 1.07,
+        "rsi": 47.19,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261228",
+          "foreign_net": 54020,
+          "institution_net": -62825,
+          "foreign_5d_net": 42164,
+          "institution_5d_net": -650424
+        },
+        "news": [
+          {
+            "title": "#삼성SDI주가 : 걷기부자 투자리서치 : 네이버 프리미엄 콘텐츠",
+            "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS3V6NlotWERnc2VLYTBZeWc4S2RVeGZmdmF2ZUJDNDdqU1dpRGtLTEZGOGF6XzlaUGlaS1IzY1Y3MWlRMmhONnMwSjVUT1pKTWxNc2pqaW5EbjU4LURHdFZGWk4xX0JuRlRJcG1IXzRmZmdnTjRXblJFS0pWQlU3WDd6YV9tYlF1Y0pnUlFNZUtiMkw3U19uTEc2OHFFaTZ1SkRTeU1CWnc?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-26"
+          },
+          {
+            "title": "2차전지 주가 하락 막을 수 없다..? 삼성SDI 투자 전략 받아 가세요 Kick",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9iZmZFVXZxVUFkZWFoSkgzZWF0Z3k4VDhtWXZnVnNsa0dKZmgxd1JwQlRROXQyZnpWR1BTdUVMQVA3MEJDeUFGTUM2Y3BTV0dwb1dnaUJjdUp5MEg2?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-26"
+          },
+          {
+            "title": "삼성SDI, 1.4조원 자사주 소각…주가 상승에 규모 4배로 증가",
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9HZjJQS0owX1hXamVOb2paUm00QWRXUzN3ZVZOdTFFQk5wLWw3NGkxcmY1Q2ZqeTc0Q05XbFZZRFRCZ0d1MTZRNFJUbC16Slc1MXJoZFNQS1FuYWvSAWBBVV95cUxQRElSbU9Fd2RXbDZBZHd5MWctRy1IZnBwUC10OFh1OU1FM2NoM1pjSzdZd1pIQVA5ZnlMWkswZVF4U1JZRXB2VGVsZWFTMFByX0dMNGVGRTBKcjFMdkRUN04?oc=5",
+            "source": "연합뉴스",
+            "published": "2026-11-26"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "삼성SDI(006400) +10.23% · 20일선 상향 돌파 — 종가 463,500원, 20일선 460,975원, 거래량 1.07배",
+          "전일(20261228) 외국인 +54,020주 · 기관 -62,825주 (5일 누적 외국인 +42,164주)",
+          "당일 공시 없음 · 뉴스: #삼성SDI주가 : 걷기부자 투자리서치 : 네이버 프리미엄 콘텐츠"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "8ecede68b7cd8249fdd8efe5",
+        "generated_at": "2026-12-29T12:38:55+09:00"
+      }
+    },
     {
       "event_id": "2026-12-29:042660:SURGE",
       "code": "042660",
@@ -10,7 +73,7 @@
       "ticker": "042660.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 52000,
       "price_pct_1d": 3.38,
@@ -70,7 +133,7 @@
       "ticker": "012450.KS",
       "type": "surge",
       "detected_at": "2026-12-29T11:38:45+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 760000,
       "price_pct_1d": 3.4,
@@ -130,7 +193,7 @@
       "ticker": "064350.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 73500,
       "price_pct_1d": 3.67,
@@ -190,7 +253,7 @@
       "ticker": "034020.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 54900,
       "price_pct_1d": 3.0,
@@ -250,7 +313,7 @@
       "ticker": "010120.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:38:23+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 158500,
       "price_pct_1d": 3.46,
@@ -310,7 +373,7 @@
       "ticker": "298040.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 2235000,
       "price_pct_1d": 3.14,
@@ -370,7 +433,7 @@
       "ticker": "267260.KS",
       "type": "surge",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 561000,
       "price_pct_1d": 3.7,
@@ -430,7 +493,7 @@
       "ticker": "042660.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T10:23:08+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 51200,
       "price_pct_1d": 1.79,
@@ -493,7 +556,7 @@
       "ticker": "035720.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 30950,
       "price_pct_1d": 0.65,
@@ -556,7 +619,7 @@
       "ticker": "006400.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 447500,
       "price_pct_1d": 6.42,
@@ -616,7 +679,7 @@
       "ticker": "000660.KS",
       "type": "surge",
       "detected_at": "2026-12-29T09:38:56+09:00",
-      "last_seen_at": "2026-12-29T12:10:28+09:00",
+      "last_seen_at": "2026-12-29T12:38:55+09:00",
       "market_date": "2026-12-29",
       "price": 1172000,
       "price_pct_1d": 3.35,
