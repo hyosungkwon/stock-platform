@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T10:38:11+09:00",
+  "generated_at": "2026-12-29T11:08:13+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-29T10:38:11+09:00",
-    "signals_generated_at": "2026-12-29T10:38:11+09:00"
+    "sim_generated_at": "2026-12-29T11:08:13+09:00",
+    "signals_generated_at": "2026-12-29T11:08:13+09:00"
   },
   "totals": {
-    "sim_total_krw": 10570190,
+    "sim_total_krw": 10555167,
     "cash_krw": 1802334,
     "cash_pct": 17.1,
     "stock_pct": 82.9,
-    "usdkrw": 1333.93
+    "usdkrw": 1332.63
   },
   "exposure": {
     "by_market": {
-      "US": 57.6,
-      "KR": 42.4
+      "US": 57.7,
+      "KR": 42.3
     },
     "by_currency": {
       "KRW": 52.2,
@@ -33,10 +33,10 @@
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 17.6,
+    "portfolio_annual_pct": 17.5,
     "positions": {
       "028050.KS": 67.3,
-      "035900.KQ": 58.6,
+      "035900.KQ": 58.5,
       "V": 23.0,
       "ABT": 27.6,
       "MCD": 22.7
@@ -45,26 +45,26 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 211404,
+    "budget_krw": 211103,
     "positions": [
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 67570.0,
-        "stop_distance_pct": 3.88,
-        "allowed_shares": 77,
+        "stop_price": 67565.0,
+        "stop_distance_pct": 3.75,
+        "allowed_shares": 80,
         "shares": 27,
-        "diff_shares": 50,
+        "diff_shares": 53,
         "verdict": "room"
       },
       {
         "ticker": "035900.KQ",
         "name": "JYP Ent.",
-        "stop_price": 47650.0,
-        "stop_distance_pct": 3.05,
-        "allowed_shares": 140,
+        "stop_price": 47640.0,
+        "stop_distance_pct": 2.68,
+        "allowed_shares": 161,
         "shares": 37,
-        "diff_shares": 103,
+        "diff_shares": 124,
         "verdict": "room"
       },
       {
@@ -102,7 +102,7 @@
   "rebalance": [],
   "summary_lines": [
     "현금 17.1% · 미국 58% · 건설 22%",
-    "포트폴리오 변동성 17.6%/년",
+    "포트폴리오 변동성 17.5%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []

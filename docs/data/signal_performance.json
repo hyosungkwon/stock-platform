@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T10:38:11+09:00",
+  "generated_at": "2026-12-29T11:08:13+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 103,
-      "hit_rate_pct": 71.8,
-      "avg_ret_pct": 2.45,
-      "avg_bench_pct": 2.69,
-      "avg_excess_pct": -0.24
+      "count": 102,
+      "hit_rate_pct": 72.5,
+      "avg_ret_pct": 2.54,
+      "avg_bench_pct": 2.71,
+      "avg_excess_pct": -0.17
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 103,
-    "hit_rate_5d_pct": 71.8,
-    "avg_ret_5d_pct": 2.45
+    "evaluated_5d": 102,
+    "hit_rate_5d_pct": 72.5,
+    "avg_ret_5d_pct": 2.54
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 79,
-      "hit_rate_5d_pct": 67.1,
-      "avg_ret_5d_pct": 1.35,
-      "avg_excess_5d_pct": -1.78
+      "count": 78,
+      "hit_rate_5d_pct": 67.9,
+      "avg_ret_5d_pct": 1.45,
+      "avg_excess_5d_pct": -1.71
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -468,6 +468,17 @@
       "market": "US",
       "source": "buy_signal",
       "entry_price": 393.52,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "GE",
+      "code": "GE",
+      "name": "GE Aerospace",
+      "market": "US",
+      "source": "buy_signal",
+      "entry_price": 360.12,
       "score": 5,
       "origin": "live"
     },
@@ -3218,29 +3229,15 @@
       "ret_5d": 6.5,
       "bench_5d": 6.17,
       "excess_5d": 0.33
-    },
-    {
-      "date": "2026-12-15",
-      "ticker": "259960.KS",
-      "code": "259960",
-      "name": "크래프톤",
-      "market": "KR",
-      "source": "buy_signal",
-      "entry_price": 205500.0,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": -6.67,
-      "bench_5d": 0.69,
-      "excess_5d": -7.36
     }
   ],
   "by_score": {
     "5": {
       "count": 104,
-      "evaluated_5d": 56,
-      "hit_rate_5d_pct": 64.3,
-      "avg_ret_5d_pct": 1.24,
-      "avg_excess_5d_pct": -1.78,
+      "evaluated_5d": 55,
+      "hit_rate_5d_pct": 65.5,
+      "avg_ret_5d_pct": 1.39,
+      "avg_excess_5d_pct": -1.68,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3333,6 +3330,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "GE": {
+      "name": "GE Aerospace",
+      "market": "US",
+      "count": 9,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "068270": {
       "name": "셀트리온",
       "market": "KR",
@@ -3344,15 +3350,6 @@
     },
     "DIS": {
       "name": "Disney",
-      "market": "US",
-      "count": 8,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "GE": {
-      "name": "GE Aerospace",
       "market": "US",
       "count": 8,
       "evaluated_5d": 2,
@@ -3648,8 +3645,8 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "259960": {
-      "name": "크래프톤",
+    "293490": {
+      "name": "카카오게임즈",
       "market": "KR",
       "count": 2,
       "evaluated_5d": 2,
