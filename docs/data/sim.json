@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-29T09:19:56+09:00",
+  "generated_at": "2026-12-29T09:38:14+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1336.18,
+  "usdkrw": 1336.28,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10516779,
+  "sim_total_krw": 10530107,
   "sim_cash_krw": 1802334,
-  "sim_stock_krw": 8714445,
-  "sim_pnl_krw": 516779,
-  "return_pct": 5.17,
+  "sim_stock_krw": 8727773,
+  "sim_pnl_krw": 530107,
+  "return_pct": 5.3,
   "cash_weight_pct": 17.1,
   "positions": [
     {
@@ -107,6 +107,24 @@
       "hold_days": 22
     },
     {
+      "ticker": "035900.KQ",
+      "code": "035900",
+      "name": "JYP Ent.",
+      "market": "KR",
+      "currency": "KRW",
+      "shares": 37,
+      "avg_price": 47700.0,
+      "current_price": 48700.0,
+      "eval_krw": 1801900,
+      "sim_pnl_krw": 37000,
+      "return_pct": 2.1,
+      "entry_date": "2026-12-07",
+      "weight_pct": 17.1,
+      "peak_price": 49100.0,
+      "entry_fee_krw": 264,
+      "hold_days": 22
+    },
+    {
       "ticker": "V",
       "code": "V",
       "name": "Visa",
@@ -115,32 +133,14 @@
       "shares": 3,
       "avg_price": 428.69,
       "current_price": 447.08,
-      "eval_krw": 1792138,
-      "sim_pnl_krw": 73717,
+      "eval_krw": 1792272,
+      "sim_pnl_krw": 73723,
       "return_pct": 4.29,
       "entry_date": "2026-12-15",
       "weight_pct": 17.0,
       "peak_price": 447.41,
       "entry_fee_krw": 255,
       "hold_days": 14
-    },
-    {
-      "ticker": "035900.KQ",
-      "code": "035900",
-      "name": "JYP Ent.",
-      "market": "KR",
-      "currency": "KRW",
-      "shares": 37,
-      "avg_price": 47700.0,
-      "current_price": 48350.0,
-      "eval_krw": 1788950,
-      "sim_pnl_krw": 24050,
-      "return_pct": 1.36,
-      "entry_date": "2026-12-07",
-      "weight_pct": 17.0,
-      "peak_price": 49100.0,
-      "entry_fee_krw": 264,
-      "hold_days": 22
     },
     {
       "ticker": "ABT",
@@ -151,8 +151,8 @@
       "shares": 12,
       "avg_price": 105.98,
       "current_price": 107.52,
-      "eval_krw": 1723993,
-      "sim_pnl_krw": 24693,
+      "eval_krw": 1724122,
+      "sim_pnl_krw": 24694,
       "return_pct": 1.45,
       "entry_date": "2026-12-24",
       "weight_pct": 16.4,
@@ -169,8 +169,8 @@
       "shares": 4,
       "avg_price": 279.0,
       "current_price": 287.81,
-      "eval_krw": 1538264,
-      "sim_pnl_krw": 47087,
+      "eval_krw": 1538379,
+      "sim_pnl_krw": 47091,
       "return_pct": 3.16,
       "entry_date": "2026-12-17",
       "weight_pct": 14.6,
@@ -581,8 +581,8 @@
     },
     {
       "date": "2026-12-29",
-      "sim_total_krw": 10516779,
-      "return_pct": 5.17
+      "sim_total_krw": 10530107,
+      "return_pct": 5.3
     }
   ]
 }
