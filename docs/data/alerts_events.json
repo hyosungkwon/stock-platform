@@ -1,8 +1,128 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T09:40:57+09:00",
+  "generated_at": "2026-12-30T10:08:37+09:00",
   "market_date": "2026-12-30",
   "events": [
+    {
+      "event_id": "2026-12-30:012450:DROP",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "ticker": "012450.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T10:08:37+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
+      "market_date": "2026-12-30",
+      "price": 749000,
+      "price_pct_1d": -3.6,
+      "metrics": {
+        "ma20": 709200.0,
+        "vol_ratio": 0.12,
+        "rsi": 55.63,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": 13547,
+          "institution_net": 8228,
+          "foreign_5d_net": 11717,
+          "institution_5d_net": 45469
+        },
+        "news": [
+          {
+            "title": "한화에어로스페이스, 최근 주가는 저점 다지는 중...우주항공 사업도 경쟁력 키워",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92TkUtUkM4dkZWOXZkX3MxS0U3RDV3TGgwOVQtVjZWdmFkWEQzTldBd1JNVFZDN3lraUlTRkhFaHctWlFxNTFBUVJpUEV5M3VjLWNBUUFKWFVDUmljQTdTbg?oc=5",
+            "source": "증권일보",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "한화그룹, 이웃돕기성금 40억 기탁",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE45MVZUSk15eTUzNVFmelplMktiUmRDdXF1cE1IUmRwbS1JYTlvdFJYZVd3RVRFRGNHblJ3TlRwWGY0YnB6V3l4WGhqTE1GUU9SNE91LU8xYm5scjh0?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "한화에어로스페이스 주가 2,000원 하락 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45MXhOUzJEanpSVEd3YlZ4blRsdHF2Q0dZV0FVVFQ2NE5LMk5WVFRPWUktNUl2Z25kcjVYY1JSQnZVaHlORUY5ZkV5Y1huYkt0aVJXeEVOLUZzUHhDczduOU1saEllWl9JTmRiQVZuNGs5LWtD?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화에어로스페이스(012450) -3.60% · 급락 — 종가 749,000원, 20일선 709,200원, 거래량 0.12배",
+          "전일(20261229) 외국인 +13,547주 · 기관 +8,228주 (5일 누적 외국인 +11,717주)",
+          "당일 공시 없음 · 뉴스: 한화에어로스페이스, 최근 주가는 저점 다지는 중...우주항공 사업도 경쟁력 키워"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "da696719b73e380ad62ad61c",
+        "generated_at": "2026-12-30T10:08:37+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:010120:DROP",
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "ticker": "010120.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T10:08:37+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
+      "market_date": "2026-12-30",
+      "price": 157500,
+      "price_pct_1d": -2.54,
+      "metrics": {
+        "ma20": 153645.0,
+        "vol_ratio": 0.13,
+        "rsi": 54.99,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": 87526,
+          "institution_net": 62233,
+          "foreign_5d_net": 131688,
+          "institution_5d_net": 175516
+        },
+        "news": [
+          {
+            "title": "[금융트렌드] 올 2분기 최고가 찍고 내려온 LS 주가...12월 ‘반등’ 이유는",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rOHFDdXFSVTBGbUl3VlJ4bDJTcWdhelZ3cXctdEo4bWprOUVPaTh6VFJDMl9jbGplQ3ZiR1VqTnRXWDdCYVhLMVB4SjNmRUhIbWVNendTU2R3eVVlYm5PNFNRUEY1OXfSAWtBVV95cUxNaHpTUVhXUmdpSEl4YUZZTFZUbEFraVN3aXJ4MTRFcGstNnNqSHota19haUYxUXptY3FVWUlwNDIzajBXZW5ZMW8zZUpaWC1EdXhIMmprX19ZNHdvQ3JIYi1wRTVHeFNMREdRVQ?oc=5",
+            "source": "핸드메이커",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +2.08%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NY0pjV0U4MmphVFBqT1JnbzlVVVZwcml2N2RwZWNFMXR4emIyVG5nRXpSaFFGNHM3Y01BdWxSWjl3VEpOUkZJUHhjSnRCUHcxbWxmUWk5SnZ4VUY0?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "LS일렉트릭 깜짝실적 냈는데…목표주가는 하향 왜? [종목+]",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iYW5qZ1N3aHM3c0RabkQxM1BZZUpHd2tjWk9BcjJWYl9LM2JXOHRLbzRiOXE3aU9lQ2UxbHRRVmh3azE2dUdEeWpsTFVGQkc1aHlKbnpTQmFrQQ?oc=5",
+            "source": "한국경제",
+            "published": "2026-10-22"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "LS ELECTRIC(010120) -2.54% · 급락 — 종가 157,500원, 20일선 153,645원, 거래량 0.13배",
+          "전일(20261229) 외국인 +87,526주 · 기관 +62,233주 (5일 누적 외국인 +131,688주)",
+          "당일 공시 없음 · 뉴스: [금융트렌드] 올 2분기 최고가 찍고 내려온 LS 주가...12월 ‘반등’ 이유는"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "22cce6222c78a80ccb40b4ad",
+        "generated_at": "2026-12-30T10:08:37+09:00"
+      }
+    },
     {
       "event_id": "2026-12-30:298040:DROP",
       "code": "298040",
@@ -10,7 +130,7 @@
       "ticker": "298040.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
       "market_date": "2026-12-30",
       "price": 2241000,
       "price_pct_1d": -2.69,
@@ -193,7 +313,7 @@
       "ticker": "035420.KS",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
       "market_date": "2026-12-30",
       "price": 158900,
       "price_pct_1d": 0.76,
@@ -256,7 +376,7 @@
       "ticker": "005930.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
       "market_date": "2026-12-30",
       "price": 175400,
       "price_pct_1d": -3.15,
@@ -316,7 +436,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T10:08:37+09:00",
       "market_date": "2026-12-30",
       "price": 1113000,
       "price_pct_1d": -3.8,
