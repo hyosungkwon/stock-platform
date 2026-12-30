@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T10:38:22+09:00",
+  "generated_at": "2026-12-30T11:08:10+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 104,
-      "hit_rate_pct": 79.8,
-      "avg_ret_pct": 3.19,
-      "avg_bench_pct": 2.02,
-      "avg_excess_pct": 1.16
+      "count": 103,
+      "hit_rate_pct": 79.6,
+      "avg_ret_pct": 3.17,
+      "avg_bench_pct": 1.99,
+      "avg_excess_pct": 1.18
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 104,
-    "hit_rate_5d_pct": 79.8,
-    "avg_ret_5d_pct": 3.19
+    "evaluated_5d": 103,
+    "hit_rate_5d_pct": 79.6,
+    "avg_ret_5d_pct": 3.17
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 70,
-      "hit_rate_5d_pct": 77.1,
-      "avg_ret_5d_pct": 2.21,
-      "avg_excess_5d_pct": -0.18
+      "count": 69,
+      "hit_rate_5d_pct": 76.8,
+      "avg_ret_5d_pct": 2.17,
+      "avg_excess_5d_pct": -0.17
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -468,6 +468,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 32650.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "086280.KS",
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 228000.0,
       "score": 5,
       "origin": "live"
     },
@@ -3221,29 +3232,15 @@
       "ret_5d": 1.45,
       "bench_5d": 5.84,
       "excess_5d": -4.39
-    },
-    {
-      "date": "2026-12-16",
-      "ticker": "GE",
-      "code": "GE",
-      "name": "GE Aerospace",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 338.4,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": 5.22,
-      "bench_5d": 5.84,
-      "excess_5d": -0.62
     }
   ],
   "by_score": {
     "5": {
       "count": 102,
-      "evaluated_5d": 47,
-      "hit_rate_5d_pct": 72.3,
-      "avg_ret_5d_pct": 1.95,
-      "avg_excess_5d_pct": -0.53,
+      "evaluated_5d": 46,
+      "hit_rate_5d_pct": 71.7,
+      "avg_ret_5d_pct": 1.88,
+      "avg_excess_5d_pct": -0.52,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3330,7 +3327,7 @@
     "086280": {
       "name": "현대글로비스",
       "market": "KR",
-      "count": 8,
+      "count": 9,
       "evaluated_5d": 4,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
@@ -3363,20 +3360,20 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
-    "GE": {
-      "name": "GE Aerospace",
-      "market": "US",
-      "count": 8,
-      "evaluated_5d": 2,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "VZ": {
       "name": "Verizon",
       "market": "US",
       "count": 7,
       "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "GE": {
+      "name": "GE Aerospace",
+      "market": "US",
+      "count": 7,
+      "evaluated_5d": 1,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
