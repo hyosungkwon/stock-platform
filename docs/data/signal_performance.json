@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T11:08:10+09:00",
+  "generated_at": "2026-12-30T11:38:35+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 103,
-      "hit_rate_pct": 79.6,
-      "avg_ret_pct": 3.17,
-      "avg_bench_pct": 1.99,
-      "avg_excess_pct": 1.18
+      "count": 102,
+      "hit_rate_pct": 79.4,
+      "avg_ret_pct": 3.18,
+      "avg_bench_pct": 1.95,
+      "avg_excess_pct": 1.24
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 103,
-    "hit_rate_5d_pct": 79.6,
-    "avg_ret_5d_pct": 3.17
+    "evaluated_5d": 102,
+    "hit_rate_5d_pct": 79.4,
+    "avg_ret_5d_pct": 3.18
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 69,
-      "hit_rate_5d_pct": 76.8,
-      "avg_ret_5d_pct": 2.17,
-      "avg_excess_5d_pct": -0.17
+      "count": 68,
+      "hit_rate_5d_pct": 76.5,
+      "avg_ret_5d_pct": 2.18,
+      "avg_excess_5d_pct": -0.11
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -479,6 +479,17 @@
       "market": "KR",
       "source": "buy_signal",
       "entry_price": 228000.0,
+      "score": 5,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "028050.KS",
+      "code": "028050",
+      "name": "삼성E&A",
+      "market": "KR",
+      "source": "buy_signal",
+      "entry_price": 69800.0,
       "score": 5,
       "origin": "live"
     },
@@ -3218,29 +3229,15 @@
       "ret_5d": 3.41,
       "bench_5d": 5.84,
       "excess_5d": -2.43
-    },
-    {
-      "date": "2026-12-16",
-      "ticker": "ABBV",
-      "code": "ABBV",
-      "name": "AbbVie",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 286.58,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": 1.45,
-      "bench_5d": 5.84,
-      "excess_5d": -4.39
     }
   ],
   "by_score": {
     "5": {
       "count": 102,
-      "evaluated_5d": 46,
-      "hit_rate_5d_pct": 71.7,
-      "avg_ret_5d_pct": 1.88,
-      "avg_excess_5d_pct": -0.52,
+      "evaluated_5d": 45,
+      "hit_rate_5d_pct": 71.1,
+      "avg_ret_5d_pct": 1.89,
+      "avg_excess_5d_pct": -0.44,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3468,6 +3465,15 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "028050": {
+      "name": "삼성E&A",
+      "market": "KR",
+      "count": 5,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "042660": {
       "name": "한화오션",
       "market": "KR",
@@ -3509,15 +3515,6 @@
       "market": "KR",
       "count": 4,
       "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "028050": {
-      "name": "삼성E&A",
-      "market": "KR",
-      "count": 4,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
