@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T14:38:42+09:00",
+  "generated_at": "2026-12-30T15:04:42+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-30T14:38:42+09:00",
-    "signals_generated_at": "2026-12-30T14:38:42+09:00"
+    "sim_generated_at": "2026-12-30T15:04:42+09:00",
+    "signals_generated_at": "2026-12-30T15:04:42+09:00"
   },
   "totals": {
-    "sim_total_krw": 10670250,
+    "sim_total_krw": 10651350,
     "cash_krw": 1802334,
     "cash_pct": 16.9,
     "stock_pct": 83.1,
@@ -14,29 +14,29 @@
   },
   "exposure": {
     "by_market": {
-      "US": 56.9,
-      "KR": 43.1
+      "US": 57.0,
+      "KR": 43.0
     },
     "by_currency": {
-      "KRW": 52.7,
-      "USD": 47.3
+      "KRW": 52.6,
+      "USD": 47.4
     },
     "by_sector": {
       "엔터": 22.3,
-      "건설": 20.8,
+      "건설": 20.7,
       "결제": 20.2,
       "헬스케어": 19.3,
-      "소비재": 17.4
+      "소비재": 17.5
     },
     "hhi_sector": 0.2013,
     "sector_top": "엔터"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 18.7,
+    "portfolio_annual_pct": 18.6,
     "positions": {
       "035900.KQ": 61.6,
-      "028050.KS": 68.4,
+      "028050.KS": 68.8,
       "V": 22.6,
       "ABT": 27.1,
       "MCD": 22.7
@@ -45,7 +45,7 @@
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 213405,
+    "budget_krw": 213027,
     "positions": [
       {
         "ticker": "035900.KQ",
@@ -60,11 +60,11 @@
       {
         "ticker": "028050.KS",
         "name": "삼성E&A",
-        "stop_price": 68015.0,
-        "stop_distance_pct": 0.56,
-        "allowed_shares": 554,
+        "stop_price": 61938.0,
+        "stop_distance_pct": 8.51,
+        "allowed_shares": 36,
         "shares": 27,
-        "diff_shares": 527,
+        "diff_shares": 9,
         "verdict": "room"
       },
       {
@@ -82,9 +82,9 @@
         "name": "Abbott",
         "stop_price": 105.24,
         "stop_distance_pct": 1.63,
-        "allowed_shares": 92,
+        "allowed_shares": 91,
         "shares": 12,
-        "diff_shares": 80,
+        "diff_shares": 79,
         "verdict": "room"
       },
       {
@@ -106,13 +106,13 @@
       "action": "확대",
       "current_pct": 16.9,
       "target_pct": 20.0,
-      "delta_krw": 331716,
+      "delta_krw": 327936,
       "text": "현금 16.9% → 20.0% (확대 33만원)"
     }
   ],
   "summary_lines": [
     "현금 16.9% · 미국 57% · 엔터 22%",
-    "포트폴리오 변동성 18.7%/년",
+    "포트폴리오 변동성 18.6%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []

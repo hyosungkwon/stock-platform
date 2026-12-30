@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-30T14:38:42+09:00",
+  "generated_at": "2026-12-30T15:04:42+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10670249,
+  "sim_total_krw": 10651349,
   "sim_cash_krw": 1802334,
-  "sim_stock_krw": 8867915,
-  "sim_pnl_krw": 670249,
-  "return_pct": 6.7,
+  "sim_stock_krw": 8849015,
+  "sim_pnl_krw": 651349,
+  "return_pct": 6.51,
   "cash_weight_pct": 16.9,
   "positions": [
     {
@@ -114,12 +114,12 @@
       "currency": "KRW",
       "shares": 27,
       "avg_price": 66200.0,
-      "current_price": 68400.0,
-      "eval_krw": 1846800,
-      "sim_pnl_krw": 59400,
-      "return_pct": 3.32,
+      "current_price": 67700.0,
+      "eval_krw": 1827900,
+      "sim_pnl_krw": 40500,
+      "return_pct": 2.27,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.3,
+      "weight_pct": 17.2,
       "peak_price": 73600.0,
       "entry_fee_krw": 268,
       "hold_days": 23
@@ -137,7 +137,7 @@
       "sim_pnl_krw": 72781,
       "return_pct": 4.25,
       "entry_date": "2026-12-15",
-      "weight_pct": 16.7,
+      "weight_pct": 16.8,
       "peak_price": 447.41,
       "entry_fee_krw": 255,
       "hold_days": 15
@@ -155,7 +155,7 @@
       "sim_pnl_krw": 15996,
       "return_pct": 0.94,
       "entry_date": "2026-12-24",
-      "weight_pct": 16.0,
+      "weight_pct": 16.1,
       "peak_price": 108.03,
       "entry_fee_krw": 254,
       "hold_days": 6
@@ -586,8 +586,8 @@
     },
     {
       "date": "2026-12-30",
-      "sim_total_krw": 10670249,
-      "return_pct": 6.7
+      "sim_total_krw": 10651349,
+      "return_pct": 6.51
     }
   ]
 }

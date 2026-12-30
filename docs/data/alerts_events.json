@@ -1,8 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T14:39:23+09:00",
+  "generated_at": "2026-12-30T15:04:55+09:00",
   "market_date": "2026-12-30",
   "events": [
+    {
+      "event_id": "2026-12-30:277810:SURGE",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "ticker": "277810.KQ",
+      "type": "surge",
+      "detected_at": "2026-12-30T15:04:55+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
+      "market_date": "2026-12-30",
+      "price": 556000,
+      "price_pct_1d": 3.15,
+      "metrics": {
+        "ma20": 545900.0,
+        "vol_ratio": 0.54,
+        "rsi": 55.56,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -1603,
+          "institution_net": -24425,
+          "foreign_5d_net": 40983,
+          "institution_5d_net": -52839
+        },
+        "news": [
+          {
+            "title": "레인보우로보틱스 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA3VnR4VDJNMWdlcWxqdTY3QXVlOE0xdFBjOEpHUW9SSmpXMENqREpmU3BmZTMxbm14N0dyYkRNMVdaZThpbFN2YWw0M0ZQdEhDODBnamNjeDRUeWRi?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "[레인보우로보틱스 주가전망] 와..로봇주 순환매 오려면 '이것' 반드시 확인되야합니다, 세력들 매집 끝났다! Pregnancy",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hOFM5enRxcDJPZ3lqWm5BaGRxWjNQMEZXcGNvWWQ3a0Rza2d4SzZ5a1hsSU1jOXBNZnRFWkl4LXZ0WnUtMC1jZFZPRjExRDNfNEJ2allHbXpSRlpl?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "[모닝 리포트] 에스피지, 레인보우로보틱스 수혜…\"목표주가 17만원\"",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMUxkZkNpNzBVUk9wYzg3RGstWDBwUGcwXzkzNGU5cWk0eGFQaGpFSXlCNUozTUNfY05tWGxEU2QwR1NOd3hGcFZWS2lhOEVaU2FRc2QyRlBISWlo?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-10"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "레인보우로보틱스(277810) +3.15% · 급등 — 종가 556,000원, 20일선 545,900원, 거래량 0.54배",
+          "전일(20261229) 외국인 -1,603주 · 기관 -24,425주 (5일 누적 외국인 +40,983주)",
+          "당일 공시 없음 · 뉴스: 레인보우로보틱스 주가 상승 중"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "bd8cc14b860f900f1005b237",
+        "generated_at": "2026-12-30T15:04:55+09:00"
+      }
+    },
     {
       "event_id": "2026-12-30:068270:SURGE",
       "code": "068270",
@@ -10,7 +70,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-30T14:08:48+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 231500,
       "price_pct_1d": 3.12,
@@ -70,7 +130,7 @@
       "ticker": "035420.KS",
       "type": "dart",
       "detected_at": "2026-12-30T12:38:54+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 157400,
       "price_pct_1d": -0.19,
@@ -140,7 +200,7 @@
       "ticker": "012450.KS",
       "type": "drop",
       "detected_at": "2026-12-30T10:08:37+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 749000,
       "price_pct_1d": -3.6,
@@ -200,7 +260,7 @@
       "ticker": "010120.KS",
       "type": "drop",
       "detected_at": "2026-12-30T10:08:37+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 157500,
       "price_pct_1d": -2.54,
@@ -260,7 +320,7 @@
       "ticker": "298040.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 2241000,
       "price_pct_1d": -2.69,
@@ -320,7 +380,7 @@
       "ticker": "277810.KQ",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 555000,
       "price_pct_1d": 2.97,
@@ -506,7 +566,7 @@
       "ticker": "005930.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 175400,
       "price_pct_1d": -3.15,
@@ -566,7 +626,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T14:39:23+09:00",
+      "last_seen_at": "2026-12-30T15:04:55+09:00",
       "market_date": "2026-12-30",
       "price": 1113000,
       "price_pct_1d": -3.8,
