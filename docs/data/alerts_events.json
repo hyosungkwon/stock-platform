@@ -1,8 +1,374 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T09:16:44+09:00",
+  "generated_at": "2026-12-30T09:40:57+09:00",
   "market_date": "2026-12-30",
   "events": [
+    {
+      "event_id": "2026-12-30:298040:DROP",
+      "code": "298040",
+      "name": "효성중공업",
+      "ticker": "298040.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 2241000,
+      "price_pct_1d": -2.69,
+      "metrics": {
+        "ma20": 2185000.0,
+        "vol_ratio": 0.05,
+        "rsi": 57.67,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": 16999,
+          "institution_net": 4956,
+          "foreign_5d_net": 18634,
+          "institution_5d_net": 2395
+        },
+        "news": [
+          {
+            "title": "목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTVpteEpjVnFocWdVZmFqQnhZZXYwUE0xQkk1M2IyUlFsd1M3TTZTYWJneThNaWtIWWllV0NPTnlMRjFiYzBTbVpOQ29UMTgwbkZ3b19hMWl5SUpGbXVyR3FJVnZrWVZyNkpEcXZpQ2FuZVJWUFRJelJJMG1KejNGWTdCbw?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-11-24"
+          },
+          {
+            "title": "효성중공업 주가 29,000원 하락 후 마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WbzlMQlFUdW00VS1tdHJNRmppdkJ1bHdhT3Q4Y2JRUEhrekwzZExucFhBNUdNN0hEdGJhVkwwWUxnU1lkQS1HanNESm5DSlE5RHF3Vnhjb3p3b243dGZ6OFhhbHRDRUZrVTN3VGtBMnNUS3M4?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[오늘의 주목주] '전력기기주 강세' 효성중공업 주가 13%대 올라, 코스피 '6거래일 연속 상승' 5510선 마감",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ybi1TTVJocVo0NENEcndIcUxkZUtpRU4ycG5YS3F0M25qQzQtSWJyaGE0VER0aHNHY2FZaGFEVU5xYlJLYll2MjZWeVJuYTFTYWNFanBfQVp5S2Exa0VDSXJaRHhVRWVpTGRUN3NENm1iSFk?oc=5",
+            "source": "비즈니스포스트",
+            "published": "2026-12-03"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "효성중공업(298040) -2.69% · 급락 — 종가 2,241,000원, 20일선 2,185,000원, 거래량 0.05배",
+          "전일(20261229) 외국인 +16,999주 · 기관 +4,956주 (5일 누적 외국인 +18,634주)",
+          "당일 공시 없음 · 뉴스: 목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "bbf895c300aed00b9f753dd6",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:277810:MA20_UP",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "ticker": "277810.KQ",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 555000,
+      "price_pct_1d": 2.97,
+      "metrics": {
+        "ma20": 545850.0,
+        "ma20_prev": 547300.0,
+        "prev_close": 539000,
+        "close": 555000,
+        "vol_ratio": 0.14,
+        "rsi": 55.37,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -1603,
+          "institution_net": -24425,
+          "foreign_5d_net": 40983,
+          "institution_5d_net": -52839
+        },
+        "news": [
+          {
+            "title": "[레인보우로보틱스 주가전망] 와..로봇주 순환매 오려면 '이것' 반드시 확인되야합니다, 세력들 매집 끝났다! Pregnancy",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hOFM5enRxcDJPZ3lqWm5BaGRxWjNQMEZXcGNvWWQ3a0Rza2d4SzZ5a1hsSU1jOXBNZnRFWkl4LXZ0WnUtMC1jZFZPRjExRDNfNEJ2allHbXpSRlpl?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "[모닝 리포트] 에스피지, 레인보우로보틱스 수혜…\"목표주가 17만원\"",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMUxkZkNpNzBVUk9wYzg3RGstWDBwUGcwXzkzNGU5cWk0eGFQaGpFSXlCNUozTUNfY05tWGxEU2QwR1NOd3hGcFZWS2lhOEVaU2FRc2QyRlBISWlo?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-10"
+          },
+          {
+            "title": "레인보우로보틱스 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAwX3I2elZ2WlpSUkVCdi1rbXJQUjFxMzA4a2F2VjU5a3FXc3doYzE4Zkgzc3hTU29hQmtCYUVQYmVSbVc4U0dYa3Bici05dng3QzdtNXhnc2pLQURtcC1LWXBDSTg1MkpBb3FPZUx6akFsY09N?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "레인보우로보틱스(277810) +2.97% · 20일선 상향 돌파 — 종가 555,000원, 20일선 545,850원, 거래량 0.14배",
+          "전일(20261229) 외국인 -1,603주 · 기관 -24,425주 (5일 누적 외국인 +40,983주)",
+          "당일 공시 없음 · 뉴스: [레인보우로보틱스 주가전망] 와..로봇주 순환매 오려면 '이것' 반드시 확인되야합니다, 세력들 매집 끝났다! Pregnancy"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "0d353d409cee2b249352e67e",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:042700:DROP",
+      "code": "042700",
+      "name": "한미반도체",
+      "ticker": "042700.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 159700,
+      "price_pct_1d": -2.56,
+      "metrics": {
+        "ma20": 169385.0,
+        "vol_ratio": 0.05,
+        "rsi": 41.87,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": 49355,
+          "institution_net": 16038,
+          "foreign_5d_net": -34248,
+          "institution_5d_net": -156308
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] 한미반도체, 외국인/기관 동시 순매수… 주가 +1.96%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zV1VLRmtXanY5QW0yRjRJUF9fRXBoaXF1R2h4OVNhZWxUVmcza0luVVkydFNGQWtaVzNkS0J6RDdkSjFiQkdWWl8zREczZG9pdzl4Rkc0S2stVWNP?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "[반도체 기업분석] 한미반도체 주가 전망, HBM4 이후에도 독점적 수익성을 유지할 수 있을까?",
+            "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPcmN1NE5hdkhKZkFic1hubDg5RUxPeVRBMHRRbi1sN2tmem5KODFKQXFiUGVXRmptZG1SQzVpRUQwX0JXT01teU94ZHNBMjN6bm53UmExcmxtaVlOMkR4dGtqeTc2TlBTeFlhT01nZ2pIcjFVMjZRa1BzbkhYcHFySjdZazRPb0EzZXVEZkNLTXRYQQ?oc=5",
+            "source": "네이버 프리미엄콘텐츠",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "한미반도체, 오너 이어 회사도 주식 산다",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBBcjRxdkZYYUoxRTVpbDhVQk5KS042NHh5TkdYc2I5aS13aHZ6NlZNdjBtVUhOc1hZVDBncFJnSWQwNFdCYTR5cmd3WHctTF9ZTDQxc1Q1ck0xbU96WHI3cXhldHNpZ3MtVmc?oc=5",
+            "source": "더스탁(The Stock)",
+            "published": "2026-12-11"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한미반도체 주가가 2026년 12월 30일 장중 159,700원(-2.56%)으로 하락하며 20일 이동평균선(169,385원)을 하회했습니다.",
+          "직전 거래일 외국인과 기관이 동시 순매수했으나 최근 5일간 외국인은 총 34,248주를 순매도한 상태입니다.",
+          "현재 이벤트 관련 주요 공시는 없으며 거래량 비율 0.05배, RSI 41.9를 나타내고 있습니다."
+        ],
+        "source": "llm",
+        "model": "gemini-3.6-flash",
+        "cache_key": "2714df00846ba59c5e2e6e4a",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:035420:MA20_UP",
+      "code": "035420",
+      "name": "NAVER",
+      "ticker": "035420.KS",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 158900,
+      "price_pct_1d": 0.76,
+      "metrics": {
+        "ma20": 158580.0,
+        "ma20_prev": 158865.0,
+        "prev_close": 157700,
+        "close": 158900,
+        "vol_ratio": 0.08,
+        "rsi": 43.91,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -44602,
+          "institution_net": 43521,
+          "foreign_5d_net": 30221,
+          "institution_5d_net": 196275
+        },
+        "news": [
+          {
+            "title": "NAVER 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE40V193bF9DZTVmSF9ENktYU1RrNmZ6bzZvZi1KTGZ2cmNQQW1DYjhtUTVyV0hIa3A0NUFOVm5pUHNGNzdJVHE1MnJfRWk3Z2IxNF9KVUhPT2dLS1BxcXBNYWFlMzlnVTl2Q2tCNUQ3RkU3bW9R?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] NAVER, 외국인 5일 연속 순매수행진... 주가 +2.30%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE45MEdwTnBJUlZabmxUbng4eW9xUTJWZlhDUEhVLXp3WTV5cWlGZ1FlVEFWang1NWgtOENTU3RyQU5CSi0xM2ZNcUJOZEFWOTNjaFpCY3dYdFdTckpy?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-24"
+          },
+          {
+            "title": "[NAVER 주가전망] 제발 '이 내용' 알고 투자하세요!! AI '버드' 출시와 물류 2조원 AI 사업까지.. 앞으로 이렇게 흘러갑니다! #네이버주가 #네이버전망 Xfinity Comcast",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1TWC1oTDZiVzAzQTVnSGN6dHBaSmtGUUd0UjRrV3dPaExydHNTV2NBWTl4dUN0T1F1RkZxX3J3M1pXQm5kcVVTQVVyc2tKcXZ2dzhuRmo3bi11N3A1?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-27"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "NAVER(035420) +0.76% · 20일선 상향 돌파 — 종가 158,900원, 20일선 158,580원, 거래량 0.08배",
+          "전일(20261229) 외국인 -44,602주 · 기관 +43,521주 (5일 누적 외국인 +30,221주)",
+          "당일 공시 없음 · 뉴스: NAVER 주가 상승 중"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "d7ac6d3f9cf3cfe234d9be97",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:005930:DROP",
+      "code": "005930",
+      "name": "삼성전자",
+      "ticker": "005930.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 175400,
+      "price_pct_1d": -3.15,
+      "metrics": {
+        "ma20": 182275.0,
+        "vol_ratio": 0.11,
+        "rsi": 44.17,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -2039941,
+          "institution_net": 141619,
+          "foreign_5d_net": -3462606,
+          "institution_5d_net": 8028048
+        },
+        "news": [
+          {
+            "title": "\"내년 700조 이익 전망에도\"…삼성전자 주가는 2028년이 변수",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB2Z05wWFlhNDB3N0tYMUZlTFJhb25WTEN1N3dQbnZTc2djRU5HYXlfZW85S0M1RjdCbFROekhFV1l4VXAzQlJwREhEOWxYcWM2M2JYRUlYZW1tMW9Ddlp2TNIBeEFVX3lxTE5CQk9MeWRsSjRNMWFqUWtvUHpYMzFZSTVQci1lTXlZT1p2cFJRcUZTYzB5cDNqTUUxeFBXOGVIWl9XRFI3NFh5X2pLM1lqTmItWnFPNGZWT25XNlJsaURIUUlmY1lZTkxaNU4wLW1iaFp5TXA5TEpGRQ?oc=5",
+            "source": "뉴시스",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "\"삼전 27만원·닉스 105만원\" 찬물 리포트…4분기 실적 꺾인다?",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZbXMybTBDX3hiajMtS2hVV0lGVVRINU5pTHpSSThITk1SZjl5SHhVbndsR0JZVmRVY1ROQmwtcEF1dGNxWTVoX1drOFgzY0FST29aUWtZdmdsekl5dl9tNw?oc=5",
+            "source": "아시아경제",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "삼성전자 주가 전망 27만원 vs. 69만원…엇갈리는 이유는?",
+            "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9STm9KNHJPVElFd1hCUTdCd2gzMkJyaWQ3R01HOEMwTC1YbTZwaWZ6TDRETWxtRXNtcGRqUks0Yk9SNlg3Z0cyR2d5WkRQUTdvYzN30gFYQVVfeXFMTnBvemZwdEpXZ1BjOXZTS0l5YXgtcUpNTHFvakFYOUQwbXVZV19vb1RlQXZPRmZNRkx3SUQwa29rOWFLQ1B6WlBlY0JZN1Bmak9vMG9LRWlfWA?oc=5",
+            "source": "SBS Biz",
+            "published": "2026-12-29"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "삼성전자(005930) -3.15% · 급락 — 종가 175,400원, 20일선 182,275원, 거래량 0.11배",
+          "전일(20261229) 외국인 -2,039,941주 · 기관 +141,619주 (5일 누적 외국인 -3,462,606주)",
+          "당일 공시 없음 · 뉴스: \"내년 700조 이익 전망에도\"…삼성전자 주가는 2028년이 변수"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "798b2f4027c8ccd725a53bdf",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-30:000660:DROP",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "ticker": "000660.KS",
+      "type": "drop",
+      "detected_at": "2026-12-30T09:40:57+09:00",
+      "last_seen_at": "2026-12-30T09:40:57+09:00",
+      "market_date": "2026-12-30",
+      "price": 1113000,
+      "price_pct_1d": -3.8,
+      "metrics": {
+        "ma20": 1210300.0,
+        "vol_ratio": 0.07,
+        "rsi": 37.87,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -293250,
+          "institution_net": -157210,
+          "foreign_5d_net": -180141,
+          "institution_5d_net": 930991
+        },
+        "news": [
+          {
+            "title": "삼성전자·SK하이닉스 주가 전망…코스피 배당락에 미국 쿠바 공습·반도체 규제 변수",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JMUJOSTlPek01VzRBMVlELXdJY2UyeVpSX2R1SjJqVkhUaXVoX0RIYUUxTExNbE1uQzduYVZpWEdDUVFvb1ZMUGNZSjRpR3drT2o3b1RKMnNtLVNGZlV0RnBiakxKT1pFeklOUXFfQ1BwQQ?oc=5",
+            "source": "톱스타뉴스",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "‘27만전자’냐 ‘69만전자’냐…증권가도 갈렸다",
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9Oak5KM3Mxc19Yb0I5VlJGQmFOTGt4R203UHdlamRxaTBxWXVBN0F1UWhQMGJpa2ZYN3diODFuU0lkN2pwem5BQU4xdmlwVnIzQlZpdQ?oc=5",
+            "source": "매일경제",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "NH證, SK스퀘어 목표가 228만→130만원 “하이닉스 주가 하락 영향”",
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zR2J0SVl0Sjg0V3g4c2FfbWJ3c29vOU50S2NTZWVZX0pWNkFRRENBYTdwUjJTcG5HNTVwZ3dzUm53cVYzUXlnc1gxMlRjQXM2VDZwMkZkdnd4Nmc?oc=5",
+            "source": "에너지경제신문",
+            "published": "2026-12-29"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "SK하이닉스(000660) -3.80% · 급락 — 종가 1,113,000원, 20일선 1,210,300원, 거래량 0.07배",
+          "전일(20261229) 외국인 -293,250주 · 기관 -157,210주 (5일 누적 외국인 -180,141주)",
+          "당일 공시 없음 · 뉴스: 삼성전자·SK하이닉스 주가 전망…코스피 배당락에 미국 쿠바 공습·반도체 규제 변수"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "8eb601039d41b05e74f6382b",
+        "generated_at": "2026-12-30T09:40:57+09:00"
+      }
+    },
     {
       "event_id": "2026-12-30:329180:SURGE",
       "code": "329180",
