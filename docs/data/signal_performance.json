@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T12:38:17+09:00",
+  "generated_at": "2026-12-30T13:08:25+09:00",
   "mode": "live",
   "horizons": [
     5,
@@ -13,11 +13,11 @@
   },
   "summary": {
     "5d": {
-      "count": 101,
-      "hit_rate_pct": 79.2,
-      "avg_ret_pct": 3.18,
-      "avg_bench_pct": 1.91,
-      "avg_excess_pct": 1.27
+      "count": 100,
+      "hit_rate_pct": 79.0,
+      "avg_ret_pct": 3.16,
+      "avg_bench_pct": 1.87,
+      "avg_excess_pct": 1.29
     },
     "10d": {
       "count": 0,
@@ -36,17 +36,17 @@
   },
   "live_summary": {
     "tracked": 240,
-    "evaluated_5d": 101,
-    "hit_rate_5d_pct": 79.2,
-    "avg_ret_5d_pct": 3.18
+    "evaluated_5d": 100,
+    "hit_rate_5d_pct": 79.0,
+    "avg_ret_5d_pct": 3.16
   },
   "by_source": {
     "buy_signal": {
       "label": "매수 신호 (≥5점)",
-      "count": 67,
-      "hit_rate_5d_pct": 76.1,
-      "avg_ret_5d_pct": 2.16,
-      "avg_excess_5d_pct": -0.07
+      "count": 66,
+      "hit_rate_5d_pct": 75.8,
+      "avg_ret_5d_pct": 2.12,
+      "avg_excess_5d_pct": -0.06
     },
     "buyline_hit": {
       "label": "매수선 도달",
@@ -556,6 +556,17 @@
       "market": "KR",
       "source": "buyline_hit",
       "entry_price": 74100.0,
+      "score": 1,
+      "origin": "live"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "035420.KS",
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "source": "buyline_hit",
+      "entry_price": 155400.0,
       "score": 1,
       "origin": "live"
     },
@@ -3212,29 +3223,15 @@
       "ret_5d": 5.44,
       "bench_5d": 5.84,
       "excess_5d": -0.4
-    },
-    {
-      "date": "2026-12-16",
-      "ticker": "CMCSA",
-      "code": "CMCSA",
-      "name": "Comcast",
-      "market": "US",
-      "source": "buy_signal",
-      "entry_price": 25.79,
-      "score": 5,
-      "origin": "live",
-      "ret_5d": 5.08,
-      "bench_5d": 5.84,
-      "excess_5d": -0.76
     }
   ],
   "by_score": {
     "5": {
-      "count": 101,
-      "evaluated_5d": 44,
-      "hit_rate_5d_pct": 70.5,
-      "avg_ret_5d_pct": 1.85,
-      "avg_excess_5d_pct": -0.39,
+      "count": 100,
+      "evaluated_5d": 43,
+      "hit_rate_5d_pct": 69.8,
+      "avg_ret_5d_pct": 1.78,
+      "avg_excess_5d_pct": -0.38,
       "evaluated_10d": 0,
       "hit_rate_10d_pct": null,
       "avg_ret_10d_pct": null,
@@ -3426,15 +3423,6 @@
       "avg_ret_5d_pct": -4.28,
       "grade": "C"
     },
-    "CMCSA": {
-      "name": "Comcast",
-      "market": "US",
-      "count": 5,
-      "evaluated_5d": 4,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
     "MCD": {
       "name": "McDonald's",
       "market": "US",
@@ -3516,6 +3504,24 @@
       "avg_ret_5d_pct": null,
       "grade": null
     },
+    "CMCSA": {
+      "name": "Comcast",
+      "market": "US",
+      "count": 4,
+      "evaluated_5d": 3,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
+    "035420": {
+      "name": "NAVER",
+      "market": "KR",
+      "count": 4,
+      "evaluated_5d": 2,
+      "hit_rate_5d_pct": null,
+      "avg_ret_5d_pct": null,
+      "grade": null
+    },
     "010120": {
       "name": "LS ELECTRIC",
       "market": "KR",
@@ -3575,15 +3581,6 @@
       "market": "US",
       "count": 3,
       "evaluated_5d": 3,
-      "hit_rate_5d_pct": null,
-      "avg_ret_5d_pct": null,
-      "grade": null
-    },
-    "035420": {
-      "name": "NAVER",
-      "market": "KR",
-      "count": 3,
-      "evaluated_5d": 2,
       "hit_rate_5d_pct": null,
       "avg_ret_5d_pct": null,
       "grade": null
