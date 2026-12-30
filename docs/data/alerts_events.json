@@ -1,8 +1,492 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T15:39:05+09:00",
-  "market_date": "2026-12-30",
+  "generated_at": "2026-12-31T07:15:45+09:00",
+  "market_date": "2026-12-31",
   "events": [
+    {
+      "event_id": "2026-12-31:298040:DROP",
+      "code": "298040",
+      "name": "효성중공업",
+      "ticker": "298040.KS",
+      "type": "drop",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 2231000,
+      "price_pct_1d": -3.13,
+      "metrics": {
+        "ma20": 2184500.0,
+        "vol_ratio": 0.53,
+        "rsi": 56.83,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -2408,
+          "institution_net": -4302,
+          "foreign_5d_net": 14352,
+          "institution_5d_net": -61
+        },
+        "news": [
+          {
+            "title": "목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개",
+            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTVpteEpjVnFocWdVZmFqQnhZZXYwUE0xQkk1M2IyUlFsd1M3TTZTYWJneThNaWtIWWllV0NPTnlMRjFiYzBTbVpOQ29UMTgwbkZ3b19hMWl5SUpGbXVyR3FJVnZrWVZyNkpEcXZpQ2FuZVJWUFRJelJJMG1KejNGWTdCbw?oc=5",
+            "source": "인베스트조선",
+            "published": "2026-11-24"
+          },
+          {
+            "title": "효성중공업 주가 29,000원 하락 후 마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1WbzlMQlFUdW00VS1tdHJNRmppdkJ1bHdhT3Q4Y2JRUEhrekwzZExucFhBNUdNN0hEdGJhVkwwWUxnU1lkQS1HanNESm5DSlE5RHF3Vnhjb3p3b243dGZ6OFhhbHRDRUZrVTN3VGtBMnNUS3M4?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[오늘의 주목주] '전력기기주 강세' 효성중공업 주가 13%대 올라, 코스피 '6거래일 연속 상승' 5510선 마감",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ybi1TTVJocVo0NENEcndIcUxkZUtpRU4ycG5YS3F0M25qQzQtSWJyaGE0VER0aHNHY2FZaGFEVU5xYlJLYll2MjZWeVJuYTFTYWNFanBfQVp5S2Exa0VDSXJaRHhVRWVpTGRUN3NENm1iSFk?oc=5",
+            "source": "비즈니스포스트",
+            "published": "2026-12-03"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "효성중공업(298040) -3.13% · 급락 — 종가 2,231,000원, 20일선 2,184,500원, 거래량 0.53배",
+          "전일(20261230) 외국인 -2,408주 · 기관 -4,302주 (5일 누적 외국인 +14,352주)",
+          "당일 공시 없음 · 뉴스: 목표가 낮춰도 주가는 한참 아래…효성중공업·HD현대일렉 저평가론 고개"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "d409740535b886ba684a2fa6",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:277810:MA20_UP",
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "ticker": "277810.KQ",
+      "type": "ma20_cross_up",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 555000,
+      "price_pct_1d": 2.97,
+      "metrics": {
+        "ma20": 545850.0,
+        "ma20_prev": 547300.0,
+        "prev_close": 539000,
+        "close": 555000,
+        "vol_ratio": 0.69,
+        "rsi": 55.37,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": 11255,
+          "institution_net": 6695,
+          "foreign_5d_net": 44661,
+          "institution_5d_net": -11127
+        },
+        "news": [
+          {
+            "title": "[레인보우로보틱스 주가전망] 와..로봇주 순환매 오려면 '이것' 반드시 확인되야합니다, 세력들 매집 끝났다! Pregnancy",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hOFM5enRxcDJPZ3lqWm5BaGRxWjNQMEZXcGNvWWQ3a0Rza2d4SzZ5a1hsSU1jOXBNZnRFWkl4LXZ0WnUtMC1jZFZPRjExRDNfNEJ2allHbXpSRlpl?oc=5",
+            "source": "Fathom Journal",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "레인보우로보틱스 주가 상승 중",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA3VnR4VDJNMWdlcWxqdTY3QXVlOE0xdFBjOEpHUW9SSmpXMENqREpmU3BmZTMxbm14N0dyYkRNMVdaZThpbFN2YWw0M0ZQdEhDODBnamNjeDRUeWRi?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "[모닝 리포트] 에스피지, 레인보우로보틱스 수혜…\"목표주가 17만원\"",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9vMUxkZkNpNzBVUk9wYzg3RGstWDBwUGcwXzkzNGU5cWk0eGFQaGpFSXlCNUozTUNfY05tWGxEU2QwR1NOd3hGcFZWS2lhOEVaU2FRc2QyRlBISWlo?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-10"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "레인보우로보틱스(277810) +2.97% · 20일선 상향 돌파 — 종가 555,000원, 20일선 545,850원, 거래량 0.69배",
+          "전일(20261230) 외국인 +11,255주 · 기관 +6,695주 (5일 누적 외국인 +44,661주)",
+          "당일 공시 없음 · 뉴스: [레인보우로보틱스 주가전망] 와..로봇주 순환매 오려면 '이것' 반드시 확인되야합니다, 세력들 매집 끝났다! Pregnancy"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "7295592113277cdc76244d1e",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:068270:VOL_SURGE",
+      "code": "068270",
+      "name": "셀트리온",
+      "ticker": "068270.KS",
+      "type": "vol_surge",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 232500,
+      "price_pct_1d": 3.56,
+      "metrics": {
+        "ma20": 218175.0,
+        "vol_ratio": 1.5,
+        "vol_surge": true,
+        "rsi": 57.78,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -15061,
+          "institution_net": 212559,
+          "foreign_5d_net": 263486,
+          "institution_5d_net": 498367
+        },
+        "news": [
+          {
+            "title": "체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LOFZEamI3cmlfN19ucy01Ui1VWTctTjFyRENNN2lmNG5xMmszbjAyd0paeEJKRjhHOWdkQk5SajQ0aTJXaGlPcGVHV25YYlNvNENTSkNtc0ZNb0hYTFlOaTlvVlRmVGg0QUVpX0JzdHc?oc=5",
+            "source": "연합인포맥스",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "[장중수급포착] 셀트리온, 외국인/기관 동시 순매수… 주가 +5.66%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRlliaXRzRXFRS0FJY2JVY2ZzRU5QMWJOeEMxY1d2WmQ1aWRNVHFBNTlHN3RJSVdMelVoOVBUSXU0eTc4cHEwcDJKdGNTQ3VoQlRzYmRnZE9MckEy?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "셀트리온 주가 8,000원 상승 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBCWFJyR2xHazNTNVMxQldqVG5MaE44YVlJWUdBTThtaEM5OUdPcUtHNHhjXzFGeVF6RnNhRWp4MEhleVFHaktRcWJ6aEMyRjhhZmxIeDFLYWdoS25XZkEtWWtmTmF5ZWVLZHdOVThKREpVWEVt?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "셀트리온(068270) +3.56% · 거래량 급증 — 종가 232,500원, 20일선 218,175원, 거래량 1.50배",
+          "전일(20261230) 외국인 -15,061주 · 기관 +212,559주 (5일 누적 외국인 +263,486주)",
+          "당일 공시 없음 · 뉴스: 체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "90a09d626ce16ffe30dad8b2",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:068270:SURGE",
+      "code": "068270",
+      "name": "셀트리온",
+      "ticker": "068270.KS",
+      "type": "surge",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 232500,
+      "price_pct_1d": 3.56,
+      "metrics": {
+        "ma20": 218175.0,
+        "vol_ratio": 1.5,
+        "rsi": 57.78,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -15061,
+          "institution_net": 212559,
+          "foreign_5d_net": 263486,
+          "institution_5d_net": 498367
+        },
+        "news": [
+          {
+            "title": "체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LOFZEamI3cmlfN19ucy01Ui1VWTctTjFyRENNN2lmNG5xMmszbjAyd0paeEJKRjhHOWdkQk5SajQ0aTJXaGlPcGVHV25YYlNvNENTSkNtc0ZNb0hYTFlOaTlvVlRmVGg0QUVpX0JzdHc?oc=5",
+            "source": "연합인포맥스",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "[장중수급포착] 셀트리온, 외국인/기관 동시 순매수… 주가 +5.66%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRlliaXRzRXFRS0FJY2JVY2ZzRU5QMWJOeEMxY1d2WmQ1aWRNVHFBNTlHN3RJSVdMelVoOVBUSXU0eTc4cHEwcDJKdGNTQ3VoQlRzYmRnZE9MckEy?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "셀트리온 주가 8,000원 상승 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBCWFJyR2xHazNTNVMxQldqVG5MaE44YVlJWUdBTThtaEM5OUdPcUtHNHhjXzFGeVF6RnNhRWp4MEhleVFHaktRcWJ6aEMyRjhhZmxIeDFLYWdoS25XZkEtWWtmTmF5ZWVLZHdOVThKREpVWEVt?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "셀트리온(068270) +3.56% · 급등 — 종가 232,500원, 20일선 218,175원, 거래량 1.50배",
+          "전일(20261230) 외국인 -15,061주 · 기관 +212,559주 (5일 누적 외국인 +263,486주)",
+          "당일 공시 없음 · 뉴스: 체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "ef6e8294b4fb52d9b9aa47d8",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:012450:DROP",
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "ticker": "012450.KS",
+      "type": "drop",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 752000,
+      "price_pct_1d": -3.22,
+      "metrics": {
+        "ma20": 709350.0,
+        "vol_ratio": 0.66,
+        "rsi": 56.21,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -3741,
+          "institution_net": -1057,
+          "foreign_5d_net": 2780,
+          "institution_5d_net": 37218
+        },
+        "news": [
+          {
+            "title": "한화에어로스페이스 주가 25,000원 하락 후 장마감",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HM2EteTNwOXZDSll5T2JjdWdzMmxnNVZHQXVzS0dhZHBUOGduVDhJcnRMZGdJWUthM3FsZURiVC1MWUNnNnh5eThMR1hsNUpqU09fR3JjeWd0UDl3M3Nja0s0cEJMdFJqVmRjbHgya0o5azg3?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "165만원 넘던 한화에어로 70만원대로 추락…증권가가 아직 포기하지 못한 ‘35조원’",
+            "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00UVZIWXBkWGpVV3NvZkZLSFNyR21aaGdVaXdlNnBOT3dXZGt2eXl5Xzh3T1JSWGpMWkpJT2lLc0F2Y2dqemtJTDlPY0VtMTZqMkgyNkxjeVBNWGluSjQ1bnhiNG41eS1xNnRPRg?oc=5",
+            "source": "데일리25",
+            "published": "2026-12-27"
+          },
+          {
+            "title": "한화에어로스페이스, 최근 주가는 저점 다지는 중...우주항공 사업도 경쟁력 키워",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE92TkUtUkM4dkZWOXZkX3MxS0U3RDV3TGgwOVQtVjZWdmFkWEQzTldBd1JNVFZDN3lraUlTRkhFaHctWlFxNTFBUVJpUEV5M3VjLWNBUUFKWFVDUmljQTdTbg?oc=5",
+            "source": "증권일보",
+            "published": "2026-12-29"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "한화에어로스페이스 주가가 25,000원 하락한 752,000원(-3.22%)을 기록하며 급락했습니다.",
+          "수급 측면에서는 12월 30일 기준 외국인이 3,741주, 기관이 1,057주를 각각 순매도했습니다.",
+          "별도의 공시는 없는 상태이며, 거래량비는 0.66배, RSI는 56.2를 기록하고 있습니다."
+        ],
+        "source": "llm",
+        "model": "gemini-3.6-flash",
+        "cache_key": "e2ede91d4cdec0532d858b4e",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:010120:DROP",
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "ticker": "010120.KS",
+      "type": "drop",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 156600,
+      "price_pct_1d": -3.09,
+      "metrics": {
+        "ma20": 153600.0,
+        "vol_ratio": 0.52,
+        "rsi": 53.91,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -31846,
+          "institution_net": -77210,
+          "foreign_5d_net": 76682,
+          "institution_5d_net": 116667
+        },
+        "news": [
+          {
+            "title": "[장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +2.08%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9NY0pjV0U4MmphVFBqT1JnbzlVVVZwcml2N2RwZWNFMXR4emIyVG5nRXpSaFFGNHM3Y01BdWxSWjl3VEpOUkZJUHhjSnRCUHcxbWxmUWk5SnZ4VUY0?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-23"
+          },
+          {
+            "title": "[금융트렌드] 올 2분기 최고가 찍고 내려온 LS 주가...12월 ‘반등’ 이유는",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1rOHFDdXFSVTBGbUl3VlJ4bDJTcWdhelZ3cXctdEo4bWprOUVPaTh6VFJDMl9jbGplQ3ZiR1VqTnRXWDdCYVhLMVB4SjNmRUhIbWVNendTU2R3eVVlYm5PNFNRUEY1OXfSAWtBVV95cUxNaHpTUVhXUmdpSEl4YUZZTFZUbEFraVN3aXJ4MTRFcGstNnNqSHota19haUYxUXptY3FVWUlwNDIzajBXZW5ZMW8zZUpaWC1EdXhIMmprX19ZNHdvQ3JIYi1wRTVHeFNMREdRVQ?oc=5",
+            "source": "핸드메이커",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "LS일렉트릭 깜짝실적 냈는데…목표주가는 하향 왜? [종목+]",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iYW5qZ1N3aHM3c0RabkQxM1BZZUpHd2tjWk9BcjJWYl9LM2JXOHRLbzRiOXE3aU9lQ2UxbHRRVmh3azE2dUdEeWpsTFVGQkc1aHlKbnpTQmFrQQ?oc=5",
+            "source": "한국경제",
+            "published": "2026-10-22"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "LS ELECTRIC(010120) -3.09% · 급락 — 종가 156,600원, 20일선 153,600원, 거래량 0.52배",
+          "전일(20261230) 외국인 -31,846주 · 기관 -77,210주 (5일 누적 외국인 +76,682주)",
+          "당일 공시 없음 · 뉴스: [장중수급포착] LS ELECTRIC, 외국인/기관 동시 순매수… 주가 +2.08%"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "9695a1e6369f8794b2117cc9",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:005930:DROP",
+      "code": "005930",
+      "name": "삼성전자",
+      "ticker": "005930.KS",
+      "type": "drop",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 176100,
+      "price_pct_1d": -2.76,
+      "metrics": {
+        "ma20": 182310.0,
+        "vol_ratio": 0.66,
+        "rsi": 44.69,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -1585456,
+          "institution_net": -2453812,
+          "foreign_5d_net": -2620619,
+          "institution_5d_net": 5296869
+        },
+        "news": [
+          {
+            "title": "삼성전자 올해 반토막 났는데…\"지금이 매수 타이밍\" 외쳤다",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1IeHhsQTBHWUlGR3FOMk81VkhwV1puUGN3VUw1MnRFVzRxZi1ubjdNNFg4TDlkTlNSWWRNVlg1cWpVRkJNeC1GbzVVLXpGMkFES2dORWVSQi1Xdw?oc=5",
+            "source": "한국경제",
+            "published": "2026-12-29"
+          },
+          {
+            "title": "“역대급 실적이면 뭐하나”…삼성전자, 26년 만에 최악의 ‘분기 성적표’ [머니+]",
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE04Z2o0Q1U5OENmdTRzWG9ueEVXb3ZYQnBMaVo2VHdPN0p6Z3NLSUpNTkhyRWJlTlZENzlfTklPcVFEZEZBaDM1MW5zRjNWMmxSaHlPRXB5SWtRN0pPanE0RlBxNA?oc=5",
+            "source": "에너지경제신문",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "삼성전자 주가 전망 2026: 증권가 목표주가 23만 ~ 60만 원, 시각차가 벌어진 이유",
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEZBaDJhYU1lSV81ZHpzQVhwS3kzUFFSZV9WS1hqdzdQYWc0NU9aVDFsV1Rwb0h4aVBldG90UHRxX2lqNDJJR2YwYnhweHAzZ05NMkxYaHZMSk9WVnJWakhuWFZMdC1VbVhPdHZpb2UwVzlua00yTE13ZTVYeDc0allkWVNXaGZEdWxPeEhn?oc=5",
+            "source": "Mitrade",
+            "published": "2026-12-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "삼성전자(005930) -2.76% · 급락 — 종가 176,100원, 20일선 182,310원, 거래량 0.66배",
+          "전일(20261230) 외국인 -1,585,456주 · 기관 -2,453,812주 (5일 누적 외국인 -2,620,619주)",
+          "당일 공시 없음 · 뉴스: 삼성전자 올해 반토막 났는데…\"지금이 매수 타이밍\" 외쳤다"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "79bd665d036179a704b53e7f",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
+    {
+      "event_id": "2026-12-31:000660:DROP",
+      "code": "000660",
+      "name": "SK하이닉스",
+      "ticker": "000660.KS",
+      "type": "drop",
+      "detected_at": "2026-12-31T07:15:45+09:00",
+      "last_seen_at": "2026-12-31T07:15:45+09:00",
+      "market_date": "2026-12-31",
+      "price": 1124000,
+      "price_pct_1d": -2.85,
+      "metrics": {
+        "ma20": 1210850.0,
+        "vol_ratio": 0.53,
+        "rsi": 38.76,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": 4773,
+          "institution_net": -389780,
+          "foreign_5d_net": 81246,
+          "institution_5d_net": 588444
+        },
+        "news": [
+          {
+            "title": "삼성전자 -29%, 하이닉스 -37%…목표주가 확 떨어뜨렸다 [오늘 나온 보고서]",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1yZGFNZEF3VWNMdHExaEo0TWxfZTVUbDdFZFM0Z3RwOTVCd1R0WGNEOV9BeGd1M1FSQ003MWR5a2cyMVZDdnBQd0lDNnZyZV9nbkE?oc=5",
+            "source": "매일경제 마켓",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "“역대급 실적이면 뭐하나”…삼성전자, 26년 만에 최악의 ‘분기 성적표’ [머니+]",
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE04Z2o0Q1U5OENmdTRzWG9ueEVXb3ZYQnBMaVo2VHdPN0p6Z3NLSUpNTkhyRWJlTlZENzlfTklPcVFEZEZBaDM1MW5zRjNWMmxSaHlPRXB5SWtRN0pPanE0RlBxNA?oc=5",
+            "source": "에너지경제신문",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "ASML, SK하이닉스서 69억달러 규모 노광장비 수주...양사 주가↑",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1faU5GNEQ3cGl0QUhsMmtpQVNYeXZ0UTY4cU9rNkVsZldYZ2JzaVByakRUQWpqYmxyMFZaM2lPeDZ3b0lqcHRVZXF3YU9sdjdZWWVFNzlUQ0NlLVllb3BYaFUySFQ0U3VlTzBabkFSZzhQYmc?oc=5",
+            "source": "마켓인",
+            "published": "2026-12-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "SK하이닉스(000660) -2.85% · 급락 — 종가 1,124,000원, 20일선 1,210,850원, 거래량 0.53배",
+          "전일(20261230) 외국인 +4,773주 · 기관 -389,780주 (5일 누적 외국인 +81,246주)",
+          "당일 공시 없음 · 뉴스: 삼성전자 -29%, 하이닉스 -37%…목표주가 확 떨어뜨렸다 [오늘 나온 보고서]"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "1d28082b16abc8d3fa6c7645",
+        "generated_at": "2026-12-31T07:15:45+09:00"
+      }
+    },
     {
       "event_id": "2026-12-30:277810:SURGE",
       "code": "277810",
@@ -3854,443 +4338,6 @@
         "model": "rule",
         "cache_key": "9570b13fd884ddc79c3be39f",
         "generated_at": "2026-12-28T10:09:30+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:012330:DROP",
-      "code": "012330",
-      "name": "현대모비스",
-      "ticker": "012330.KS",
-      "type": "drop",
-      "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T10:09:30+09:00",
-      "market_date": "2026-12-28",
-      "price": 446000,
-      "price_pct_1d": -3.15,
-      "metrics": {
-        "ma20": 388325.0,
-        "vol_ratio": 0.24,
-        "rsi": 79.43,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": -60045,
-          "institution_net": 125670,
-          "foreign_5d_net": -269469,
-          "institution_5d_net": 721355
-        },
-        "news": [
-          {
-            "title": "[장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xdDlBODhyeWp2MFhzN2hVeW5Dd3VNTV9BT1pGemN4R2VVb3hqNmhsRV9kTGYxOU5ZWGtRZHFMQU5aWEVQQlBDZl9DZUYtQU1FallsOG43elAycDRn?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-24"
-          },
-          {
-            "title": "[현대모비스 주가 전망] 신고가 727,000원에서 -20.22% 큰 갭 4일 만에 폭락 자율주행 SDV 미래 모빌리티 #현대모비스주가전망 #현대모비스목표가 #현대모비스 Cycling",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBiNjNSQU5YMElScjB0SDZVeEVNNlBEenVZVGd4TmlTci1MQW5VRWNNc1VmaVk0RjZxcXA0Ml8ydHBEODI2YXJITHFhUkRDbEE0NWs2WE5xdVVETXJy?oc=5",
-            "source": "Fathom Journal",
-            "published": "2026-12-27"
-          },
-          {
-            "title": "1조6000억원 주식매수청구 폭탄에도 밀어붙였다…현대모비스의 승부수",
-            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xRk1uaFRzc193Q2xaN2JqMlhsdDFTbXEwQzRzdDVWVlJ0c1R5VnVCSmNjRnRCSnNseEdWVDlfZFBxelp3cHE5b1kwY3lnZjNXaExaMlF2cWxGTlRPRFJOcmdWbU5fZnNvR0tkdjZNZHFkYXPSAXdBVV95cUxQS01YWU9rVU1iaWhfNzE3andBZWMwT1VQMzhfTFBuMGJEeXFYUDBzS0Z0YXcyckRqQXlGVXlWNUdaWUVOU3JvQ2xWQ3lGVTNEZmkwT2NGVW9WQmhOTUhsQXVVb0dMWjhBcmctanZXY3ptOHMyNEE4NA?oc=5",
-            "source": "핀포인트뉴스",
-            "published": "2026-12-28"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "현대모비스(012330) -3.15% · 급락 — 종가 446,000원, 20일선 388,325원, 거래량 0.24배",
-          "전일(20261224) 외국인 -60,045주 · 기관 +125,670주 (5일 누적 외국인 -269,469주)",
-          "당일 공시 없음 · 뉴스: [장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "717f7eebd6fdc39e9dffe732",
-        "generated_at": "2026-12-28T10:09:30+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:035720:MA20_DOWN",
-      "code": "035720",
-      "name": "카카오",
-      "ticker": "035720.KS",
-      "type": "ma20_cross_down",
-      "detected_at": "2026-12-28T09:41:29+09:00",
-      "last_seen_at": "2026-12-28T15:06:38+09:00",
-      "market_date": "2026-12-28",
-      "price": 30750,
-      "price_pct_1d": -0.49,
-      "metrics": {
-        "ma20": 30782.0,
-        "ma20_prev": 30797.5,
-        "prev_close": 30900,
-        "close": 30750,
-        "vol_ratio": 0.08,
-        "rsi": 49.47,
-        "surgePct": 3.0,
-        "dropPct": -3.0
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": 137933,
-          "institution_net": 79016,
-          "foreign_5d_net": 922476,
-          "institution_5d_net": 433486
-        },
-        "news": [
-          {
-            "title": "카카오 주가 17만원→3만원…김범수, 요즘 사석서 꺼내는 말",
-            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4b203NGE1Zmh3c2tNTWQyOC1IM3V5NHhBY25LYTV0OWpOdURmek9XSnNwR0MwVXJRaG5iWnUzSU1HMER3M09NaDljQnBia2Ryb0d1NmZ3?oc=5",
-            "source": "중앙일보",
-            "published": "2026-11-29"
-          },
-          {
-            "title": "[장중수급포착] 카카오, 외국인 5일 연속 순매수행진... 주가 +1.95%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1taFFXRmYzOWZDSklRMjV2RDF3dXNDaFYzQngxUUpUaE0yQkd1a1JYd1JpTU9kaEVVZnN4amdMV19QWkwzRC1SX0FZZkVqUlRpS0tLbWxRR3E5Ymxu?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-24"
-          },
-          {
-            "title": "몸값 높일 카드라더니 주가만 하락…정신아의 카카오 인적분할 난항",
-            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CRk9ZWEEwbTVaRFF2ZElqMzV0RWtfaV9RMVZhZm00cU1sM3h0ZmxXcHJ2ZEtvV203NHQtMlBHWUU0UmE1STJhT21qdF9zRGV6MWs2b0gwd1FGLVNWdzNxM1lncWpEdw?oc=5",
-            "source": "일요신문",
-            "published": "2026-12-24"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "2026년 12월 28일 기준 카카오 주가는 30,750원(-0.49%)으로 20일 이동평균선(30,782원)을 하향 돌파했습니다.",
-          "별도 공시는 없었으나, 인적분할 난항 및 주가 하락 우려 등 관련 뉴스 헤드라인이 보도된 바 있습니다.",
-          "12월 24일 수급은 외국인(+137,933주)과 기관(+79,016주)이 동반 순매수했고 외국인은 5일 연속 순매수를 기록했습니다."
-        ],
-        "source": "llm",
-        "model": "gemini-3.6-flash",
-        "cache_key": "185af08228707bea81636d52",
-        "generated_at": "2026-12-28T09:41:29+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:064350:DART:20261228800027",
-      "code": "064350",
-      "name": "현대로템",
-      "ticker": "064350.KS",
-      "type": "dart",
-      "detected_at": "2026-12-28T09:08:29+09:00",
-      "last_seen_at": "2026-12-28T15:38:57+09:00",
-      "market_date": "2026-12-28",
-      "price": 73000,
-      "price_pct_1d": 0.14,
-      "metrics": {
-        "disclosure_count": 1,
-        "ma20": 69280.0,
-        "vol_ratio": 0.67,
-        "rsi": 61.21,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [
-          {
-            "rcept_no": "20261228800027",
-            "report_nm": "단일판매ㆍ공급계약체결",
-            "rcept_dt": "20261228",
-            "flr_nm": "현대로템",
-            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800027",
-            "rm": "유"
-          }
-        ],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": -3943,
-          "institution_net": 20623,
-          "foreign_5d_net": -240925,
-          "institution_5d_net": 220137
-        },
-        "news": [
-          {
-            "title": "현대로템 주가 상승 중",
-            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBfSnhPRzFpd0VleFNld1c2bmo1YTR3ZzJOV0ZRbHZTVmR6N2NhTUVDREtha2FKdDdGdGNISnhzZDd2NFFDYlItc29OOTdTYnNPTkstdFNkQjNFWDlOX0NFRzUyUVN1QXhZOXg3dnRvVVk3cGNl?oc=5",
-            "source": "아시아뉴스통신",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "[장중수급포착] 현대로템, 외국인/기관 동시 순매수… 주가 +10.54%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYeDZuUk0yVi10OGMtc19Ca1h6eEQtdEt6STlEV0dqTDg4MktzREowTlFRaWpkZGl4ZjFlaVdSWDJnMGFyeUNXSktNWmtpSWZXanNfVVVELVpaZVFx?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-03"
-          },
-          {
-            "title": "“수주시점 아직 불확실”…한투, 현대로템 목표주가 29% 낮췄다",
-            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oNG92bi03SmtKZHpVVUd5al8yOXY5N1VyM0hvX3c4MVVDYjZBTmVSYkg5elk2bU11VmUwZFdGYWlOUEg0TnJsNzJWbzJRM0c0a3c?oc=5",
-            "source": "매일경제 마켓",
-            "published": "2026-10-13"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "현대로템(064350) +0.14% · 공시 — 종가 73,000원, 20일선 69,280원, 거래량 0.67배",
-          "전일(20261224) 외국인 -3,943주 · 기관 +20,623주 (5일 누적 외국인 -240,925주)",
-          "공시: 단일판매ㆍ공급계약체결 (20261228)"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "597149aeaeea735ccadef5f7",
-        "generated_at": "2026-12-28T09:08:29+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:035720:MA20_UP",
-      "code": "035720",
-      "name": "카카오",
-      "ticker": "035720.KS",
-      "type": "ma20_cross_up",
-      "detected_at": "2026-12-28T07:13:28+09:00",
-      "last_seen_at": "2026-12-28T09:16:16+09:00",
-      "market_date": "2026-12-28",
-      "price": 30900,
-      "price_pct_1d": 0.65,
-      "metrics": {
-        "ma20": 30798.0,
-        "ma20_prev": 30762.5,
-        "prev_close": 30700,
-        "close": 30900,
-        "vol_ratio": 0.63,
-        "rsi": 52.33,
-        "surgePct": 3.0,
-        "dropPct": -3.0
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": 137933,
-          "institution_net": 79016,
-          "foreign_5d_net": 922476,
-          "institution_5d_net": 433486
-        },
-        "news": [
-          {
-            "title": "카카오 주가 17만원→3만원…김범수, 요즘 사석서 꺼내는 말",
-            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA4b203NGE1Zmh3c2tNTWQyOC1IM3V5NHhBY25LYTV0OWpOdURmek9XSnNwR0MwVXJRaG5iWnUzSU1HMER3M09NaDljQnBia2Ryb0d1NmZ3?oc=5",
-            "source": "중앙일보",
-            "published": "2026-11-29"
-          },
-          {
-            "title": "[장중수급포착] 카카오, 외국인 5일 연속 순매수행진... 주가 +1.95%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1taFFXRmYzOWZDSklRMjV2RDF3dXNDaFYzQngxUUpUaE0yQkd1a1JYd1JpTU9kaEVVZnN4amdMV19QWkwzRC1SX0FZZkVqUlRpS0tLbWxRR3E5Ymxu?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-24"
-          },
-          {
-            "title": "몸값 높일 카드라더니 주가만 하락…정신아의 카카오 인적분할 난항",
-            "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CRk9ZWEEwbTVaRFF2ZElqMzV0RWtfaV9RMVZhZm00cU1sM3h0ZmxXcHJ2ZEtvV203NHQtMlBHWUU0UmE1STJhT21qdF9zRGV6MWs2b0gwd1FGLVNWdzNxM1lncWpEdw?oc=5",
-            "source": "일요신문",
-            "published": "2026-12-24"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "카카오(035720) +0.65% · 20일선 상향 돌파 — 종가 30,900원, 20일선 30,798원, 거래량 0.63배",
-          "전일(20261224) 외국인 +137,933주 · 기관 +79,016주 (5일 누적 외국인 +922,476주)",
-          "당일 공시 없음 · 뉴스: 카카오 주가 17만원→3만원…김범수, 요즘 사석서 꺼내는 말"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "ad3221ca56fc4715a9af558e",
-        "generated_at": "2026-12-28T07:13:28+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:012330:SURGE",
-      "code": "012330",
-      "name": "현대모비스",
-      "ticker": "012330.KS",
-      "type": "surge",
-      "detected_at": "2026-12-28T07:13:28+09:00",
-      "last_seen_at": "2026-12-28T09:16:16+09:00",
-      "market_date": "2026-12-28",
-      "price": 460500,
-      "price_pct_1d": 3.6,
-      "metrics": {
-        "ma20": 382975.0,
-        "vol_ratio": 0.89,
-        "rsi": 86.34,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": -60045,
-          "institution_net": 125670,
-          "foreign_5d_net": -269469,
-          "institution_5d_net": 721355
-        },
-        "news": [
-          {
-            "title": "[장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xdDlBODhyeWp2MFhzN2hVeW5Dd3VNTV9BT1pGemN4R2VVb3hqNmhsRV9kTGYxOU5ZWGtRZHFMQU5aWEVQQlBDZl9DZUYtQU1FallsOG43elAycDRn?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-24"
-          },
-          {
-            "title": "[현대모비스 주가 전망] 신고가 727,000원에서 -20.22% 큰 갭 4일 만에 폭락 자율주행 SDV 미래 모빌리티 #현대모비스주가전망 #현대모비스목표가 #현대모비스 Cycling",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBiNjNSQU5YMElScjB0SDZVeEVNNlBEenVZVGd4TmlTci1MQW5VRWNNc1VmaVk0RjZxcXA0Ml8ydHBEODI2YXJITHFhUkRDbEE0NWs2WE5xdVVETXJy?oc=5",
-            "source": "Fathom Journal",
-            "published": "2026-12-27"
-          },
-          {
-            "title": "1조6000억원 주식매수청구 폭탄에도 밀어붙였다…현대모비스의 승부수",
-            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0xRk1uaFRzc193Q2xaN2JqMlhsdDFTbXEwQzRzdDVWVlJ0c1R5VnVCSmNjRnRCSnNseEdWVDlfZFBxelp3cHE5b1kwY3lnZjNXaExaMlF2cWxGTlRPRFJOcmdWbU5fZnNvR0tkdjZNZHFkYXPSAXdBVV95cUxQS01YWU9rVU1iaWhfNzE3andBZWMwT1VQMzhfTFBuMGJEeXFYUDBzS0Z0YXcyckRqQXlGVXlWNUdaWUVOU3JvQ2xWQ3lGVTNEZmkwT2NGVW9WQmhOTUhsQXVVb0dMWjhBcmctanZXY3ptOHMyNEE4NA?oc=5",
-            "source": "핀포인트뉴스",
-            "published": "2026-12-28"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "현대모비스(012330) +3.60% · 급등 — 종가 460,500원, 20일선 382,975원, 거래량 0.89배",
-          "전일(20261224) 외국인 -60,045주 · 기관 +125,670주 (5일 누적 외국인 -269,469주)",
-          "당일 공시 없음 · 뉴스: [장중수급포착] 현대모비스, 기관 12일 연속 순매수행진... 주가 +3.15%"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "8054f5a3df53d6e1a7bb2460",
-        "generated_at": "2026-12-28T07:13:28+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-24:034020:VOL_SURGE",
-      "code": "034020",
-      "name": "두산에너빌리티",
-      "ticker": "034020.KS",
-      "type": "vol_surge",
-      "detected_at": "2026-12-24T06:05:38+09:00",
-      "last_seen_at": "2026-12-24T06:09:48+09:00",
-      "market_date": "2026-12-24",
-      "price": 55900,
-      "price_pct_1d": 7.71,
-      "metrics": {
-        "ma20": 49150.0,
-        "vol_ratio": 2.2,
-        "vol_surge": true,
-        "rsi": 53.41,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261223",
-          "foreign_net": 516835,
-          "institution_net": 916005,
-          "foreign_5d_net": 417790,
-          "institution_5d_net": 1821744
-        },
-        "news": [
-          {
-            "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZFVHYnRUYVlxd2xVYW90SjNmYWdvVHVVSVhrT0w5SHZLZ05Cdzk1ZlU3R1Z5Tm5nX2dSRXk0VzdnYWlIMU5uTWNvZE9Qdk1yN2NkR1RnT2lWNW5D?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "[특징주] 두산에너빌리티, AI 전력설비 기대에 '급등'.. VI 발동",
-            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamxHLW5EajRMM1dLLWNUZVZGdmcycHhmdXZ2bF9XekROb0ZNYU9KYzRoVWZ0TmlMSTdkYktUODBNMGpRLU5nSWVvUHZMSU9XanhHOVVyNHZyRU5tNF9BUi13Y29oRnNURUVVaWNZWVVKMTdWdFFqUHVJV2tjc3NLTWU4UQ?oc=5",
-            "source": "글로벌이코노믹",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "[속보] 두산에너빌리티 주가 장초반 9% 급등…VI 발동까지",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GWmFkQmZUNmR5dnliUVV0VTMwQWlzSThfQjMwRDVJWkppNFhyT3UwRHJnYXVOTDJhYzU4U08zdExZUTNLQW9oRkxPTkxJajlRaFZMcTRVZnI2ZTFqOG1fM29OVGNFWWls?oc=5",
-            "source": "CBC뉴스",
-            "published": "2026-12-23"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "두산에너빌리티(034020) +7.71% · 거래량 급증 — 종가 55,900원, 20일선 49,150원, 거래량 2.20배",
-          "전일(20261223) 외국인 +516,835주 · 기관 +916,005주 (5일 누적 외국인 +417,790주)",
-          "당일 공시 없음 · 뉴스: [장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "3b08cc0564a186f3fc5f8216",
-        "generated_at": "2026-12-24T06:05:38+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-24:034020:SURGE",
-      "code": "034020",
-      "name": "두산에너빌리티",
-      "ticker": "034020.KS",
-      "type": "surge",
-      "detected_at": "2026-12-24T06:05:38+09:00",
-      "last_seen_at": "2026-12-24T06:09:48+09:00",
-      "market_date": "2026-12-24",
-      "price": 55900,
-      "price_pct_1d": 7.71,
-      "metrics": {
-        "ma20": 49150.0,
-        "vol_ratio": 2.2,
-        "rsi": 53.41,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261223",
-          "foreign_net": 516835,
-          "institution_net": 916005,
-          "foreign_5d_net": 417790,
-          "institution_5d_net": 1821744
-        },
-        "news": [
-          {
-            "title": "[장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE01ZFVHYnRUYVlxd2xVYW90SjNmYWdvVHVVSVhrT0w5SHZLZ05Cdzk1ZlU3R1Z5Tm5nX2dSRXk0VzdnYWlIMU5uTWNvZE9Qdk1yN2NkR1RnT2lWNW5D?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "[특징주] 두산에너빌리티, AI 전력설비 기대에 '급등'.. VI 발동",
-            "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNamxHLW5EajRMM1dLLWNUZVZGdmcycHhmdXZ2bF9XekROb0ZNYU9KYzRoVWZ0TmlMSTdkYktUODBNMGpRLU5nSWVvUHZMSU9XanhHOVVyNHZyRU5tNF9BUi13Y29oRnNURUVVaWNZWVVKMTdWdFFqUHVJV2tjc3NLTWU4UQ?oc=5",
-            "source": "글로벌이코노믹",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "[속보] 두산에너빌리티 주가 장초반 9% 급등…VI 발동까지",
-            "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1GWmFkQmZUNmR5dnliUVV0VTMwQWlzSThfQjMwRDVJWkppNFhyT3UwRHJnYXVOTDJhYzU4U08zdExZUTNLQW9oRkxPTkxJajlRaFZMcTRVZnI2ZTFqOG1fM29OVGNFWWls?oc=5",
-            "source": "CBC뉴스",
-            "published": "2026-12-23"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "두산에너빌리티(034020) +7.71% · 급등 — 종가 55,900원, 20일선 49,150원, 거래량 2.20배",
-          "전일(20261223) 외국인 +516,835주 · 기관 +916,005주 (5일 누적 외국인 +417,790주)",
-          "당일 공시 없음 · 뉴스: [장중수급포착] 두산에너빌리티, 외국인/기관 동시 순매수… 주가 +7.51%"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "af12f160ee11118765b6a7cb",
-        "generated_at": "2026-12-24T06:05:38+09:00"
       }
     }
   ]
