@@ -1,8 +1,68 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T13:40:08+09:00",
+  "generated_at": "2026-12-30T14:08:48+09:00",
   "market_date": "2026-12-30",
   "events": [
+    {
+      "event_id": "2026-12-30:068270:SURGE",
+      "code": "068270",
+      "name": "셀트리온",
+      "ticker": "068270.KS",
+      "type": "surge",
+      "detected_at": "2026-12-30T14:08:48+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
+      "market_date": "2026-12-30",
+      "price": 231500,
+      "price_pct_1d": 3.12,
+      "metrics": {
+        "ma20": 218125.0,
+        "vol_ratio": 0.86,
+        "rsi": 57.14,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [],
+        "flow": {
+          "bizdate": "20261229",
+          "foreign_net": -14525,
+          "institution_net": 41237,
+          "foreign_5d_net": 430632,
+          "institution_5d_net": 255088
+        },
+        "news": [
+          {
+            "title": "체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9LOFZEamI3cmlfN19ucy01Ui1VWTctTjFyRENNN2lmNG5xMmszbjAyd0paeEJKRjhHOWdkQk5SajQ0aTJXaGlPcGVHV25YYlNvNENTSkNtc0ZNb0hYTFlOaTlvVlRmVGg0QUVpX0JzdHc?oc=5",
+            "source": "연합인포맥스",
+            "published": "2026-12-30"
+          },
+          {
+            "title": "[장중수급포착] 셀트리온, 외국인/기관 동시 순매수… 주가 +5.66%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRlliaXRzRXFRS0FJY2JVY2ZzRU5QMWJOeEMxY1d2WmQ1aWRNVHFBNTlHN3RJSVdMelVoOVBUSXU0eTc4cHEwcDJKdGNTQ3VoQlRzYmRnZE9MckEy?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "셀트리온, 제약바이오 시총 상위 5곳 중 올해 유일하게 주가 올랐다",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5qeGdwcUlKZnVqZVdOZC14aUNOSnZBMGZLQWx1V013dHpIMjA1TjdqSkwxb1M0ejBXUEpjNlNIRVRqeER0TkZPdVk3eE80OXAyTkR5ekt1OGFTRUNjQ01HaU4tNnVCejlvbVhfOFg5aWxkaTA?oc=5",
+            "source": "데이터투자",
+            "published": "2026-12-30"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "셀트리온(068270) +3.12% · 급등 — 종가 231,500원, 20일선 218,125원, 거래량 0.86배",
+          "전일(20261229) 외국인 -14,525주 · 기관 +41,237주 (5일 누적 외국인 +430,632주)",
+          "당일 공시 없음 · 뉴스: 체면 구긴 제약바이오 시총 탑5…올해 유일한 승자는 셀트리온"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "80159a92e2d1ea29640a82b9",
+        "generated_at": "2026-12-30T14:08:48+09:00"
+      }
+    },
     {
       "event_id": "2026-12-30:035420:DART:20261230800280",
       "code": "035420",
@@ -10,7 +70,7 @@
       "ticker": "035420.KS",
       "type": "dart",
       "detected_at": "2026-12-30T12:38:54+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 157400,
       "price_pct_1d": -0.19,
@@ -80,7 +140,7 @@
       "ticker": "012450.KS",
       "type": "drop",
       "detected_at": "2026-12-30T10:08:37+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 749000,
       "price_pct_1d": -3.6,
@@ -140,7 +200,7 @@
       "ticker": "010120.KS",
       "type": "drop",
       "detected_at": "2026-12-30T10:08:37+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 157500,
       "price_pct_1d": -2.54,
@@ -200,7 +260,7 @@
       "ticker": "298040.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 2241000,
       "price_pct_1d": -2.69,
@@ -446,7 +506,7 @@
       "ticker": "005930.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 175400,
       "price_pct_1d": -3.15,
@@ -506,7 +566,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-30T09:40:57+09:00",
-      "last_seen_at": "2026-12-30T13:40:08+09:00",
+      "last_seen_at": "2026-12-30T14:08:48+09:00",
       "market_date": "2026-12-30",
       "price": 1113000,
       "price_pct_1d": -3.8,
