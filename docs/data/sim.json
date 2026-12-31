@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-31T09:08:38+09:00",
+  "generated_at": "2026-12-31T09:38:22+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1331.98,
+  "usdkrw": 1333.28,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,11 +81,11 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10703282,
+  "sim_total_krw": 10708250,
   "sim_cash_krw": 1802334,
-  "sim_stock_krw": 8900948,
-  "sim_pnl_krw": 703282,
-  "return_pct": 7.03,
+  "sim_stock_krw": 8905916,
+  "sim_pnl_krw": 708250,
+  "return_pct": 7.08,
   "cash_weight_pct": 16.8,
   "positions": [
     {
@@ -133,11 +133,11 @@
       "shares": 12,
       "avg_price": 105.98,
       "current_price": 111.44,
-      "eval_krw": 1781230,
-      "sim_pnl_krw": 87271,
+      "eval_krw": 1782969,
+      "sim_pnl_krw": 87357,
       "return_pct": 5.15,
       "entry_date": "2026-12-24",
-      "weight_pct": 16.6,
+      "weight_pct": 16.7,
       "peak_price": 111.44,
       "entry_fee_krw": 254,
       "hold_days": 7
@@ -151,11 +151,11 @@
       "shares": 3,
       "avg_price": 428.69,
       "current_price": 443.11,
-      "eval_krw": 1770641,
-      "sim_pnl_krw": 57621,
+      "eval_krw": 1772369,
+      "sim_pnl_krw": 57678,
       "return_pct": 3.36,
       "entry_date": "2026-12-15",
-      "weight_pct": 16.5,
+      "weight_pct": 16.6,
       "peak_price": 447.41,
       "entry_fee_krw": 255,
       "hold_days": 16
@@ -169,8 +169,8 @@
       "shares": 4,
       "avg_price": 279.0,
       "current_price": 288.72,
-      "eval_krw": 1538277,
-      "sim_pnl_krw": 51787,
+      "eval_krw": 1539778,
+      "sim_pnl_krw": 51838,
       "return_pct": 3.48,
       "entry_date": "2026-12-17",
       "weight_pct": 14.4,
@@ -591,8 +591,8 @@
     },
     {
       "date": "2026-12-31",
-      "sim_total_krw": 10703282,
-      "return_pct": 7.03
+      "sim_total_krw": 10708250,
+      "return_pct": 7.08
     }
   ]
 }
