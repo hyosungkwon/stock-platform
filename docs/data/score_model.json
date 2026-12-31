@@ -1,13 +1,13 @@
 {
   "model": "mf_v1",
-  "version": 1,
+  "version": 2,
   "weights": {
     "trend": 0.25,
-    "volume": 0.2,
+    "volume": 0.15,
     "rs": 0.2,
     "rr": 0.15,
     "momentum": 0.1,
-    "risk": 0.1
+    "risk": 0.15
   },
   "thresholds": {
     "strong_buy": 90,
@@ -23,7 +23,24 @@
   "adjust": {
     "tf_agree": 3,
     "index_overbought": -5,
-    "high_volatility": -5
+    "high_volatility": -5,
+    "rsi_overheat_70": -6,
+    "rsi_overheat_75": -10,
+    "atr_sweet_low": 0.012,
+    "atr_sweet_high": 0.022,
+    "atr_sweet_bonus": 8,
+    "atr_high_threshold": 0.035,
+    "atr_high_penalty": -10,
+    "low_vol_ratio": 0.6,
+    "low_vol_penalty": -4,
+    "market_weak_penalty": -5,
+    "flow_positive_bonus": 4,
+    "flow_negative_penalty": -5,
+    "dart_positive_bonus": 3,
+    "dart_positive_cap": 3,
+    "dart_negative_penalty": -5,
+    "dart_negative_cap": -5,
+    "weak_market_min_composite": 75
   },
-  "notes": "웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다"
+  "notes": "웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다 (v2: ATR 정의는 스냅샷 ATR(2일 종가 레인지 14일 평균) 기준)"
 }

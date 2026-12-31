@@ -152,6 +152,17 @@ def _validate_signals(doc: dict, watchlist_path: Path, errors: list[str]) -> Non
         daily = item.get("daily", {})
         if not isinstance(daily, dict) or not isinstance(daily.get("snapshot"), dict):
             errors.append(f"[signals.json] signals[{i}].daily.snapshot 누락")
+        # P2(2026-12-31): 시초 갭 · 추격 보류 플래그 · 기준일 (선택 필드 — 있으면 타입 검사)
+        if "gap_open_pct" in item and item["gap_open_pct"] is not None:
+            g = item["gap_open_pct"]
+            if isinstance(g, bool) or not isinstance(g, (int, float)) or not (-50 <= float(g) <= 100):
+                errors.append(f"[signals.json] signals[{i}].gap_open_pct가 비정상입니다: {g!r}")
+            if bool(item.get("chase_gap_guard")) != (isinstance(g, (int, float)) and not isinstance(g, bool) and float(g) >= 2.0):
+                errors.append(f"[signals.json] signals[{i}].chase_gap_guard가 gap_open_pct와 불일치합니다.")
+        if "chase_gap_guard" in item and not isinstance(item["chase_gap_guard"], bool):
+            errors.append(f"[signals.json] signals[{i}].chase_gap_guard는 bool이어야 합니다.")
+        if "as_of" in item and item["as_of"] is not None and not isinstance(item["as_of"], str):
+            errors.append(f"[signals.json] signals[{i}].as_of는 문자열 또는 null이어야 합니다.")
         if "code" in item:
             sig_codes.add(str(item["code"]))
 
@@ -193,6 +204,26 @@ def _validate_market(doc: dict, errors: list[str]) -> None:
         errors.append("[market.json] sectors.us / sectors.kr 누락")
     if not isinstance(doc.get("top_candidates"), list):
         errors.append("[market.json] top_candidates는 list여야 합니다.")
+    # P2(2026-12-31): 오늘의 추천 TOP 3 (선택 필드)
+    if "top_picks" in doc and doc["top_picks"] is not None:
+        tp = doc["top_picks"]
+        if not isinstance(tp, dict):
+            errors.append("[market.json] top_picks는 dict여야 합니다.")
+        else:
+            for mk in ("kr", "us"):
+                rows = tp.get(mk)
+                if not isinstance(rows, list):
+                    errors.append(f"[market.json] top_picks.{mk}는 리스트여야 합니다.")
+                    continue
+                if len(rows) > 3:
+                    errors.append(f"[market.json] top_picks.{mk}는 최대 3종목이어야 합니다 ({len(rows)})")
+                for j, row in enumerate(rows):
+                    if not isinstance(row, dict) or not row.get("ticker") or not isinstance(row.get("reason"), str):
+                        errors.append(f"[market.json] top_picks.{mk}[{j}] 구조 오류")
+                    elif not (0 <= float(row.get("composite") or 0) <= 100):
+                        errors.append(f"[market.json] top_picks.{mk}[{j}].composite가 0~100이 아닙니다.")
+            if not isinstance(tp.get("rule_note"), str):
+                errors.append("[market.json] top_picks.rule_note는 문자열이어야 합니다.")
 
 
 def _validate_charts(doc: dict, errors: list[str]) -> None:

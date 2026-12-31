@@ -464,7 +464,7 @@ export function renderTopPicks() {
   if (noteEl) {
     const info = snapshotTradingInfo(state.meta?.generated_at);
     const asOf = info?.asOfDate ? fmtMonthDayWeekday(info.asOfDate) : "";
-    const srcTxt = source === "backend" ? (ruleNote || "추천 엔진 v2 규칙 적용") : "점수·종합 순 (P1 잠정 규칙 · v2 규칙은 P2 반영)";
+    const srcTxt = source === "backend" ? `오늘의 추천 TOP ${rows.length < 3 ? rows.length : 3} · ${ruleNote || "추천 엔진 v2 규칙 적용"}` : "점수·종합 순 (P1 잠정 규칙 · v2 규칙은 P2 반영)";
     noteEl.textContent = `${asOf ? `기준 ${asOf} 종가 · ` : ""}${srcTxt}`;
   }
   if (!rows.length) {
@@ -656,12 +656,13 @@ export function renderActionFeed() {
         detail: `${fmtPrice(p, w.currency || "KRW")} · 1차선 ${fmtNum(b1)} (${fmtPct(dist1, 1)})`,
       });
     } else if (dist1 <= 2.5) {
+      const d1 = Math.abs(dist1) < 0.05 ? 0 : dist1;   // -0.0% 부호 정리
       addItem({
         priority: 2, order: 0,
         ticker,
         name: w.name,
         badge: `<span class="badge badge-amber">매수선 근접</span>`,
-        detail: `${fmtPrice(p, w.currency || "KRW")} · 1차선까지 -${dist1.toFixed(1)}%`,
+        detail: `${fmtPrice(p, w.currency || "KRW")} · 1차선까지 ${d1 > 0 ? "+" : ""}${d1.toFixed(1)}%`,
       });
     }
   }
@@ -819,13 +820,13 @@ export function renderSignalPerformanceCard() {
     const bySrc = doc.by_source || {};
     const parts = [];
     if (from || to) parts.push(`표본 기간 ${from} ~ ${to} · 최근 채점 ${dates.length}일`);
-    for (const k of ["buy_signal", "buyline_hit"]) {
+    for (const k of ["buy_signal", "buyline_hit", "daily_pick"]) {
       const b = bySrc[k];
       if (b && b.count) {
         parts.push(`${b.label || k} ${fmtNum(b.hit_rate_5d_pct, 1)}% (${b.count}건 · 평균 ${fmtPct(b.avg_ret_5d_pct, 1)})`);
       }
     }
-    parts.push(`5거래일 뒤 상승 비율 · 표본 ${fmtNum(s5?.count ?? 0)}건 (일별 점수≥5 신호 전체 기준, 하루 1종목 추천주 성적과 다름)`);
+    parts.push(`5거래일 뒤 상승 비율 · 표본 ${fmtNum(s5?.count ?? 0)}건 (일별 점수≥5 신호 전체 기준 · 하루 1종목 추천은 별도 집계)`);
     periodEl.textContent = parts.join(" · ");
   }
 
@@ -836,7 +837,7 @@ export function renderSignalPerformanceCard() {
     } else {
       recEl.innerHTML = recent
         .map((r) => {
-          const srcTag = r.source === "buyline_hit" ? "매수선" : "신호";
+          const srcTag = r.source === "buyline_hit" ? "매수선" : r.source === "daily_pick" ? "하루 1종목" : "신호";
           return `
             <button type="button" class="signal-perf-row" data-open-ticker="${esc(r.ticker)}">
               <span class="signal-perf-name">${esc(r.name)} <span class="text-dim">${esc(String(r.date || "").slice(5))} · ${srcTag}</span></span>

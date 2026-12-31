@@ -19,14 +19,15 @@ FACTOR_KEYS = ("trend", "volume", "rs", "rr", "momentum", "risk")
 
 DEFAULT_SCORE_MODEL: dict[str, Any] = {
     "model": "mf_v1",
-    "version": 1,
+    "version": 2,
+    # v2(2026-12-31): risk 가중치 10→15%, volume 20→15% (합 100% 유지) — 승자는 저변동(ATR 1~2%), 패자는 고변동이었다.
     "weights": {
         "trend": 0.25,
-        "volume": 0.20,
+        "volume": 0.15,
         "rs": 0.20,
         "rr": 0.15,
         "momentum": 0.10,
-        "risk": 0.10,
+        "risk": 0.15,
     },
     "thresholds": {
         "strong_buy": 90,
@@ -43,8 +44,26 @@ DEFAULT_SCORE_MODEL: dict[str, Any] = {
         "tf_agree": 3,
         "index_overbought": -5,
         "high_volatility": -5,
+        # ── v2 보정 (종합점수 0~100 에 더한다 · 5점 = final_score 1점) ──
+        "rsi_overheat_70": -6,       # RSI >= 70: 과열 감점
+        "rsi_overheat_75": -10,      # RSI >= 75: 강한 과열 감점 (현대모비스 RSI 79.9 2연패)
+        "atr_sweet_low": 0.012,      # ATR(스냅샷) 스위트스팟 1.2~2.2% → +8
+        "atr_sweet_high": 0.022,
+        "atr_sweet_bonus": 8,
+        "atr_high_threshold": 0.035, # ATR >= 3.5% → -10
+        "atr_high_penalty": -10,
+        "low_vol_ratio": 0.6,        # vol_ratio < 0.6 → -4
+        "low_vol_penalty": -4,
+        "market_weak_penalty": -5,   # KOSPI 20일선 하회(KR) → -5
+        "flow_positive_bonus": 4,    # 기관 streak>=3 또는 기관·외인 5일 동반 순매수 → +4
+        "flow_negative_penalty": -5, # 기관·외인 모두 streak<=-2 → -5
+        "dart_positive_bonus": 3,    # 긍정 공시(공급계약·자사주 소각·흑자전환 등) → +3
+        "dart_positive_cap": 3,      # 중복 공시 캡
+        "dart_negative_penalty": -5, # 부정 공시(유상증자·전환사채·영업정지·횡령·감사의견 등) → -5
+        "dart_negative_cap": -5,
+        "weak_market_min_composite": 75,  # 약세장 새 추천 문턱 상향 옵션(기본 75=final 5 그대로 · 78로 올리면 보수적)
     },
-    "notes": "웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다",
+    "notes": "웹 상세·모의투자 편입·n8n 챗봇이 같은 가중치를 쓴다 (v2: ATR 정의는 스냅샷 ATR(2일 종가 레인지 14일 평균) 기준)",
 }
 
 DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "score_model.json"
@@ -484,6 +503,37 @@ def score_risk(atr_ratio: float, bb_width: float, stop_pct: Optional[float] = No
     return round(_clamp(score), 1), notes
 
 
+def flow_signal(investor_flow: Optional[dict[str, Any]]) -> str:
+    """수급 보정 신호: 'positive' | 'negative' | '' (데이터 없으면 보정 없음)."""
+    if not isinstance(investor_flow, dict):
+        return ""
+    try:
+        inst_streak = int(_sf(investor_flow.get("institution_streak"), 0.0))
+        frn_streak = int(_sf(investor_flow.get("foreign_streak"), 0.0))
+        inst5 = _sf(investor_flow.get("institution_5d_net"), 0.0)
+        frn5 = _sf(investor_flow.get("foreign_5d_net"), 0.0)
+    except (TypeError, ValueError):
+        return ""
+    if inst_streak >= 3:
+        return "positive"
+    if inst_streak <= -2 and frn_streak <= -2:
+        return "negative"
+    if inst5 > 0 and frn5 > 0:
+        return "positive"
+    return ""
+
+
+def dart_signal(dart_events: Optional[dict[str, Any]]) -> str:
+    """공시 보정 신호: 'positive' | 'negative' | '' (부정 우선)."""
+    if not isinstance(dart_events, dict):
+        return ""
+    if dart_events.get("negative"):
+        return "negative"
+    if dart_events.get("positive"):
+        return "positive"
+    return ""
+
+
 def compose_mf_score(
     factor_scores: dict[str, dict[str, Any]],
     flags: list[str],
@@ -492,13 +542,25 @@ def compose_mf_score(
     market_trend: str = "neutral",
     high_volatility: bool = False,
     model: Optional[dict[str, Any]] = None,
+    *,
+    rsi: Optional[float] = None,
+    atr_ratio: Optional[float] = None,
+    vol_ratio: Optional[float] = None,
+    market_weak: bool = False,
+    investor_flow: Optional[dict[str, Any]] = None,
+    dart_events: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """6개 요인 점수를 score_model 가중치·조정·캡 규칙으로 합성합니다."""
+    """6개 요인 점수를 score_model 가중치·조정·캡 규칙으로 합성합니다.
+
+    v2(score_model version>=2) 보정: RSI 과열 · ATR 스위트스팟/고변동 · 거래량 부족 ·
+    시장 약세(KOSPI 20일선 하회) · 수급 · DART 공시. version 1 모델이면 보정을 건너뛴다.
+    """
     m = model or load_score_model()
     weights = m["weights"]
     caps = m["caps"]
     adjust = m["adjust"]
     thresholds = m["thresholds"]
+    is_v2 = int(_sf(m.get("version"), 1.0)) >= 2
 
     composite = 0.0
     factors_out: dict[str, dict[str, Any]] = {}
@@ -523,6 +585,58 @@ def compose_mf_score(
     if high_volatility:
         composite += float(adjust.get("high_volatility", -5))
 
+    adjustments: list[dict[str, Any]] = []
+    if is_v2:
+        if rsi is not None:
+            r = _sf(rsi, 0.0)
+            p75, p70 = float(adjust.get("rsi_overheat_75", -10)), float(adjust.get("rsi_overheat_70", -6))
+            if r >= 75.0:
+                composite += p75
+                adjustments.append({"code": "RSI_OVERHEAT_75", "points": p75, "note": f"RSI {r:.1f} 과열"})
+            elif r >= 70.0:
+                composite += p70
+                adjustments.append({"code": "RSI_OVERHEAT_70", "points": p70, "note": f"RSI {r:.1f} 과열"})
+        if atr_ratio is not None and _sf(atr_ratio, 0.0) > 0:
+            a = _sf(atr_ratio, 0.0)
+            lo, hi = float(adjust.get("atr_sweet_low", 0.012)), float(adjust.get("atr_sweet_high", 0.022))
+            bonus = float(adjust.get("atr_sweet_bonus", 8))
+            hi_thr = float(adjust.get("atr_high_threshold", 0.035))
+            pen = float(adjust.get("atr_high_penalty", -10))
+            if lo <= a <= hi:
+                composite += bonus
+                adjustments.append({"code": "ATR_SWEETSPOT", "points": bonus, "note": f"ATR {a * 100:.1f}% 안정 구간"})
+            elif a >= hi_thr:
+                composite += pen
+                adjustments.append({"code": "ATR_HIGH", "points": pen, "note": f"ATR {a * 100:.1f}% 고변동"})
+        if vol_ratio is not None and _sf(vol_ratio, 0.0) > 0:
+            v = _sf(vol_ratio, 0.0)
+            if v < float(adjust.get("low_vol_ratio", 0.6)):
+                pen = float(adjust.get("low_vol_penalty", -4))
+                composite += pen
+                adjustments.append({"code": "LOW_VOLUME", "points": pen, "note": f"거래량 {v:.2f}배 부족"})
+        if market_weak:
+            pen = float(adjust.get("market_weak_penalty", -5))
+            composite += pen
+            adjustments.append({"code": "MARKET_WEAK", "points": pen, "note": "KOSPI 20일선 하회"})
+        fs = flow_signal(investor_flow)
+        if fs == "positive":
+            pts = float(adjust.get("flow_positive_bonus", 4))
+            composite += pts
+            adjustments.append({"code": "FLOW_POSITIVE", "points": pts, "note": "기관·외인 순매수 흐름"})
+        elif fs == "negative":
+            pts = float(adjust.get("flow_negative_penalty", -5))
+            composite += pts
+            adjustments.append({"code": "FLOW_NEGATIVE", "points": pts, "note": "기관·외인 연속 순매도"})
+        ds = dart_signal(dart_events)
+        if ds == "positive":
+            pts = min(float(adjust.get("dart_positive_cap", 3)), float(adjust.get("dart_positive_bonus", 3)))
+            composite += pts
+            adjustments.append({"code": "DART_POSITIVE", "points": pts, "note": "긍정 공시"})
+        elif ds == "negative":
+            pts = max(float(adjust.get("dart_negative_cap", -5)), float(adjust.get("dart_negative_penalty", -5)))
+            composite += pts
+            adjustments.append({"code": "DART_NEGATIVE", "points": pts, "note": "부정 공시"})
+
     if "falling_knife" in flags:
         composite = min(composite, float(caps.get("falling_knife", 45)))
     if _sf(rr_val, 1.0) < float(thresholds.get("rr_min_entry", 1.0)):
@@ -534,11 +648,14 @@ def compose_mf_score(
 
     return {
         "score_model": m.get("model", "mf_v1"),
+        "score_model_version": int(_sf(m.get("version"), 1.0)),
         "composite": composite,
         "final_score": final_score,
         "status": status,
         "color": color,
         "factors": factors_out,
+        "adjustments": adjustments,
+        "adjust_total": round(sum(a["points"] for a in adjustments), 1),
     }
 
 
@@ -558,8 +675,15 @@ def evaluate_multifactor(
     model: Optional[dict[str, Any]] = None,
     sector_ret_20: Optional[float] = None,
     sector_name: Optional[str] = None,
+    investor_flow: Optional[dict[str, Any]] = None,
+    dart_events: Optional[dict[str, Any]] = None,
+    market_weak: bool = False,
 ) -> dict[str, Any]:
-    """단일 종목에 대해 mf_v1 6요인·손익비·상대강도·진입계획·플래그를 모두 산출합니다."""
+    """단일 종목에 대해 mf_v1 6요인·손익비·상대강도·진입계획·플래그를 모두 산출합니다.
+
+    v2: investor_flow(수급) · dart_events(공시 분류) · market_weak(KOSPI 20일선 하회) 를
+    넘기면 compose 단계에서 종합점수 보정이 들어갑니다. 없으면 보정 0.
+    """
     snap = daily_snapshot or {}
     rsi = _sf(snap.get("rsi"), 50.0)
     macd_hist = _sf(snap.get("macd_hist"), 0.0)
@@ -606,6 +730,12 @@ def evaluate_multifactor(
         market_trend=market_trend,
         high_volatility=high_vol,
         model=model,
+        rsi=rsi,
+        atr_ratio=atr_ratio,
+        vol_ratio=_sf(snap.get("vol_ratio"), 0.0) or None,
+        market_weak=market_weak,
+        investor_flow=investor_flow,
+        dart_events=dart_events,
     )
 
     return {

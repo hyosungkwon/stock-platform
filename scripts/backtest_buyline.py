@@ -47,7 +47,7 @@ from scripts.backtest_strategies import (  # noqa: E402
     _prepare_indicators,
     recommend_levels,
 )
-from utils.indicators import calculate_bollinger_bands, calculate_macd  # noqa: E402
+from utils.indicators import calculate_atr_series, calculate_bollinger_bands, calculate_macd  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("backtest_buyline")
@@ -157,7 +157,14 @@ def compute_day_snapshot(
     cur_bb_sma = float(bb_sma.iloc[-1]) if pd.notna(bb_sma.iloc[-1]) else 0.0
     bb_width = ((cur_bb_up - cur_bb_lo) / cur_bb_sma) if cur_bb_sma > 0 else 0.0
     rsi_i = float(last["rsi14"]) if pd.notna(last["rsi14"]) else 50.0
-    atr_ratio = (atr_val / close_i) if (atr_val is not None and math.isfinite(atr_val) and close_i > 0) else 0.0
+    # P2: 라이브 스냅샷(utils.indicators.calculate_atr: 2일 종가 레인지 14일 평균)과 같은 정의로 atr_ratio 를 만든다.
+    #     (예전에는 TR14 인 atr_val 을 그대로 써서 백테스트 risk 점수·high_volatility 가 실운영과 다른 척도였다)
+    snap_atr_val = float(calculate_atr_series(prices).iloc[-1]) if len(prices) >= 15 else None
+    atr_ratio = (
+        (snap_atr_val / close_i)
+        if (snap_atr_val is not None and math.isfinite(snap_atr_val) and close_i > 0)
+        else 0.0
+    )
     breakout_52w = bool(len(prices) >= 252 and close_i > float(prices.iloc[-252:-1].max()))
 
     idx_name = "KOSPI" if is_kr else "S&P 500"
@@ -264,7 +271,13 @@ def _precompute_daily_contexts(
         cur_bb_sma = float(bb_sma_s.iloc[i]) if pd.notna(bb_sma_s.iloc[i]) else 0.0
         bb_width = ((cur_bb_up - cur_bb_lo) / cur_bb_sma) if cur_bb_sma > 0 else 0.0
         rsi_i = float(last["rsi14"]) if pd.notna(last["rsi14"]) else 50.0
-        atr_ratio = (atr_val / close_i) if (atr_val is not None and math.isfinite(atr_val) and close_i > 0) else 0.0
+        # P2: 라이브 스냅샷(utils.indicators.calculate_atr: 2일 종가 레인지 14일 평균)과 같은 정의로 atr_ratio 를 만든다.
+        snap_atr_val = float(calculate_atr_series(prices_i).iloc[-1]) if len(prices_i) >= 15 else None
+        atr_ratio = (
+            (snap_atr_val / close_i)
+            if (snap_atr_val is not None and math.isfinite(snap_atr_val) and close_i > 0)
+            else 0.0
+        )
         breakout_52w = bool(len(prices_i) >= 252 and close_i > float(prices_i.iloc[-252:-1].max()))
 
         bench_i = bench_series.loc[: hist.index[-1]] if bench_series is not None else None

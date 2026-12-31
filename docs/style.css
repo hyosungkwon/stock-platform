@@ -2229,10 +2229,27 @@ textarea::placeholder {
 
 .sim-pnl-split {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* 항목 수(3칸 또는 기타 포함 4칸)에 맞춰 한 줄로 균등 분할 — 데스크톱 4열 1줄 */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   margin-top: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .sim-pnl-split {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 4px;
+  }
+  .pnl-split-item:nth-child(2n) {
+    border-right: none;
+  }
+  .pnl-split-item:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+  }
 }
 
 .pnl-split-item {

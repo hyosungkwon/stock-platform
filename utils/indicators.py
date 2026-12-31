@@ -87,9 +87,19 @@ def calculate_obv(prices: pd.Series, volumes: pd.Series) -> pd.Series:
     return (np.sign(prices.diff()) * volumes).fillna(0).cumsum()
 
 
-def calculate_atr(prices: pd.Series, period: int = ATR_PERIOD) -> float:
+def calculate_atr_series(prices: pd.Series, period: int = ATR_PERIOD) -> pd.Series:
+    """스냅샷 ATR(간이) 시계열 — 2일 종가 레인지(max−min)의 period일 평균.
+
+    정식 TR(True Range)14 ATR(backtest_strategies._calc_atr14 · 추천선 기준)과는
+    계산이 다르다. 스냅샷 신호·risk 요인·Buyline 자동 세팅은 이 정의를 쓴다(P2에서
+    backtest_buyline 도 같은 정의로 맞춰 백테스트·실운영 점수 척도를 일치시켰다).
+    """
     high_low = prices.rolling(2).max() - prices.rolling(2).min()
-    atr      = high_low.rolling(window=period).mean()
+    return high_low.rolling(window=period).mean()
+
+
+def calculate_atr(prices: pd.Series, period: int = ATR_PERIOD) -> float:
+    atr = calculate_atr_series(prices, period=period)
     return _safe_series_last(atr, default=0.0)
 
 
@@ -443,7 +453,10 @@ def get_trading_signals(prices: pd.Series,
                          lows: Optional[pd.Series] = None,
                          index_prices: Optional[pd.Series] = None,
                          sector_ret_20: Optional[float] = None,
-                         sector_name: Optional[str] = None) -> dict:
+                         sector_name: Optional[str] = None,
+                         investor_flow: Optional[dict] = None,
+                         dart_events: Optional[dict] = None,
+                         market_weak: bool = False) -> dict:
     """
     일봉 + 주봉 교차검증 + 시장 필터 + 다중 팩터(mf_v1) 통합 매매 신호.
 
@@ -531,6 +544,9 @@ def get_trading_signals(prices: pd.Series,
         is_kr=is_korean or (ticker == ""),
         sector_ret_20=sector_ret_20,
         sector_name=sector_name,
+        investor_flow=investor_flow,
+        dart_events=dart_events,
+        market_weak=bool(market_weak),
     )
 
     final_score = mf["final_score"]
@@ -546,6 +562,10 @@ def get_trading_signals(prices: pd.Series,
             factor_notes.append(notes[0])
     if factor_notes:
         all_signals.append("[mf_v1] " + " | ".join(factor_notes))
+    adjustments = mf.get("adjustments") or []
+    if adjustments:
+        adj_txt = " · ".join(f"{a['note']} {a['points']:+.0f}" for a in adjustments)
+        all_signals.append(f"[보정 v2] {adj_txt} (합계 {mf.get('adjust_total', 0):+.0f})")
     if daily["signals"]:
         all_signals.append("[일봉] " + " | ".join(daily["signals"]))
     if weekly["valid"] and weekly["signals"]:
@@ -559,7 +579,10 @@ def get_trading_signals(prices: pd.Series,
         "final_score":        final_score,
         "final_score_legacy": legacy_final_score,
         "score_model":        mf["score_model"],
+        "score_model_version": mf.get("score_model_version", 1),
         "composite":          mf["composite"],
+        "adjustments":        adjustments,
+        "adjust_total":       mf.get("adjust_total", 0.0),
         "factors":            mf["factors"],
         "risk_reward":        mf["risk_reward"],
         "relative_strength":  mf["relative_strength"],

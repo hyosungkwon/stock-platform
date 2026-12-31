@@ -24,6 +24,9 @@ if str(ROOT_DIR) not in sys.path:
 
 from core import investor_flow as invflow  # noqa: E402
 
+# 수급 수집 대상: 감시 종목 + 국내 점수 상위 N종목(합집합, 최대 ~52콜/일)
+invflow_TOP_N_DEFAULT = 30
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("build_investor_flow")
 
@@ -51,6 +54,54 @@ def _atomic_write(path: Path, doc: dict) -> None:
     tmp.replace(path)
 
 
+def select_flow_targets(
+    wl_items: list[dict],
+    signals_doc: dict | None,
+    top_n: int = invflow_TOP_N_DEFAULT,
+) -> list[dict]:
+    """수급 수집 대상 = 감시(watchlist) 종목 ∪ 국내 점수 상위 top_n 종목.
+
+    P2(2026-12-31): 예전에는 감시 종목만 수집해 감시 밖 후보(추천 TOP 3 후보)의 수급 보정이
+    비어 있었다. 네이버 내부 API 1회 호출/종목 · 0.3s 간격이라 국내 상위 30 + 감시면
+    최대 ~50콜(약 15~25초)로 안전하고, 하루 1회(장 마감 후)만 돈다(멱등 캐시).
+    """
+    def _is_domestic_code(code: str) -> bool:
+        return len(code) == 6 and code.isdigit()
+
+    out: list[dict] = []
+    seen: set[str] = set()
+    for w in wl_items or []:
+        if not isinstance(w, dict):
+            continue
+        code = str(w.get("code") or "").strip()
+        if not code or code in seen or not _is_domestic_code(code):
+            continue
+        seen.add(code)
+        out.append({"code": code, "name": w.get("name") or code})
+
+    kr_signals = [
+        s for s in ((signals_doc or {}).get("signals") or [])
+        if isinstance(s, dict)
+        and str(s.get("market") or "").upper() == "KR"
+        and _is_domestic_code(str(s.get("code") or "").strip())
+    ]
+    kr_signals.sort(
+        key=lambda s: (float(s.get("composite") or 0.0), int(s.get("final_score") or 0)),
+        reverse=True,
+    )
+    added = 0
+    for s in kr_signals:
+        if added >= max(0, int(top_n)):
+            break
+        code = str(s.get("code") or "").strip()
+        if code in seen:
+            continue
+        seen.add(code)
+        out.append({"code": code, "name": s.get("name") or code})
+        added += 1
+    return out
+
+
 def build_investor_flow(
     out_path: Path,
     watchlist_path: Path,
@@ -58,21 +109,30 @@ def build_investor_flow(
     sleep_sec: float = invflow.DEFAULT_SLEEP_SEC,
     max_stocks: int | None = None,
     holidays_path: Path | None = invflow.HOLIDAYS_PATH,
+    signals_path: Path | None = None,
+    top_n: int = invflow_TOP_N_DEFAULT,
 ) -> dict:
-    out: dict = {"written": False, "skipped": False, "success": 0, "failed": [], "reason": ""}
+    out: dict = {"written": False, "skipped": False, "success": 0, "failed": [], "reason": "", "targets": 0}
     wl_doc = _read_json(watchlist_path) if watchlist_path.exists() else None
     wl_items = (wl_doc or {}).get("watchlist") if isinstance(wl_doc, dict) else None
+    sig_path = signals_path if signals_path is not None else (out_path.parent / "signals.json")
+    signals_doc = _read_json(sig_path) if sig_path.exists() else None
     if not wl_items:
-        alt = _read_json(Path("docs/data/signals.json"))
-        wl_items = (alt or {}).get("watchlist") or []
-    if not wl_items:
-        logger.warning("watchlist 를 읽지 못해 수급 수집을 건너뜁니다: %s", watchlist_path)
+        wl_items = (signals_doc or {}).get("watchlist") or []
+    if not wl_items and not signals_doc:
+        logger.warning("watchlist·signals 를 읽지 못해 수급 수집을 건너뜁니다: %s", watchlist_path)
         out["reason"] = "no_watchlist"
+        return out
+
+    targets = select_flow_targets(wl_items or [], signals_doc, top_n=top_n)
+    out["targets"] = len(targets)
+    if not targets:
+        out["reason"] = "no_targets"
         return out
 
     existing_doc = _read_json(out_path) if out_path.exists() else None
     res = invflow.collect_investor_flow(
-        watchlist_items=wl_items,
+        watchlist_items=targets,
         existing_doc=existing_doc,
         holidays_path=holidays_path,
         force=force,
@@ -114,6 +174,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--force", action="store_true", help="오늘 이미 수집했어도 다시 수집")
     ap.add_argument("--sleep", type=float, default=invflow.DEFAULT_SLEEP_SEC, help="종목 간 sleep(초)")
     ap.add_argument("--max-stocks", type=int, default=None, help="최대 수집 종목 수 (디버그용)")
+    ap.add_argument("--signals", default=None, help="signals.json 경로 (기본: <dir>/signals.json)")
+    ap.add_argument("--top-n", type=int, default=invflow_TOP_N_DEFAULT, help="감시 외에 추가로 수집할 국내 점수 상위 N종목 (기본 30)")
     ap.add_argument("--holidays", default=str(invflow.HOLIDAYS_PATH), help="KRX 휴장일 JSON")
     return ap.parse_args(argv)
 
@@ -129,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
             sleep_sec=max(0.0, args.sleep),
             max_stocks=args.max_stocks,
             holidays_path=_resolve(args.holidays),
+            signals_path=_resolve(args.signals) if args.signals else (out_path.parent / "signals.json"),
+            top_n=args.top_n,
         )
     except Exception as e:  # noqa: BLE001
         logger.warning("build_investor_flow 예외 (파이프라인 유지): %s", e)

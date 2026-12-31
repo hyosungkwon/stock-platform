@@ -445,8 +445,14 @@ def build_ai_debate(
             calls_used += 1
             try:
                 prompt = _build_prompt(cand, detail, mc_item)
-                raw = llm.generate(prompt, max_tokens=450, temperature=0.3)
+                raw = llm.generate(prompt, temperature=0.3, max_tokens=450)
                 parsed = _parse_llm_json(raw or "")
+                if not parsed:
+                    # 원인 로그 강화(P2): 빈 응답인지, JSON 이 아닌지 구분해 남긴다.
+                    logger.warning(
+                        "LLM debate 응답 파싱 실패 (%s): 응답 길이=%d, 머리=%r",
+                        tk, len(str(raw or "")), str(raw or "")[:120],
+                    )
                 if parsed:
                     bull = str(parsed.get("bull") or "").strip()[:400]
                     bear = str(parsed.get("bear") or "").strip()[:400]
@@ -469,8 +475,13 @@ def build_ai_debate(
                             "source": "llm",
                         }
                         used_llm_any = True
+                    else:
+                        logger.warning(
+                            "LLM debate JSON 필드 누락 (%s): bull=%s bear=%s risk=%s",
+                            tk, bool(bull), bool(bear), bool(risk),
+                        )
             except Exception as e:  # noqa: BLE001
-                logger.warning("LLM debate call failed (%s): %s", tk, e)
+                logger.warning("LLM debate call failed (%s): %s: %s", tk, type(e).__name__, e)
 
         if result is None:
             result = _rule_based_debate(cand, detail, mc_item)

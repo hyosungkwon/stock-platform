@@ -12,9 +12,12 @@ core/signal_perf.py — 매수 신호(≥5점) · 추천 매수선 사후 적중
 
 from __future__ import annotations
 
+import json
 import math
 from statistics import median
 from typing import Any, Optional
+from datetime import date, datetime
+from pathlib import Path
 
 SCHEMA_VERSION = 1
 HORIZONS = (5, 10, 20)
@@ -23,6 +26,37 @@ LIVE_MIN_SAMPLES = 10
 CALIBRATION_MIN_N = 5
 SCORE_BUCKETS = ("5", "6", "7", "8")
 MAX_BY_TICKER = 40
+HOLIDAYS_PATH = Path(__file__).resolve().parent.parent / "config" / "krx_holidays.json"
+
+
+def _load_krx_holidays(path: Path | None = None) -> set[str]:
+    """config/krx_holidays.json 의 KRX 휴장일 집합(읽기 실패 시 빈 집합 — 가드는 주말만)."""
+    p = path or HOLIDAYS_PATH
+    try:
+        raw = json.loads(Path(p).read_text(encoding="utf-8"))
+        days = raw.get("holidays", []) if isinstance(raw, dict) else raw
+        return {str(x)[:10] for x in days if isinstance(x, (str, int))}
+    except Exception:
+        return set()
+
+
+def _weekday(date_str: str) -> int:
+    try:
+        return datetime.strptime(str(date_str)[:10], "%Y-%m-%d").weekday()  # 0=월 … 6=일
+    except ValueError:
+        return -1
+
+
+def can_record_journal(date_str: str, holidays: Optional[set[str]] = None) -> bool:
+    """이 날짜에 live journal 을 새로 기록해도 되는가 — 평일이고 KRX 휴장일이 아닐 때만(2026-12-31 P2)."""
+    d = str(date_str or "")[:10]
+    if not d:
+        return False
+    wd = _weekday(d)
+    if wd < 0 or wd >= 5:
+        return False
+    hol = holidays if holidays is not None else _load_krx_holidays()
+    return d not in hol
 
 
 def _norm_date(raw: Any) -> str:
@@ -449,9 +483,21 @@ def build_signal_performance(
     generated_at: str,
     prev_doc: Optional[dict[str, Any]] = None,
     bench_series: Optional[dict[str, dict[str, list]]] = None,
+    daily_pick: Optional[dict[str, Any]] = None,
+    holidays: Optional[set[str]] = None,
 ) -> dict[str, Any]:
-    """signal_performance.json 페이로드를 생성/갱신한다."""
+    """signal_performance.json 페이로드를 생성/갱신한다.
+
+    P2(2026-12-31):
+      - KRX 휴장일(주말·config/krx_holidays.json)에는 journal 에 새 항목을 기록하지 않는다
+        (12-25·12-31 에 휴장일 중복 기록이 쌓이던 문제).
+      - 기존 journal 에 남아 있는 휴장일 날짜 항목(12-25·12-31 등)은 불러올 때 정리한다.
+      - daily_pick(하루 1종목 추천 = 오늘의 국내 1순위)이 넘어오면 source="daily_pick" 으로
+        따로 기록·채점해 by_source 에 "하루 1종목 추천" 성적을 나란히 보여 준다.
+    """
     today = _norm_date(generated_at)
+    hol = holidays if holidays is not None else _load_krx_holidays()
+    record_today = bool(today) and can_record_journal(today, hol)
     combined_charts = dict(charts_map or {})
     for bk, bv in (bench_series or {}).items():
         if bk not in combined_charts and isinstance(bv, dict):
@@ -474,14 +520,17 @@ def build_signal_performance(
             src = str(raw.get("source") or "buy_signal")
             if not d or not t:
                 continue
+            if d in hol:
+                # 휴장일 날짜 항목은 중복 기록 오류다(12-25 13건 · 12-31 19건) — 불러올 때 정리.
+                continue
             key = (d, t, src)
             if key in seen:
                 continue
             seen.add(key)
             journal.append(raw)
 
-    # 2) 당일 상위 매수신호(≥5점, 상위 10종목) & 매수선 도달 종목 기록
-    if today:
+    # 2) 당일 상위 매수신호(≥5점, 상위 10종목) & 매수선 도달 종목 & 하루 1종목 추천 기록
+    if record_today:
         buy_sigs = [
             s for s in (signals_list or [])
             if isinstance(s, dict) and (s.get("final_score") or 0) >= 5 and _safe_float(s.get("price"))
@@ -529,6 +578,26 @@ def build_signal_performance(
                 "origin": "live",
             })
 
+        # 하루 1종목 추천(오늘의 국내 TOP1) — 별도 source 로 누적해 성적표에 나란히 표시
+        dp = daily_pick if isinstance(daily_pick, dict) else None
+        dp_ticker = str((dp or {}).get("ticker") or "")
+        dp_price = _safe_float((dp or {}).get("price"))
+        if dp and dp_ticker and dp_price is not None and dp_price > 0:
+            key = (today, dp_ticker, "daily_pick")
+            if key not in seen:
+                seen.add(key)
+                journal.append({
+                    "date": today,
+                    "ticker": dp_ticker,
+                    "code": str(dp.get("code") or dp_ticker.split(".")[0]),
+                    "name": str(dp.get("name") or dp_ticker),
+                    "market": str(dp.get("market") or ("KR" if dp_ticker.endswith((".KS", ".KQ")) else "US")),
+                    "source": "daily_pick",
+                    "entry_price": round(dp_price, 2),
+                    "score": int(dp.get("final_score") or 0),
+                    "origin": "live",
+                })
+
     # 3) 모든 journal 항목 사후 수익률 채점 + 최근 240건 유지
     evaluated_journal = [
         _evaluate_entry(item, series_idx=series_idx, kr_bench=kr_bench, us_bench=us_bench)
@@ -559,7 +628,11 @@ def build_signal_performance(
     summary = _aggregate_records(active_records)
 
     by_source = {}
-    for src_key, label in (("buy_signal", "매수 신호 (≥5점)"), ("buyline_hit", "매수선 도달")):
+    for src_key, label in (
+        ("buy_signal", "매수 신호 (≥5점)"),
+        ("buyline_hit", "매수선 도달"),
+        ("daily_pick", "하루 1종목 추천(국내 1순위)"),
+    ):
         subset = [r for r in active_records if r.get("source") == src_key]
         agg_s = _aggregate_records(subset)
         by_source[src_key] = {
@@ -603,6 +676,7 @@ def build_signal_performance(
         },
         "summary": summary,
         "live_summary": {
+            "recorded_today": bool(record_today),
             "tracked": len(evaluated_journal),
             "evaluated_5d": live_5d_count,
             "hit_rate_5d_pct": live_agg["5d"]["hit_rate_pct"],

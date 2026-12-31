@@ -514,7 +514,9 @@ export function buildSimConfigPayload(s, resetToken = "") {
     take_profit_pct: Number(s.take_profit_pct),
     stop_loss_pct: Number(s.stop_loss_pct),
     trailing_stop_pct: Number(s.trailing_stop_pct),
-    min_rr: 0.0,
+    min_rr: Number(s.min_rr ?? DEFAULT_SIM_SETTINGS.min_rr),
+    max_rsi: Number(s.max_rsi ?? DEFAULT_SIM_SETTINGS.max_rsi),
+    max_gap_open_pct: Number(s.max_gap_open_pct ?? DEFAULT_SIM_SETTINGS.max_gap_open_pct),
     reset_token: String(resetToken || ""),
     fee_policy: s.fee_enabled
       ? { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0, note: "토스증권 KRX 정규장 기준(원 미만 절사)" }
@@ -675,8 +677,9 @@ export function renderSimSettingsUI() {
 
       <div class="sim-field">
         <div class="sim-field-head"><span>트레일링 스톱</span><strong>${s.trailing_stop_pct > 0 ? `고점 대비 -${s.trailing_stop_pct}%` : "미사용 (0%)"}</strong></div>
+        <span class="hint">고점 수익 +${s.trailing_stop_pct || 0}% 이상일 때 가동 · 최소 본전 보호 · 진입 규칙: 손익비 ≥ ${s.min_rr ?? 1} · RSI &lt; ${s.max_rsi ?? 70} · 갭 +${s.max_gap_open_pct ?? 2}% 미만</span>
         <div class="sim-preset-row">
-          ${[0, 3, 5, 8].map((n) => `<button type="button" class="chip ${Number(s.trailing_stop_pct) === n ? "active" : ""}" data-trail="${n}">${n === 0 ? "끔" : `-${n}%`}</button>`).join("")}
+          ${[0, 5, 6, 8].map((n) => `<button type="button" class="chip ${Number(s.trailing_stop_pct) === n ? "active" : ""}" data-trail="${n}">${n === 0 ? "끔" : `-${n}%`}</button>`).join("")}
         </div>
       </div>
 

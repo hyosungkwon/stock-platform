@@ -9,8 +9,8 @@
   "sell_score": -5,
   "take_profit_pct": 15.0,
   "stop_loss_pct": -7.0,
-  "trailing_stop_pct": 0.0,
-  "min_rr": 0.0,
+  "trailing_stop_pct": 6.0,
+  "min_rr": 1.0,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "fee_policy": {
     "buy_bps": 1.5,
@@ -18,5 +18,7 @@
     "tax_bps_kr": 20.0,
     "tax_bps_us": 0.0,
     "note": "토스증권 KRX 정규장 기준(원 미만 절사)"
-  }
+  },
+  "max_rsi": 70.0,
+  "max_gap_open_pct": 2.0
 }

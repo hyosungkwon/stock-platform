@@ -63,10 +63,26 @@ def available(model: str = "") -> bool:
         return False
 
 
-def generate(prompt: str, model: str = "", temperature: float = 0.1) -> str:
+def provider_name() -> str:
+    """현재 선택된 provider 이름 (로깅·ai_debate.json 메타용)."""
+    return get_provider()
+
+
+def model_name() -> str:
+    """현재 provider 의 모델 이름."""
+    if get_provider() == "gemini":
+        return get_gemini_model()
+    return os.getenv("AI_MODEL", "llama3.1:latest").strip() or "llama3.1:latest"
+
+
+def generate(prompt: str, model: str = "", temperature: float = 0.1, max_tokens: int | None = None) -> str:
     """
     텍스트 생성. 실패 시 예외를 전파하지 않고 빈 문자열("")을 반환하여
     상위 호출부(알림·대시보드)가 폴백 문구로 안전하게 이어가도록 합니다.
+
+    max_tokens: 있으면 Gemini generationConfig.maxOutputTokens 로 전달합니다.
+      (2027-01-01 P2: build_ai_debate 가 max_tokens=450 을 넘기는데 이 인자가 없어
+       TypeError → 규칙 폴백으로 떨어지던 버그를 고치며 추가)
     """
     provider = get_provider()
     if provider in ("none", "off", "disabled"):
@@ -82,9 +98,12 @@ def generate(prompt: str, model: str = "", temperature: float = 0.1) -> str:
         if gemini_model != fallback_model:
             models_to_try.append(fallback_model)
 
+        gen_cfg: dict = {"temperature": temperature}
+        if isinstance(max_tokens, int) and max_tokens > 0:
+            gen_cfg["maxOutputTokens"] = int(max_tokens)
         body = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature},
+            "generationConfig": gen_cfg,
         }
         for idx, target_model in enumerate(models_to_try):
             url = (
