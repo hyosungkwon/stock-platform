@@ -1,5 +1,6 @@
 import { DEFAULT_SIM_SETTINGS } from "./constants.js";
 import { state } from "./state.js";
+import { addDaysStr, fmtMonthDayWeekday, isKrxHoliday, isTradingDayStr, kstDateOf, lastTradingDayOnOrBefore } from "./krx_holidays.js";
 
 export function esc(str) {
   return String(str ?? "")
@@ -111,16 +112,17 @@ function kstParts(now = new Date()) {
   return { wd: map.weekday, minutes: Number(map.hour) * 60 + Number(map.minute) };
 }
 
-/** 장 상태: pre(장 시작 전) · live(장중) · closed(장 마감) · weekend(주말 휴장) */
+/** 장 상태: pre(장 시작 전) · live(장중) · closed(장 마감) · weekend(주말 휴장) · holiday(KRX 휴장일) */
 export function kstMarketPhase(now = new Date()) {
   const { wd, minutes } = kstParts(now);
   if (wd === "Sat" || wd === "Sun") return "weekend";
+  if (isKrxHoliday(kstDateOf(now.toISOString()))) return "holiday";
   if (minutes < 9 * 60) return "pre";
   if (minutes <= 15 * 60 + 30) return "live";
   return "closed";
 }
 
-const PHASE_LABELS = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장" };
+const PHASE_LABELS = { pre: "장 시작 전", live: "장중", closed: "장 마감", weekend: "주말 휴장", holiday: "휴장일" };
 
 /** 미국 정규장(09:30~16:00 ET) 상태 — KST 기준 시차는 자동(서머타임 반영). */
 export function usMarketPhase(now = new Date()) {
@@ -172,20 +174,46 @@ export function fmtMarketPhase() {
 }
 
 /**
- * 스냅샷 신선도 판정 (Phase 12-1):
+ * 스냅샷의 거래일 정보 — KRX 휴장일 스냅샷이면 최근 거래일(asOfDate) 종가 기준임을 알린다.
+ * 반환: { dateStr, isTradingDay, isHoliday, asOfDate } 또는 null
+ */
+export function snapshotTradingInfo(iso) {
+  const dateStr = kstDateOf(iso);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const isTradingDay = isTradingDayStr(dateStr);
+  return { dateStr, isTradingDay, isHoliday: !isTradingDay, asOfDate: lastTradingDayOnOrBefore(dateStr) };
+}
+
+export const HOLIDAY_SNAPSHOT_LABEL = "휴장일 (최근 거래일 종가 기준)";
+
+/**
+ * 스냅샷 신선도 판정 (Phase 12-1 + P1 휴장일 표기):
  * - 장중(09:00~15:30 KST) 40분 초과 → "장중 갱신 지연 N분"
+ * - KRX 휴장일(주말·공휴일) 스냅샷 → "휴장일 (최근 거래일 종가 기준)" (마감 스냅샷으로 오해하지 않게)
  * - 마감 후(15:30 이후 평일, 또는 당일 15:30 이후 생성) → "마감 후 갱신"
  */
 export function evaluateFreshness(iso, now = new Date()) {
   const phase = kstMarketPhase(now);
   if (!iso) {
-    return { phase, ageMin: NaN, isStaleLive: false, isAfterClose: false, label: "" };
+    return { phase, ageMin: NaN, isStaleLive: false, isAfterClose: false, isHolidaySnapshot: false, label: "" };
   }
   const ts = new Date(iso).getTime();
   const ageMin = Number.isFinite(ts) ? (now.getTime() - ts) / 60000 : NaN;
+  const info = snapshotTradingInfo(iso);
+  if (info && info.isHoliday) {
+    return {
+      phase,
+      ageMin,
+      isStaleLive: false,
+      isAfterClose: false,
+      isHolidaySnapshot: true,
+      asOfDate: info.asOfDate,
+      label: HOLIDAY_SNAPSHOT_LABEL,
+    };
+  }
   if (phase === "live" && Number.isFinite(ageMin) && ageMin > 40) {
     const mins = Math.max(41, Math.floor(ageMin));
-    return { phase, ageMin, isStaleLive: true, isAfterClose: false, label: `장중 갱신 지연 ${mins}분` };
+    return { phase, ageMin, isStaleLive: true, isAfterClose: false, isHolidaySnapshot: false, label: `장중 갱신 지연 ${mins}분` };
   }
   let genAfterClose = false;
   if (Number.isFinite(ts)) {
@@ -194,10 +222,10 @@ export function evaluateFreshness(iso, now = new Date()) {
       genAfterClose = true;
     }
   }
-  if (phase === "closed" || (phase !== "live" && genAfterClose)) {
-    return { phase, ageMin, isStaleLive: false, isAfterClose: true, label: "마감 후 갱신" };
+  if (phase === "closed" || phase === "holiday" || (phase !== "live" && genAfterClose)) {
+    return { phase, ageMin, isStaleLive: false, isAfterClose: true, isHolidaySnapshot: false, label: "마감 후 갱신" };
   }
-  return { phase, ageMin, isStaleLive: false, isAfterClose: false, label: "" };
+  return { phase, ageMin, isStaleLive: false, isAfterClose: false, isHolidaySnapshot: false, label: "" };
 }
 
 /**
@@ -205,15 +233,15 @@ export function evaluateFreshness(iso, now = new Date()) {
  * 반환: { slot: "09:07", daysAhead: 0~7 }
  */
 export function nextRefreshSlot(now = new Date()) {
-  const { wd, minutes } = kstParts(now);
-  const wdIndex = Math.max(0, WEEKDAYS.indexOf(wd));
+  const { minutes } = kstParts(now);
+  const todayKst = kstDateOf(now.toISOString());
   const slotMins = REFRESH_SLOTS.map((s) => {
     const [h, m] = s.split(":").map(Number);
     return { label: s, minutes: h * 60 + m };
   });
-  for (let d = 0; d <= 7; d += 1) {
-    const dayIdx = (wdIndex + d) % 7;
-    if (dayIdx === 5 || dayIdx === 6) continue; // 토·일 건너뜀
+  for (let d = 0; d <= 20; d += 1) {
+    const dateStr = addDaysStr(todayKst, d);
+    if (!isTradingDayStr(dateStr)) continue; // 주말·KRX 휴장일 건너뜀
     for (const s of slotMins) {
       if (d === 0 && s.minutes <= minutes) continue;
       return { slot: s.label, daysAhead: d };
@@ -648,4 +676,34 @@ export function lastUsCloseLabel(iso) {
   } catch {
     return "";
   }
+}
+
+// ── P1: 영문 내부 코드 → 한국어 라벨 ─────────────────────────────
+// core/factors.py(flags) · 신호 문장 · AI 코멘트에 섞여 나오는 내부 코드를
+// 화면에 보여 줄 때 한국어 라벨로 바꾼다(데이터는 그대로 두고 표시만 바꾼다).
+export const FLAG_LABELS = {
+  falling_knife: "하락 추세 급락",
+  pullback_in_uptrend: "상승 추세 눌림목",
+  overheated: "단기 과열",
+  fake_rebound: "거짓 반등(거래량 미동반)",
+  volume_confirmed: "거래량 동반",
+  near_52w_high: "52주 고점 근접",
+  volume_divergence: "하락 거래량 급증",
+  mf_v1: "다중 팩터 v1",
+  blind_score: "블라인드 점수",
+};
+
+export const MODEL_LABEL = "다중 팩터 v1";
+
+export function flagLabel(code) {
+  return FLAG_LABELS[code] || code;
+}
+
+/** 문장 안에 섞인 영문 내부 코드(따옴표 포함)를 한국어 라벨로 치환 */
+export function humanizeSignalText(text) {
+  let out = String(text ?? "");
+  for (const [code, ko] of Object.entries(FLAG_LABELS)) {
+    out = out.split(`\'${code}\'`).join(ko).split(`"${code}"`).join(ko).split(`\`${code}\``).join(ko).split(code).join(ko);
+  }
+  return out;
 }

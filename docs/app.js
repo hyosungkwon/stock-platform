@@ -4,16 +4,16 @@ import { appActions, findSignal, getStoredPat, saveFavorites, setStoredGeminiKey
 import { closeSheet, copyTextFeedback, fetchJson, fetchOptionalJson, getTopOpenSheetId, openSheet } from "./js/utils.js";
 import { applyHashFromLocation, backToStockList, handleHashChange, handlePopState, initBackNavGuard, jumpToStockFilter, switchTab, syncFuture2035Chip, syncPinFavButtons, syncStockFilterChips, updateTopbarFreshness, updateTopbarHeightVar } from "./js/nav.js";
 import { runMonteCarlo } from "./js/charts.js";
-import { renderAiDebateSection, renderGeminiKeyModalState } from "./js/ai.js";
+import { openGeminiKeyModal, renderAiDebateSection, renderGeminiKeyModalState } from "./js/ai.js";
 import { applySelectedSuggestedLevels, buildTelegramAddSentence, buildTelegramDelSentence, dispatchSnapshotWorkflow, fetchWatchlistFromGithub, openSuggestLevelsModal, openWatchlistModal, readAndValidateWlForm, renderWlEditorState, resetWlForm, saveWatchlistToGithub, setWlFeedback, wlEditor } from "./js/watchlist.js";
 import { openSimOrderModal, setSimOrderFeedback, simOrderState, submitSimOrder, syncSimOrderActionUI, updateSimOrderPreview } from "./js/orders.js";
-import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderWatchTab, renderWatchlistSection } from "./js/market.js";
+import { renderBriefTab, renderMarketClock, renderOptionalCards, renderSectorHeatmap, renderTopPicks, renderWatchTab, renderWatchlistSection } from "./js/market.js";
 import { getFilteredSignals, renderStockDetail, renderStockList, stepSelectedStock, syncMarketSeg } from "./js/stocks.js";
 import { renderSimCharts, renderSimTab, renderSimTrades, switchSimSub } from "./js/sim.js";
 import { bindSimJournalEvents, renderSimJournal } from "./js/journal.js";
 import { renderRiskSection } from "./js/risk.js";
 import { MONTECARLO_DATA_URL } from "./js/montecarlo.js";
-import { RSI2_BACKTEST_URL, RSI2_SIGNALS_URL, renderRsi2BacktestSection } from "./js/rsi2.js";
+import { RSI2_BACKTEST_URL, RSI2_SIGNALS_URL } from "./js/rsi2.js";
 import { bindCalibrationEvents, renderCalibrationSection, renderDetailReliabilityBadge } from "./js/calibration.js";
 import { clearCompareTickers, openCompareModal, renderCompareBar, renderPortfolioDiagnostics, syncDetailCompareBtn, toggleCompareTicker } from "./js/compare.js";
 import {
@@ -92,6 +92,20 @@ function bindEvents() {
     jumpToStockFilter("all");
   });
 
+  // P1: 지금 살 만한 후보 — 🇰🇷 국내(기본) / 🇺🇸 미국 토글
+  document.querySelectorAll("#picks-market-seg [data-picks-market]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.picksMarket = btn.dataset.picksMarket === "US" ? "US" : "KR";
+      renderTopPicks();
+    });
+  });
+
+  // P1: 내 설정 > 고급 — Gemini API 키 설정(상세 화면의 키 강요 문구를 여기로 모았다)
+  document.getElementById("my-open-gemini-btn")?.addEventListener("click", (e) => {
+    closeSheet("my-settings-modal");
+    openGeminiKeyModal(e.currentTarget);
+  });
+
   // Phase 11: 개인화 — 내 설정 · 내 관심종목 · 내 모의투자 · 봇/n8n/백업
   document.getElementById("my-settings-btn")?.addEventListener("click", (e) => {
     openMySettingsModal(e.currentTarget);
@@ -106,6 +120,8 @@ function bindEvents() {
 
   // Phase 6.4: 관심종목 웹 편집 모달 바인딩
   document.getElementById("wl-manage-btn")?.addEventListener("click", (e) => {
+    // P1: 서버 감시 목록 편집은 "내 설정 > 고급"으로 이동 — 내 설정 모달을 먼저 닫고 연다.
+    closeSheet("my-settings-modal");
     openWatchlistModal(e.currentTarget);
   });
 
@@ -510,7 +526,7 @@ function bindEvents() {
   document.querySelectorAll("#sim-trade-filter .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.simTradeFilter = btn.dataset.tradeFilter;
-      state.simTradesLimit = 20;
+      state.simTradesLimit = 5;
       document.querySelectorAll("#sim-trade-filter .seg-btn").forEach((b) =>
         b.classList.toggle("active", b.dataset.tradeFilter === state.simTradeFilter)
       );
@@ -519,7 +535,7 @@ function bindEvents() {
   });
 
   document.getElementById("sim-trades-more-btn")?.addEventListener("click", () => {
-    state.simTradesLimit = Math.min(60, state.simTradesLimit + 20);
+    state.simTradesLimit = Math.min(60, state.simTradesLimit + 10);
     renderSimTrades();
   });
 
@@ -599,7 +615,6 @@ async function loadAllData(forceBust = false) {
     const meta = await fetchJson("data/meta.json", forceBust);
     const metaFiles = Array.isArray(meta?.files) ? new Set(meta.files) : null;
     const hasOrdersLog = !metaFiles || metaFiles.has("sim_orders_log.json");
-    const hasPickle = Boolean(meta?.pickle_public) || Boolean(metaFiles && metaFiles.has("sim_pickle.json"));
     const hasSignalPerf = !metaFiles || metaFiles.has("signal_performance.json");
     const hasBuylineBt = !metaFiles || metaFiles.has("buyline_backtest.json");
     const hasSimJournal = !metaFiles || metaFiles.has("sim_journal.json");
@@ -609,7 +624,9 @@ async function loadAllData(forceBust = false) {
     const hasRsi2 = !metaFiles || metaFiles.has("rsi2_signals.json");
     const hasRsi2Bt = !metaFiles || metaFiles.has("rsi2_backtest.json");
 
-    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, simPickle, exactBt, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc, rsi2Doc, rsi2BtDoc, future2035Doc] = await Promise.all([
+    // P1: 죽은 피클 실시간 모의투자 분기와 낡은 정확 백테스트 JSON(12-04 · 15종목)을 제거.
+    //     대신 요약 탭 "오늘 이슈"(감시 종목 공시·수급·왜 움직였나)용 3개 파일을 함께 읽는다.
+    const [market, signalsDoc, chartsDoc, sim, simHistory, aiBrief, stockAiBriefs, backtestStrategies, scoreModel, simOrdersLog, signalPerf, buylineBt, simJournal, riskDoc, mcDoc, aiDebateDoc, rsi2Doc, rsi2BtDoc, future2035Doc, alertsEventsDoc, dartDoc, investorFlowDoc] = await Promise.all([
       fetchJson("data/market.json", forceBust),
       fetchJson("data/signals.json", forceBust),
       fetchJson("data/charts.json", forceBust),
@@ -617,8 +634,6 @@ async function loadAllData(forceBust = false) {
       fetchOptionalJson("data/sim_history.json", forceBust),
       fetchOptionalJson("data/ai_brief.json", forceBust),
       fetchOptionalJson("data/stock_ai_briefs.json", forceBust),
-      hasPickle ? fetchOptionalJson("data/sim_pickle.json", forceBust) : Promise.resolve(null),
-      fetchOptionalJson("backtest/latest.json", forceBust),
       fetchOptionalJson("data/backtest_strategies.json", forceBust),
       fetchOptionalJson("data/score_model.json", forceBust),
       hasOrdersLog ? fetchOptionalJson(GH_ORDERS_LOG, forceBust) : Promise.resolve(null),
@@ -631,6 +646,9 @@ async function loadAllData(forceBust = false) {
       hasRsi2 ? fetchOptionalJson(RSI2_SIGNALS_URL, forceBust) : Promise.resolve(null),
       hasRsi2Bt ? fetchOptionalJson(RSI2_BACKTEST_URL, forceBust) : Promise.resolve(null),
       fetchOptionalJson(FUTURE_2035_DATA_URL, forceBust),
+      fetchOptionalJson("data/alerts_events.json", forceBust),
+      fetchOptionalJson("data/dart_disclosures.json", forceBust),
+      fetchOptionalJson("data/investor_flow.json", forceBust),
     ]);
 
     state.meta = meta;
@@ -640,8 +658,6 @@ async function loadAllData(forceBust = false) {
     state.sim = sim;
     state.simHistory = simHistory;
     state.stockAiBriefs = stockAiBriefs;
-    state.simPickle = simPickle;
-    state.exactBacktest = exactBt;
     state.backtestStrategies = backtestStrategies;
     state.scoreModel = scoreModel;
     state.simOrdersLog = simOrdersLog;
@@ -654,6 +670,10 @@ async function loadAllData(forceBust = false) {
     state.rsi2Signals = rsi2Doc;
     state.rsi2Backtest = rsi2BtDoc;
     state.future2035Doc = future2035Doc || null;
+    state.alertsEvents = alertsEventsDoc && typeof alertsEventsDoc === "object" ? alertsEventsDoc : null;
+    state.dartDisclosures = dartDoc && typeof dartDoc === "object" ? dartDoc : null;
+    state.investorFlow = investorFlowDoc && typeof investorFlowDoc === "object" ? investorFlowDoc : null;
+    state.alertsLoaded = true;
 
     if (errBox) errBox.classList.add("hidden");
     updateTopbarFreshness(meta.generated_at);
@@ -673,7 +693,7 @@ async function loadAllData(forceBust = false) {
 
     renderOptionalCards(aiBrief);
     renderBriefTab();
-    renderRsi2BacktestSection();
+    // P1: RSI-2 10년 백테스트(기준 12-14 · 낡음)는 요약에서 숨긴다 — 월 1회 갱신 전까지 보류.
     renderAiDebateSection();
     renderCalibrationSection();
     renderMarketClock();

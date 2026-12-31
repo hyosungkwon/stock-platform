@@ -1,6 +1,7 @@
 import { appActions, findSignal, getWatchlistMap, state } from "./state.js";
 import { FUTURE_2035_FILTER } from "./constants.js";
-import { buildTpSlGaugeHtml, clampPct, esc, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, pctClass, scoreBadgeStyle } from "./utils.js";
+import { buildTpSlGaugeHtml, clampPct, esc, flagLabel, fmtFreshStamp, fmtKrw, fmtKstTimeOnly, fmtNextRefreshTimeOnly, fmtNum, fmtPct, fmtPrice, getSimStrategyExitBounds, humanizeSignalText, MODEL_LABEL, pctClass, scoreBadgeStyle, snapshotTradingInfo } from "./utils.js";
+import { fmtMonthDayWeekday } from "./krx_holidays.js";
 import { future2035NoteText, openTicker, pinPriority, syncHash } from "./nav.js";
 import { ensureAlertsData, ensureBacktest, ensureChart, ensureTickerDetail } from "./lazy.js";
 import { renderStockCharts, runMonteCarlo } from "./charts.js";
@@ -291,11 +292,19 @@ export async function renderStockDetail() {
   favBtn.classList.toggle("active", isFav);
   appActions.syncDetailCompareBtn?.(sig.ticker);
 
-  // Phase 5.7/6.2: 점수 신선도 표시 (간결 1줄)
+  // Phase 5.7/6.2 + P1 휴장일 표기: 휴장일 스냅샷이면 "최근 거래일 종가 기준"임을 적고, 종목별 as_of 가 있으면 함께 노출한다.
   const freshEl = document.getElementById("detail-freshness");
   if (freshEl) {
     const genIso = state.signalsDoc?.generated_at || state.meta?.generated_at;
-    freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtFreshStamp(genIso))}</strong></span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
+    const tinfo = snapshotTradingInfo(genIso);
+    const asOfField = sig.as_of || state.meta?.as_of || sig.daily?.snapshot?.as_of || "";
+    if (tinfo && tinfo.isHoliday) {
+      const asOfTxt = fmtMonthDayWeekday(asOfField || tinfo.asOfDate);
+      freshEl.innerHTML = `<span>🕒 <strong>${esc(asOfTxt)} 종가 기준</strong> <span class="text-amber">휴장일 스냅샷</span></span><span>· ${esc(fmtFreshStamp(genIso))} 갱신 · 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
+    } else {
+      const asOfBit = asOfField ? ` · 기준일 ${esc(String(asOfField).slice(0, 10))}` : "";
+      freshEl.innerHTML = `<span>🕒 기준 <strong>${esc(fmtFreshStamp(genIso))}</strong>${asOfBit}</span><span>· 다음 ${esc(fmtNextRefreshTimeOnly())}</span>`;
+    }
   }
 
   // Phase 16-B: 종목별 사후 신뢰 등급 배지 (by_ticker에 있을 때만 표시)
@@ -375,11 +384,13 @@ export async function renderStockDetail() {
   renderDetailEventCards(sig);
 
   // Metrics grid: 핵심 4개 노출 + 나머지 4개 <details>
+  // P1: ATR 이 두 가지로 보이던 혼선 완화 — 여기는 "스냅샷 ATR(간이)"임을 라벨·툴팁으로 명시한다.
+  // (정식 TR14 ATR 은 검증·백테스트의 추천선/매수선 기준에서 "ATR(14일)"로 표기 · P2에서 정의 통일 예정)
   const coreMetrics = [
     ["RSI", fmtNum(snap.rsi, 1)],
     ["MACD", `${fmtNum(snap.macd, 1)}`],
     ["거래량 배수", `${fmtNum(snap.vol_ratio, 2)}x`],
-    ["ATR 변동성", `${fmtNum((snap.atr_ratio || 0) * 100, 2)}%`],
+    ['ATR 변동성<sup class="metric-q" title="스냅샷 ATR(간이) — 최근 2일 종가 레인지 평균으로 계산한 변동성입니다. 검증·백테스트의 정식 ATR(14일, True Range)과 계산이 달라 값이 다를 수 있습니다.">?</sup>', `${fmtNum((snap.atr_ratio || 0) * 100, 2)}%`],
   ];
   const extraMetrics = [
     ["MACD Signal", fmtNum(snap.macd_signal, 2)],
@@ -390,6 +401,7 @@ export async function renderStockDetail() {
   ];
   const renderMetricItems = (arr) =>
     arr.map(([k, v]) => `<div class="metric-item"><span>${k}</span><strong>${v}</strong></div>`).join("");
+  // (metric-q 툴팁은 title 속성으로 전체 설명을 보여 준다 — 위 coreMetrics 4번째 항목)
   document.getElementById("detail-metrics").innerHTML = renderMetricItems(coreMetrics);
   const moreMetricsEl = document.getElementById("detail-metrics-more");
   if (moreMetricsEl) moreMetricsEl.innerHTML = renderMetricItems(extraMetrics);
@@ -401,12 +413,12 @@ export async function renderStockDetail() {
     for (const fk of Object.keys(sig.factors)) {
       const fNotes = sig.factors[fk]?.notes || [];
       if (fNotes.length) {
-        reasonItems.push(`[${fLabels[fk] || fk}] ${fNotes[0]}`);
+        reasonItems.push(`[${fLabels[fk] || fk}] ${humanizeSignalText(fNotes[0])}`);
       }
     }
   }
   for (const line of sig.signals || []) {
-    if (!String(line).startsWith("[mf_v1]")) reasonItems.push(line);
+    if (!String(line).startsWith("[mf_v1]")) reasonItems.push(humanizeSignalText(line));
   }
   const topReasons = reasonItems.slice(0, 3);
   const restReasons = reasonItems.slice(3);
@@ -457,7 +469,7 @@ export function renderMultiFactorCard(sig) {
   const weights = model?.weights || {};
   const comp = Number(sig.composite ?? 50);
   const badge = document.getElementById("mf-model-badge");
-  if (badge) badge.textContent = sig.score_model || model?.model || "mf_v1";
+  if (badge) badge.textContent = MODEL_LABEL; // P1: 내부 코드 mf_v1 대신 한국어 라벨
 
   const legEl = document.getElementById("mf-legacy-note");
   if (legEl) {
@@ -541,20 +553,20 @@ export function renderMultiFactorCard(sig) {
   }
 
   const flagMeta = {
-    pullback_in_uptrend: ["badge-emerald", "✅ 정배열 눌림목"],
+    pullback_in_uptrend: ["badge-emerald", "✅ 상승 추세 눌림목"],
     volume_confirmed: ["badge-emerald", "✅ 거래량 동반"],
     near_52w_high: ["badge-up", "🚀 52주 고점 근접"],
-    falling_knife: ["badge-down", "⚠ 낙폭과대(역배열)"],
-    fake_rebound: ["badge-amber", "⚠ 거래량 미동반"],
+    falling_knife: ["badge-down", "⚠ 하락 추세 급락"],
+    fake_rebound: ["badge-amber", "⚠ 거짓 반등(거래량 미동반)"],
     volume_divergence: ["badge-down", "⚠ 하락 거래량 급증"],
-    overheated: ["badge-amber", "🔥 단기 과열 주의"],
+    overheated: ["badge-amber", "🔥 단기 과열"],
   };
   const flagsEl = document.getElementById("mf-flags");
   if (flagsEl) {
     flagsEl.innerHTML = (sig.flags || [])
       .slice(0, 2)
       .map((fl) => {
-        const [cls, txt] = flagMeta[fl] || ["badge-muted", fl];
+        const [cls, txt] = flagMeta[fl] || ["badge-muted", flagLabel(fl)];
         return `<span class="badge ${cls}">${txt}</span>`;
       })
       .join("");
@@ -823,7 +835,7 @@ export function renderDetailBuylineCard(sig) {
   card.innerHTML = `
     <div class="section-head compact">
       <h3 class="card-title" style="margin-bottom:0">🎯 매수선 규칙 검증</h3>
-      <span class="hint">최근 ${Number(doc.window?.eval_bars || 240)}봉</span>
+      <span class="hint" title="정식 TR(True Range) 14일 ATR 기준">최근 ${Number(doc.window?.eval_bars || 240)}봉 · ATR(14일)</span>
     </div>
     <div class="detail-buyline-rows">
       ${fmtRow("1차선", entry.buy1)}
@@ -944,7 +956,7 @@ export function renderDetailEventCard(sig) {
             <span class="detail-event-time">${esc(fmtThroneStamp(ev.detected_at))}</span>
           </div>
           <ol class="detail-event-lines">
-            ${lines.map((line) => `<li>${esc(line)}</li>`).join("")}
+            ${lines.map((line) => `<li>${esc(humanizeSignalText(line))}</li>`).join("")}
           </ol>
           ${dartUrl ? `<a class="detail-event-dart" href="${esc(dartUrl)}" target="_blank" rel="noopener noreferrer">📑 ${esc(dartNm)}</a>` : ""}
         </li>`;
