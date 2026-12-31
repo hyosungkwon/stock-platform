@@ -182,13 +182,16 @@ def test_real_sim_and_history_monthly_and_open_positions():
                 continue
             assert p["closed_trades"] == len([r for r in rts if r["exit_date"] <= d]), d
 
-    # 첫 달 month_return_pct는 sim_history 마지막 점 return_pct(초기 자본 대비)와 일치
+    # 월 목록은 최신 달이 맨 앞(desc) — 마지막 점의 달은 months[0] 이다.
+    #   (2027-01-01 스냅샷으로 월이 넘어가며 2026-12·2027-01 두 달이 생겨 예전 "oldest==last" 가정이 깨짐)
     last_pt = max(hist_doc["points"], key=lambda p: str(p.get("date")))
-    oldest_month = doc["months"][-1]
-    assert oldest_month["month"] == str(last_pt["date"])[:7]
-    assert oldest_month["month_return_pct"] == pytest.approx(float(last_pt["return_pct"]), abs=0.01)
+    newest_month = doc["months"][0]
+    assert newest_month["month"] == str(last_pt["date"])[:7]
+    if len(doc["months"]) == 1:
+        # 첫 달(하나뿐일 때) month_return_pct 는 sim_history 마지막 점 return_pct(초기 자본 대비)와 일치
+        assert newest_month["month_return_pct"] == pytest.approx(float(last_pt["return_pct"]), abs=0.01)
     if last_pt.get("sim_total_krw") is not None:
-        assert oldest_month["sim_total_krw_end"] == int(round(float(last_pt["sim_total_krw"])))
+        assert newest_month["sim_total_krw_end"] == int(round(float(last_pt["sim_total_krw"])))
 
     # 고정 4점 시뮬레이션에서 +3.81 검산
     fixed_hist = {
@@ -201,7 +204,9 @@ def test_real_sim_and_history_monthly_and_open_positions():
         ],
     }
     doc_fixed = build_sim_journal(sim_doc, fixed_hist)
-    assert doc_fixed["months"][0]["month_return_pct"] == 3.81
+    # 실제 sim_doc 원장에 2027-01 청산이 생기면 2027-01 달이 맨 앞에 추가되므로 2026-12 달을 찾아 검산한다.
+    m_dec = next(m for m in doc_fixed["months"] if m["month"] == "2026-12")
+    assert m_dec["month_return_pct"] == 3.81
 
     # 5) 전체 요약은 원장·보유 포지션 수와 일치(보유 종목은 청산 승률에 섞이지 않음)
     s = doc["summary"]

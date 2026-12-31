@@ -484,3 +484,28 @@ def test_atr_snapshot_definition_shared_with_buyline():
     assert abs(calculate_atr(prices, 14) - manual) < 1e-9
     src = (ROOT / "scripts" / "backtest_buyline.py").read_text(encoding="utf-8")
     assert "calculate_atr_series" in src  # 백테스트도 실운영과 같은 ATR 정의 사용
+
+
+def test_unknown_sector_does_not_cap_each_other():
+    sigs = [
+        _sig("A", "알파", sector="", comp=90),
+        _sig("B", "베타", sector="", comp=88),
+        _sig("C", "감마", sector="", comp=86),
+    ]
+    res = select_top_picks(sigs)
+    assert [p["code"] for p in res["picks"]] == ["A", "B", "C"]
+
+
+def test_select_universe_backfills_sector_for_watchlist_first_items():
+    from core.snapshot import select_universe
+    wl = [{"code": "097950", "name": "CJ제일제당"}, {"code": "112040", "name": "위메이드"}]
+    uni = [
+        {"symbol": "097950.KS", "name": "CJ제일제당", "sector": "식품"},
+        {"symbol": "112040.KQ", "name": "위메이드", "sector": "게임"},
+        {"symbol": "003550.KS", "name": "LG", "sector": "지주"},
+    ]
+    out = select_universe(wl, max_tickers=225, universe_items=uni)
+    by = {u["code"]: u for u in out}
+    assert by["097950"]["sector"] == "식품"
+    assert by["112040"]["sector"] == "게임"
+    assert by["003550"]["sector"] == "지주"

@@ -249,6 +249,12 @@ def select_universe(
             return
         resolved = resolve_ticker(raw)
         if resolved in seen:
+            # P2 수정(2027-01-01): 감시 종목이 먼저 추가되면 같은 종목의 universe.json 섹터가 버려졌다.
+            #   먼저 들어간 항목의 섹터가 비어 있으면 나중에 온 섹터로 채운다(섹터 캡이 '기타'로 뭉치지 않게).
+            if sector_override:
+                for u in universe:
+                    if u["ticker"] == resolved and not u.get("sector"):
+                        u["sector"] = sector_override
             return
         seen.add(resolved)
         universe.append({
