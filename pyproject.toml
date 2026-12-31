@@ -1,0 +1,14 @@
+# actions/setup-python 의 `cache: pip` 는 저장소에서 requirements.txt 또는 pyproject.toml 을 찾습니다.
+# 레거시 Streamlit 용 requirements.txt 를 P1(2A)에서 삭제했기 때문에, 운영 스냅샷 의존성을
+# 기준으로 하는 이 파일을 둡니다(설치는 기존처럼 requirements-snapshot.txt 를 씁니다).
+[project]
+name = "stock-platform-snapshot"
+version = "1.0.0"
+description = "Stock Platform — GitHub Pages snapshot pipeline (주식 스냅샷·기술적 신호·모의투자)"
+requires-python = ">=3.11"
+dependencies = [
+  "yfinance",
+  "pandas",
+  "numpy",
+  "requests",
+]
