@@ -22,6 +22,10 @@ def _sig(ticker: str, name: str, price: float, score: int, rsi: float = 45.0, ma
         "price_pct_1d": 1.0,
         "final_score": score,
         "rsi": rsi,
+        # 3A(2026-12-31): 기본 전략이 min_rr 1.0 · RSI<70 · 갭<+2% 로 강화됐다.
+        "risk_reward": {"rr": 2.0},
+        "entry_plan": {"rr": 2.0},
+        "gap_open_pct": 0.5,
         "status": "매수 검토" if score >= 5 else ("매도 검토" if score <= -5 else "관망 (중립)"),
     }
 
@@ -43,7 +47,7 @@ def test_buy_fee_truncation():
     assert tr["amount_krw"] == 1_750_000
     assert tr["fee_krw"] == 262
     assert tr["tax_krw"] == 0
-    assert tr["reason_code"] == "ENTRY_SCORE"
+    assert tr["reason_code"] == "ENTRY_RR"
     assert sim["sim_cash_krw"] == 10_000_000 - 1_750_000 - 262
     assert sim["positions"][0]["entry_fee_krw"] == 262
 

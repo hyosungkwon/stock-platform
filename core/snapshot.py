@@ -43,6 +43,9 @@ from core.orders import MAX_ORDERS, ORDER_SCHEMA, apply_manual_orders, load_orde
 from core.risk import build_risk_report
 from core.rsi2 import build_rsi2_signals
 from core.signal_perf import build_signal_performance
+from core.dart import classify_recent_disclosures
+from core.investor_flow import load_holidays, is_trading_day as _is_trading_day
+from core.recommend import build_top_picks_payload
 from core.valuation import evaluate_virtual_portfolio, safe_number, to_krw
 from utils.indicators import _analyze_index, get_trading_signals
 
@@ -66,8 +69,10 @@ SIM_DEFAULTS: dict[str, Any] = {
     "sell_score": -5,
     "take_profit_pct": 15.0,
     "stop_loss_pct": -7.0,
-    "trailing_stop_pct": 0.0,
-    "min_rr": 0.0,
+    "trailing_stop_pct": 6.0,      # 3A(2026-12-31): 고점 대비 -6% 트레일링(고점 수익 +6% 이상일 때 가동)
+    "min_rr": 1.0,                 # 3A: 손익비 1.0 미만 신규 진입 금지
+    "max_rsi": 70.0,               # 3A: RSI 70 이상 과열 신규 진입 보류
+    "max_gap_open_pct": 2.0,       # 3A: 시초 갭 +2% 이상 추격 진입 보류
     "reset_token": "",
     "fee_policy": {
         "buy_bps": 1.5,
@@ -363,6 +368,8 @@ def load_sim_config(path: str | Path = "sim_config.json") -> dict[str, Any]:
         "stop_loss_pct": (float, -95.0, -0.5),
         "trailing_stop_pct": (float, 0.0, 50.0),
         "min_rr": (float, 0.0, 10.0),
+        "max_rsi": (float, 0.0, 100.0),
+        "max_gap_open_pct": (float, 0.0, 30.0),
     }
     for key, (caster, lo, hi) in numeric_bounds.items():
         if key not in raw or raw[key] is None:
@@ -432,10 +439,16 @@ def _build_strategy_meta(cfg: dict[str, Any], universe_count: int) -> dict[str, 
     take_profit = float(cfg["take_profit_pct"])
     trailing = float(cfg["trailing_stop_pct"])
     min_rr = float(cfg["min_rr"])
+    max_rsi = float(cfg.get("max_rsi", 0.0) or 0.0)
+    max_gap = float(cfg.get("max_gap_open_pct", 0.0) or 0.0)
 
     buy_rules = [{"code": "ENTRY_SCORE", "label": f"종합 점수 ≥ {buy_score}", "value": buy_score}]
     if min_rr > 0:
         buy_rules.append({"code": "ENTRY_RR", "label": f"손익비(보상÷위험) ≥ {min_rr:.1f}", "value": round(min_rr, 2)})
+    if max_rsi > 0:
+        buy_rules.append({"code": "ENTRY_RSI_GUARD", "label": f"RSI < {max_rsi:.0f} (과열 제외)", "value": round(max_rsi, 1)})
+    if max_gap > 0:
+        buy_rules.append({"code": "ENTRY_GAP_WAIT", "label": f"시초 갭 +{max_gap:.1f}% 이상 보류", "value": round(max_gap, 1)})
 
     sell_rules = [
         {"code": "EXIT_SCORE", "label": f"종합 점수 ≤ {sell_score}", "value": sell_score},
@@ -443,7 +456,10 @@ def _build_strategy_meta(cfg: dict[str, Any], universe_count: int) -> dict[str, 
         {"code": "EXIT_TAKE", "label": f"익절 {take_profit:+.1f}%", "value": round(take_profit, 2)},
         {
             "code": "EXIT_TRAILING",
-            "label": f"트레일링 스톱 -{trailing:.1f}%" if trailing > 0 else "트레일링 스톱 미사용",
+            "label": (
+                f"트레일링 스톱 고점 대비 -{trailing:.1f}% (고점 수익 +{trailing:.1f}% 이상 가동)"
+                if trailing > 0 else "트레일링 스톱 미사용"
+            ),
             "value": round(trailing, 2),
         },
     ]
@@ -724,6 +740,8 @@ def _update_virtual_sim(
     stop_loss_pct = float(cfg["stop_loss_pct"])
     trailing_stop_pct = float(cfg["trailing_stop_pct"])
     min_rr = float(cfg["min_rr"])
+    max_rsi = float(cfg.get("max_rsi", 0.0) or 0.0)
+    max_gap_open_pct = float(cfg.get("max_gap_open_pct", 0.0) or 0.0)
     reset_token = str(cfg.get("reset_token") or "")
 
     sig_by_ticker = {s["ticker"]: s for s in signals_list}
@@ -755,6 +773,10 @@ def _update_virtual_sim(
         pos["peak_price"] = round(peak_p, 0 if pos.get("currency") == "KRW" else 2)
         ret_pct = ((cur_p / avg_p) - 1.0) * 100.0 if avg_p > 0 else 0.0
         trail_drop_pct = ((cur_p / peak_p) - 1.0) * 100.0 if peak_p > 0 else 0.0
+        # 3A 트레일링 스톱 정의(P2 · 2026-12-31): 표준 = 고점(peak) 대비 -trailing_stop_pct% 하락 시 청산.
+        #   단, 고점 수익률이 +trailing_stop_pct% 이상에 도달했을 때만 가동(arming)해
+        #   진입가 대비 최소 본전 이상을 보호한다(예: 6% → 고점 53,400이면 트리거 50,196 > 평단 47,700).
+        trail_armed = bool(trailing_stop_pct > 0 and avg_p > 0 and peak_p >= avg_p * (1.0 + trailing_stop_pct / 100.0))
         sig = sig_by_ticker.get(t)
         score = int(sig.get("final_score", 0)) if sig else 0
 
@@ -766,7 +788,7 @@ def _update_virtual_sim(
         elif ret_pct >= take_profit_pct:
             reason_code = "EXIT_TAKE"
             sell_reason = f"목표 익절 ({ret_pct:+.1f}% ≥ {take_profit_pct:+.1f}%)"
-        elif trailing_stop_pct > 0 and trail_drop_pct <= -trailing_stop_pct:
+        elif trail_armed and trail_drop_pct <= -trailing_stop_pct:
             reason_code = "EXIT_TRAILING"
             sell_reason = f"트레일링 스톱 (고점 대비 {trail_drop_pct:+.1f}% ≤ -{trailing_stop_pct:.1f}%)"
         elif score <= sell_score:
@@ -894,12 +916,27 @@ def _update_virtual_sim(
                 return True  # 구 스키마(mf_v1 이전) 호환
             return safe_number(rr_val, 0.0) >= min_rr
 
+        def _passes_entry_filters(cand: dict) -> bool:
+            # 3A(2026-12-31): 과열(RSI>=70) · 시초 갭(+2% 이상) 신규 진입 보류
+            rsi_val = cand.get("rsi")
+            if rsi_val is None:
+                rsi_val = ((cand.get("daily") or {}).get("snapshot") or {}).get("rsi")
+            if max_rsi > 0 and rsi_val is not None and safe_number(rsi_val, 0.0) >= max_rsi:
+                return False
+            gap_val = cand.get("gap_open_pct")
+            if max_gap_open_pct > 0 and gap_val is not None and safe_number(gap_val, -999.0) >= max_gap_open_pct:
+                return False
+            if cand.get("chase_gap_guard") is True:
+                return False
+            return True
+
         candidates = [
             s for s in signals_list
             if s["ticker"] not in held_tickers
             and s.get("price") and s["price"] > 0
             and int(s.get("final_score", 0)) >= min_score_entry
             and _passes_rr(s)
+            and _passes_entry_filters(s)
         ]
         candidates.sort(
             key=lambda s: (s.get("composite", s.get("final_score", 0)), s.get("final_score", 0), -(s.get("rsi") or 50)),
@@ -909,7 +946,10 @@ def _update_virtual_sim(
         # 콜드 스타트인데 전부 0 이하인 하락장이라면 상위 3개 종목으로 최소 시드
         if is_cold_start and not candidates:
             candidates = sorted(
-                [s for s in signals_list if s.get("price") and s["price"] > 0 and _passes_rr(s)],
+                [
+                    s for s in signals_list
+                    if s.get("price") and s["price"] > 0 and _passes_rr(s) and _passes_entry_filters(s)
+                ],
                 key=lambda s: s.get("final_score", 0),
                 reverse=True,
             )[:3]
@@ -1109,6 +1149,19 @@ def build_all_snapshots(
     wl_doc = load_watchlist(watchlist_path)
     wl_items = wl_doc["watchlist"]
 
+    # P2(2026-12-31): 수급(investor_flow.json)·공시(dart_disclosures.json) 보정 + KRX 휴장일/as-of 메타
+    today_str = str(generated_at)[:10]
+    krx_holidays = load_holidays(Path("config/krx_holidays.json"))
+    try:
+        _gen_date = datetime.strptime(today_str, "%Y-%m-%d").date()
+        is_trading_day_today = bool(_is_trading_day(_gen_date, krx_holidays))
+    except Exception:
+        is_trading_day_today = True
+    investor_flow_doc = load_json_if_exists(out_path / "investor_flow.json") or {}
+    flow_items = investor_flow_doc.get("items") if isinstance(investor_flow_doc.get("items"), dict) else {}
+    dart_doc = load_json_if_exists(out_path / "dart_disclosures.json") or {}
+    dart_items = dart_doc.get("items") if isinstance(dart_doc.get("items"), dict) else {}
+
     # 1) 지수 · 환율 · 섹터 조회
     indices_summary, index_series, usdkrw = fetch_indices(cache_dir=cache_dir, ttl_sec=ttl_sec)
     if not indices_summary and prev_market_doc.get("indices"):
@@ -1118,6 +1171,18 @@ def build_all_snapshots(
 
     market_regimes = _market_regime_dict(index_series, usdkrw)
     spy_series = index_series.get("SPY")
+
+    # 시장 약세 게이트(P2): KOSPI 종가가 20일선 아래면 국내 종목 종합점수 -5 + 추천 문턱 상향
+    kospi_above_ma20: Optional[bool] = None
+    try:
+        _ks = index_series.get("KOSPI")
+        if _ks is not None:
+            _ks_clean = _ks.dropna()
+            if len(_ks_clean) >= 20:
+                kospi_above_ma20 = bool(float(_ks_clean.iloc[-1]) > float(_ks_clean.tail(20).mean()))
+    except Exception:
+        kospi_above_ma20 = None
+    market_weak_kr = kospi_above_ma20 is False
     sectors = fetch_sectors()
     if not sectors["us"] and not sectors["kr"] and prev_market_doc.get("sectors"):
         sectors = prev_market_doc["sectors"]
@@ -1190,6 +1255,13 @@ def build_all_snapshots(
             )
             sec_key = get_ticker_sector(t)
             sec_label, sec_ret_20 = sector_ret_map.get(sec_key, (US_SECTOR_ETFS.get(sec_key) if sec_key else None, None))
+            _code = str(item["code"])
+            _flow = flow_items.get(_code) if isinstance(flow_items, dict) else None
+            _dart_row = dart_items.get(_code) if isinstance(dart_items, dict) else None
+            _dart_raw = _dart_row.get("disclosures") if isinstance(_dart_row, dict) else None
+            _dart_events = classify_recent_disclosures(_dart_raw, today_str) if _dart_raw else None
+            if _dart_events == {"positive": [], "negative": []}:
+                _dart_events = None
             sig = get_trading_signals(
                 prices,
                 volumes,
@@ -1200,7 +1272,26 @@ def build_all_snapshots(
                 index_prices=idx_series,
                 sector_ret_20=sec_ret_20,
                 sector_name=sec_label,
+                investor_flow=_flow if isinstance(_flow, dict) else None,
+                dart_events=_dart_events,
+                market_weak=bool(market_weak_kr and is_kr),
             )
+
+            # 시초 갭(전일 종가 대비 %) — 결측/휴장 등으로 계산 불가면 null. >= +2% 이면 추격 보류.
+            gap_open_pct: Optional[float] = None
+            try:
+                if "Open" in df.columns and len(df) >= 2:
+                    _op = float(df["Open"].iloc[-1])
+                    _prev_close = float(prices.iloc[-2])
+                    if math.isfinite(_op) and math.isfinite(_prev_close) and _op > 0 and _prev_close > 0:
+                        gap_open_pct = round((_op / _prev_close - 1.0) * 100.0, 2)
+            except Exception:
+                gap_open_pct = None
+            chase_gap_guard = bool(gap_open_pct is not None and gap_open_pct >= 2.0)
+            try:
+                as_of_date: Optional[str] = str(df.index[-1].date())
+            except Exception:
+                as_of_date = None
 
             daily = sig.get("daily", {})
             weekly = sig.get("weekly", {})
@@ -1235,6 +1326,9 @@ def build_all_snapshots(
                 },
                 "flags": list(sig.get("flags", [])),
                 "rsi": round(safe_number(sig.get("rsi")), 2),
+                "gap_open_pct": gap_open_pct,
+                "chase_gap_guard": chase_gap_guard,
+                "as_of": as_of_date,
                 # n8n 알림 노드가 읽는 최소 스냅샷(전체 스냅샷은 detail/*.json)
                 "daily": {
                     "score": int(daily.get("score", 0)),
@@ -1264,6 +1358,10 @@ def build_all_snapshots(
                 "daily_snapshot": snap,
                 "signals": list(sig.get("signals", [])),
                 "score_model": sig.get("score_model", "mf_v1"),
+                "score_model_version": sig.get("score_model_version", 1),
+                "adjustments": sig.get("adjustments", []),
+                "gap_open_pct": gap_open_pct,
+                "as_of": as_of_date,
                 "final_score_legacy": int(sig.get("final_score_legacy", sig.get("final_score", 0))),
                 "tf_agreement": sig.get("tf_agreement", "N/A"),
                 "macd": round(safe_number(sig.get("macd")), 2),
@@ -1359,6 +1457,14 @@ def build_all_snapshots(
         for s in top_candidates
     ]
 
+    # P2(2026-12-31): "오늘의 추천 TOP 3" (추천 엔진 v2 규칙 · 국내 기본 / 미국 별도)
+    top_picks_payload = build_top_picks_payload(
+        signals_list,
+        flow_items=flow_items,
+        market_weak_kr=bool(market_weak_kr),
+        generated_at=generated_at,
+    )
+
     market_payload = sanitize_json({
         "schema": SCHEMA_VERSION,
         "generated_at": generated_at,
@@ -1367,6 +1473,11 @@ def build_all_snapshots(
         "regimes": market_regimes,
         "sectors": sectors,
         "top_candidates": top_compact,
+        "top_picks": top_picks_payload,
+        "market_gate": {
+            "kospi_above_ma20": kospi_above_ma20,
+            "market_weak_kr": bool(market_weak_kr),
+        },
     })
 
     sim_cfg = load_sim_config(sim_config_path)
@@ -1608,6 +1719,7 @@ def build_all_snapshots(
 
     score_model_payload = sanitize_json(load_score_model())
     prev_sig_perf = load_json_if_exists(out_path / "signal_performance.json")
+    _dp_list = top_picks_payload.get("kr") or []
     signal_perf_payload = sanitize_json(
         build_signal_performance(
             signals_list=signals_list,
@@ -1615,6 +1727,8 @@ def build_all_snapshots(
             charts_map=charts_map,
             generated_at=generated_at,
             prev_doc=prev_sig_perf,
+            daily_pick=_dp_list[0] if _dp_list else None,
+            holidays=krx_holidays,
         )
     )
 
@@ -1643,10 +1757,15 @@ def build_all_snapshots(
     if (out_path / "rsi2_backtest.json").exists():
         files_list.append("rsi2_backtest.json")
 
+    _as_of_list = [str(x.get("as_of")) for x in signals_list if isinstance(x, dict) and x.get("as_of")]
+    last_as_of = max(_as_of_list) if _as_of_list else None
     meta_payload = sanitize_json({
         "schema": SCHEMA_VERSION,
         "generated_at": generated_at,
         "watchlist_updated_at": wl_doc.get("updated_at"),
+        "as_of": last_as_of,
+        "is_trading_day": bool(is_trading_day_today),
+        "score_model_version": 2,
         "counts": {
             "signals": len(signals_list),
             "watchlist": len(watchlist_enriched),

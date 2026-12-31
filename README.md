@@ -45,7 +45,7 @@
 stock-platform/
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
 ├── universe.json                # 221종목 유니버스 SSOT (국내 101 · 미국 120)
-├── watchlist.json               # 감시 종목 기준선 (현재 17종목 → P2에서 22종목 예정 · 웹 PAT 직접 편집 지원)
+├── watchlist.json               # 감시 종목 기준선 (22종목: 기존 17 + LG·CJ제일제당·오리온·위메이드·SK바이오팜 · 웹 PAT 직접 편집 지원)
 ├── sim_config.json              # 모의투자 전략·상한(max_order_krw)·초기화 토큰 설정 (웹 PAT 직접 저장 지원)
 ├── sim_orders.json              # 모의투자 수동 주문 큐 입력 (텔레그램·웹 적재 → Actions 정산, 선택)
 ├── config/krx_holidays.json     # KRX 휴장일 (2026~2027)
@@ -112,7 +112,7 @@ python scripts/check_es_modules.py
 
 ## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 · RSI-2 눌림목 신호 (17-A·17-B·17-C 완료 · 2026-12-14)
 
-- **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 17종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
+- **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 22종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
 - **② 핵심 종목 3관점 AI 토론 (`scripts/build_ai_debate.py` · `docs/data/ai_debate.json` · `docs/js/ai.js`)**: 관심 ∪ 모의보유 중 `final_score` 최대·최소·보유 비중 최대(중복 제거 후 `|final_score|` 차순위) 최대 3종목을 선정해 종목당 LLM 1회(하루 최대 3콜, `sha256` 캐시, 한도·오류·키 부재 시 규칙 기반 폴백 `source:"rule"`, 항상 `exit 0`)로 강세·약세(매도 논리)·리스크(손절선 타당성)·블라인드 점수를 생성합니다(`3.1 KB < 40 KB`). 요약 탭 `#ai-debate-section`과 종목 상세 접이식 `#detail-debate-card`(선정 종목만)에 표시하며 `.github/workflows/snapshot.yml`에 스텝 1개를 배선했습니다. 테스트 `tests/test_phase17_ai_debate.py` 8건.
 - **③ 래리 코너스 RSI-2 눌림목 신호 · 한국장 10년 백테스트 (`core/rsi2.py` · `scripts/backtest_rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json` · `docs/js/rsi2.js`)**: 국내(KR) 101종목 대상 200일선 위 + `RSI(2) ≤ 10` 눌림목 신호를 기존 차트 종가(신규 네트워크 0)로 산출합니다(`10.8 KB < 20 KB`, 미국 종목 제외). 10년 일봉 백테스트(`101/101종목 · 14,070건 · 승률 60.2% · 평균 -0.08% · MDD -13.5% · 평균 보유 3.0일 · 8.0 KB < 40 KB`)를 실측해 요약 탭 `#rsi2-backtest-section`에 표시하고, 관심 카드 `.wl-rsi2-line`(390px 카드 높이 증가 `+17px ≤ 18px`)·종목 탭 `📉 RSI-2` 필터 칩 및 `RSI-2 낮은순` 정렬·종목 상세 `#detail-rsi2-card`를 추가했습니다. 테스트 `tests/test_phase17_rsi2.py` 12건.
 
@@ -156,11 +156,23 @@ python scripts/check_es_modules.py
 
 로그인·GitHub 토큰 없이 **방문자마다 자기 것**을 쓰는 방식(방식 A)입니다. 모든 개인 데이터는 그 사람 브라우저의 `localStorage`에만 저장되고 서버·공개 JSON으로 가지 않습니다.
 
-- **① 내 관심종목 & 매수선 (`docs/js/personal.js` · `state.js`)**: 관심 탭 `＋ 내 종목`에서 221종목 유니버스를 검색해 추가하고 1차/2차 매수선·보유 표시를 행 안에서 바로 고칩니다(최대 50종목). 첫 방문은 저장소 `watchlist.json`(17종목 · P2에서 22종목 예정)을 기본 시드로 쓰고, 수정하는 순간 `내 맞춤 목록 사용 중` 배지 + `기본 목록으로 초기화` 버튼이 나타납니다. 관심 탭 카드·종목 탭 `🎯 감시` 필터·상세의 감시 바가 모두 내 목록을 따릅니다.
+- **① 내 관심종목 & 매수선 (`docs/js/personal.js` · `state.js`)**: 관심 탭 `＋ 내 종목`에서 221종목 유니버스를 검색해 추가하고 1차/2차 매수선·보유 표시를 행 안에서 바로 고칩니다(최대 50종목). 첫 방문은 저장소 `watchlist.json`(22종목)을 기본 시드로 쓰고, 수정하는 순간 `내 맞춤 목록 사용 중` 배지 + `기본 목록으로 초기화` 버튼이 나타납니다. 관심 탭 카드·종목 탭 `🎯 감시` 필터·상세의 감시 바가 모두 내 목록을 따릅니다.
 - **② 내 모의투자 (localStorage 개인 계좌)**: 모의투자 탭 상단 토글 `🏆 공식 자동` / `🙋 내 모의투자`. 공식 `sim.json`(GitHub Actions 정기 정산)은 **벤치마크로 그대로** 두고, 내 계좌는 시드(기본 1,000만 원, 자유 설정) · 221종목 현재가 기준 가상 매수/매도 · 평가손익·수익률·보유내역·거래이력을 브라우저에 기록하며 공식 수익률과 나란히 비교(`내 계좌 +x.xx%p`)합니다. 비용은 공식과 같은 토스증권 기준(수수료 0.015% · 국내 매도 거래세 0.20%)이고, 미국 종목은 `sim.json`의 `usdkrw`로 원화 환산합니다.
 - **③ 내 텔레그램 봇 + 맞춤 n8n JSON**: `내 설정` 모달에서 내 봇 토큰·Chat ID를 저장하고 `테스트 알림 발송`으로 `api.telegram.org` 직접 호출(401·chat not found·403 차단 등 원인별 한국어 안내)을 확인합니다. `n8n 워크플로 JSON`은 **내 관심종목·매수선 + 토큰/Chat ID가 주입된** 파일을 원클릭 다운로드/클립보드 복사로 만들고(토큰 미입력 시 자리표시자), 국내 종목을 10분마다 네이버 현재가로 확인해 매수선 도달 시 텔레그램으로 보냅니다. 예시는 [`docs/n8n/n8n-personal-buyline-sample.json`](docs/n8n/n8n-personal-buyline-sample.json).
 - **④ 백업·복원·초기화**: 관심종목 + 내 모의투자 + 봇 설정을 JSON 한 장으로 내보내고 불러오며, `전체 초기화`로 이 브라우저의 개인 데이터를 지웁니다(서버 `watchlist.json`·`sim.json`은 건드리지 않음).
 - **검증**: 순수 로직을 `docs/js/personal_core.js`로 분리해 node로 직접 실행하는 단위 테스트(`tests/test_phase11_personal.py`, 7건 — 매수/매도·수수료·거래세·환율·평가손익·상한·검색·봇 검증·n8n JSON·백업 라운드트립)와 `index.html` id 정합성 검사를 추가했습니다. 기존 관리자용 `watchlist.json` 커밋(PAT) 모달은 `고급: 서버`로 분리해 그대로 유지합니다.
+
+## 🧠 P2 — 추천 엔진 v2 · 수급/DART 결합 · 감시 22종목 · 모의투자 규칙 (2026-12-31)
+
+- **스코어 모델 v2(`docs/data/score_model.json` version 2, model id `mf_v1` 유지)**: 가중치 risk 10→15%·volume 20→15%(합 100%). 종합점수(0~100) 보정 — `RSI ≥ 70 → −6`, `RSI ≥ 75 → −10`, `ATR(스냅샷) 1.2~2.2% → +8`, `ATR ≥ 3.5% → −10`, `vol_ratio < 0.6 → −4`, `KOSPI 20일선 하회(KR) → −5`, 수급(기관 streak ≥3 또는 기관·외인 5일 동반 순매수 `+4` / 둘 다 ≤ −2 `−5`), DART 공시 키워드(긍정 `+3`·부정 `−5`, 중복 캡). 모든 수치·키워드는 설정 파일과 `core/dart.py` 사전에 있습니다.
+- **ATR 정의**: 스냅샷 신호·risk 요인·Buyline 자동 세팅은 `utils.indicators.calculate_atr`(2일 종가 레인지 14일 평균, "스냅샷 ATR(간이)")로 통일하고, `scripts/backtest_buyline.py` 의 점수용 `atr_ratio` 도 같은 정의(`calculate_atr_series`)를 쓰도록 맞췄습니다(예전에는 TR14 를 써서 백테스트와 실운영 점수 척도가 달랐음). 추천선(목표/손절)의 `ATR 14일(TR)` 표기와는 화면에서 이름으로 구분합니다.
+- **오늘의 추천 TOP 3(`core/recommend.py` → `docs/data/market.json` 의 `top_picks`)**: `final_score ≥ 5 · RSI < 70 · vol_ratio ≥ 0.6 · ATR ≤ 3.5% · falling_knife/fake_rebound/overheated 제외 · 같은 섹터 1종목 캡 · 갭 +2% 이상은 '추천 대기'` → 보정 composite 순, 사유 한 줄 자동 생성. 국내 기본/미국 별도(`kr`/`us`). 약세장 문턱 상향은 `score_model.json` `weak_market_min_composite` 옵션(기본 75 = final 5 그대로).
+- **시초 갭 가드**: `signals.json` 에 `gap_open_pct`(전일 종가 대비 시초 갭 %, 결측 시 null) · `chase_gap_guard`(≥ +2%) · `as_of` 추가. 모의투자는 `max_gap_open_pct 2.0` 으로 신규 진입을 보류합니다.
+- **수급 수집 확장(`scripts/build_investor_flow.py`)**: 감시 22종 ∪ 국내 점수 상위 30종(최대 ~52콜/일, 0.3초 간격, 하루 1회 멱등).
+- **감시 22종목(1B)**: 기존 17종 유지 + `LG(003550)` `CJ제일제당(097950)` `오리온(271560)` `위메이드(112040)` `SK바이오팜(326030)`.
+- **모의투자 규칙 3A(`sim_config.json`)**: `min_rr 1.0` · `max_rsi 70`(과열 진입 보류) · `max_gap_open_pct 2.0` · `trailing_stop_pct 6.0`(고점 대비 −6%, 고점 수익 +6% 이상일 때 가동해 최소 본전 보호).
+- **성적표(`core/signal_perf.py`)**: KRX 휴장일(`config/krx_holidays.json`)에는 journal 을 새로 기록하지 않고, 기존 휴장일(12-25·12-31) 중복 항목은 불러올 때 정리합니다. 하루 1종목 추천(국내 1순위)은 `source="daily_pick"` 으로 별도 채점해 `by_source` 에 나란히 표시합니다.
+- **3관점 토론 LLM 수정**: `build_ai_debate.py` 가 `llm.generate(max_tokens=450)` 을 넘기는데 `utils/llm.py` 에 인자가 없어 TypeError → 규칙 폴백으로 떨어지던 원인을 고치고(`max_tokens` 추가), 파싱 실패 로그를 남기게 했습니다.
 
 ## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 221종목) · 지연 로딩 데이터 분리 (2026-12-07)
 

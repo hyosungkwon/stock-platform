@@ -131,7 +131,7 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 # 🙋 방문자 개인화 워크플로 (`n8n-personal-buyline-sample.json`) — Phase 11
 
 웹 **내 설정 → n8n 워크플로 JSON 내보내기**가 브라우저에서 즉석 생성하는 파일입니다.
-`n8n-personal-buyline-sample.json`은 저장소 `watchlist.json` 17종목(2026-12-31 기준 · P2에서 22종목 예정)으로 만든 **예시**(토큰 자리표시자)이고,
+`n8n-personal-buyline-sample.json`은 저장소 `watchlist.json` 22종목(2026-12-31 P2 기준)으로 만든 **예시**(토큰 자리표시자)이고,
 방문자는 자기 관심종목·매수선·봇 토큰·Chat ID가 주입된 자기 JSON을 내려받습니다.
 
 | 노드 | 역할 |

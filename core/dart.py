@@ -413,3 +413,107 @@ def collect_dart_disclosures(
     result["doc"] = doc
     result["status"] = doc["status"]
     return result
+
+# ────────────────────── 공시 이벤트 키워드 분류 (P2 · 추천 엔진 v2) ──────────────────────
+# 공시 제목(report_nm)에 아래 키워드가 있으면 긍정(+3)/부정(−5) 보정 대상으로 본다.
+# (사전은 여기 한 곳에 두고 core/factors.py·scripts/build_snapshot.py 가 같은 것을 쓴다)
+POSITIVE_EVENT_KEYWORDS: tuple[str, ...] = (
+    "공급계약",
+    "수주",
+    "자사주",
+    "자기주식취득",
+    "자기주식 소각",
+    "자기주식소각",
+    "흑자전환",
+    "실적개선",
+    "영업이익 증가",
+    "매출액 증가",
+    "무상증자",
+    "현금배당",
+    "배당결정",
+    "기술이전",
+    "임상",
+    "품목허가",
+    "사업제휴",
+)
+NEGATIVE_EVENT_KEYWORDS: tuple[str, ...] = (
+    "유상증자",
+    "전환사채",
+    "신주인수권부사채",
+    "교환사채",
+    "자기주식처분",
+    "자기주식 처분",
+    "자기주식처분결과",
+    "횡령",
+    "배임",
+    "영업정지",
+    "영업 정지",
+    "감사의견 거절",
+    "감사의견 비적정",
+    "의견거절",
+    "관리종목",
+    "불성실공시",
+    "상장폐지",
+    "부도",
+    "채무보증",
+    "금전대여",
+    "대여금",
+    "최대주주 변경",
+    "대표이사 변경",
+    "소송",
+    "압수수색",
+    "조사 착수",
+)
+
+
+def classify_disclosure_title(report_nm: str) -> str:
+    """공시 제목 1건 → 'positive' | 'negative' | '' (부정 키워드 우선)."""
+    title = str(report_nm or "")
+    if not title:
+        return ""
+    if any(k in title for k in NEGATIVE_EVENT_KEYWORDS):
+        return "negative"
+    if any(k in title for k in POSITIVE_EVENT_KEYWORDS):
+        return "positive"
+    return ""
+
+
+def classify_recent_disclosures(
+    disclosures: list[dict] | None,
+    today: str,
+    max_age_days: int = 3,
+) -> dict[str, list[str]]:
+    """최근 max_age_days(달력일) 안 공시 제목만 골라 긍정/부정 이벤트로 분류.
+
+    반환: {"positive": [report_nm...], "negative": [report_nm...]} (같은 제목 중복 제거).
+    today: 'YYYY-MM-DD'. rcept_dt 'YYYYMMDD' 변환 실패한 항목은 무시한다(보수적).
+    """
+    out: dict[str, list[str]] = {"positive": [], "negative": []}
+    if not disclosures or not today:
+        return out
+    try:
+        base = datetime.strptime(str(today)[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return out
+    seen: set[str] = set()
+    for d in disclosures:
+        if not isinstance(d, dict):
+            continue
+        raw_dt = str(d.get("rcept_dt") or "").strip()
+        if len(raw_dt) != 8 or not raw_dt.isdigit():
+            continue
+        try:
+            dt = datetime.strptime(raw_dt, "%Y%m%d").date()
+        except ValueError:
+            continue
+        age = (base - dt).days
+        if age < 0 or age > int(max_age_days):
+            continue
+        nm = str(d.get("report_nm") or "").strip()
+        if not nm or nm in seen:
+            continue
+        seen.add(nm)
+        pol = classify_disclosure_title(nm)
+        if pol in ("positive", "negative"):
+            out[pol].append(nm)
+    return out

@@ -49,7 +49,10 @@ export const DEFAULT_SIM_SETTINGS = {
   buy_score: 5,
   take_profit_pct: 15,
   stop_loss_pct: -7,
-  trailing_stop_pct: 0,
+  trailing_stop_pct: 6,
+  min_rr: 1.0,
+  max_rsi: 70,
+  max_gap_open_pct: 2.0,
   fee_enabled: true,
   universe: "all",
 };
