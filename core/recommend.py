@@ -191,7 +191,8 @@ def select_top_picks(
 
     picks: list[dict[str, Any]] = []
     for s in eligible:
-        sec = str(s.get("sector") or "").strip() or "기타"
+        # 섹터 미상 종목은 같은 섹터로 단정할 수 없으므로 종목별 키로 둔다(서로 캡으로 묶이지 않게).
+        sec = str(s.get("sector") or "").strip() or f"__unknown__{s.get('ticker') or s.get('code')}"
         if sector_seen.get(sec, 0) >= sector_cap:
             continue
         sector_seen[sec] = sector_seen.get(sec, 0) + 1
