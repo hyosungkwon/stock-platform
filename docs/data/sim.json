@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "sim_version": 2,
-  "generated_at": "2026-12-31T11:34:36+09:00",
+  "generated_at": "2026-12-31T11:38:24+09:00",
   "virtual": true,
   "reset_token": "2026-12-05T23:58:51+09:00",
   "note": "가상 1,000만 원 공개 모의투자 스냅샷 (실계좌 아님)",
-  "usdkrw": 1331.08,
+  "usdkrw": 1330.59,
   "engine": {
     "id": "github_actions",
     "label": "GitHub Actions 자동 정산",
@@ -81,12 +81,12 @@
     "rejected_today": 0
   },
   "initial_capital_krw": 10000000,
-  "sim_total_krw": 10651258,
+  "sim_total_krw": 10697970,
   "sim_cash_krw": 1802334,
-  "sim_stock_krw": 8848924,
-  "sim_pnl_krw": 651258,
-  "return_pct": 6.51,
-  "cash_weight_pct": 16.9,
+  "sim_stock_krw": 8895636,
+  "sim_pnl_krw": 697970,
+  "return_pct": 6.98,
+  "cash_weight_pct": 16.8,
   "positions": [
     {
       "ticker": "035900.KQ",
@@ -101,7 +101,7 @@
       "sim_pnl_krw": 207200,
       "return_pct": 11.74,
       "entry_date": "2026-12-07",
-      "weight_pct": 18.5,
+      "weight_pct": 18.4,
       "peak_price": 53400.0,
       "entry_fee_krw": 264,
       "hold_days": 24
@@ -119,28 +119,10 @@
       "sim_pnl_krw": 51300,
       "return_pct": 2.87,
       "entry_date": "2026-12-07",
-      "weight_pct": 17.3,
+      "weight_pct": 17.2,
       "peak_price": 73600.0,
       "entry_fee_krw": 268,
       "hold_days": 24
-    },
-    {
-      "ticker": "V",
-      "code": "V",
-      "name": "Visa",
-      "market": "US",
-      "currency": "USD",
-      "shares": 3,
-      "avg_price": 428.69,
-      "current_price": 446.89,
-      "eval_krw": 1784539,
-      "sim_pnl_krw": 72677,
-      "return_pct": 4.25,
-      "entry_date": "2026-12-15",
-      "weight_pct": 16.8,
-      "peak_price": 447.41,
-      "entry_fee_krw": 255,
-      "hold_days": 16
     },
     {
       "ticker": "ABT",
@@ -150,15 +132,33 @@
       "currency": "USD",
       "shares": 12,
       "avg_price": 105.98,
-      "current_price": 106.98,
-      "eval_krw": 1708787,
-      "sim_pnl_krw": 15973,
-      "return_pct": 0.94,
+      "current_price": 111.44,
+      "eval_krw": 1779371,
+      "sim_pnl_krw": 87180,
+      "return_pct": 5.15,
       "entry_date": "2026-12-24",
-      "weight_pct": 16.0,
+      "weight_pct": 16.6,
       "peak_price": 111.44,
       "entry_fee_krw": 254,
       "hold_days": 7
+    },
+    {
+      "ticker": "V",
+      "code": "V",
+      "name": "Visa",
+      "market": "US",
+      "currency": "USD",
+      "shares": 3,
+      "avg_price": 428.69,
+      "current_price": 443.11,
+      "eval_krw": 1768793,
+      "sim_pnl_krw": 57561,
+      "return_pct": 3.36,
+      "entry_date": "2026-12-15",
+      "weight_pct": 16.5,
+      "peak_price": 447.41,
+      "entry_fee_krw": 255,
+      "hold_days": 16
     },
     {
       "ticker": "MCD",
@@ -168,12 +168,12 @@
       "currency": "USD",
       "shares": 4,
       "avg_price": 279.0,
-      "current_price": 290.14,
-      "eval_krw": 1544798,
-      "sim_pnl_krw": 59313,
-      "return_pct": 3.99,
+      "current_price": 288.72,
+      "eval_krw": 1536672,
+      "sim_pnl_krw": 51733,
+      "return_pct": 3.48,
       "entry_date": "2026-12-17",
-      "weight_pct": 14.5,
+      "weight_pct": 14.4,
       "peak_price": 290.14,
       "entry_fee_krw": 226,
       "hold_days": 14
@@ -591,8 +591,8 @@
     },
     {
       "date": "2026-12-31",
-      "sim_total_krw": 10651258,
-      "return_pct": 6.51
+      "sim_total_krw": 10697970,
+      "return_pct": 6.98
     }
   ]
 }
