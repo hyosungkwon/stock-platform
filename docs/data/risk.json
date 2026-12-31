@@ -1,51 +1,51 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T09:38:22+09:00",
+  "generated_at": "2026-12-31T10:08:39+09:00",
   "as_of": {
-    "sim_generated_at": "2026-12-31T09:38:22+09:00",
-    "signals_generated_at": "2026-12-31T09:38:22+09:00"
+    "sim_generated_at": "2026-12-31T10:08:39+09:00",
+    "signals_generated_at": "2026-12-31T10:08:39+09:00"
   },
   "totals": {
-    "sim_total_krw": 10708250,
+    "sim_total_krw": 10656936,
     "cash_krw": 1802334,
-    "cash_pct": 16.8,
-    "stock_pct": 83.2,
-    "usdkrw": 1333.28
+    "cash_pct": 16.9,
+    "stock_pct": 83.1,
+    "usdkrw": 1332.58
   },
   "exposure": {
     "by_market": {
-      "US": 57.2,
-      "KR": 42.8
+      "US": 57.0,
+      "KR": 43.0
     },
     "by_currency": {
-      "KRW": 52.4,
-      "USD": 47.6
+      "KRW": 52.7,
+      "USD": 47.3
     },
     "by_sector": {
       "엔터": 22.2,
-      "건설": 20.6,
-      "헬스케어": 20.0,
-      "결제": 19.9,
-      "소비재": 17.3
+      "건설": 20.8,
+      "결제": 20.2,
+      "헬스케어": 19.3,
+      "소비재": 17.5
     },
-    "hhi_sector": 0.2013,
+    "hhi_sector": 0.2012,
     "sector_top": "엔터"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 18.2,
+    "portfolio_annual_pct": 18.7,
     "positions": {
       "035900.KQ": 61.5,
       "028050.KS": 68.5,
-      "ABT": 28.0,
-      "V": 22.7,
+      "V": 22.6,
+      "ABT": 27.1,
       "MCD": 22.7
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 214165,
+    "budget_krw": 213139,
     "positions": [
       {
         "ticker": "035900.KQ",
@@ -68,33 +68,33 @@
         "verdict": "room"
       },
       {
-        "ticker": "ABT",
-        "name": "Abbott",
-        "stop_price": 105.57,
-        "stop_distance_pct": 5.27,
-        "allowed_shares": 27,
-        "shares": 12,
-        "diff_shares": 15,
+        "ticker": "V",
+        "name": "Visa",
+        "stop_price": 433.01,
+        "stop_distance_pct": 3.11,
+        "allowed_shares": 11,
+        "shares": 3,
+        "diff_shares": 8,
         "verdict": "room"
       },
       {
-        "ticker": "V",
-        "name": "Visa",
-        "stop_price": 433.91,
-        "stop_distance_pct": 2.08,
-        "allowed_shares": 17,
-        "shares": 3,
-        "diff_shares": 14,
+        "ticker": "ABT",
+        "name": "Abbott",
+        "stop_price": 105.24,
+        "stop_distance_pct": 1.63,
+        "allowed_shares": 91,
+        "shares": 12,
+        "diff_shares": 79,
         "verdict": "room"
       },
       {
         "ticker": "MCD",
         "name": "McDonald's",
-        "stop_price": 283.83,
-        "stop_distance_pct": 1.69,
-        "allowed_shares": 32,
+        "stop_price": 282.98,
+        "stop_distance_pct": 2.47,
+        "allowed_shares": 22,
         "shares": 4,
-        "diff_shares": 28,
+        "diff_shares": 18,
         "verdict": "room"
       }
     ]
@@ -104,15 +104,15 @@
       "ticker": "CASH",
       "name": "현금",
       "action": "확대",
-      "current_pct": 16.8,
+      "current_pct": 16.9,
       "target_pct": 20.0,
-      "delta_krw": 339316,
-      "text": "현금 16.8% → 20.0% (확대 34만원)"
+      "delta_krw": 329053,
+      "text": "현금 16.9% → 20.0% (확대 33만원)"
     }
   ],
   "summary_lines": [
-    "현금 16.8% · 미국 57% · 엔터 22%",
-    "포트폴리오 변동성 18.2%/년",
+    "현금 16.9% · 미국 57% · 엔터 22%",
+    "포트폴리오 변동성 18.7%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
