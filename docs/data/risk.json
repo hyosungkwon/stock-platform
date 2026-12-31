@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T00:01:50+09:00",
+  "generated_at": "2027-01-01T07:08:44+09:00",
   "as_of": {
-    "sim_generated_at": "2027-01-01T00:01:50+09:00",
-    "signals_generated_at": "2027-01-01T00:01:50+09:00"
+    "sim_generated_at": "2027-01-01T07:08:44+09:00",
+    "signals_generated_at": "2027-01-01T07:08:44+09:00"
   },
   "totals": {
-    "sim_total_krw": 10648644,
+    "sim_total_krw": 10633660,
     "cash_krw": 1841613,
     "cash_pct": 17.3,
     "stock_pct": 82.7,
-    "usdkrw": 1326.65
+    "usdkrw": 1330.34
   },
   "exposure": {
     "by_market": {
@@ -25,27 +25,27 @@
       "엔터": 22.4,
       "지주사": 20.4,
       "헬스케어": 20.0,
-      "결제": 19.9,
-      "소비재": 17.3
+      "결제": 19.7,
+      "소비재": 17.5
     },
-    "hhi_sector": 0.2013,
+    "hhi_sector": 0.2012,
     "sector_top": "엔터"
   },
   "warnings": [],
   "volatility": {
-    "portfolio_annual_pct": 14.9,
+    "portfolio_annual_pct": 14.8,
     "positions": {
       "035900.KQ": 61.5,
       "003550.KS": 43.3,
-      "ABT": 28.0,
-      "V": 22.8,
-      "MCD": 22.7
+      "ABT": 28.2,
+      "V": 23.2,
+      "MCD": 22.6
     }
   },
   "correlations": [],
   "risk_budget": {
     "budget_pct": 2.0,
-    "budget_krw": 212973,
+    "budget_krw": 212673,
     "positions": [
       {
         "ticker": "035900.KQ",
@@ -70,31 +70,31 @@
       {
         "ticker": "ABT",
         "name": "Abbott",
-        "stop_price": 105.8,
-        "stop_distance_pct": 4.48,
-        "allowed_shares": 32,
+        "stop_price": 105.76,
+        "stop_distance_pct": 3.86,
+        "allowed_shares": 37,
         "shares": 12,
-        "diff_shares": 20,
+        "diff_shares": 25,
         "verdict": "room"
       },
       {
         "ticker": "V",
         "name": "Visa",
-        "stop_price": 434.28,
-        "stop_distance_pct": 1.37,
-        "allowed_shares": 26,
+        "stop_price": 416.48,
+        "stop_distance_pct": 4.09,
+        "allowed_shares": 9,
         "shares": 3,
-        "diff_shares": 23,
+        "diff_shares": 6,
         "verdict": "room"
       },
       {
         "ticker": "MCD",
         "name": "McDonald's",
-        "stop_price": 284.26,
-        "stop_distance_pct": 1.02,
-        "allowed_shares": 54,
+        "stop_price": 284.33,
+        "stop_distance_pct": 1.46,
+        "allowed_shares": 37,
         "shares": 4,
-        "diff_shares": 50,
+        "diff_shares": 33,
         "verdict": "room"
       }
     ]
@@ -102,7 +102,7 @@
   "rebalance": [],
   "summary_lines": [
     "현금 17.3% · 미국 57% · 엔터 22%",
-    "포트폴리오 변동성 14.9%/년",
+    "포트폴리오 변동성 14.8%/년",
     "상위 상관 없음 · 특이 집중 없음"
   ],
   "warnings_meta": []
