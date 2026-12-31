@@ -1,0 +1,352 @@
+{
+  "name": "Stock_K 챗봇 v9 (AI브리핑·모의매매·장중거래대금·그룹방권한분리)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d17f967b-6ca0-4cd2-8887-b3c55377e26a",
+      "name": "수동 테스트",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        7760,
+        -512
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "ef501c6a-3c4e-4af0-a690-0beecb5a3fe5",
+      "name": "15초마다 새 메시지 확인",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        7760,
+        -304
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "tok-2",
+              "name": "botToken",
+              "value": "[REDACTED_BOT_TOKEN]",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "045a8843-f9ba-4744-af65-7c2bca4914ff",
+      "name": "봇 토큰 입력",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7952,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nconst offset = staticData.lastUpdateId ? staticData.lastUpdateId + 1 : 0;\nreturn [{ json: { botToken: $input.first().json.botToken, offset } }];"
+      },
+      "id": "cc8c37d9-65b3-4c1d-a674-586f0612df1d",
+      "name": "마지막 메시지 번호 읽기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8160,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot{{ $json.botToken }}/getUpdates?offset={{ $json.offset }}&timeout=0",
+        "options": {}
+      },
+      "id": "ebf575fa-f11b-414f-bc69-5f2bc226d6f5",
+      "name": "텔레그램 새 메시지 가져오기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8352,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nconst updates = res.result || [];\nif (updates.length === 0) return [];\n\nconst staticData = $getWorkflowStaticData('global');\nconst maxId = Math.max(...updates.map((u) => u.update_id));\nconst isFirstInit = !staticData.initialized;\nstaticData.lastUpdateId = maxId;\nstaticData.initialized = true;\n\nlet isManual = false;\ntry {\n  $('수동 테스트').first();\n  isManual = true;\n} catch (e) {\n  isManual = false;\n}\n\nconst ADMIN_CHAT_ID = 'YOUR_ADMIN_CHAT_ID';\n// 나중에 그룹방(주식TEST 등) 열 때 여기에 방 ID를 추가하세요 예: ['-1001234567890']\nconst ALLOWED_GROUP_IDS = [];\n\nconst queries = [];\nconst list = isFirstInit && !isManual ? [] : (isManual ? updates.slice(-1) : updates);\n\nconst exactCmds = ['start', 'help', 'list', 'sim', 'market', 'top', 'check', '도움말', '메뉴', '보유', '관심', '모의투자', '시황', '추천', '스캔', '점검'];\nconst prefixCmds = ['추가', '삭제', '수정', '뉴스', '물타기', '평단', '분석', '매수', '매도', 'add', 'del', 'edit', 'news', 'calc', 'ai', 'buy', 'sell'];\n\nfor (const u of list) {\n  const msg = u.message;\n  if (!msg || !msg.text) continue;\n  const cid = String(msg.chat?.id || '');\n  const isAdmin = cid === ADMIN_CHAT_ID;\n  if (!isAdmin && !ALLOWED_GROUP_IDS.includes(cid)) continue;\n\n  const q = msg.text.replace(/^\\//, '').trim();\n  if (!q) continue;\n  const firstWord = q.split(/\\s+/)[0].toLowerCase();\n  const isCmd = exactCmds.includes(firstWord) || prefixCmds.includes(firstWord);\n  queries.push({ json: { query: q, isCmd, chatId: cid, isAdmin } });\n}\n\nreturn queries;"
+      },
+      "id": "ef5fd0b3-d328-44cd-a2c6-6ef68a1d3bcf",
+      "name": "종목명 추출",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8560,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://m.stock.naver.com/front-api/search/autoComplete?query={{ encodeURIComponent($json.query) }}&target=stock",
+        "options": {}
+      },
+      "id": "63808e61-fcbe-4903-8ddc-1748c76ab6d1",
+      "name": "네이버 종목 검색",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8752,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ext = $('종목명 추출').first().json;\nif (ext.isCmd) {\n  return [{ json: { found: true, isCmd: true, cmd: ext.query, chatId: ext.chatId, isAdmin: ext.isAdmin, code: '005930', name: ext.query, market: 'CMD' } }];\n}\nconst res = $input.first().json;\nconst items = res.result?.items || [];\nconst kr = items.find((i) => i.nationCode === 'KOR') || items[0];\nif (!kr) {\n  return [{ json: { found: false, isCmd: false, query: ext.query || res.result?.query || '', chatId: ext.chatId, isAdmin: ext.isAdmin } }];\n}\nreturn [{ json: { found: true, isCmd: false, code: kr.code, name: kr.name, market: kr.typeName || kr.typeCode, chatId: ext.chatId, isAdmin: ext.isAdmin } }];"
+      },
+      "id": "bc7cc5ff-fd9d-4f6f-858c-a3bf626b8899",
+      "name": "종목 코드 선택",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8960,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://polling.finance.naver.com/api/realtime/domestic/stock/{{ $json.code || '005930' }}",
+        "options": {}
+      },
+      "id": "194a4631-3d2d-4512-8e69-d3a854478919",
+      "name": "실시간 현재가 조회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9152,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://m.stock.naver.com/api/stock/{{ $('종목 코드 선택').first().json.code || '005930' }}/integration",
+        "options": {}
+      },
+      "id": "305f37e9-9857-465b-ba6d-ab9ef73c30a3",
+      "name": "컨센서스·수급·밸류 조회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9360,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://fchart.stock.naver.com/sise.nhn?symbol={{ $('종목 코드 선택').first().json.code || '005930' }}&timeframe=day&count=90&requestType=0",
+        "options": {}
+      },
+      "id": "1465e425-1a8e-4052-a97c-90b266092102",
+      "name": "30일 일봉 조회",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9552,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ▼▼▼ 여기에 토큰을 따옴표 안에 붙여넣으세요 ▼▼▼\nconst GITHUB_TOKEN = \"여기에_깃허브_토큰_입력\";\nconst GEMINI_API_KEY = \"여기에_제미나이_키_선택입력\"; // 비워둬도 기본 요약으로 정상 작동합니다\nconst GH_REPO = \"hyosungkwon/stock-platform\";\nconst GH_PATH = \"watchlist.json\";\nconst GH_ORDERS_PATH = \"sim_orders.json\";\n// ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲\n\nconst picked = $(\"종목 코드 선택\").first().json;\nconst isAdmin = picked.isAdmin !== false;\n\nfunction decodeHtml(s) {\n  return String(s || \"\")\n    .replace(/&quot;/g, '\"')\n    .replace(/&amp;/g, \"&\")\n    .replace(/&lt;/g, \"<\")\n    .replace(/&gt;/g, \">\")\n    .replace(/&#39;/g, \"'\");\n}\n\nif (picked.isCmd) {\n  const cmdText = String(picked.cmd || \"\").trim();\n  const parts = cmdText.split(/\\s+/);\n  const cmd = parts[0].toLowerCase();\n\n  const adminOnly = [\"추가\", \"삭제\", \"수정\", \"매수\", \"매도\", \"add\", \"del\", \"edit\", \"buy\", \"sell\"];\n  if (!isAdmin && adminOnly.includes(cmd)) {\n    return [{ json: { text: \"🔒 이 명령어는 관리자 1:1 채팅방 전용입니다.\" } }];\n  }\n\n  // 1) /help, /start, /도움말, /메뉴\n  if ([\"start\", \"help\", \"도움말\", \"메뉴\"].includes(cmd)) {\n    try {\n      const botToken = $(\"봇 토큰 입력\").first().json.botToken;\n      if (botToken && !botToken.includes(\"여기에\")) {\n        await this.helpers.httpRequest({\n          method: \"POST\",\n          url: `https://api.telegram.org/bot${botToken}/setMyCommands`,\n          body: {\n            commands: [\n              { command: \"help\", description: \"사용법·전체 명령어 보기\" },\n              { command: \"ai\", description: \"실시간 AI 종목 브리핑 (예: /ai 삼성전자)\" },\n              { command: \"check\", description: \"매수선 도달·근접 종목 즉시 점검\" },\n              { command: \"top\", description: \"35종목 AI 점수 TOP·주의 스캔\" },\n              { command: \"list\", description: \"관심종목·매수선 목록 (/관심)\" },\n              { command: \"sim\", description: \"모의투자 잔고·수익률 (/모의투자)\" },\n              { command: \"market\", description: \"오늘의 AI 시황 요약 (/시황)\" },\n              { command: \"news\", description: \"종목 최신 뉴스 (예: /news 삼성전자)\" },\n              { command: \"buy\", description: \"모의투자 매수 (예: /buy 삼성전자 10)\" },\n              { command: \"sell\", description: \"모의투자 매도 (예: /sell 삼성전자 10)\" },\n              { command: \"add\", description: \"관심종목 추가 (예: /add 카카오)\" },\n              { command: \"edit\", description: \"매수선 수정 (예: /edit 삼성전자 185000 180000)\" },\n              { command: \"del\", description: \"관심종목 삭제 (예: /del 카카오)\" },\n              { command: \"calc\", description: \"물타기 평단·목표수익 계산 (/물타기)\" }\n            ]\n          },\n          json: true,\n          timeout: 5000\n        });\n      }\n    } catch (e) {}\n    const manual = [\n      \"🤖 [Stock_K 챗봇 v9 매뉴얼]\",\n      \"\",\n      \"1️⃣ 종목 실시간 분석\",\n      \"• 종목명 입력 (예: 삼성전자, 035720) → 4팩터 100점 + 거래대금\",\n      \"• /ai 삼성전자 (/분석) → 10분봉+수급+뉴스 Gemini 4줄 브리핑\",\n      \"\",\n      \"2️⃣ 실시간 스캔·점검\",\n      \"• /점검 (/check) — 매수선 ±2% 근접·도달 종목\",\n      \"• /추천 (/top) — 35종목 강세 TOP 5 · 주의 TOP 3\",\n      \"• /뉴스 삼성전자 (/news) — 최신 뉴스 5건\",\n      \"\",\n      \"3️⃣ 내 현황 · 시황\",\n      \"• /관심 (/list) · /모의투자 (/sim) · /시황 (/market)\",\n      \"\",\n      \"4️⃣ 모의투자 주문 · 관심종목 관리 (웹 자동 반영)\",\n      \"• /매수 삼성전자 10 · /매도 삼성전자 10\",\n      \"• /추가 카카오 [1차 2차] · /수정 · /삭제\",\n      \"\",\n      \"5️⃣ 투자 계산기 (수수료·세금 반영)\",\n      \"• /물타기 평단 수량 추가가 추가수량\",\n      \"• /물타기 매수가 목표가\",\n      \"\",\n      \"💡 왼쪽 [≡ 메뉴] 버튼을 누르면 바로 선택됩니다!\"\n    ].join(\"\\n\");\n    return [{ json: { text: manual } }];\n  }\n\n  // 2) /ai, /분석 (실시간 10분봉 + 뉴스 + Gemini AI 브리핑)\n  if ([\"ai\", \"분석\"].includes(cmd)) {\n    const qName = parts.slice(1).join(\" \").trim();\n    if (!qName) return [{ json: { text: \"사용법: `/ai 삼성전자` 또는 `/분석 SK하이닉스`\" } }];\n    try {\n      const acRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://ac.stock.naver.com/ac?q=${encodeURIComponent(qName)}&target=stock`,\n        json: true,\n        timeout: 5000\n      });\n      const items = (acRes.items || []).filter((i) => i.nationCode === \"KOR\" && /^\\d{6}$/.test(i.code));\n      if (!items.length) return [{ json: { text: `❌ '${qName}' 국내 종목을 찾지 못했습니다.` } }];\n      const st = items[0];\n\n      const [rtRes, m10Res, newsRes, integRes] = await Promise.all([\n        this.helpers.httpRequest({ method: \"GET\", url: `https://polling.finance.naver.com/api/realtime/domestic/stock/${st.code}`, json: true, timeout: 5000 }).catch(() => null),\n        this.helpers.httpRequest({ method: \"GET\", url: `https://api.stock.naver.com/chart/domestic/item/${st.code}/minute10`, headers: { \"User-Agent\": \"Mozilla/5.0\" }, json: true, timeout: 5000 }).catch(() => []),\n        this.helpers.httpRequest({ method: \"GET\", url: `https://m.stock.naver.com/api/news/stock/${st.code}?pageSize=3`, headers: { \"User-Agent\": \"Mozilla/5.0\" }, json: true, timeout: 5000 }).catch(() => []),\n        this.helpers.httpRequest({ method: \"GET\", url: `https://m.stock.naver.com/api/stock/${st.code}/integration`, headers: { \"User-Agent\": \"Mozilla/5.0\" }, json: true, timeout: 5000 }).catch(() => null)\n      ]);\n\n      const rt0 = rtRes?.datas?.[0] || {};\n      const curP = Number(String(rt0.closePrice || \"0\").replace(/,/g, \"\")) || 0;\n      const pct = Number(rt0.fluctuationsRatio || 0);\n      const bars10 = (Array.isArray(m10Res) ? m10Res : []).slice(-6);\n      const m10Str = bars10.map((b) => `${String(b.localDateTime || \"\").slice(8, 12)}:${b.closePrice}`).join(\" → \");\n      const titles = [];\n      for (const blk of (Array.isArray(newsRes) ? newsRes : [])) {\n        for (const it of (blk.items || [])) {\n          if (titles.length < 3) titles.push(decodeHtml(it.title));\n        }\n      }\n      const deal0 = integRes?.dealTrendInfos?.[0];\n      const dealStr = deal0 ? `외인 ${deal0.foreignerPureBuyQuant} / 기관 ${deal0.organPureBuyQuant}` : \"수급 미집계\";\n      const targetP = integRes?.consensusInfo?.priceTargetMean || \"-\";\n\n      if (GEMINI_API_KEY && !GEMINI_API_KEY.includes(\"여기에\")) {\n        try {\n          const prompt = `한국 주식 ${st.name}(${st.code}) 실시간 데이터:\\n- 현재가: ${curP.toLocaleString()}원 (${pct}%)\\n- 최근 10분봉 흐름: ${m10Str || \"없음\"}\\n- 최근 수급: ${dealStr}, 컨센서스 목표가: ${targetP}\\n- 최신 뉴스: ${titles.join(\" / \") || \"없음\"}\\n\\n위 근거만으로 1) 단기 흐름 2) 수급·재료 3) 리스크 4) 대응 전략을 한국어 4줄 불릿으로 간결하게 요약해 줘.`;\n          const gRes = await this.helpers.httpRequest({\n            method: \"POST\",\n            url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=${GEMINI_API_KEY.trim()}`,\n            body: { contents: [{ parts: [{ text: prompt }] }] },\n            json: true,\n            timeout: 12000\n          });\n          const aiTxt = gRes?.candidates?.[0]?.content?.parts?.[0]?.text;\n          if (aiTxt) {\n            return [{ json: { text: `🤖 [${st.name} (${st.code}) 실시간 AI 브리핑]\\n현재가: ${curP.toLocaleString()}원 (${pct >= 0 ? \"+\" : \"\"}${pct}%)\\n\\n${aiTxt.trim()}` } }];\n          }\n        } catch (ge) {}\n      }\n\n      const fallback = [\n        `🤖 [${st.name} (${st.code}) 실시간 요약]`,\n        `• 현재가: ${curP.toLocaleString()}원 (${pct >= 0 ? \"+\" : \"\"}${pct}%) | 목표가: ${targetP}`,\n        `• 수급: ${dealStr}`,\n        m10Str ? `• 최근 10분봉: ${m10Str}` : \"• 10분봉: 장외/미집계\",\n        titles.length ? `• 최신 뉴스: ${titles[0]}` : \"• 최신 뉴스 없음\",\n        \"(💡 Gemini API 키를 넣으면 AI 4줄 매매 전략이 함께 나옵니다)\"\n      ].join(\"\\n\");\n      return [{ json: { text: fallback } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ AI 분석 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 3) /buy, /sell (/매수, /매도) — 모의투자 주문 큐(data/sim_orders.json) 기록\n  if ([\"buy\", \"sell\", \"매수\", \"매도\"].includes(cmd)) {\n    if (!GITHUB_TOKEN || GITHUB_TOKEN.includes(\"여기에_깃허브_토큰\")) {\n      return [{ json: { text: \"⚠️ GitHub 토큰이 입력되지 않아 모의투자 주문을 저장할 수 없습니다.\" } }];\n    }\n    const side = (cmd === \"buy\" || cmd === \"매수\") ? \"BUY\" : \"SELL\";\n    const targetName = parts.slice(1).filter((x) => !/^\\d+$/.test(x)).join(\" \").trim();\n    const nums = parts.slice(1).filter((x) => /^\\d+$/.test(x)).map(Number);\n    const qty = nums[0] || 0;\n    if (!targetName || qty <= 0) {\n      return [{ json: { text: `사용법: \\`/${side === \"BUY\" ? \"매수\" : \"매도\"} 삼성전자 10\\`` } }];\n    }\n    try {\n      const acRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://ac.stock.naver.com/ac?q=${encodeURIComponent(targetName)}&target=stock`,\n        json: true,\n        timeout: 5000\n      });\n      const items = (acRes.items || []).filter((i) => i.nationCode === \"KOR\" && /^\\d{6}$/.test(i.code));\n      if (!items.length) return [{ json: { text: `❌ '${targetName}' 국내 종목을 찾지 못했습니다.` } }];\n      const st = items[0];\n      const pRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://polling.finance.naver.com/api/realtime/domestic/stock/${st.code}`,\n        json: true,\n        timeout: 5000\n      });\n      const curP = Number(String(pRes?.datas?.[0]?.closePrice || \"0\").replace(/,/g, \"\")) || 0;\n      if (!curP) return [{ json: { text: `⚠️ ${st.name} 현재가를 불러오지 못했습니다.` } }];\n\n      const gross = curP * qty;\n      const estCost = side === \"BUY\" ? Math.round(gross * 0.00015) : Math.round(gross * 0.00215);\n\n      const ghUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_ORDERS_PATH}`;\n      const ghHeaders = {\n        \"Authorization\": `Bearer ${GITHUB_TOKEN.trim()}`,\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"n8n-stock-chatbot\"\n      };\n      let orders = [];\n      let sha = undefined;\n      try {\n        const fRes = await this.helpers.httpRequest({ method: \"GET\", url: ghUrl, headers: ghHeaders, json: true, timeout: 8000 });\n        sha = fRes.sha;\n        orders = JSON.parse(Buffer.from(fRes.content, \"base64\").toString(\"utf8\"));\n        if (!Array.isArray(orders)) orders = orders.orders || [];\n      } catch (e404) {\n        orders = [];\n      }\n\n      const orderObj = {\n        id: `ord_${Date.now()}`,\n        ts: new Date().toISOString(),\n        action: side,\n        code: st.code,\n        name: st.name,\n        qty,\n        price: curP,\n        fee_est: estCost,\n        processed: false,\n        source: \"telegram\"\n      };\n      orders.push(orderObj);\n      const bodyPayload = {\n        message: `sim(${side.toLowerCase()}): ${st.name}(${st.code}) ${qty}주 @ ${curP.toLocaleString()} via Telegram`,\n        content: Buffer.from(JSON.stringify(orders, null, 2) + \"\\n\", \"utf8\").toString(\"base64\")\n      };\n      if (sha) bodyPayload.sha = sha;\n\n      await this.helpers.httpRequest({\n        method: \"PUT\",\n        url: ghUrl,\n        headers: ghHeaders,\n        body: bodyPayload,\n        json: true,\n        timeout: 8000\n      });\n      try {\n        await this.helpers.httpRequest({\n          method: \"POST\",\n          url: `https://api.github.com/repos/${GH_REPO}/actions/workflows/snapshot.yml/dispatches`,\n          headers: ghHeaders,\n          body: { ref: \"main\" },\n          json: true,\n          timeout: 5000\n        });\n      } catch (ed) {}\n\n      return [{ json: { text: `${side === \"BUY\" ? \"🟢 [모의 매수 접수]\" : \"🔵 [모의 매도 접수]\"}\\n• 종목: ${st.name} (${st.code})\\n• 수량/단가: ${qty}주 × ${curP.toLocaleString()}원\\n• 예상 금액: ${gross.toLocaleString()}원 (수수료·세금 약 ${estCost.toLocaleString()}원)\\n(다음 스냅샷 실행 시 웹 모의투자 계좌에 자동 반영됩니다)` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 주문 접수 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 4) /calc, /물타기, /평단\n  if ([\"calc\", \"물타기\", \"평단\"].includes(cmd)) {\n    const nums = parts.slice(1).map((x) => Number(String(x).replace(/,/g, \"\"))).filter((n) => !Number.isNaN(n) && n > 0);\n    if (nums.length === 2) {\n      const [buyP, sellP] = nums;\n      const buyFee = buyP * 0.00015;\n      const sellCost = sellP * (0.00015 + 0.0020);\n      const netProfit = sellP - buyP - buyFee - sellCost;\n      const netPct = (netProfit / buyP) * 100;\n      const bep = Math.ceil((buyP * 1.00015) / (1 - 0.00215));\n      return [{ json: { text: `🧮 [목표가 순수익 계산]\\n• 매수가: ${buyP.toLocaleString()}원 → 목표가: ${sellP.toLocaleString()}원\\n• 예상 순수익: ${netProfit >= 0 ? \"+\" : \"\"}${Math.round(netProfit).toLocaleString()}원/주 (${netPct >= 0 ? \"+\" : \"\"}${netPct.toFixed(2)}%)\\n• 본전가(수수료·세금 포함): ${bep.toLocaleString()}원` } }];\n    }\n    if (nums.length >= 4) {\n      const [p1, q1, p2, q2] = nums;\n      const totQ = q1 + q2;\n      const totCost = p1 * q1 + p2 * q2;\n      const newAvg = totCost / totQ;\n      const bep = Math.ceil((newAvg * 1.00015) / (1 - 0.00215));\n      const diffPct = ((p2 - newAvg) / newAvg) * 100;\n      return [{ json: { text: `🧮 [물타기 평단 계산]\\n• 기존: ${p1.toLocaleString()}원 × ${q1}주\\n• 추가: ${p2.toLocaleString()}원 × ${q2}주\\n──────────────\\n• 새 평단가: ${Math.round(newAvg).toLocaleString()}원 (${totQ}주)\\n• 총 투자금: ${Math.round(totCost).toLocaleString()}원\\n• 본전가(수수료·세금 포함): ${bep.toLocaleString()}원\\n• 추가가 대비 평단 괴리: ${diffPct >= 0 ? \"+\" : \"\"}${diffPct.toFixed(2)}%` } }];\n    }\n    return [{ json: { text: \"사용법:\\n• 물타기: `/물타기 196510 31 188000 20`\\n• 목표수익: `/물타기 190000 205000`\" } }];\n  }\n\n  // 5) /news, /뉴스\n  if ([\"news\", \"뉴스\"].includes(cmd)) {\n    const qName = parts.slice(1).join(\" \").trim();\n    if (!qName) return [{ json: { text: \"사용법: `/뉴스 삼성전자` 또는 `/news SK하이닉스`\" } }];\n    try {\n      const acRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://ac.stock.naver.com/ac?q=${encodeURIComponent(qName)}&target=stock`,\n        json: true,\n        timeout: 5000\n      });\n      const items = (acRes.items || []).filter((i) => i.nationCode === \"KOR\" && /^\\d{6}$/.test(i.code));\n      if (!items.length) return [{ json: { text: `❌ '${qName}' 국내 종목을 찾지 못했습니다.` } }];\n      const st = items[0];\n      const nRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://m.stock.naver.com/api/news/stock/${st.code}?pageSize=5`,\n        headers: { \"User-Agent\": \"Mozilla/5.0\" },\n        json: true,\n        timeout: 6000\n      });\n      const articles = [];\n      for (const blk of (Array.isArray(nRes) ? nRes : [])) {\n        for (const it of (blk.items || [])) {\n          if (articles.length < 5) articles.push(it);\n        }\n      }\n      if (!articles.length) return [{ json: { text: `📰 ${st.name} (${st.code}) 최근 뉴스가 없습니다.` } }];\n      const nLines = articles.map((a, idx) => {\n        const dt = String(a.datetime || \"\");\n        const tm = dt.length >= 12 ? `${dt.slice(4,6)}/${dt.slice(6,8)} ${dt.slice(8,10)}:${dt.slice(10,12)}` : \"\";\n        return `${idx + 1}. ${decodeHtml(a.title)}\\n   (${a.officeName || \"언론\"} · ${tm})`;\n      });\n      return [{ json: { text: `📰 [${st.name} (${st.code}) 최신 뉴스]\\n\\n${nLines.join(\"\\n\")}` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 뉴스 조회 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 6) /top, /추천, /스캔\n  if ([\"top\", \"추천\", \"스캔\"].includes(cmd)) {\n    try {\n      const sigRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://hyosungkwon.github.io/stock-platform/data/signals.json?t=${Date.now()}`,\n        json: true,\n        timeout: 8000\n      });\n      const sigData = typeof sigRes === \"string\" ? JSON.parse(sigRes) : sigRes;\n      const list = (sigData.signals || []).filter((s) => typeof s.composite === \"number\");\n      const sorted = [...list].sort((a, b) => b.composite - a.composite);\n      const top5 = sorted.slice(0, 5).map((s, i) => `${i + 1}. ${s.name} — ${s.composite.toFixed(1)}점 (${Number(s.price || 0).toLocaleString()}원, ${s.price_pct_1d >= 0 ? \"+\" : \"\"}${s.price_pct_1d}%)`);\n      const bot3 = sorted.slice(-3).reverse().map((s) => `• ${s.name} — ${s.composite.toFixed(1)}점 (${Number(s.price || 0).toLocaleString()}원, ${s.price_pct_1d >= 0 ? \"+\" : \"\"}${s.price_pct_1d}%)`);\n      return [{ json: { text: `📡 [35종목 AI 점수 스캔]\\n기준: ${sigData.generated_at || \"최신\"}\\n\\n🟢 강세·매수 우위 TOP 5\\n${top5.join(\"\\n\")}\\n\\n🔴 약세·주의 TOP 3\\n${bot3.join(\"\\n\")}` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 스캔 조회 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 7) /check, /점검\n  if ([\"check\", \"점검\"].includes(cmd)) {\n    try {\n      const wlRes = await this.helpers.httpRequest({\n        method: \"GET\",\n        url: `https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/watchlist.json?t=${Date.now()}`,\n        json: true,\n        timeout: 8000\n      });\n      const wl = typeof wlRes === \"string\" ? JSON.parse(wlRes) : wlRes;\n      const list = wl.watchlist || [];\n      if (!list.length) return [{ json: { text: \"관심종목이 비어 있습니다.\" } }];\n\n      const results = await Promise.all(list.map(async (w) => {\n        try {\n          const pRes = await this.helpers.httpRequest({\n            method: \"GET\",\n            url: `https://polling.finance.naver.com/api/realtime/domestic/stock/${w.code}`,\n            json: true,\n            timeout: 4000\n          });\n          const rt0 = pRes?.datas?.[0];\n          const p = Number(String(rt0?.closePrice || \"0\").replace(/,/g, \"\")) || 0;\n          const pct = Number(rt0?.fluctuationsRatio || 0);\n          return { ...w, cur: p, pct };\n        } catch (e) {\n          return { ...w, cur: 0, pct: 0 };\n        }\n      }));\n\n      const near = [];\n      const others = [];\n      for (const r of results) {\n        if (!r.cur) continue;\n        const b1 = Number(r.buy1 || 0);\n        const b2 = Number(r.buy2 || 0);\n        const d1 = b1 > 0 ? ((r.cur - b1) / b1) * 100 : 999;\n        const d2 = b2 > 0 ? ((r.cur - b2) / b2) * 100 : 999;\n        if (d2 <= 2) {\n          near.push(`🔥 ${r.name}: ${r.cur.toLocaleString()}원 (${r.pct >= 0 ? \"+\" : \"\"}${r.pct}%) — 2차선(${b2.toLocaleString()}) ${d2 <= 0 ? \"도달!\" : `+${d2.toFixed(1)}%`}`);\n        } else if (d1 <= 2) {\n          near.push(`🎯 ${r.name}: ${r.cur.toLocaleString()}원 (${r.pct >= 0 ? \"+\" : \"\"}${r.pct}%) — 1차선(${b1.toLocaleString()}) ${d1 <= 0 ? \"도달!\" : `+${d1.toFixed(1)}%`}`);\n        } else {\n          others.push(`• ${r.name}: ${r.cur.toLocaleString()}원 (1차까지 ${d1.toFixed(1)}%)`);\n        }\n      }\n      const head = near.length ? `🎯 [매수선 도달·근접(±2%) 종목]\\n${near.join(\"\\n\")}` : \"😴 현재 1차 매수선 ±2% 이내 근접 종목이 없습니다.\";\n      const tail = others.length ? `\\n\\n📋 기타 감시 (${others.length}종목)\\n${others.slice(0, 8).join(\"\\n\")}${others.length > 8 ? `\\n...외 ${others.length - 8}종목` : \"\"}` : \"\";\n      return [{ json: { text: `${head}${tail}` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 점검 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 8) /add, /edit, /del (/추가, /수정, /삭제)\n  if ([\"추가\", \"삭제\", \"수정\", \"add\", \"del\", \"edit\"].includes(cmd)) {\n    if (!GITHUB_TOKEN || GITHUB_TOKEN.includes(\"여기에_깃허브_토큰\")) {\n      return [{ json: { text: \"⚠️ 아직 n8n 코드에 GitHub 토큰이 입력되지 않았습니다.\\n`종합 AI 지표 분석` 노드 맨 위 `GITHUB_TOKEN` 자리에 토큰을 붙여넣어 주세요!\" } }];\n    }\n    const action = (cmd === \"add\" || cmd === \"추가\") ? \"추가\" : (cmd === \"edit\" || cmd === \"수정\") ? \"수정\" : \"삭제\";\n    const targetName = parts.slice(1).filter((x) => !/^\\d+$/.test(x)).join(\" \").trim();\n    const nums = parts.slice(1).filter((x) => /^\\d+$/.test(x)).map(Number);\n\n    if (!targetName && !(action === \"삭제\" && /^\\d{6}$/.test(parts[1] || \"\"))) {\n      return [{ json: { text: action === \"추가\"\n        ? \"사용법: `/추가 카카오` 또는 `/추가 카카오 60000 58000`\"\n        : action === \"수정\"\n          ? \"사용법: `/수정 삼성전자 185000 180000`\"\n          : \"사용법: `/삭제 현대로템` 또는 `/삭제 064350`\" } }];\n    }\n\n    try {\n      const ghUrl = `https://api.github.com/repos/${GH_REPO}/contents/${GH_PATH}`;\n      const ghHeaders = {\n        \"Authorization\": `Bearer ${GITHUB_TOKEN.trim()}`,\n        \"Accept\": \"application/vnd.github+json\",\n        \"User-Agent\": \"n8n-stock-chatbot\"\n      };\n      const fileRes = await this.helpers.httpRequest({ method: \"GET\", url: ghUrl, headers: ghHeaders, json: true, timeout: 8000 });\n      const rawJson = Buffer.from(fileRes.content, \"base64\").toString(\"utf8\");\n      const wlData = JSON.parse(rawJson);\n      wlData.watchlist = wlData.watchlist || [];\n\n      if (action === \"삭제\") {\n        const key = (parts[1] || \"\").trim();\n        const removed = wlData.watchlist.find((w) => w.code === key || w.name === targetName || w.name.includes(targetName));\n        if (!removed) return [{ json: { text: `❌ 관심종목에서 \"${targetName || key}\"을(를) 찾지 못했습니다.` } }];\n        wlData.watchlist = wlData.watchlist.filter((w) => w.code !== removed.code);\n        const newB64 = Buffer.from(JSON.stringify(wlData, null, 2) + \"\\n\", \"utf8\").toString(\"base64\");\n        await this.helpers.httpRequest({\n          method: \"PUT\",\n          url: ghUrl,\n          headers: ghHeaders,\n          body: { message: `chore(watchlist): remove ${removed.name}(${removed.code}) via Telegram`, content: newB64, sha: fileRes.sha },\n          json: true,\n          timeout: 8000\n        });\n        return [{ json: { text: `🗑️ [관심종목 삭제 완료]\\n• ${removed.name} (${removed.code})\\n• 남은 관심종목: ${wlData.watchlist.length}개` } }];\n      }\n\n      if (action === \"수정\") {\n        if (!nums.length) return [{ json: { text: \"수정할 매수선 가격을 입력하세요.\\n예: `/수정 삼성전자 185000 180000`\" } }];\n        const key = (parts[1] || \"\").trim();\n        const item = wlData.watchlist.find((w) => w.code === key || w.name === targetName || w.name.includes(targetName));\n        if (!item) return [{ json: { text: `❌ 관심종목에서 \"${targetName || key}\"을(를) 찾지 못했습니다.` } }];\n        item.buy1 = nums[0];\n        if (nums[1]) item.buy2 = nums[1];\n        const newB64 = Buffer.from(JSON.stringify(wlData, null, 2) + \"\\n\", \"utf8\").toString(\"base64\");\n        await this.helpers.httpRequest({\n          method: \"PUT\",\n          url: ghUrl,\n          headers: ghHeaders,\n          body: { message: `chore(watchlist): update ${item.name}(${item.code}) buy lines via Telegram`, content: newB64, sha: fileRes.sha },\n          json: true,\n          timeout: 8000\n        });\n        return [{ json: { text: `✏️ [매수선 수정 완료]\\n• ${item.name} (${item.code})\\n• 1차 매수선: ${Number(item.buy1).toLocaleString()}원 / 2차: ${Number(item.buy2).toLocaleString()}원` } }];\n      }\n\n      if (action === \"추가\") {\n        const acRes = await this.helpers.httpRequest({\n          method: \"GET\",\n          url: `https://ac.stock.naver.com/ac?q=${encodeURIComponent(targetName)}&target=stock`,\n          json: true,\n          timeout: 5000\n        });\n        const items = (acRes.items || []).filter((i) => i.nationCode === \"KOR\" && /^\\d{6}$/.test(i.code));\n        if (!items.length) return [{ json: { text: `❌ \"${targetName}\" 국내 종목을 찾지 못했습니다.` } }];\n        const pickedStock = items[0];\n        if (wlData.watchlist.some((w) => w.code === pickedStock.code)) {\n          return [{ json: { text: `ℹ️ ${pickedStock.name} (${pickedStock.code})은 이미 관심종목에 있습니다. 매수선 변경은 /수정 을 쓰세요!` } }];\n        }\n        const pRes = await this.helpers.httpRequest({\n          method: \"GET\",\n          url: `https://polling.finance.naver.com/api/realtime/domestic/stock/${pickedStock.code}`,\n          json: true,\n          timeout: 5000\n        });\n        const curPrice = Number(String(pRes?.datas?.[0]?.closePrice || \"0\").replace(/,/g, \"\")) || 0;\n        const buy1 = nums[0] || (curPrice ? Math.round((curPrice * 0.98) / 100) * 100 : 0);\n        const buy2 = nums[1] || (curPrice ? Math.round((curPrice * 0.96) / 100) * 100 : 0);\n\n        wlData.watchlist.push({ code: pickedStock.code, name: pickedStock.name, buy1, buy2, tp_pct: 2.5, sl_pct: -2.0, surgePct: 3.0, dropPct: -3.0 });\n        const newB64 = Buffer.from(JSON.stringify(wlData, null, 2) + \"\\n\", \"utf8\").toString(\"base64\");\n        await this.helpers.httpRequest({\n          method: \"PUT\",\n          url: ghUrl,\n          headers: ghHeaders,\n          body: { message: `feat(watchlist): add ${pickedStock.name}(${pickedStock.code}) via Telegram`, content: newB64, sha: fileRes.sha },\n          json: true,\n          timeout: 8000\n        });\n        return [{ json: { text: `✅ [관심종목 추가 완료]\\n• ${pickedStock.name} (${pickedStock.code})\\n• 현재가: ${curPrice.toLocaleString()}원\\n• 1차 매수선: ${buy1.toLocaleString()}원 / 2차: ${buy2.toLocaleString()}원\\n• 총 관심종목: ${wlData.watchlist.length}개` } }];\n      }\n    } catch (e) {\n      return [{ json: { text: `⚠️ GitHub 반영 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 9) /list, /관심, /보유\n  if ([\"list\", \"관심\", \"보유\"].includes(cmd)) {\n    try {\n      const wlRes = await this.helpers.httpRequest({ method: \"GET\", url: `https://raw.githubusercontent.com/hyosungkwon/stock-platform/main/watchlist.json?t=${Date.now()}`, json: true, timeout: 8000 });\n      const wl = typeof wlRes === \"string\" ? JSON.parse(wlRes) : wlRes;\n      const list = wl.watchlist || [];\n      if (!list.length) return [{ json: { text: \"관심종목이 비어 있습니다.\" } }];\n      const lines = list.map((w) => `• ${w.name}(${w.code})${w.holding ? \" [보유]\" : \"\"} — 1차 ${Number(w.buy1 || 0).toLocaleString()} / 2차 ${Number(w.buy2 || 0).toLocaleString()}`);\n      return [{ json: { text: `🎯 [감시 중인 관심종목 (${list.length}개)]\\n\\n${lines.join(\"\\n\")}\\n\\n💡 매수선 확인은 /점검` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 관심종목 조회 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 10) /sim, /모의투자\n  if ([\"sim\", \"모의투자\"].includes(cmd)) {\n    try {\n      const simRes = await this.helpers.httpRequest({ method: \"GET\", url: `https://hyosungkwon.github.io/stock-platform/data/sim.json?t=${Date.now()}`, json: true, timeout: 8000 });\n      const sim = typeof simRes === \"string\" ? JSON.parse(simRes) : simRes;\n      const pos = (sim.positions || []).map((p) => `• ${p.name}: ${p.qty}주 (${p.return_pct >= 0 ? \"+\" : \"\"}${p.return_pct}%)`).join(\"\\n\") || \"전액 현금 보유 중\";\n      return [{ json: { text: `💼 [웹 모의투자 현황]\\n• 총자산: ${Number(sim.sim_total_krw || 0).toLocaleString()}원 (${sim.return_pct >= 0 ? \"+\" : \"\"}${sim.return_pct}%)\\n• 현금: ${Number(sim.sim_cash_krw || 0).toLocaleString()}원\\n\\n${pos}` } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 모의투자 조회 실패: ${e.message || e}` } }];\n    }\n  }\n\n  // 11) /market, /시황\n  if ([\"market\", \"시황\"].includes(cmd)) {\n    try {\n      const brRes = await this.helpers.httpRequest({ method: \"GET\", url: `https://hyosungkwon.github.io/stock-platform/data/ai_brief.json?t=${Date.now()}`, json: true, timeout: 8000 });\n      const br = typeof brRes === \"string\" ? JSON.parse(brRes) : brRes;\n      return [{ json: { text: br.summary ? `🤖 [AI 시황 요약]\\n기준: ${br.generated_at || \"최신\"}\\n\\n${br.summary}` : \"시황 요약 데이터가 없습니다.\" } }];\n    } catch (e) {\n      return [{ json: { text: `⚠️ 시황 조회 실패: ${e.message || e}` } }];\n    }\n  }\n}\n\nif (!picked.found) {\n  return [{ json: { text: `❓ '${picked.query}' 종목을 찾지 못했어요. 정확한 종목명이나 6자리 코드를 입력해 주세요!\\n(명령어 보기: /help)` } }];\n}\n\nconst rt = $(\"실시간 현재가 조회\").first().json?.datas?.[0];\nif (!rt) {\n  return [{ json: { text: `⚠️ ${picked.name} (${picked.code}) 시세를 불러오지 못했어요.` } }];\n}\n\nconst integ = $(\"컨센서스·수급·밸류 조회\").first().json || {};\nconst xml = String($input.first().json.data || $input.first().json || \"\");\nconst matches = [...xml.matchAll(/data=\"([^\"]+)\"/g)];\nconst bars = matches.map((m) => {\n  const p = m[1].split(\"|\");\n  return { high: Number(p[2]), low: Number(p[3]), close: Number(p[4]), vol: Number(p[5]) };\n}).filter((b) => !Number.isNaN(b.close) && b.close > 0);\n\nconst price = Number(String(rt.closePrice || \"0\").replace(/,/g, \"\"));\nconst ratio = Number(rt.fluctuationsRatio || 0);\nconst liveVol = Number(String(rt.accumulatedTradingVolume || \"0\").replace(/,/g, \"\")) || (bars.length ? bars[bars.length - 1].vol : 0);\nconst tradeValRaw = Number(String(rt.accumulatedTradingValue || \"0\").replace(/,/g, \"\")) || 0;\nconst tradeValEok = tradeValRaw > 0 ? `${Math.round(tradeValRaw / 100).toLocaleString()}억` : \"-\";\nconst closes = bars.map((b) => b.close);\nconst liveCloses = closes.length > 0 ? [...closes.slice(0, -1), price] : [price];\n\nfunction calcRSI(arr, p = 14) {\n  if (arr.length < p + 1) return null;\n  let g = 0, l = 0;\n  for (let i = 1; i <= p; i++) {\n    const d = arr[i] - arr[i - 1];\n    if (d >= 0) g += d; else l -= d;\n  }\n  let ag = g / p, al = l / p;\n  for (let i = p + 1; i < arr.length; i++) {\n    const d = arr[i] - arr[i - 1];\n    ag = (ag * (p - 1) + (d > 0 ? d : 0)) / p;\n    al = (al * (p - 1) + (d < 0 ? -d : 0)) / p;\n  }\n  return al === 0 ? 100 : Number((100 - 100 / (1 + ag / al)).toFixed(1));\n}\nfunction calcBB(arr, p = 20, m = 2) {\n  if (arr.length < p) return null;\n  const s = arr.slice(-p);\n  const mean = s.reduce((a, b) => a + b, 0) / p;\n  const std = Math.sqrt(s.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / p);\n  return { ma20: Math.round(mean), upper: Math.round(mean + m * std), lower: Math.round(mean - m * std) };\n}\nfunction calcMA(arr, p) {\n  if (arr.length < p) return null;\n  return Math.round(arr.slice(-p).reduce((a, b) => a + b, 0) / p);\n}\n\nconst rsi = calcRSI(liveCloses, 14);\nconst bb = calcBB(liveCloses, 20, 2);\nconst ma5 = calcMA(liveCloses, 5);\nconst ma20 = calcMA(liveCloses, 20);\nconst ma60 = calcMA(liveCloses, 60);\n\nconst prevVols = bars.slice(-21, -1).map((b) => b.vol).filter((v) => v > 0);\nconst avgVol20 = prevVols.length ? prevVols.reduce((a, b) => a + b, 0) / prevVols.length : 0;\nconst volRatio = avgVol20 > 0 && liveVol > 0 ? Number((liveVol / avgVol20).toFixed(2)) : null;\n\nconst bars60 = bars.slice(-60);\nconst high60 = bars60.length ? Math.max(...bars60.map((b) => b.high), price) : price;\nconst low60 = bars60.length ? Math.min(...bars60.map((b) => b.low), price) : price;\nconst pos60 = high60 > low60 ? Math.round(((price - low60) / (high60 - low60)) * 100) : 50;\n\nconst infos = integ.totalInfos || [];\nconst getInfo = (code) => infos.find((x) => x.code === code)?.value || \"-\";\nconst mcap = getInfo(\"marketValue\");\nconst per = getInfo(\"per\");\nconst pbr = getInfo(\"pbr\");\nconst div = getInfo(\"dividendYieldRatio\");\n\nconst cons = integ.consensusInfo || {};\nconst targetNum = cons.priceTargetMean ? Number(String(cons.priceTargetMean).replace(/,/g, \"\")) : null;\nconst recomm = cons.recommMean ? Number(cons.recommMean) : null;\nlet consTxt = \"컨센서스 없음\";\nlet upside = null;\nif (targetNum && price > 0) {\n  upside = Number((((targetNum - price) / price) * 100).toFixed(1));\n  const op = recomm >= 4 ? \"강력매수\" : recomm >= 3.5 ? \"매수\" : recomm >= 2.5 ? \"중립\" : \"매도\";\n  consTxt = `${targetNum.toLocaleString()}원 (${upside >= 0 ? \"+\" : \"\"}${upside}%) · ${op}(${recomm})`;\n}\n\nconst deals = (integ.dealTrendInfos || []).slice(0, 3);\nlet fDays = 0, oDays = 0;\nfor (const d of deals) {\n  if (String(d.foreignerPureBuyQuant || \"\").startsWith(\"+\")) fDays++;\n  if (String(d.organPureBuyQuant || \"\").startsWith(\"+\")) oDays++;\n}\nconst latestDeal = deals[0] ? `외인 ${deals[0].foreignerPureBuyQuant} / 기관 ${deals[0].organPureBuyQuant}` : \"수급 정보 없음\";\n\nlet trendScore = 15;\nconst isUptrend = ma20 && ma60 ? (ma20 > ma60 && price >= ma60) : (ma5 && ma20 ? price >= ma20 : true);\nconst isFullBull = ma5 && ma20 && ma60 ? (price > ma5 && ma5 > ma20 && ma20 > ma60) : false;\nconst isBear = ma20 && ma60 ? (price < ma20 && ma20 < ma60) : false;\nlet trendNote = \"횡보·혼조\";\nif (isFullBull) { trendScore += 8; trendNote = \"완전 정배열\"; }\nelse if (isUptrend) { trendScore += 4; trendNote = \"상승 추세\"; }\nelse if (isBear) { trendScore -= 8; trendNote = \"하락 역배열\"; }\nif (rsi !== null) {\n  if (isUptrend && rsi >= 35 && rsi <= 52) { trendScore += 7; trendNote += \" · 눌림목\"; }\n  else if (!isUptrend && rsi <= 30) { trendScore += 2; trendNote += \" · 과매도(칼날주의)\"; }\n  else if (rsi >= 72) { trendScore -= 9; trendNote += \" · 단기과열\"; }\n}\nif (bb && price <= bb.lower && isUptrend) trendScore += 3;\nif (bb && price >= bb.upper && rsi !== null && rsi >= 68) trendScore -= 3;\ntrendScore = Math.max(0, Math.min(30, trendScore));\n\nlet volScore = 10;\nlet volNote = \"보통\";\nif (volRatio !== null) {\n  if (volRatio >= 1.8 && ratio > 0) { volScore += 9; volNote = `${volRatio}배 매집·돌파`; }\n  else if (volRatio >= 1.3 && ratio >= 0) { volScore += 5; volNote = `${volRatio}배 수급유입`; }\n  else if (volRatio >= 1.8 && ratio < -2) { volScore -= 7; volNote = `${volRatio}배 투매주의`; }\n  else if (volRatio < 0.6) { volScore -= 3; volNote = `${volRatio}배 거래한산`; }\n  else { volNote = `${volRatio}배`; }\n}\nvolScore = Math.max(0, Math.min(20, volScore));\n\nlet fundScore = 12;\nif (fDays >= 2) fundScore += 6; else if (fDays === 1) fundScore += 2;\nif (oDays >= 2) fundScore += 6; else if (oDays === 1) fundScore += 2;\nif (upside !== null) {\n  if (upside >= 30) fundScore += 6;\n  else if (upside >= 15) fundScore += 4;\n  else if (upside < 0) fundScore -= 6;\n}\nfundScore = Math.max(0, Math.min(30, fundScore));\n\nlet rrScore = 10;\nlet rrNote = `60일 위치 ${pos60}%`;\nif (pos60 <= 35 && isUptrend) { rrScore += 7; rrNote += \" (지지권·손익비 양호)\"; }\nelse if (pos60 <= 25) { rrScore += 3; rrNote += \" (바닥권)\"; }\nelse if (pos60 >= 90) { rrScore -= 6; rrNote += \" (전고점 저항)\"; }\nif (upside !== null && upside >= 25 && pos60 < 75) rrScore += 3;\nrrScore = Math.max(0, Math.min(20, rrScore));\n\nconst totalScore = trendScore + volScore + fundScore + rrScore;\nconst verdict = totalScore >= 72 ? \"🟢 매수 우위\" : totalScore >= 52 ? \"🟡 중립 관망\" : \"🔴 보수적·주의\";\n\nconst lines = [\n  `📊 ${picked.name} (${picked.code} · ${picked.market})`,\n  `현재가: ${price.toLocaleString()}원 (${ratio >= 0 ? \"+\" : \"\"}${ratio}%) | 거래대금 ${tradeValEok} | 시총 ${mcap}`,\n  `밸류: PER ${per} · PBR ${pbr} · 배당 ${div}`,\n  `목표가: ${consTxt}`,\n  `수급(3일): 외인 ${fDays}일↑ · 기관 ${oDays}일↑ (${latestDeal})`,\n  `지표: RSI ${rsi ?? \"-\"} · 5/20/60일선 ${ma5 ? ma5.toLocaleString() : \"-\"}/${ma20 ? ma20.toLocaleString() : \"-\"}/${ma60 ? ma60.toLocaleString() : \"-\"}`,\n  bb ? `볼린저(20): ${bb.lower.toLocaleString()} ~ ${bb.upper.toLocaleString()} (중심 ${bb.ma20.toLocaleString()})` : \"볼린저(20): 데이터 부족\",\n  `── 전문가 4팩터 (${totalScore}/100점) ──`,\n  `• 추세·눌림목: ${trendScore}/30 (${trendNote})`,\n  `• 거래량: ${volScore}/20 (${volNote})`,\n  `• 수급·밸류: ${fundScore}/30`,\n  `• 손익비·위치: ${rrScore}/20 (${rrNote})`,\n  `종합 판단: ${verdict} (${totalScore}/100점)`\n];\n\nreturn [{ json: { text: lines.join(\"\\n\") } }];"
+      },
+      "id": "487fe9aa-95c5-43f4-86a9-81a13fc3687e",
+      "name": "종합 AI 지표 분석",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        9760,
+        -416
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $('봇 토큰 입력').first().json.botToken }}/sendMessage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "={{ $('종목 코드 선택').first().json.chatId || 'YOUR_ADMIN_CHAT_ID' }}"
+            },
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1230ba1-f3a4-4594-ac0a-1b978037941a",
+      "name": "텔레그램 답장 보내기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9952,
+        -416
+      ]
+    }
+  ],
+  "connections": {
+    "수동 테스트": {
+      "main": [
+        [
+          {
+            "node": "봇 토큰 입력",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15초마다 새 메시지 확인": {
+      "main": [
+        [
+          {
+            "node": "봇 토큰 입력",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "봇 토큰 입력": {
+      "main": [
+        [
+          {
+            "node": "마지막 메시지 번호 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "마지막 메시지 번호 읽기": {
+      "main": [
+        [
+          {
+            "node": "텔레그램 새 메시지 가져오기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "텔레그램 새 메시지 가져오기": {
+      "main": [
+        [
+          {
+            "node": "종목명 추출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "종목명 추출": {
+      "main": [
+        [
+          {
+            "node": "네이버 종목 검색",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "네이버 종목 검색": {
+      "main": [
+        [
+          {
+            "node": "종목 코드 선택",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "종목 코드 선택": {
+      "main": [
+        [
+          {
+            "node": "실시간 현재가 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "실시간 현재가 조회": {
+      "main": [
+        [
+          {
+            "node": "컨센서스·수급·밸류 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "컨센서스·수급·밸류 조회": {
+      "main": [
+        [
+          {
+            "node": "30일 일봉 조회",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "30일 일봉 조회": {
+      "main": [
+        [
+          {
+            "node": "종합 AI 지표 분석",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "종합 AI 지표 분석": {
+      "main": [
+        [
+          {
+            "node": "텔레그램 답장 보내기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "nodeGroups": [],
+  "tags": [],
+  "meta": {}
+}

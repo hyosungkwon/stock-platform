@@ -2,7 +2,7 @@
 utils/llm.py — LLM Provider 추상화 계층 (Gemini REST API / Ollama 로컬).
 
 환경변수:
-  - LLM_PROVIDER   : "gemini" | "ollama" | "none" (기본: "ollama")
+  - LLM_PROVIDER   : "gemini" | "ollama" | "none" (기본: "gemini" — 2026-12-23 기본 모델 Gemini 통일)
   - GEMINI_MODEL   : Gemini 모델명 (기본: "gemini-3.6-flash")
   - GEMINI_API_KEY : Gemini API 키 (NAS .env 또는 GitHub Secrets 전용)
 """
@@ -23,7 +23,7 @@ _avail_cache: dict[tuple[str, str], tuple[bool, float]] = {}
 
 
 def get_provider() -> str:
-    return os.getenv("LLM_PROVIDER", "ollama").strip().lower() or "ollama"
+    return os.getenv("LLM_PROVIDER", "gemini").strip().lower() or "gemini"
 
 
 def get_gemini_model() -> str:
