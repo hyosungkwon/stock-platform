@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T15:38:36+09:00",
+  "generated_at": "2027-01-01T00:01:50+09:00",
   "window": {
     "bars": 360,
     "warmup": 120,
@@ -23,95 +23,95 @@
   "summary": {
     "buy1": {
       "all": {
-        "entries": 47,
-        "win_rate_pct": 44.7,
-        "avg_ret_pct": 1.09,
-        "avg_win_pct": 7.95,
-        "avg_loss_pct": -4.44,
-        "payoff": 1.79,
-        "profit_factor": 1.45,
-        "expectancy_pct": 1.09,
-        "mdd_pct": -34.42,
-        "avg_hold_days": 5.0,
-        "bench_pct": 1.6,
+        "entries": 64,
+        "win_rate_pct": 42.2,
+        "avg_ret_pct": 0.75,
+        "avg_win_pct": 8.44,
+        "avg_loss_pct": -4.87,
+        "payoff": 1.73,
+        "profit_factor": 1.26,
+        "expectancy_pct": 0.75,
+        "mdd_pct": -51.52,
+        "avg_hold_days": 5.5,
+        "bench_pct": 1.26,
         "excess_pct": -0.51,
         "confidence": "보통"
       },
       "train": {
-        "entries": 10,
-        "win_rate_pct": 60.0,
-        "avg_ret_pct": 2.99,
-        "avg_win_pct": 8.52,
-        "avg_loss_pct": -5.29,
-        "payoff": 1.61,
-        "profit_factor": 2.41,
-        "expectancy_pct": 2.99,
-        "mdd_pct": -11.78,
-        "avg_hold_days": 2.7,
-        "bench_pct": 2.7,
-        "excess_pct": 0.29,
+        "entries": 19,
+        "win_rate_pct": 78.9,
+        "avg_ret_pct": 5.01,
+        "avg_win_pct": 8.19,
+        "avg_loss_pct": -6.93,
+        "payoff": 1.18,
+        "profit_factor": 4.43,
+        "expectancy_pct": 5.01,
+        "mdd_pct": -14.59,
+        "avg_hold_days": 4.2,
+        "bench_pct": 3.82,
+        "excess_pct": 1.19,
         "confidence": "보통"
       },
       "test": {
-        "entries": 37,
-        "win_rate_pct": 40.5,
-        "avg_ret_pct": 0.58,
-        "avg_win_pct": 7.72,
-        "avg_loss_pct": -4.29,
-        "payoff": 1.8,
-        "profit_factor": 1.23,
-        "expectancy_pct": 0.58,
-        "mdd_pct": -34.42,
-        "avg_hold_days": 5.7,
-        "bench_pct": 1.3,
-        "excess_pct": -0.72,
+        "entries": 49,
+        "win_rate_pct": 32.7,
+        "avg_ret_pct": -0.59,
+        "avg_win_pct": 7.76,
+        "avg_loss_pct": -4.64,
+        "payoff": 1.67,
+        "profit_factor": 0.81,
+        "expectancy_pct": -0.59,
+        "mdd_pct": -49.59,
+        "avg_hold_days": 5.3,
+        "bench_pct": -0.37,
+        "excess_pct": -0.22,
         "confidence": "보통"
       }
     },
     "buy2": {
       "all": {
-        "entries": 21,
-        "win_rate_pct": 33.3,
-        "avg_ret_pct": -0.43,
-        "avg_win_pct": 8.89,
-        "avg_loss_pct": -5.1,
-        "payoff": 1.74,
-        "profit_factor": 0.87,
-        "expectancy_pct": -0.43,
-        "mdd_pct": -34.74,
-        "avg_hold_days": 2.7,
-        "bench_pct": -0.06,
-        "excess_pct": -0.37,
+        "entries": 29,
+        "win_rate_pct": 20.7,
+        "avg_ret_pct": -2.55,
+        "avg_win_pct": 8.75,
+        "avg_loss_pct": -5.5,
+        "payoff": 1.59,
+        "profit_factor": 0.42,
+        "expectancy_pct": -2.55,
+        "mdd_pct": -61.47,
+        "avg_hold_days": 3.4,
+        "bench_pct": -1.07,
+        "excess_pct": -1.48,
         "confidence": "보통"
       },
       "train": {
-        "entries": 3,
-        "win_rate_pct": 33.3,
-        "avg_ret_pct": -1.96,
-        "avg_win_pct": 10.05,
-        "avg_loss_pct": -7.96,
-        "payoff": 1.26,
-        "profit_factor": 0.63,
-        "expectancy_pct": -1.96,
-        "mdd_pct": -15.29,
-        "avg_hold_days": 2.7,
-        "bench_pct": 2.79,
-        "excess_pct": -4.75,
+        "entries": 4,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 1.6,
+        "avg_win_pct": 11.09,
+        "avg_loss_pct": -7.89,
+        "payoff": 1.41,
+        "profit_factor": 1.41,
+        "expectancy_pct": 1.6,
+        "mdd_pct": -15.19,
+        "avg_hold_days": 2.8,
+        "bench_pct": 6.67,
+        "excess_pct": -5.07,
         "confidence": "낮음"
       },
       "test": {
-        "entries": 18,
-        "win_rate_pct": 33.3,
-        "avg_ret_pct": -0.18,
-        "avg_win_pct": 8.7,
-        "avg_loss_pct": -4.62,
-        "payoff": 1.88,
-        "profit_factor": 0.94,
-        "expectancy_pct": -0.18,
-        "mdd_pct": -22.97,
-        "avg_hold_days": 2.7,
-        "bench_pct": -0.53,
-        "excess_pct": 0.35,
+        "entries": 25,
+        "win_rate_pct": 16.0,
+        "avg_ret_pct": -3.22,
+        "avg_win_pct": 7.58,
+        "avg_loss_pct": -5.27,
+        "payoff": 1.44,
+        "profit_factor": 0.27,
+        "expectancy_pct": -3.22,
+        "mdd_pct": -59.53,
+        "avg_hold_days": 3.6,
+        "bench_pct": -2.31,
+        "excess_pct": -0.91,
         "confidence": "보통"
       }
     }
@@ -122,12 +122,12 @@
       "atr_mult": 1.0,
       "min_score": 5,
       "train": {
-        "entries": 6,
-        "expectancy_pct": -1.54
+        "entries": 62,
+        "expectancy_pct": 0.47
       },
       "test": {
-        "entries": 44,
-        "expectancy_pct": -0.72
+        "entries": 141,
+        "expectancy_pct": -0.77
       }
     },
     {
@@ -135,12 +135,12 @@
       "atr_mult": 1.0,
       "min_score": 6,
       "train": {
-        "entries": 0,
-        "expectancy_pct": null
+        "entries": 21,
+        "expectancy_pct": 1.46
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -2.02
+        "entries": 69,
+        "expectancy_pct": -0.54
       }
     },
     {
@@ -148,12 +148,12 @@
       "atr_mult": 1.5,
       "min_score": 5,
       "train": {
-        "entries": 6,
-        "expectancy_pct": -2.18
+        "entries": 59,
+        "expectancy_pct": 0.7
       },
       "test": {
-        "entries": 43,
-        "expectancy_pct": -0.67
+        "entries": 125,
+        "expectancy_pct": -0.9
       }
     },
     {
@@ -161,12 +161,12 @@
       "atr_mult": 1.5,
       "min_score": 6,
       "train": {
-        "entries": 0,
-        "expectancy_pct": null
+        "entries": 19,
+        "expectancy_pct": 3.11
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -1.6
+        "entries": 62,
+        "expectancy_pct": -0.18
       }
     },
     {
@@ -174,12 +174,12 @@
       "atr_mult": 2.0,
       "min_score": 5,
       "train": {
-        "entries": 6,
-        "expectancy_pct": -1.56
+        "entries": 55,
+        "expectancy_pct": 1.26
       },
       "test": {
-        "entries": 42,
-        "expectancy_pct": -0.33
+        "entries": 114,
+        "expectancy_pct": -1.08
       }
     },
     {
@@ -187,12 +187,12 @@
       "atr_mult": 2.0,
       "min_score": 6,
       "train": {
-        "entries": 0,
-        "expectancy_pct": null
+        "entries": 17,
+        "expectancy_pct": 4.34
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -1.12
+        "entries": 57,
+        "expectancy_pct": -0.17
       }
     },
     {
@@ -200,12 +200,12 @@
       "atr_mult": 1.0,
       "min_score": 5,
       "train": {
-        "entries": 10,
-        "expectancy_pct": 1.12
+        "entries": 65,
+        "expectancy_pct": 0.55
       },
       "test": {
-        "entries": 39,
-        "expectancy_pct": 0.01
+        "entries": 129,
+        "expectancy_pct": -1.13
       }
     },
     {
@@ -213,12 +213,12 @@
       "atr_mult": 1.0,
       "min_score": 6,
       "train": {
-        "entries": 1,
-        "expectancy_pct": -4.92
+        "entries": 21,
+        "expectancy_pct": 2.39
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -2.62
+        "entries": 59,
+        "expectancy_pct": -0.63
       }
     },
     {
@@ -226,12 +226,12 @@
       "atr_mult": 1.5,
       "min_score": 5,
       "train": {
-        "entries": 10,
-        "expectancy_pct": 1.68
+        "entries": 63,
+        "expectancy_pct": 1.13
       },
       "test": {
-        "entries": 38,
-        "expectancy_pct": 0.44
+        "entries": 116,
+        "expectancy_pct": -0.99
       }
     },
     {
@@ -239,12 +239,12 @@
       "atr_mult": 1.5,
       "min_score": 6,
       "train": {
-        "entries": 1,
-        "expectancy_pct": -4.92
+        "entries": 20,
+        "expectancy_pct": 4.01
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -2.18
+        "entries": 53,
+        "expectancy_pct": -0.42
       }
     },
     {
@@ -252,12 +252,12 @@
       "atr_mult": 2.0,
       "min_score": 5,
       "train": {
-        "entries": 10,
-        "expectancy_pct": 2.99
+        "entries": 62,
+        "expectancy_pct": 1.43
       },
       "test": {
-        "entries": 37,
-        "expectancy_pct": 0.58
+        "entries": 110,
+        "expectancy_pct": -1.43
       }
     },
     {
@@ -265,19 +265,19 @@
       "atr_mult": 2.0,
       "min_score": 6,
       "train": {
-        "entries": 1,
-        "expectancy_pct": -4.92
+        "entries": 19,
+        "expectancy_pct": 5.01
       },
       "test": {
-        "entries": 10,
-        "expectancy_pct": -1.68
+        "entries": 49,
+        "expectancy_pct": -0.59
       }
     }
   ],
   "chosen": {
     "ma_window": 60,
     "atr_mult": 2.0,
-    "min_score": 5,
+    "min_score": 6,
     "basis": "train 기대수익 최고 · 동률이면 entries 많은 쪽"
   },
   "tickers": {
@@ -316,25 +316,25 @@
       "ticker": "005930.KS",
       "market": "KR",
       "buy1": {
-        "entries": 2,
+        "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -4.52,
-        "expectancy_pct": -4.52,
-        "mdd_pct": -10.33,
-        "avg_hold_days": 1.5,
-        "bench_pct": -3.32,
-        "excess_pct": -1.2,
+        "avg_ret_pct": -5.14,
+        "expectancy_pct": -5.14,
+        "mdd_pct": -5.14,
+        "avg_hold_days": 1.0,
+        "bench_pct": -5.46,
+        "excess_pct": 0.32,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 10.05,
-        "expectancy_pct": 10.05,
-        "mdd_pct": -0.36,
-        "avg_hold_days": 4.0,
-        "bench_pct": 8.51,
-        "excess_pct": 1.54,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -10.56,
+        "expectancy_pct": -10.56,
+        "mdd_pct": -10.56,
+        "avg_hold_days": 2.0,
+        "bench_pct": -7.97,
+        "excess_pct": -2.59,
         "confidence": "낮음"
       },
       "warnings": []
@@ -406,31 +406,28 @@
       "ticker": "010120.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -4.82,
+        "expectancy_pct": -4.82,
+        "mdd_pct": -4.82,
+        "avg_hold_days": 1.0,
+        "bench_pct": -3.65,
+        "excess_pct": -1.17,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -8.49,
+        "expectancy_pct": -8.49,
+        "mdd_pct": -8.49,
+        "avg_hold_days": 1.0,
+        "bench_pct": -5.46,
+        "excess_pct": -3.03,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "034020": {
       "name": "두산에너빌리티",
@@ -468,31 +465,28 @@
       "ticker": "012450.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 2,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -7.54,
+        "expectancy_pct": -7.54,
+        "mdd_pct": -14.59,
+        "avg_hold_days": 1.0,
+        "bench_pct": -3.35,
+        "excess_pct": -4.19,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 1.94,
+        "expectancy_pct": 1.94,
+        "mdd_pct": -6.28,
+        "avg_hold_days": 1.5,
+        "bench_pct": 3.54,
+        "excess_pct": -1.6,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "064350": {
       "name": "현대로템",
@@ -594,12 +588,12 @@
       "buy1": {
         "entries": 2,
         "win_rate_pct": 50.0,
-        "avg_ret_pct": 1.67,
-        "expectancy_pct": 1.67,
-        "mdd_pct": -7.76,
-        "avg_hold_days": 9.5,
-        "bench_pct": -5.55,
-        "excess_pct": 7.22,
+        "avg_ret_pct": 1.62,
+        "expectancy_pct": 1.62,
+        "mdd_pct": -8.07,
+        "avg_hold_days": 11.0,
+        "bench_pct": -5.37,
+        "excess_pct": 6.99,
         "confidence": "낮음"
       },
       "buy2": {
@@ -653,36 +647,6 @@
       "ticker": "012330.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 4.28,
-        "expectancy_pct": 4.28,
-        "mdd_pct": -2.17,
-        "avg_hold_days": 4.0,
-        "bench_pct": -0.87,
-        "excess_pct": 5.15,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "warnings": [
-        "buy2: 진입 0건"
-      ]
-    },
-    "042700": {
-      "name": "한미반도체",
-      "ticker": "042700.KS",
-      "market": "KR",
-      "buy1": {
         "entries": 0,
         "win_rate_pct": null,
         "avg_ret_pct": null,
@@ -709,19 +673,49 @@
         "buy2: 진입 0건"
       ]
     },
+    "042700": {
+      "name": "한미반도체",
+      "ticker": "042700.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 1,
+        "win_rate_pct": 100.0,
+        "avg_ret_pct": 10.35,
+        "expectancy_pct": 10.35,
+        "mdd_pct": -0.23,
+        "avg_hold_days": 2.0,
+        "bench_pct": 2.68,
+        "excess_pct": 7.67,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "warnings": [
+        "buy2: 진입 0건"
+      ]
+    },
     "006400": {
       "name": "삼성SDI",
       "ticker": "006400.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
+        "entries": 2,
         "win_rate_pct": 100.0,
-        "avg_ret_pct": 8.55,
-        "expectancy_pct": 8.55,
+        "avg_ret_pct": 9.0,
+        "expectancy_pct": 9.0,
         "mdd_pct": -0.23,
-        "avg_hold_days": 1.0,
-        "bench_pct": -0.44,
-        "excess_pct": 8.99,
+        "avg_hold_days": 1.5,
+        "bench_pct": 1.58,
+        "excess_pct": 7.42,
         "confidence": "낮음"
       },
       "buy2": {
@@ -742,31 +736,28 @@
       "ticker": "035720.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -7.13,
+        "expectancy_pct": -7.13,
+        "mdd_pct": -7.13,
+        "avg_hold_days": 1.0,
+        "bench_pct": -3.12,
+        "excess_pct": -4.01,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -5.92,
+        "expectancy_pct": -5.92,
+        "mdd_pct": -8.21,
+        "avg_hold_days": 15.0,
+        "bench_pct": -0.04,
+        "excess_pct": -5.88,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "277810": {
       "name": "레인보우로보틱스",
@@ -799,6 +790,154 @@
         "buy2: 진입 0건"
       ]
     },
+    "003550": {
+      "name": "LG",
+      "ticker": "003550.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "warnings": [
+        "buy1: 진입 0건",
+        "buy2: 진입 0건"
+      ]
+    },
+    "097950": {
+      "name": "CJ제일제당",
+      "ticker": "097950.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 1.62,
+        "expectancy_pct": 1.62,
+        "mdd_pct": -3.22,
+        "avg_hold_days": 2.0,
+        "bench_pct": 0.87,
+        "excess_pct": 0.75,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "warnings": [
+        "buy2: 진입 0건"
+      ]
+    },
+    "271560": {
+      "name": "오리온",
+      "ticker": "271560.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 2,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -2.75,
+        "expectancy_pct": -2.75,
+        "mdd_pct": -10.82,
+        "avg_hold_days": 15.5,
+        "bench_pct": 8.26,
+        "excess_pct": -11.01,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -5.22,
+        "expectancy_pct": -5.22,
+        "mdd_pct": -9.16,
+        "avg_hold_days": 17.0,
+        "bench_pct": 2.39,
+        "excess_pct": -7.61,
+        "confidence": "낮음"
+      },
+      "warnings": []
+    },
+    "112040": {
+      "name": "위메이드",
+      "ticker": "112040.KQ",
+      "market": "KR",
+      "buy1": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
+        "confidence": "낮음"
+      },
+      "warnings": [
+        "buy1: 진입 0건",
+        "buy2: 진입 0건"
+      ]
+    },
+    "326030": {
+      "name": "SK바이오팜",
+      "ticker": "326030.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 3.36,
+        "expectancy_pct": 3.36,
+        "mdd_pct": -6.03,
+        "avg_hold_days": 3.5,
+        "bench_pct": -0.58,
+        "excess_pct": 3.94,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -4.52,
+        "expectancy_pct": -4.52,
+        "mdd_pct": -4.52,
+        "avg_hold_days": 1.0,
+        "bench_pct": -1.76,
+        "excess_pct": -2.76,
+        "confidence": "낮음"
+      },
+      "warnings": []
+    },
     "373220": {
       "name": "LG에너지솔루션",
       "ticker": "373220.KS",
@@ -806,23 +945,23 @@
       "buy1": {
         "entries": 3,
         "win_rate_pct": 66.7,
-        "avg_ret_pct": 3.63,
-        "expectancy_pct": 3.63,
-        "mdd_pct": -5.54,
-        "avg_hold_days": 6.7,
-        "bench_pct": -1.05,
-        "excess_pct": 4.68,
+        "avg_ret_pct": 3.16,
+        "expectancy_pct": 3.16,
+        "mdd_pct": -6.93,
+        "avg_hold_days": 7.0,
+        "bench_pct": -2.56,
+        "excess_pct": 5.72,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -5.92,
-        "expectancy_pct": -5.92,
-        "mdd_pct": -5.92,
-        "avg_hold_days": 1.0,
-        "bench_pct": 0.3,
-        "excess_pct": -6.22,
+        "avg_ret_pct": -6.72,
+        "expectancy_pct": -6.72,
+        "mdd_pct": -8.66,
+        "avg_hold_days": 4.0,
+        "bench_pct": -4.28,
+        "excess_pct": -2.44,
         "confidence": "낮음"
       },
       "warnings": []
@@ -832,25 +971,25 @@
       "ticker": "207940.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
+        "entries": 2,
         "win_rate_pct": 0.0,
         "avg_ret_pct": -3.82,
         "expectancy_pct": -3.82,
-        "mdd_pct": -5.72,
-        "avg_hold_days": 6.0,
-        "bench_pct": -0.04,
-        "excess_pct": -3.78,
+        "mdd_pct": -10.97,
+        "avg_hold_days": 5.5,
+        "bench_pct": -0.92,
+        "excess_pct": -2.9,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.22,
-        "expectancy_pct": -3.22,
-        "mdd_pct": -4.53,
-        "avg_hold_days": 7.0,
-        "bench_pct": 5.93,
-        "excess_pct": -9.15,
+        "avg_ret_pct": -3.92,
+        "expectancy_pct": -3.92,
+        "mdd_pct": -6.83,
+        "avg_hold_days": 8.0,
+        "bench_pct": 3.14,
+        "excess_pct": -7.06,
         "confidence": "낮음"
       },
       "warnings": []
@@ -921,25 +1060,25 @@
       "ticker": "105560.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.12,
-        "expectancy_pct": -3.12,
-        "mdd_pct": -4.68,
-        "avg_hold_days": 3.0,
-        "bench_pct": 1.18,
-        "excess_pct": -4.3,
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 0.66,
+        "expectancy_pct": 0.66,
+        "mdd_pct": -8.99,
+        "avg_hold_days": 11.5,
+        "bench_pct": 11.78,
+        "excess_pct": -11.12,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.02,
-        "expectancy_pct": -3.02,
-        "mdd_pct": -3.02,
-        "avg_hold_days": 2.0,
-        "bench_pct": -8.91,
-        "excess_pct": 5.89,
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 4.61,
+        "expectancy_pct": 4.61,
+        "mdd_pct": -3.25,
+        "avg_hold_days": 3.0,
+        "bench_pct": 5.52,
+        "excess_pct": -0.91,
         "confidence": "낮음"
       },
       "warnings": []
@@ -949,25 +1088,25 @@
       "ticker": "055550.KS",
       "market": "KR",
       "buy1": {
-        "entries": 2,
-        "win_rate_pct": 50.0,
-        "avg_ret_pct": 2.11,
-        "expectancy_pct": 2.11,
-        "mdd_pct": -3.64,
-        "avg_hold_days": 4.0,
-        "bench_pct": 1.19,
-        "excess_pct": 0.92,
+        "entries": 3,
+        "win_rate_pct": 66.7,
+        "avg_ret_pct": 5.29,
+        "expectancy_pct": 5.29,
+        "mdd_pct": -5.69,
+        "avg_hold_days": 7.0,
+        "bench_pct": -1.62,
+        "excess_pct": 6.91,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.32,
-        "expectancy_pct": -3.32,
-        "mdd_pct": -3.46,
-        "avg_hold_days": 2.0,
-        "bench_pct": -4.54,
-        "excess_pct": 1.22,
+        "avg_ret_pct": -3.42,
+        "expectancy_pct": -3.42,
+        "mdd_pct": -3.42,
+        "avg_hold_days": 1.0,
+        "bench_pct": -3.65,
+        "excess_pct": 0.23,
         "confidence": "낮음"
       },
       "warnings": []
@@ -977,55 +1116,53 @@
       "ticker": "086790.KS",
       "market": "KR",
       "buy1": {
-        "entries": 2,
-        "win_rate_pct": 50.0,
-        "avg_ret_pct": 2.41,
-        "expectancy_pct": 2.41,
-        "mdd_pct": -3.64,
-        "avg_hold_days": 5.0,
-        "bench_pct": 1.05,
-        "excess_pct": 1.36,
+        "entries": 3,
+        "win_rate_pct": 33.3,
+        "avg_ret_pct": -0.67,
+        "expectancy_pct": -0.67,
+        "mdd_pct": -9.55,
+        "avg_hold_days": 9.0,
+        "bench_pct": 6.52,
+        "excess_pct": -7.19,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 2,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -6.42,
+        "expectancy_pct": -6.42,
+        "mdd_pct": -12.53,
+        "avg_hold_days": 2.5,
+        "bench_pct": -2.9,
+        "excess_pct": -3.52,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "316140": {
       "name": "우리금융지주",
       "ticker": "316140.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.92,
-        "expectancy_pct": -3.92,
-        "mdd_pct": -4.19,
-        "avg_hold_days": 9.0,
-        "bench_pct": 3.18,
-        "excess_pct": -7.1,
+        "entries": 3,
+        "win_rate_pct": 33.3,
+        "avg_ret_pct": -0.55,
+        "expectancy_pct": -0.55,
+        "mdd_pct": -9.54,
+        "avg_hold_days": 7.7,
+        "bench_pct": 1.9,
+        "excess_pct": -2.45,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.82,
-        "expectancy_pct": -3.82,
-        "mdd_pct": -3.82,
-        "avg_hold_days": 2.0,
-        "bench_pct": -7.97,
-        "excess_pct": 4.15,
+        "avg_ret_pct": -3.72,
+        "expectancy_pct": -3.72,
+        "mdd_pct": -3.72,
+        "avg_hold_days": 1.0,
+        "bench_pct": -5.46,
+        "excess_pct": 1.74,
         "confidence": "낮음"
       },
       "warnings": []
@@ -1035,14 +1172,14 @@
       "ticker": "024110.KS",
       "market": "KR",
       "buy1": {
-        "entries": 2,
+        "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -2.98,
-        "expectancy_pct": -2.98,
-        "mdd_pct": -7.9,
-        "avg_hold_days": 7.5,
-        "bench_pct": 0.65,
-        "excess_pct": -3.63,
+        "avg_ret_pct": -3.23,
+        "expectancy_pct": -3.23,
+        "mdd_pct": -3.23,
+        "avg_hold_days": 1.0,
+        "bench_pct": 1.32,
+        "excess_pct": -4.55,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1065,23 +1202,23 @@
       "buy1": {
         "entries": 3,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -6.26,
-        "expectancy_pct": -6.26,
-        "mdd_pct": -17.77,
+        "avg_ret_pct": -6.48,
+        "expectancy_pct": -6.48,
+        "mdd_pct": -18.36,
         "avg_hold_days": 1.0,
         "bench_pct": -1.29,
-        "excess_pct": -4.97,
+        "excess_pct": -5.19,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 2,
         "win_rate_pct": 50.0,
-        "avg_ret_pct": 0.42,
-        "expectancy_pct": 0.42,
-        "mdd_pct": -6.23,
+        "avg_ret_pct": 0.25,
+        "expectancy_pct": 0.25,
+        "mdd_pct": -6.58,
         "avg_hold_days": 1.5,
         "bench_pct": 2.17,
-        "excess_pct": -1.75,
+        "excess_pct": -1.92,
         "confidence": "낮음"
       },
       "warnings": []
@@ -1091,14 +1228,14 @@
       "ticker": "032830.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 100.0,
+        "avg_ret_pct": 12.44,
+        "expectancy_pct": 12.44,
+        "mdd_pct": -3.56,
+        "avg_hold_days": 9.0,
+        "bench_pct": 16.38,
+        "excess_pct": -3.94,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1113,7 +1250,6 @@
         "confidence": "낮음"
       },
       "warnings": [
-        "buy1: 진입 0건",
         "buy2: 진입 0건"
       ]
     },
@@ -1126,10 +1262,10 @@
         "win_rate_pct": 100.0,
         "avg_ret_pct": 9.65,
         "expectancy_pct": 9.65,
-        "mdd_pct": -3.78,
-        "avg_hold_days": 10.0,
-        "bench_pct": 5.07,
-        "excess_pct": 4.58,
+        "mdd_pct": -4.68,
+        "avg_hold_days": 12.0,
+        "bench_pct": 9.73,
+        "excess_pct": -0.08,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1152,31 +1288,28 @@
       "ticker": "005490.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -3.92,
+        "expectancy_pct": -3.92,
+        "mdd_pct": -7.23,
+        "avg_hold_days": 8.0,
+        "bench_pct": 3.07,
+        "excess_pct": -6.99,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -3.72,
+        "expectancy_pct": -3.72,
+        "mdd_pct": -6.6,
+        "avg_hold_days": 7.0,
+        "bench_pct": -7.08,
+        "excess_pct": 3.36,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "009540": {
       "name": "HD한국조선해양",
@@ -1276,42 +1409,14 @@
       "ticker": "028260.KS",
       "market": "KR",
       "buy1": {
-        "entries": 3,
-        "win_rate_pct": 66.7,
-        "avg_ret_pct": 3.16,
-        "expectancy_pct": 3.16,
-        "mdd_pct": -7.43,
-        "avg_hold_days": 3.7,
-        "bench_pct": 4.73,
-        "excess_pct": -1.57,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 2,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -7.96,
-        "expectancy_pct": -7.96,
-        "mdd_pct": -15.29,
+        "entries": 1,
+        "win_rate_pct": 100.0,
+        "avg_ret_pct": 10.84,
+        "expectancy_pct": 10.84,
+        "mdd_pct": -0.23,
         "avg_hold_days": 2.0,
-        "bench_pct": -0.06,
-        "excess_pct": -7.9,
-        "confidence": "낮음"
-      },
-      "warnings": []
-    },
-    "066570": {
-      "name": "LG전자",
-      "ticker": "066570.KS",
-      "market": "KR",
-      "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "bench_pct": 4.18,
+        "excess_pct": 6.66,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1326,23 +1431,50 @@
         "confidence": "낮음"
       },
       "warnings": [
-        "buy1: 진입 0건",
         "buy2: 진입 0건"
       ]
+    },
+    "066570": {
+      "name": "LG전자",
+      "ticker": "066570.KS",
+      "market": "KR",
+      "buy1": {
+        "entries": 1,
+        "win_rate_pct": 100.0,
+        "avg_ret_pct": 7.25,
+        "expectancy_pct": 7.25,
+        "mdd_pct": -0.23,
+        "avg_hold_days": 2.0,
+        "bench_pct": -0.43,
+        "excess_pct": 7.68,
+        "confidence": "낮음"
+      },
+      "buy2": {
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -6.42,
+        "expectancy_pct": -6.42,
+        "mdd_pct": -6.42,
+        "avg_hold_days": 1.0,
+        "bench_pct": -5.46,
+        "excess_pct": -0.96,
+        "confidence": "낮음"
+      },
+      "warnings": []
     },
     "017670": {
       "name": "SK텔레콤",
       "ticker": "017670.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
+        "entries": 2,
         "win_rate_pct": 100.0,
-        "avg_ret_pct": 7.55,
-        "expectancy_pct": 7.55,
-        "mdd_pct": -0.77,
-        "avg_hold_days": 6.0,
-        "bench_pct": 16.23,
-        "excess_pct": -8.68,
+        "avg_ret_pct": 7.2,
+        "expectancy_pct": 7.2,
+        "mdd_pct": -0.81,
+        "avg_hold_days": 4.5,
+        "bench_pct": 9.14,
+        "excess_pct": -1.94,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1396,44 +1528,14 @@
       "ticker": "032640.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -1.71,
-        "expectancy_pct": -1.71,
+        "entries": 3,
+        "win_rate_pct": 33.3,
+        "avg_ret_pct": 0.61,
+        "expectancy_pct": 0.61,
         "mdd_pct": -8.79,
-        "avg_hold_days": 20.0,
-        "bench_pct": 12.36,
-        "excess_pct": -14.07,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "warnings": [
-        "buy2: 진입 0건"
-      ]
-    },
-    "003550": {
-      "name": "LG",
-      "ticker": "003550.KS",
-      "market": "KR",
-      "buy1": {
-        "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 10.15,
-        "expectancy_pct": 10.15,
-        "mdd_pct": -2.45,
-        "avg_hold_days": 8.0,
-        "bench_pct": 5.39,
-        "excess_pct": 4.76,
+        "avg_hold_days": 9.0,
+        "bench_pct": 4.49,
+        "excess_pct": -3.88,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1456,31 +1558,28 @@
       "ticker": "034730.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -4.62,
+        "expectancy_pct": -4.62,
+        "mdd_pct": -4.62,
+        "avg_hold_days": 1.0,
+        "bench_pct": -3.65,
+        "excess_pct": -0.97,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -5.02,
+        "expectancy_pct": -5.02,
+        "mdd_pct": -5.02,
+        "avg_hold_days": 1.0,
+        "bench_pct": -5.46,
+        "excess_pct": 0.44,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "015760": {
       "name": "한국전력",
@@ -1518,28 +1617,30 @@
       "ticker": "036460.KS",
       "market": "KR",
       "buy1": {
-        "entries": 6,
-        "win_rate_pct": 66.7,
-        "avg_ret_pct": 2.18,
-        "expectancy_pct": 2.18,
-        "mdd_pct": -7.14,
-        "avg_hold_days": 4.0,
-        "bench_pct": 3.0,
-        "excess_pct": -0.82,
+        "entries": 5,
+        "win_rate_pct": 40.0,
+        "avg_ret_pct": 0.48,
+        "expectancy_pct": 0.48,
+        "mdd_pct": -7.22,
+        "avg_hold_days": 4.4,
+        "bench_pct": -0.27,
+        "excess_pct": 0.75,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 6.65,
-        "expectancy_pct": 6.65,
-        "mdd_pct": -3.7,
-        "avg_hold_days": 15.0,
-        "bench_pct": 0.08,
-        "excess_pct": 6.57,
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
         "confidence": "낮음"
       },
-      "warnings": []
+      "warnings": [
+        "buy2: 진입 0건"
+      ]
     },
     "003670": {
       "name": "포스코퓨처엠",
@@ -1547,24 +1648,24 @@
       "market": "KR",
       "buy1": {
         "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 13.74,
-        "expectancy_pct": 13.74,
-        "mdd_pct": -0.23,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -10.88,
+        "expectancy_pct": -10.88,
+        "mdd_pct": -10.88,
         "avg_hold_days": 1.0,
-        "bench_pct": -3.73,
-        "excess_pct": 17.47,
+        "bench_pct": -5.46,
+        "excess_pct": -5.42,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 13.74,
-        "expectancy_pct": 13.74,
-        "mdd_pct": -0.23,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -6.32,
+        "expectancy_pct": -6.32,
+        "mdd_pct": -6.32,
         "avg_hold_days": 1.0,
-        "bench_pct": -3.73,
-        "excess_pct": 17.47,
+        "bench_pct": -5.46,
+        "excess_pct": -0.86,
         "confidence": "낮음"
       },
       "warnings": []
@@ -1607,12 +1708,12 @@
       "buy1": {
         "entries": 1,
         "win_rate_pct": 100.0,
-        "avg_ret_pct": 8.25,
-        "expectancy_pct": 8.25,
+        "avg_ret_pct": 9.95,
+        "expectancy_pct": 9.95,
         "mdd_pct": -0.23,
-        "avg_hold_days": 3.0,
-        "bench_pct": 2.98,
-        "excess_pct": 5.27,
+        "avg_hold_days": 2.0,
+        "bench_pct": 4.18,
+        "excess_pct": 5.77,
         "confidence": "낮음"
       },
       "buy2": {
@@ -1635,31 +1736,28 @@
       "ticker": "018260.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -5.42,
+        "expectancy_pct": -5.42,
+        "mdd_pct": -5.42,
+        "avg_hold_days": 1.0,
+        "bench_pct": 0.26,
+        "excess_pct": -5.68,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
+        "entries": 1,
+        "win_rate_pct": 0.0,
+        "avg_ret_pct": -5.72,
+        "expectancy_pct": -5.72,
+        "mdd_pct": -11.55,
+        "avg_hold_days": 7.0,
+        "bench_pct": 1.59,
+        "excess_pct": -7.31,
         "confidence": "낮음"
       },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
+      "warnings": []
     },
     "096770": {
       "name": "SK이노베이션",
@@ -1697,28 +1795,31 @@
       "ticker": "010130.KS",
       "market": "KR",
       "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -7.21,
-        "expectancy_pct": -7.21,
-        "mdd_pct": -7.21,
-        "avg_hold_days": 3.0,
-        "bench_pct": 0.17,
-        "excess_pct": -7.38,
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -6.52,
-        "expectancy_pct": -6.52,
-        "mdd_pct": -6.52,
-        "avg_hold_days": 1.0,
-        "bench_pct": 0.23,
-        "excess_pct": -6.75,
+        "entries": 0,
+        "win_rate_pct": null,
+        "avg_ret_pct": null,
+        "expectancy_pct": null,
+        "mdd_pct": 0.0,
+        "avg_hold_days": null,
+        "bench_pct": null,
+        "excess_pct": null,
         "confidence": "낮음"
       },
-      "warnings": []
+      "warnings": [
+        "buy1: 진입 0건",
+        "buy2: 진입 0건"
+      ]
     },
     "011790": {
       "name": "SKC",
@@ -1846,56 +1947,25 @@
       "ticker": "128940.KS",
       "market": "KR",
       "buy1": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "warnings": [
-        "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
-    },
-    "326030": {
-      "name": "SK바이오팜",
-      "ticker": "326030.KS",
-      "market": "KR",
-      "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -6.03,
-        "expectancy_pct": -6.03,
-        "mdd_pct": -6.03,
-        "avg_hold_days": 4.0,
-        "bench_pct": -1.22,
-        "excess_pct": -4.81,
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": -1.45,
+        "expectancy_pct": -1.45,
+        "mdd_pct": -12.06,
+        "avg_hold_days": 3.0,
+        "bench_pct": -4.27,
+        "excess_pct": 2.82,
         "confidence": "낮음"
       },
       "buy2": {
         "entries": 1,
         "win_rate_pct": 0.0,
-        "avg_ret_pct": -4.52,
-        "expectancy_pct": -4.52,
-        "mdd_pct": -4.52,
+        "avg_ret_pct": -5.72,
+        "expectancy_pct": -5.72,
+        "mdd_pct": -5.72,
         "avg_hold_days": 1.0,
-        "bench_pct": -1.76,
-        "excess_pct": -2.76,
+        "bench_pct": -5.46,
+        "excess_pct": -0.26,
         "confidence": "낮음"
       },
       "warnings": []
@@ -1905,25 +1975,25 @@
       "ticker": "302440.KS",
       "market": "KR",
       "buy1": {
-        "entries": 2,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.47,
-        "expectancy_pct": -3.47,
-        "mdd_pct": -10.13,
-        "avg_hold_days": 6.5,
-        "bench_pct": -5.07,
-        "excess_pct": 1.6,
+        "entries": 3,
+        "win_rate_pct": 33.3,
+        "avg_ret_pct": 0.25,
+        "expectancy_pct": 0.25,
+        "mdd_pct": -10.75,
+        "avg_hold_days": 8.0,
+        "bench_pct": -2.51,
+        "excess_pct": 2.76,
         "confidence": "낮음"
       },
       "buy2": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -4.72,
-        "expectancy_pct": -4.72,
-        "mdd_pct": -4.72,
-        "avg_hold_days": 1.0,
-        "bench_pct": -1.46,
-        "excess_pct": -3.26,
+        "entries": 2,
+        "win_rate_pct": 50.0,
+        "avg_ret_pct": 0.54,
+        "expectancy_pct": 0.54,
+        "mdd_pct": -5.09,
+        "avg_hold_days": 5.0,
+        "bench_pct": -0.39,
+        "excess_pct": 0.93,
         "confidence": "낮음"
       },
       "warnings": []
@@ -1987,92 +2057,6 @@
       },
       "warnings": [
         "buy1: 진입 0건",
-        "buy2: 진입 0건"
-      ]
-    },
-    "259960": {
-      "name": "크래프톤",
-      "ticker": "259960.KS",
-      "market": "KR",
-      "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -3.82,
-        "expectancy_pct": -3.82,
-        "mdd_pct": -3.97,
-        "avg_hold_days": 3.0,
-        "bench_pct": 4.97,
-        "excess_pct": -8.79,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 7.45,
-        "expectancy_pct": 7.45,
-        "mdd_pct": -1.99,
-        "avg_hold_days": 5.0,
-        "bench_pct": -0.98,
-        "excess_pct": 8.43,
-        "confidence": "낮음"
-      },
-      "warnings": []
-    },
-    "352820": {
-      "name": "하이브",
-      "ticker": "352820.KS",
-      "market": "KR",
-      "buy1": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -5.82,
-        "expectancy_pct": -5.82,
-        "mdd_pct": -6.72,
-        "avg_hold_days": 5.0,
-        "bench_pct": 7.3,
-        "excess_pct": -13.12,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 1,
-        "win_rate_pct": 0.0,
-        "avg_ret_pct": -6.42,
-        "expectancy_pct": -6.42,
-        "mdd_pct": -6.42,
-        "avg_hold_days": 2.0,
-        "bench_pct": 5.31,
-        "excess_pct": -11.73,
-        "confidence": "낮음"
-      },
-      "warnings": []
-    },
-    "041510": {
-      "name": "에스엠",
-      "ticker": "041510.KQ",
-      "market": "KR",
-      "buy1": {
-        "entries": 1,
-        "win_rate_pct": 100.0,
-        "avg_ret_pct": 10.15,
-        "expectancy_pct": 10.15,
-        "mdd_pct": -0.23,
-        "avg_hold_days": 3.0,
-        "bench_pct": 6.59,
-        "excess_pct": 3.56,
-        "confidence": "낮음"
-      },
-      "buy2": {
-        "entries": 0,
-        "win_rate_pct": null,
-        "avg_ret_pct": null,
-        "expectancy_pct": null,
-        "mdd_pct": 0.0,
-        "avg_hold_days": null,
-        "bench_pct": null,
-        "excess_pct": null,
-        "confidence": "낮음"
-      },
-      "warnings": [
         "buy2: 진입 0건"
       ]
     }

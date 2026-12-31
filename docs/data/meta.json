@@ -1,7 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T15:38:37+09:00",
+  "generated_at": "2027-01-01T00:01:50+09:00",
   "watchlist_updated_at": "2026-12-31T23:54:27+09:00",
+  "as_of": "2026-12-31",
+  "is_trading_day": false,
+  "score_model_version": 2,
   "counts": {
     "signals": 221,
     "watchlist": 22,
@@ -13,7 +16,7 @@
     "kr_sectors": 15,
     "sim_positions": 5,
     "sim_orders_pending": 0,
-    "montecarlo": 22,
+    "montecarlo": 25,
     "rsi2_signals": 2
   },
   "files": [
@@ -35,8 +38,5 @@
     "ai_debate.json",
     "rsi2_backtest.json",
     "future_2035.json"
-  ],
-  "as_of": "2026-12-30",
-  "is_trading_day": false,
-  "score_model_version": 2
+  ]
 }

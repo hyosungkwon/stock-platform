@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T15:38:50+09:00",
-  "bizdate": "20261231",
+  "generated_at": "2027-01-01T00:04:26+09:00",
+  "bizdate": "20270101",
   "source": "opendart_list",
   "status": "ok",
   "calls": 16,
@@ -62,13 +62,33 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000228"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "005930": {
       "code": "005930",
       "name": "삼성전자",
       "corp_code": "00126380",
       "disclosures": [
+        {
+          "rcept_no": "20261231000632",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "김수목",
+          "corp_name": "삼성전자",
+          "stock_code": "005930",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000632"
+        },
+        {
+          "rcept_no": "20261231000628",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "최원준",
+          "corp_name": "삼성전자",
+          "stock_code": "005930",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000628"
+        },
         {
           "rcept_no": "20261231000024",
           "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
@@ -98,29 +118,9 @@
           "stock_code": "005930",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230001039"
-        },
-        {
-          "rcept_no": "20261229000121",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261229",
-          "flr_nm": "박성열",
-          "corp_name": "삼성전자",
-          "stock_code": "005930",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000121"
-        },
-        {
-          "rcept_no": "20261228000181",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261228",
-          "flr_nm": "김경륜",
-          "corp_name": "삼성전자",
-          "stock_code": "005930",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000181"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "267260": {
       "code": "267260",
@@ -148,7 +148,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800598"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "298040": {
       "code": "298040",
@@ -186,7 +186,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "010120": {
       "code": "010120",
@@ -214,7 +214,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "034020": {
       "code": "034020",
@@ -262,7 +262,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000371"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "012450": {
       "code": "012450",
@@ -320,7 +320,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "064350": {
       "code": "064350",
@@ -378,7 +378,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800660"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "329180": {
       "code": "329180",
@@ -404,19 +404,9 @@
           "stock_code": "329180",
           "rm": "유",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800375"
-        },
-        {
-          "rcept_no": "20261217800315",
-          "report_nm": "조회공시요구(풍문또는보도)에대한답변(미확정)",
-          "rcept_dt": "20261217",
-          "flr_nm": "HD현대중공업",
-          "corp_name": "HD현대중공업",
-          "stock_code": "329180",
-          "rm": "유",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800315"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "042660": {
       "code": "042660",
@@ -474,7 +464,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "068270": {
       "code": "068270",
@@ -532,7 +522,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000320"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "035420": {
       "code": "035420",
@@ -568,29 +558,9 @@
           "stock_code": "035420",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000479"
-        },
-        {
-          "rcept_no": "20261217000401",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261217",
-          "flr_nm": "김희철",
-          "corp_name": "NAVER",
-          "stock_code": "035420",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000401"
-        },
-        {
-          "rcept_no": "20261217000396",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261217",
-          "flr_nm": "박준성",
-          "corp_name": "NAVER",
-          "stock_code": "035420",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000396"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "012330": {
       "code": "012330",
@@ -648,7 +618,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "042700": {
       "code": "042700",
@@ -686,7 +656,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800075"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "006400": {
       "code": "006400",
@@ -724,7 +694,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000917"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     },
     "035720": {
       "code": "035720",
@@ -752,7 +722,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000376"
         }
       ],
-      "fetched_at": "2026-12-31T15:38:50+09:00"
+      "fetched_at": "2027-01-01T00:04:26+09:00"
     }
   }
 }
