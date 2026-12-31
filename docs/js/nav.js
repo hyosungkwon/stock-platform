@@ -11,8 +11,10 @@ import {
   fmtRelativeTime,
   getTopOpenSheetId,
   lastUsCloseLabel,
+  snapshotTradingInfo,
   shouldIgnorePopstate,
 } from "./utils.js";
+import { fmtMonthDayWeekday } from "./krx_holidays.js";
 
 const VALID_TABS = ["market", "watch", "stocks", "sim"];
 const BACK_DEBOUNCE_MS = 250;
@@ -386,9 +388,15 @@ function updateDataNote(iso, phase, isAfterClose) {
     el.textContent = `기준 시각 확인 중 · ${DATA_SOURCE_NOTE}`;
     return;
   }
-  const snapshotLabel = phase === "live" ? "장중 스냅샷" : isAfterClose ? "마감 스냅샷" : "정산 스냅샷";
+  const info = snapshotTradingInfo(iso);
   const usClose = lastUsCloseLabel(iso);
   const usPart = usClose ? ` · 미국 ${usClose} 종가(ET)` : "";
+  if (info && info.isHoliday) {
+    // KRX 휴장일에는 가격이 최근 거래일 종가 그대로다 — "마감 스냅샷"으로 적으면 오해를 만든다(P1).
+    el.textContent = `기준 ${fmtMonthDayWeekday(info.asOfDate)} 종가 · 휴장일 스냅샷(${fmtKstStampFull(iso)})${usPart} · ${DATA_SOURCE_NOTE}`;
+    return;
+  }
+  const snapshotLabel = phase === "live" ? "장중 스냅샷" : isAfterClose ? "마감 스냅샷" : "정산 스냅샷";
   el.textContent = `기준 ${fmtKstStampFull(iso)} ${snapshotLabel}${usPart} · ${DATA_SOURCE_NOTE}`;
 }
 
@@ -402,11 +410,18 @@ export function updateTopbarFreshness(iso) {
     return;
   }
   const fresh = evaluateFreshness(iso);
-  const { phase, ageMin, isStaleLive, isAfterClose } = fresh;
+  const { phase, ageMin, isStaleLive, isAfterClose, isHolidaySnapshot, asOfDate } = fresh;
   const rel = fmtRelativeTime(iso);
   const baseDt = fmtKstDateTime(iso).replace(/^업데이트\s*/, "").replace(/\s*KST$/, "");
   el.title = `기준 ${baseDt} KST${rel ? ` · ${rel}` : ""} · 탭하여 최신 스냅샷 다시 불러오기`;
   updateDataNote(iso, phase, isAfterClose);
+
+  if (isHolidaySnapshot) {
+    // 휴장일 스냅샷: 헤더에도 "휴장일 (최근 거래일 종가 기준)"을 그대로 적는다.
+    el.classList.remove("stale");
+    el.textContent = `🕒 휴장일 · ${fmtMonthDayWeekday(asOfDate)} 종가 기준`;
+    return;
+  }
 
   if (phase === "live") {
     el.classList.toggle("stale", isStaleLive);

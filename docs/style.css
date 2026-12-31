@@ -855,9 +855,16 @@ textarea::placeholder {
 .wl-ai-line {
   font-size: var(--fs-12);
   color: var(--text-muted);
-  white-space: nowrap;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
+  line-height: 1.45;
+  word-break: keep-all;
+  margin-top: 2px;
+  padding-left: 2px;
 }
 
 .wl-card:hover {
@@ -4467,4 +4474,163 @@ textarea::placeholder {
 .detail-flow-item strong {
   font-size: var(--fs-12);
   font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   P1 UI 대개편 (2026-12-31)
+   - 관심 카드: 여백 확보 · AI 문장 2줄 허용 · ATR/수급 배지
+   - 요약 탭: 후보 사유/오늘 이슈/검증 아코디언/AI 접힘
+   - 모의투자: 규칙 1줄 요약
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 관심 카드 */
+.wl-card { padding: 8px 12px; gap: 3px; line-height: 1.35; }
+.wl-row-3 { gap: 6px; }
+.wl-badges { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.wl-atr, .wl-flow {
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.wl-flow-up { color: #fdba74; border-color: rgba(251, 146, 60, 0.4); background: rgba(251, 146, 60, 0.1); }
+.wl-flow-down { color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.1); }
+.wl-mc-line { line-height: 1.5; padding-left: 2px; }
+/* 요약: 지금 살 만한 후보 */
+.picks-head-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.picks-head-right .seg-group { margin: 0; }
+.pick-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.pick-row .row-sub.pick-reason {
+  white-space: normal;
+  color: var(--text-muted);
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.picks-note { margin-top: 6px; }
+
+/* 요약: 오늘 이슈 */
+.issues-list { display: flex; flex-direction: column; gap: 6px; }
+.issue-row {
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font: inherit;
+}
+.issue-row:hover { border-color: var(--accent); }
+.issue-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.issue-head .badge { padding: 1px 7px; }
+.issue-name { font-size: var(--fs-13); font-weight: 700; }
+.issue-sub { font-size: 11px; color: var(--text-muted); margin-left: auto; white-space: nowrap; }
+.issue-text { font-size: var(--fs-12); color: var(--text-muted); line-height: 1.45; }
+
+/* 요약: 검증·통계 아코디언 */
+details.verify-stats-fold, details.verify-fold { padding: 0; overflow: hidden; }
+.verify-stats-summary, .verify-fold-summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  font-size: var(--fs-15);
+  list-style: none;
+}
+.verify-stats-summary::-webkit-details-marker, .verify-fold-summary::-webkit-details-marker { display: none; }
+.verify-stats-summary::before, .verify-fold-summary::before { content: "▸"; color: var(--text-muted); margin-right: 2px; }
+.verify-stats-fold[open] > .verify-stats-summary::before, .verify-fold[open] > .verify-fold-summary::before { content: "▾"; }
+.verify-stats-summary .hint, .verify-fold-summary .hint { font-weight: 400; font-size: var(--fs-12); }
+.verify-stats-fold > .fold-content { padding: 0 10px 12px; }
+.verify-fold-body { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; }
+.verify-fold-body .card { background: rgba(15, 23, 42, 0.45); }
+.signal-perf-period { margin: 6px 0 2px; line-height: 1.45; word-break: keep-all; }
+
+/* 요약: AI 브리핑 · 3관점 요약 접힘 */
+details.ai-brief-fold { padding: 0; }
+.ai-brief-fold > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  list-style: none;
+}
+.ai-brief-fold > summary::-webkit-details-marker { display: none; }
+.ai-brief-fold > summary::before { content: "▸"; color: var(--text-muted); }
+.ai-brief-fold[open] > summary::before { content: "▾"; }
+.ai-brief-fold > summary > span:first-child { font-weight: 800; font-size: var(--fs-15); }
+.ai-brief-fold > p.ai-brief-text { margin: 0; padding: 0 14px 12px; white-space: pre-wrap; line-height: 1.55; }
+details.ai-debate-fold { padding: 0; }
+.ai-debate-fold > summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-debate-fold > summary::-webkit-details-marker { display: none; }
+.ai-debate-fold > summary h2 { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ai-debate-fold[open] > .ai-debate-list { padding: 0 12px 10px; }
+.ai-debate-fold .ai-debate-footnote { padding: 0 14px 12px; }
+
+/* 종목 상세: ATR 툴팁 아이콘 · AI 안내 */
+.metric-q {
+  display: inline-block;
+  margin-left: 3px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: help;
+}
+.ai-key-hint { display: inline-block; line-height: 1.45; word-break: keep-all; }
+
+/* 모의투자: 규칙 1줄 요약 */
+.strategy-card-slim { padding: 8px 12px; margin-bottom: 10px; }
+.strategy-slim-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.strategy-slim-title { font-weight: 800; font-size: var(--fs-13); white-space: nowrap; }
+.strategy-slim-line {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .strategy-slim-line { flex-basis: 100%; order: 5; }
+  .issue-sub { margin-left: 0; }
 }

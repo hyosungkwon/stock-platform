@@ -1,9 +1,19 @@
 import { GEMINI_LIVE_MODEL } from "./constants.js";
 import { getStoredGeminiKey, maskGeminiKey, state } from "./state.js";
-import { esc, fmtKstDateTime, fmtKstTimeOnly, fmtNum, fmtPct, fmtPrice, openSheet } from "./utils.js";
+import { esc, fmtKstDateTime, fmtKstTimeOnly, fmtNum, fmtPct, fmtPrice, humanizeSignalText, openSheet } from "./utils.js";
 import { openTicker } from "./nav.js";
 
 const DEBATE_DISCLAIMER = "AI 3관점 의견 · 공개 지표만 사용 · 투자 조언 아님";
+const DEBATE_DISCLAIMER_RULE = "지표 기반 규칙 요약(LLM 미사용) · 공개 지표만 사용 · 투자 조언 아님";
+
+/** 3관점 토론이 LLM이 아니라 규칙(rule)으로 생성됐는지 — 카드 제목을 정직하게 바꾼다(P1). */
+export function isRuleDebate(doc) {
+  const items = Array.isArray(doc?.items) ? doc.items : [];
+  if (!items.length) return true;
+  const provider = String(doc?.provider || "").toLowerCase();
+  if (provider && provider !== "rule" && provider !== "none") return false;
+  return items.every((it) => (it.source || "rule") === "rule");
+}
 const DEBATE_STANCE_LABELS = { buy: "매수 우위", watch: "관망", reduce: "매도 우위" };
 
 function debateStanceBadgeClass(stance) {
@@ -16,16 +26,16 @@ function renderDebateGridHtml(item) {
   return `
     <div class="ai-debate-cols">
       <div class="ai-debate-col ai-debate-bull">
-        <div class="ai-debate-col-head">🐂 강세론자</div>
-        <p class="ai-debate-col-body">${esc(item.bull || "")}</p>
+        <div class="ai-debate-col-head">🐂 강세 관점</div>
+        <p class="ai-debate-col-body">${esc(humanizeSignalText(item.bull || ""))}</p>
       </div>
       <div class="ai-debate-col ai-debate-bear">
-        <div class="ai-debate-col-head">🐻 약세론자 <span class="hint">(매도 논리)</span></div>
-        <p class="ai-debate-col-body">${esc(item.bear || "")}</p>
+        <div class="ai-debate-col-head">🐻 약세 관점 <span class="hint">(매도 논리)</span></div>
+        <p class="ai-debate-col-body">${esc(humanizeSignalText(item.bear || ""))}</p>
       </div>
       <div class="ai-debate-col ai-debate-risk">
-        <div class="ai-debate-col-head">🛡 리스크 관리자 <span class="hint">(손절선 타당성)</span></div>
-        <p class="ai-debate-col-body">${esc(item.risk || "")}</p>
+        <div class="ai-debate-col-head">🛡 리스크 점검 <span class="hint">(손절선 타당성)</span></div>
+        <p class="ai-debate-col-body">${esc(humanizeSignalText(item.risk || ""))}</p>
       </div>
     </div>`;
 }
@@ -45,10 +55,17 @@ export function renderAiDebateSection() {
     return;
   }
 
+  const ruleOnly = isRuleDebate(doc);
+  const titleEl = document.getElementById("ai-debate-title");
+  if (titleEl) {
+    titleEl.innerHTML = ruleOnly
+      ? '🗣 지표 기반 3관점 요약 <span class="badge badge-muted">LLM 미사용 · 최대 3종목</span>'
+      : '🗣 핵심 종목 3관점 AI 토론 <span class="badge badge-muted">AI · 최대 3종목</span>';
+  }
   const stamp = doc.generated_at ? fmtKstDateTime(doc.generated_at, false) : "";
   if (stampEl) stampEl.textContent = stamp ? `기준 ${stamp}` : "";
   if (footEl) {
-    const disc = doc.disclaimer || DEBATE_DISCLAIMER;
+    const disc = ruleOnly ? DEBATE_DISCLAIMER_RULE : (doc.disclaimer || DEBATE_DISCLAIMER);
     footEl.textContent = stamp ? `${disc} · 기준 ${stamp}` : disc;
   }
 
@@ -116,12 +133,13 @@ export function renderDetailDebateCard(sig) {
   const stanceLbl = match.stance_label || DEBATE_STANCE_LABELS[stance] || "관망";
   const badgeCls = debateStanceBadgeClass(stance);
   const stamp = doc?.generated_at ? fmtKstDateTime(doc.generated_at, false) : "";
-  const disc = doc?.disclaimer || DEBATE_DISCLAIMER;
+  const ruleOnly = isRuleDebate(doc);
+  const disc = ruleOnly ? DEBATE_DISCLAIMER_RULE : (doc?.disclaimer || DEBATE_DISCLAIMER);
   const blindTxt = typeof match.blind_score === "number" ? ` · 블라인드 ${match.blind_score.toFixed(1)}점` : "";
 
   card.innerHTML = `
     <summary class="mc-summary">
-      <span>🗣 AI 3관점 토론${esc(blindTxt)}</span>
+      <span>${ruleOnly ? "🗣 지표 기반 3관점 요약" : "🗣 AI 3관점 토론"}${esc(blindTxt)}</span>
       <span class="mc-summary-right">
         <span class="badge ${badgeCls}">${esc(stanceLbl)}</span>
         <span class="hint">열기</span>
@@ -262,7 +280,7 @@ export async function runLiveGeminiAnalysis(sig, wlMatch, forceRefresh = false) 
   const key = getStoredGeminiKey();
   const liveBox = document.getElementById("detail-ai-live");
   if (!key) {
-    openGeminiKeyModal(document.getElementById("ai-key-open-btn"));
+    openGeminiKeyModal(document.getElementById("ai-key-open-btn") || document.getElementById("my-open-gemini-btn"));
     return;
   }
   if (!forceRefresh) {
@@ -363,6 +381,7 @@ export function renderDetailAiCard(sig, wlMatch) {
     reduce: ["badge-down", "🔵 매도 우위"],
   };
 
+  const isWatched = Boolean(wlMatch) || Boolean(brief);
   if (brief && brief.summary) {
     const [cls, label] = stanceMap[brief.stance] || stanceMap.watch;
     if (stanceEl) {
@@ -370,28 +389,29 @@ export function renderDetailAiCard(sig, wlMatch) {
       stanceEl.textContent = label;
     }
     if (timeEl) timeEl.textContent = brief.generated_at ? fmtKstTimeOnly(brief.generated_at) : "";
-    if (briefEl) briefEl.textContent = brief.summary;
+    if (briefEl) briefEl.textContent = humanizeSignalText(brief.summary);
   } else {
     if (stanceEl) {
       stanceEl.className = "badge badge-muted";
-      stanceEl.textContent = "대기";
+      stanceEl.textContent = isWatched ? "대기" : "코멘트 없음";
     }
     if (timeEl) timeEl.textContent = "";
-    if (briefEl) briefEl.textContent = "AI 코멘트 준비 중 — 실시간 분석을 눌러보세요";
+    // P1: 감시 외 종목(207종목)에 "Gemini API 키를 넣으세요" 강요 문구를 숨기고 깔끔한 안내로 바꾼다.
+    if (briefEl) {
+      briefEl.textContent = isWatched
+        ? "이 종목은 아직 서버 AI 코멘트가 만들어지지 않았습니다. 다음 브리핑 갱신에서 다시 확인해 주세요."
+        : "서버 AI 코멘트는 관심(감시) 종목 위주로 제공됩니다. 이 종목은 위 다중 팩터 점수·기술 지표·수급·공시를 참고하세요.";
+    }
   }
 
   const cached = loadLiveAiCache(sig.ticker);
   renderLiveAiOutput(liveBox, sig, wlMatch, cached);
 
+  // P1: 키 입력/실시간 분석은 "내 설정 > 고급"으로 옮겼다. 키가 이미 있을 때만 상세에서 바로 실행 버튼을 보여 준다.
   if (actionsEl) {
     const hasKey = Boolean(getStoredGeminiKey());
     if (!hasKey) {
-      actionsEl.innerHTML = `
-        <span class="ai-key-prompt">Gemini API 키를 넣으면 실시간 분석이 켜집니다</span>
-        <button type="button" class="btn-primary btn-compact" id="ai-key-open-btn">키 입력</button>`;
-      actionsEl.querySelector("#ai-key-open-btn")?.addEventListener("click", (e) => {
-        openGeminiKeyModal(e.currentTarget);
-      });
+      actionsEl.innerHTML = `<span class="hint ai-key-hint">실시간 AI 정밀 분석은 <b>내 설정 &gt; 고급</b>에서 Gemini 키를 넣으면 켜집니다.</span>`;
     } else {
       actionsEl.innerHTML = `
         <button type="button" class="btn-primary btn-compact" id="ai-live-run-btn">🤖 실시간 AI 정밀 분석</button>

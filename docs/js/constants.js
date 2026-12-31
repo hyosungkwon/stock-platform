@@ -35,7 +35,7 @@ export const GH_ORDERS_LOG = "data/sim_orders_log.json";
 
 export const GH_DISPATCH_API = `https://api.github.com/repos/${GH_REPO}/actions/workflows/snapshot.yml/dispatches`;
 
-export const WL_DEFAULT_LIMIT = 4;
+export const WL_DEFAULT_LIMIT = 6; // P1: 기본 6장 표시(나머지는 펼치기)
 
 export const WL_MAX_CAP = 35;
 

@@ -156,7 +156,7 @@ export function renderMyWatchModal() {
   }
   if (!listEl) return;
   if (!items.length) {
-    listEl.innerHTML = `<div class="hint">내 관심종목이 비어 있습니다. 위에서 종목을 검색해 추가하거나 [기본 16종목 불러오기]를 누르세요.</div>`;
+    listEl.innerHTML = `<div class="hint">내 관심종목이 비어 있습니다. 위에서 종목을 검색해 추가하거나 [기본 감시 목록 불러오기]를 누르세요.</div>`;
     return;
   }
   listEl.innerHTML = items

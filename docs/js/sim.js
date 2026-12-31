@@ -26,9 +26,6 @@ export function engineBadgeHtml(engine) {
   if (id === "github_actions") {
     return `<span class="badge badge-muted">🔄 GitHub Actions · ${esc(engine.schedule || "평일 30분")}</span>`;
   }
-  if (id === "pickle_live") {
-    return `<span class="badge badge-amber">⚡ 피클 실시간 · ${esc(engine.schedule || "5분")}</span>`;
-  }
   return `<span class="badge badge-muted">⚙ 엔진 미상</span>`;
 }
 
@@ -66,19 +63,15 @@ export function renderSimStrategy() {
   const taxPct = ((fp.tax_bps_kr ?? 20) / 100).toFixed(2);
   const legacyTag = !hasV2 ? ` <span class="badge badge-amber">구 스냅샷 · 다음 갱신 후 표시</span>` : "";
 
+  // P1: 거대한 규칙 박스 → 1줄 요약 + [규칙·설정] 버튼. 첫 화면에 총자산·수익률 카드가 바로 보이게.
+  const oneLine = `매수 ${buyTxt} · 매도 ${sellTxt} · 최대 ${st.max_positions || 5}종목(1종목 ${st.position_weight_pct || 18}%) · 수수료 ${feePct}%·세금 ${taxPct}%`;
+  card.classList.add("strategy-card-slim");
   card.innerHTML = `
-    <div class="strategy-head">
-      <h2>🧭 이 모의투자는 이렇게 돌아갑니다</h2>
-      <div>${engineBadgeHtml(sim.engine)}${legacyTag}</div>
-    </div>
-    <div class="strategy-rows">
-      <div class="strategy-row"><span class="strategy-row-label">매수</span><span class="strategy-row-val">${buyTxt}</span></div>
-      <div class="strategy-row"><span class="strategy-row-label">매도</span><span class="strategy-row-val">${sellTxt}</span></div>
-      <div class="strategy-row"><span class="strategy-row-label">자금</span><span class="strategy-row-val">${fmtNum(capMan)}만 원 · 최대 ${st.max_positions || 5}종목 · 1종목 ${st.position_weight_pct || 18}% (${fmtNum(perMan)}만)</span></div>
-      <div class="strategy-row"><span class="strategy-row-label">비용</span><span class="strategy-row-val">수수료 ${feePct}% · 거래세 ${taxPct}%(국내)${fp.note ? ` · ${esc(fp.note)}` : ""}</span></div>
-    </div>
-    <div class="strategy-actions">
-      <button type="button" class="btn-secondary" data-go-sim-sub="strategy">⚙ 규칙·설정</button>
+    <div class="strategy-slim-head">
+      <span class="strategy-slim-title">🧭 규칙</span>
+      <span class="strategy-slim-line" title="${esc(oneLine)}">${esc(oneLine)}</span>
+      ${engineBadgeHtml(sim.engine)}${legacyTag}
+      <button type="button" class="btn-secondary btn-compact" data-go-sim-sub="strategy">⚙ 규칙·설정</button>
     </div>`;
 
   card.querySelectorAll("[data-go-sim-sub]").forEach((btn) => {
@@ -98,29 +91,6 @@ export function renderSimStrategy() {
         <div class="strategy-row"><span class="strategy-row-label">수수료</span><span class="strategy-row-val">매수 ${fp.buy_bps ?? 1.5}bps · 매도 ${fp.sell_bps ?? 1.5}bps · 국내 거래세 ${fp.tax_bps_kr ?? 20}bps · 미국 세금 ${fp.tax_bps_us ?? 0}bps</span></div>
       </div>`;
   }
-}
-
-export function renderSimPickle() {
-  const wrap = document.getElementById("sim-pickle-section");
-  if (!wrap) return;
-  const pk = state.simPickle;
-  if (!pk || pk.virtual !== true) {
-    wrap.innerHTML = `<div class="pickle-notice">⚡ 피클 실시간 모의투자는 비공개로 운용 중입니다(웹 미게시 · 필요하면 공개로 전환).</div>`;
-    return;
-  }
-  const recent = (pk.trades || []).slice(0, 10);
-  wrap.innerHTML = `
-    <div class="card strategy-card" style="border-color:rgba(251,191,36,0.4)">
-      <div class="strategy-head">
-        <h2>⚡ 피클 실시간 모의투자 (공개 스냅샷)</h2>
-        ${engineBadgeHtml(pk.engine || { id: "pickle_live", schedule: "5분" })}
-      </div>
-      <div class="kpi-grid" style="margin-bottom:8px">
-        <div class="kpi-card"><span>총자산</span><strong>${fmtKrw(pk.sim_total_krw)}</strong></div>
-        <div class="kpi-card"><span>수익률</span><strong class="${pctClass(pk.return_pct)}">${fmtPct(pk.return_pct)}</strong></div>
-      </div>
-      <div class="hint">최근 체결 ${recent.length}건 · 업데이트 ${fmtKstDateTime(pk.generated_at)}</div>
-    </div>`;
 }
 
 export function renderSimStats() {
@@ -153,7 +123,7 @@ export function renderSimStats() {
         }${Math.abs(otherPnl) >= 1000 ? ` · 환율·반올림 등 기타 ${otherPnl >= 0 ? "+" : ""}${fmtKrw(otherPnl)}` : ""}`
       : "";
   const mddTxt = st && st.mdd_pct != null ? `${Number(st.mdd_pct).toFixed(2)}%` : "—";
-  const engTxt = sim.engine?.id === "pickle_live" ? "피클 5분" : sim.engine?.id === "github_actions" ? "Actions 30분" : "—";
+  const engTxt = sim.engine?.id === "github_actions" ? "Actions 30분" : "—";
 
   el.innerHTML = `
     <div class="stat-chip"><span>승률</span><strong>${winTxt}</strong></div>
@@ -439,7 +409,6 @@ export function renderSimTab() {
   if (!sim) return;
 
   renderSimStrategy();
-  renderSimPickle();
   renderSimStats();
 
   const kpis = [
@@ -529,7 +498,6 @@ export function renderSimTab() {
   renderSimCharts();
   appActions.renderPortfolioDiagnostics?.("sim-diag-card", sim.positions || []);
   renderSimSettingsUI();
-  renderExactBacktestCard();
 }
 
 export function buildSimConfigPayload(s, resetToken = "") {
@@ -1137,27 +1105,4 @@ export async function runLocalBacktest() {
       },
     });
   }
-}
-
-export function renderExactBacktestCard() {
-  const card = document.getElementById("sim-exact-bt-card");
-  if (!card) return;
-  const bt = state.exactBacktest;
-  if (!bt) {
-    card.classList.add("hidden");
-    return;
-  }
-  card.classList.remove("hidden");
-  card.innerHTML = `
-    <div class="section-head" style="margin-bottom:8px">
-      <h3 class="card-title" style="margin-bottom:0">🧪 최근 정확 백테스트 (mf_v1 서버 실행)</h3>
-      <span class="badge badge-emerald">${esc(bt.model || "mf_v1")} · ${fmtKstDateTime(bt.generated_at)}</span>
-    </div>
-    <div class="kpi-grid" style="margin-bottom:8px">
-      <div class="kpi-card"><span>총수익률</span><strong class="${pctClass(bt.return_pct)}">${fmtPct(bt.return_pct)}</strong></div>
-      <div class="kpi-card"><span>승률</span><strong>${esc(winRateParts(bt.win_rate_pct, bt.closed_trades).text)}</strong></div>
-      <div class="kpi-card"><span>최대낙폭</span><strong class="text-down">${fmtPct(bt.mdd_pct)}</strong></div>
-      <div class="kpi-card"><span>청산 거래</span><strong>${fmtNum(bt.closed_trades)}건</strong></div>
-    </div>
-    <div class="code-cmd">python scripts/backtest_multifactor.py --config sim_config.json</div>`;
 }
