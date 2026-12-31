@@ -1,8 +1,78 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:38:30+09:00",
+  "generated_at": "2026-12-31T15:05:05+09:00",
   "market_date": "2026-12-31",
   "events": [
+    {
+      "event_id": "2026-12-31:064350:DART:20261231000366",
+      "code": "064350",
+      "name": "현대로템",
+      "ticker": "064350.KS",
+      "type": "dart",
+      "detected_at": "2026-12-31T15:05:05+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
+      "market_date": "2026-12-31",
+      "price": 74100,
+      "price_pct_1d": -1.85,
+      "metrics": {
+        "disclosure_count": 1,
+        "ma20": 70460.0,
+        "vol_ratio": 0.64,
+        "rsi": 61.8,
+        "surgePct": 3.0,
+        "dropPct": -2.5
+      },
+      "signals": {
+        "dart": [
+          {
+            "rcept_no": "20261231000366",
+            "report_nm": "자기주식처분결과보고서",
+            "rcept_dt": "20261231",
+            "flr_nm": "현대로템",
+            "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000366",
+            "rm": ""
+          }
+        ],
+        "flow": {
+          "bizdate": "20261230",
+          "foreign_net": -32422,
+          "institution_net": -607,
+          "foreign_5d_net": -62387,
+          "institution_5d_net": 133815
+        },
+        "news": [
+          {
+            "title": "현대로템 주가 하락 중",
+            "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5icl9IX0xxSUduVXFsX1VsLTYxbUN2bVBHSTB5OFhxMktmNTd3cTVGV1BOeS1pQ01mNnZ2SUhVV0V4a05kMVlHZnpMVVVuT3pzSDA1M3ZPU1laUTMyM3Zlb2hWYXlaVXE5c2U5dTB5anNPNjBm?oc=5",
+            "source": "아시아뉴스통신",
+            "published": "2026-12-28"
+          },
+          {
+            "title": "[장중수급포착] 현대로템, 외국인/기관 동시 순매수… 주가 +10.54%",
+            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBYeDZuUk0yVi10OGMtc19Ca1h6eEQtdEt6STlEV0dqTDg4MktzREowTlFRaWpkZGl4ZjFlaVdSWDJnMGFyeUNXSktNWmtpSWZXanNfVVVELVpaZVFx?oc=5",
+            "source": "뉴스핌",
+            "published": "2026-12-03"
+          },
+          {
+            "title": "“수주시점 아직 불확실”…한투, 현대로템 목표주가 29% 낮췄다",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1oNG92bi03SmtKZHpVVUd5al8yOXY5N1VyM0hvX3c4MVVDYjZBTmVSYkg5elk2bU11VmUwZFdGYWlOUEg0TnJsNzJWbzJRM0c0a3c?oc=5",
+            "source": "매일경제 마켓",
+            "published": "2026-10-13"
+          }
+        ]
+      },
+      "summary": {
+        "lines": [
+          "현대로템(064350) -1.85% · 공시 — 종가 74,100원, 20일선 70,460원, 거래량 0.64배",
+          "전일(20261230) 외국인 -32,422주 · 기관 -607주 (5일 누적 외국인 -62,387주)",
+          "공시: 자기주식처분결과보고서 (20261231)"
+        ],
+        "source": "rule",
+        "model": "rule",
+        "cache_key": "626aac5afea652cbfaf6dd7f",
+        "generated_at": "2026-12-31T15:05:05+09:00"
+      }
+    },
     {
       "event_id": "2026-12-31:298040:DROP",
       "code": "298040",
@@ -10,7 +80,7 @@
       "ticker": "298040.KS",
       "type": "drop",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 2231000,
       "price_pct_1d": -3.13,
@@ -70,7 +140,7 @@
       "ticker": "277810.KQ",
       "type": "ma20_cross_up",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 555000,
       "price_pct_1d": 2.97,
@@ -133,7 +203,7 @@
       "ticker": "068270.KS",
       "type": "vol_surge",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 232500,
       "price_pct_1d": 3.56,
@@ -194,7 +264,7 @@
       "ticker": "068270.KS",
       "type": "surge",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 232500,
       "price_pct_1d": 3.56,
@@ -254,7 +324,7 @@
       "ticker": "012450.KS",
       "type": "drop",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 752000,
       "price_pct_1d": -3.22,
@@ -314,7 +384,7 @@
       "ticker": "010120.KS",
       "type": "drop",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 156600,
       "price_pct_1d": -3.09,
@@ -374,7 +444,7 @@
       "ticker": "005930.KS",
       "type": "drop",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 176100,
       "price_pct_1d": -2.76,
@@ -434,7 +504,7 @@
       "ticker": "000660.KS",
       "type": "drop",
       "detected_at": "2026-12-31T07:15:45+09:00",
-      "last_seen_at": "2026-12-31T14:38:30+09:00",
+      "last_seen_at": "2026-12-31T15:05:05+09:00",
       "market_date": "2026-12-31",
       "price": 1124000,
       "price_pct_1d": -2.85,
@@ -4274,69 +4344,6 @@
         "source": "rule",
         "model": "rule",
         "cache_key": "8505b2ca36b58846761a11de",
-        "generated_at": "2026-12-28T10:09:30+09:00"
-      }
-    },
-    {
-      "event_id": "2026-12-28:068270:MA20_UP",
-      "code": "068270",
-      "name": "셀트리온",
-      "ticker": "068270.KS",
-      "type": "ma20_cross_up",
-      "detected_at": "2026-12-28T10:09:30+09:00",
-      "last_seen_at": "2026-12-28T15:38:57+09:00",
-      "market_date": "2026-12-28",
-      "price": 221000,
-      "price_pct_1d": 4.25,
-      "metrics": {
-        "ma20": 217475.0,
-        "ma20_prev": 217475.0,
-        "prev_close": 212000,
-        "close": 221000,
-        "vol_ratio": 0.37,
-        "rsi": 52.89,
-        "surgePct": 3.0,
-        "dropPct": -2.5
-      },
-      "signals": {
-        "dart": [],
-        "flow": {
-          "bizdate": "20261224",
-          "foreign_net": 34023,
-          "institution_net": -26196,
-          "foreign_5d_net": 341310,
-          "institution_5d_net": -209619
-        },
-        "news": [
-          {
-            "title": "셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘",
-            "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5Iam5tVzdBNC1lV0NqYXlPbkhVNlh3eGVxOVpXdDBCZ2tZTGFCeTNoOVdWOW5NeXVHUmI2UzFvTGt6czlYNVc1YTVQVlAzZ1JUWU5GZTBBZms4UE96?oc=5",
-            "source": "뉴스핌",
-            "published": "2026-12-24"
-          },
-          {
-            "title": "셀트리온, 국내증시의 부진에도 주가 선방... 비만 신약물질 미국 임상계획 1월 제출",
-            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5yY1B4azk1am40ZDRkWUc0Sng2NWtJYmJmSi1Ja3BoT0stcUZfN2xRRXRtWFI2QUF0UzA1Zklkc1Z1dkhqZ0VfSHhKYXZZYlM4UURfTUlmbFJjc295V0U5VQ?oc=5",
-            "source": "증권일보",
-            "published": "2026-12-23"
-          },
-          {
-            "title": "올해 232조 판 외국인이 가장 많이 담은 종목, 셀트리온…적정주가까지 남은 거리는 3%",
-            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ReENFSFk1VE12M1QwcHdNTFdPNXRFdk94ZGZOWmNmbUswd05hSW1wS3haTkFyNE85U2U4SzZIamtvRDZIZHhYdkYySTNzUG1OQ2JyWWY0NUFKZWNieGFRSjNNdmdSNXdMc2hhUHR3TlI?oc=5",
-            "source": "Investing.com 한국어",
-            "published": "2026-12-23"
-          }
-        ]
-      },
-      "summary": {
-        "lines": [
-          "셀트리온(068270) +4.25% · 20일선 상향 돌파 — 종가 221,000원, 20일선 217,475원, 거래량 0.37배",
-          "전일(20261224) 외국인 +34,023주 · 기관 -26,196주 (5일 누적 외국인 +341,310주)",
-          "당일 공시 없음 · 뉴스: 셀트리온, 삼성바이오로직스 제치고 매출 1위 전망…해외 직판의 힘"
-        ],
-        "source": "rule",
-        "model": "rule",
-        "cache_key": "9570b13fd884ddc79c3be39f",
         "generated_at": "2026-12-28T10:09:30+09:00"
       }
     }

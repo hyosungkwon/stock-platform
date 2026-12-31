@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T14:08:41+09:00",
+  "generated_at": "2026-12-31T15:05:05+09:00",
   "bizdate": "20261231",
   "source": "opendart_list",
   "status": "ok",
@@ -62,7 +62,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000228"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "005930": {
       "code": "005930",
@@ -120,7 +120,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228000181"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "267260": {
       "code": "267260",
@@ -148,13 +148,23 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800598"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "298040": {
       "code": "298040",
       "name": "효성중공업",
       "corp_code": "01316245",
       "disclosures": [
+        {
+          "rcept_no": "20261231800481",
+          "report_nm": "금전대여결정",
+          "rcept_dt": "20261231",
+          "flr_nm": "효성중공업",
+          "corp_name": "효성중공업",
+          "stock_code": "298040",
+          "rm": "유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231800481"
+        },
         {
           "rcept_no": "20261222800781",
           "report_nm": "[기재정정]단일판매ㆍ공급계약체결",
@@ -176,7 +186,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218800784"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "010120": {
       "code": "010120",
@@ -204,7 +214,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221800125"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "034020": {
       "code": "034020",
@@ -252,7 +262,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000371"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "012450": {
       "code": "012450",
@@ -310,13 +320,23 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000583"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "064350": {
       "code": "064350",
       "name": "현대로템",
       "corp_code": "00302926",
       "disclosures": [
+        {
+          "rcept_no": "20261231000366",
+          "report_nm": "자기주식처분결과보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "현대로템",
+          "corp_name": "현대로템",
+          "stock_code": "064350",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000366"
+        },
         {
           "rcept_no": "20261230000632",
           "report_nm": "특수관계인으로부터기타유가증권매수",
@@ -356,19 +376,9 @@
           "stock_code": "064350",
           "rm": "유",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800660"
-        },
-        {
-          "rcept_no": "20261222800612",
-          "report_nm": "단일판매ㆍ공급계약체결",
-          "rcept_dt": "20261222",
-          "flr_nm": "현대로템",
-          "corp_name": "현대로템",
-          "stock_code": "064350",
-          "rm": "유",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222800612"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "329180": {
       "code": "329180",
@@ -406,7 +416,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800315"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "042660": {
       "code": "042660",
@@ -464,13 +474,53 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000219"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "068270": {
       "code": "068270",
       "name": "셀트리온",
       "corp_code": "00413046",
       "disclosures": [
+        {
+          "rcept_no": "20261231000422",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "이상준",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000422"
+        },
+        {
+          "rcept_no": "20261231000421",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "양현주",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000421"
+        },
+        {
+          "rcept_no": "20261231000420",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "송수은",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000420"
+        },
+        {
+          "rcept_no": "20261231000419",
+          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+          "rcept_dt": "20261231",
+          "flr_nm": "백경민",
+          "corp_name": "셀트리온",
+          "stock_code": "068270",
+          "rm": "",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261231000419"
+        },
         {
           "rcept_no": "20261218000320",
           "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
@@ -480,19 +530,9 @@
           "stock_code": "068270",
           "rm": "",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000320"
-        },
-        {
-          "rcept_no": "20261218000316",
-          "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
-          "rcept_dt": "20261218",
-          "flr_nm": "마민지",
-          "corp_name": "셀트리온",
-          "stock_code": "068270",
-          "rm": "",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000316"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "035420": {
       "code": "035420",
@@ -550,7 +590,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217000396"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "012330": {
       "code": "012330",
@@ -608,7 +648,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "042700": {
       "code": "042700",
@@ -646,7 +686,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261228800075"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "006400": {
       "code": "006400",
@@ -684,7 +724,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230000917"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     },
     "035720": {
       "code": "035720",
@@ -712,7 +752,7 @@
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000376"
         }
       ],
-      "fetched_at": "2026-12-31T14:08:41+09:00"
+      "fetched_at": "2026-12-31T15:05:05+09:00"
     }
   }
 }
