@@ -1,5 +1,5 @@
 {
-  "name": "내 관심종목 매수선 알림 (16종목)",
+  "name": "내 관심종목 매수선 알림 (17종목)",
   "nodes": [
     {
       "parameters": {
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// 내 관심종목 · 매수선 (Stock Platform > 내 설정 > n8n 내보내기에서 생성)\nconst WATCHLIST = [{\"code\":\"000660\",\"name\":\"SK하이닉스\",\"buy1\":1231000,\"buy2\":1194000,\"holding\":false},{\"code\":\"005930\",\"name\":\"삼성전자\",\"buy1\":185000,\"buy2\":175500,\"holding\":false},{\"code\":\"267260\",\"name\":\"HD현대일렉트릭\",\"buy1\":522000,\"buy2\":515000,\"holding\":false},{\"code\":\"298040\",\"name\":\"효성중공업\",\"buy1\":2145000,\"buy2\":2105000,\"holding\":false},{\"code\":\"010120\",\"name\":\"LS ELECTRIC\",\"buy1\":154100,\"buy2\":144800,\"holding\":false},{\"code\":\"034020\",\"name\":\"두산에너빌리티\",\"buy1\":49650,\"buy2\":48100,\"holding\":false},{\"code\":\"012450\",\"name\":\"한화에어로스페이스\",\"buy1\":712000,\"buy2\":690000,\"holding\":false},{\"code\":\"064350\",\"name\":\"현대로템\",\"buy1\":69300,\"buy2\":64400,\"holding\":false},{\"code\":\"329180\",\"name\":\"HD현대중공업\",\"buy1\":248000,\"buy2\":235500,\"holding\":false},{\"code\":\"042660\",\"name\":\"한화오션\",\"buy1\":48600,\"buy2\":47100,\"holding\":false},{\"code\":\"068270\",\"name\":\"셀트리온\",\"buy1\":215000,\"buy2\":208000,\"holding\":false},{\"code\":\"035420\",\"name\":\"NAVER\",\"buy1\":158900,\"buy2\":150800,\"holding\":false},{\"code\":\"012330\",\"name\":\"현대모비스\",\"buy1\":336500,\"buy2\":319000,\"holding\":false},{\"code\":\"042700\",\"name\":\"한미반도체\",\"buy1\":165700,\"buy2\":157200,\"holding\":false},{\"code\":\"006400\",\"name\":\"삼성SDI\",\"buy1\":441500,\"buy2\":419000,\"holding\":false},{\"code\":\"035720\",\"name\":\"카카오\",\"buy1\":30400,\"buy2\":29800,\"holding\":false}];\nconst items = Array.isArray(WATCHLIST) ? WATCHLIST : [];\nconst kr = items.filter((w) => /^[0-9]{6}$/.test(String(w.code)));\nif (!items.length) {\n  throw new Error('내 관심종목이 비어 있습니다. Stock Platform > 내 관심종목에서 종목을 추가한 뒤 다시 내보내세요.');\n}\nreturn [{ json: { items, codesCsv: kr.map((w) => String(w.code)).join(','), hasKr: kr.length > 0, krCount: kr.length, usCount: items.length - kr.length } }];"
+        "jsCode": "// 내 관심종목 · 매수선 (Stock Platform > 내 설정 > n8n 내보내기에서 생성)\nconst WATCHLIST = [{\"code\":\"000660\",\"name\":\"SK하이닉스\",\"buy1\":1094000,\"buy2\":1078000,\"holding\":false},{\"code\":\"005930\",\"name\":\"삼성전자\",\"buy1\":173200,\"buy2\":171000,\"holding\":false},{\"code\":\"267260\",\"name\":\"HD현대일렉트릭\",\"buy1\":568000,\"buy2\":560000,\"holding\":false},{\"code\":\"298040\",\"name\":\"효성중공업\",\"buy1\":2230000,\"buy2\":2201000,\"holding\":false},{\"code\":\"010120\",\"name\":\"LS ELECTRIC\",\"buy1\":156800,\"buy2\":154800,\"holding\":false},{\"code\":\"034020\",\"name\":\"두산에너빌리티\",\"buy1\":55300,\"buy2\":54600,\"holding\":false},{\"code\":\"012450\",\"name\":\"한화에어로스페이스\",\"buy1\":760000,\"buy2\":750000,\"holding\":false},{\"code\":\"064350\",\"name\":\"현대로템\",\"buy1\":74800,\"buy2\":73900,\"holding\":false},{\"code\":\"329180\",\"name\":\"HD현대중공업\",\"buy1\":279500,\"buy2\":275500,\"holding\":false},{\"code\":\"042660\",\"name\":\"한화오션\",\"buy1\":52400,\"buy2\":51700,\"holding\":false},{\"code\":\"068270\",\"name\":\"셀트리온\",\"buy1\":222500,\"buy2\":219500,\"holding\":false},{\"code\":\"035420\",\"name\":\"NAVER\",\"buy1\":157100,\"buy2\":155100,\"holding\":false},{\"code\":\"012330\",\"name\":\"현대모비스\",\"buy1\":456500,\"buy2\":450000,\"holding\":false},{\"code\":\"042700\",\"name\":\"한미반도체\",\"buy1\":156800,\"buy2\":154400,\"holding\":false},{\"code\":\"006400\",\"name\":\"삼성SDI\",\"buy1\":457500,\"buy2\":450500,\"holding\":false},{\"code\":\"035720\",\"name\":\"카카오\",\"buy1\":31050,\"buy2\":30650,\"holding\":false},{\"code\":\"277810\",\"name\":\"레인보우로보틱스\",\"buy1\":536000,\"buy2\":527000,\"holding\":false}];\nconst items = Array.isArray(WATCHLIST) ? WATCHLIST : [];\nconst kr = items.filter((w) => /^[0-9]{6}$/.test(String(w.code)));\nif (!items.length) {\n  throw new Error('내 관심종목이 비어 있습니다. Stock Platform > 내 관심종목에서 종목을 추가한 뒤 다시 내보내세요.');\n}\nreturn [{ json: { items, codesCsv: kr.map((w) => String(w.code)).join(','), hasKr: kr.length > 0, krCount: kr.length, usCount: items.length - kr.length } }];"
       },
       "id": "node-personal-watchlist",
       "name": "Code: 내 관심종목",
@@ -263,14 +263,14 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "personal-sample-watchlist16",
+  "versionId": "personal-17-mybo4jib",
   "meta": {
     "generatedBy": "Stock Platform Phase 11 — 내 설정 > n8n 내보내기",
-    "generatedAt": "2026-12-07T01:00:00+09:00",
+    "generatedAt": "2026-12-31T15:45:00+09:00",
     "personalized": true,
     "telegramConfigured": false,
-    "watchlistCount": 16,
-    "krCount": 16,
+    "watchlistCount": 17,
+    "krCount": 17,
     "usCount": 0,
     "note": "국내(6자리 코드) 종목만 네이버 현재가로 판정합니다. 미국 종목은 장 시간대가 달라 이 워크플로에서 제외됩니다. 토큰을 넣지 않아 YOUR_TELEGRAM_BOT_TOKEN / YOUR_CHAT_ID 자리표시자로 생성했습니다."
   },

@@ -13,7 +13,7 @@ n8n JS 안에서 RSI·볼린저를 재계산하던 v4의 중복 계산을 완전
 | `HTTP: Naver Realtime Batch` | 네이버 `polling.finance.naver.com` | 2분, **codes 일괄 1회** | 종목 수가 늘어나도 HTTP 1회로 실시간 시세 조회 |
 | `Code: Evaluate Price Alerts` | 네이버 실시간 + `watchlist.json` | 당일 중복 방지(자정 리셋) | 1차 매수선(`price <= buy1`), 2차 매수선(`price <= buy2`), 급등(`>= surgePct`), 급락(`<= dropPct`), **익절(`holding && price >= tpPrice`), 손절(`holding && price <= slPrice`)** |
 | `Code: Signals 10m Cache Gate` | Workflow Static Data | **10분 TTL 캐시** | `signals.json` 과호출 방지 (만료 시에만 HTTP 호출) |
-| `HTTP: Fetch signals.json` | GitHub raw `docs/data/signals.json` | 10분 캐시 | Actions가 하루 3회 생성한 파이썬 지표 스냅샷 로드 |
+| `HTTP: Fetch signals.json` | GitHub raw `docs/data/signals.json` | 10분 캐시 | GitHub Actions가 평일 장중 30분마다 갱신한 파이썬 지표 스냅샷 로드 |
 | `Code: Evaluate Python Signals` | `signals.json` (감시 종목 필터) | 에지 트리거 + 당일 중복 방지 | RSI 과매도(`<30`, Stoch `<20` 시 강한), RSI 과매수(`>70`), 볼린저 하단 이탈(`price < bb_lower`), 52주 신고가 돌파(`breakout_52w`), 종합 점수 `>=5` / `<=-5` 신규 진입, KOSPI 약세장 경고(1일 1회) |
 | `Code: Format Telegram Message` | Merge 결과 | - | `signals.json`의 `signals[]` 근거 문장을 그대로 인용해 메시지 조립 |
 | `Telegram (@Stock_Kwonbot)` | Telegram Bot API | 알림 발생 시만 | `@Stock_Kwonbot` 으로 최종 발송 |
@@ -44,7 +44,7 @@ n8n JS 안에서 RSI·볼린저를 재계산하던 v4의 중복 계산을 완전
 2. n8n 웹 UI → **Workflows → Import from File** → `docs/n8n/n8n-stock-alert-v5.json` 선택.
 3. `Telegram (@Stock_Kwonbot)` 노드에서 기존 Telegram Bot Credential 선택 및 `chatId` 확인(또는 NAS n8n 환경변수 `TELEGRAM_CHAT_ID` 설정).
 4. **Test workflow** 버튼으로 수동 테스트 1회 실행 → 텔레그램에 `✅ [v5 수동 테스트 정상]` 수신 확인.
-5. 기존 v4 워크플로를 비활성화하고, v5를 **Active(Publish)** 로 전환합니다.
+5. v5를 **Active(Publish)** 로 전환합니다(운영 중).
 
 ---
 
@@ -131,7 +131,7 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 # 🙋 방문자 개인화 워크플로 (`n8n-personal-buyline-sample.json`) — Phase 11
 
 웹 **내 설정 → n8n 워크플로 JSON 내보내기**가 브라우저에서 즉석 생성하는 파일입니다.
-`n8n-personal-buyline-sample.json`은 저장소 `watchlist.json` 16종목으로 만든 **예시**(토큰 자리표시자)이고,
+`n8n-personal-buyline-sample.json`은 저장소 `watchlist.json` 17종목(2026-12-31 기준 · P2에서 22종목 예정)으로 만든 **예시**(토큰 자리표시자)이고,
 방문자는 자기 관심종목·매수선·봇 토큰·Chat ID가 주입된 자기 JSON을 내려받습니다.
 
 | 노드 | 역할 |
@@ -166,3 +166,14 @@ GitHub Actions가 평일 장중 30분 간격으로 갱신하는 `docs/data/sim.j
 
 - **적용(사용자 몫)**: NAS n8n → **Workflows → Import from File** → [`docs/n8n/n8n-sim-monthly-report.json`](n8n-sim-monthly-report.json) → `Telegram: SweethomeK/Stock_K` 노드의 Credential·`TELEGRAM_CHAT_ID` 확인 후 **Active**.
 - **단일 원천**: `sim.json`을 재계산하지 않고 파생 완료된 `sim_journal.json`만 읽습니다(토큰 자리표시자만 포함).
+
+---
+
+# 💬 Stock_K 챗봇 v9 (`n8n-stock-chatbot-v9.json`) — 현재 NAS 운영본 (Phase 19+)
+
+NAS n8n에서 운영 중인 `Stock_K 챗봇 v9 (AI브리핑·모의매매·장중거래대금·그룹방권한분리)`의 **공개용 예시본**입니다.
+(구 `n8n-stock-chatbot-v5.json` 웹훅 예제는 옛 버전이라 삭제했습니다.)
+
+- 노드 13개: `15초마다 새 메시지 확인` → `마지막 메시지 번호 읽기` → `텔레그램 새 메시지 가져오기` → `종목명 추출` → `네이버 종목 검색` → `종목 코드 선택` → `실시간 현재가 조회` → `컨센서스·수급·밸류 조회` → `30일 일봉 조회` → `종합 AI 지표 분석` → `텔레그램 답장 보내기`.
+- **비밀값은 비워 두었습니다**: 봇 토큰은 `봇 토큰 입력` 노드의 `YOUR_BOT_TOKEN` 자리표시자, 관리자 Chat ID 는 `YOUR_ADMIN_CHAT_ID` 자리표시자로 치환한 예시본입니다. 실제 운영본은 NAS n8n 에만 있습니다(`ADMIN_CHAT_ID` · `TELEGRAM_CHAT_ID` 는 개인 정보라 저장소에 넣지 않습니다).
+- 점수·종합 점수·플래그는 `docs/data/signals.json`(SSOT `docs/data/score_model.json` · `core/factors.py`)을 그대로 읽습니다.

@@ -3,10 +3,10 @@
 scripts/backtest_multifactor.py — mf_v1 다중 팩터 정확 백테스트 실행기.
 
 2년 일봉 데이터에 core/factors.py의 mf_v1 6요인 엔진을 일별로 재생하고,
-요약 결과를 docs/backtest/latest.json (검증기 L1 대상 외)으로 출력합니다.
+요약 결과를 backtest_multifactor_result.json (로컬 전용 · .gitignore 대상)으로 출력합니다.
 
 사용 예시:
-    python scripts/backtest_multifactor.py --config sim_config.json --out docs/backtest/latest.json
+    python scripts/backtest_multifactor.py --config sim_config.json --out backtest_multifactor_result.json
 """
 
 from __future__ import annotations
@@ -194,7 +194,7 @@ def run_backtest(
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Replay mf_v1 multi-factor backtest over 2y daily OHLCV.")
     p.add_argument("--config", default="sim_config.json", help="전략 설정 JSON 경로")
-    p.add_argument("--out", default="docs/backtest/latest.json", help="결과 요약 JSON 출력 경로")
+    p.add_argument("--out", default="backtest_multifactor_result.json", help="결과 요약 JSON 출력 경로 (로컬 전용)")
     p.add_argument("--max-tickers", type=int, default=15, help="백테스트 종목 수 상한")
     p.add_argument("--step-days", type=int, default=5, help="리밸런싱 간격(거래일)")
     p.add_argument("--lookback-days", type=int, default=180, help="백테스트 기간(거래일)")

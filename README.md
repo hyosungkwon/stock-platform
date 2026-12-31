@@ -1,10 +1,14 @@
-# 📈 Stock Platform (통합 주식 분석 & AI 자율 매매 플랫폼)
+# 📈 Stock Platform (주식 스냅샷 · 기술적 신호 · 모의투자 웹앱)
 
-한국(KOSPI·KOSDAQ)·미국(NYSE·NASDAQ) 증시 데이터 분석, 포트폴리오·자산 관리, 전략 백테스팅 및 로컬 LLM(Ollama) 기반 AI 자율 매매 데몬을 제공하는 Streamlit 기반 통합 투자 분석 플랫폼입니다.
+한국(KOSPI·KOSDAQ)·미국(NYSE·NASDAQ) **221종목**(국내 101 + 미국 120)의 기술적 지표·다중 팩터 점수·수급·공시를 GitHub Actions가 평일 장중 30분마다 JSON 스냅샷으로 만들고, **GitHub Pages 정적 웹앱**(`docs/`)과 NAS `n8n` 알림이 함께 읽는 통합 주식 분석 플랫폼입니다.
+
+- 웹: <https://hyosungkwon.github.io/stock-platform/> — 탭 4개(요약·관심·종목·모의투자) + 내 관심종목/내 모의투자/텔레그램 봇 개인화(localStorage)
+- 파이프라인: `scripts/build_snapshot.py` → `docs/data/*.json` → GitHub Actions 커밋 → Pages 자동 배포
+- 2026-12-31 P1 정리에서 쓰지 않던 레거시 Streamlit 앱(`main.py`·`views/`·`data/`·`ai_trader_daemon.py` 등)을 삭제했습니다. 지금 운영 코드는 `core/`·`scripts/`·`hub/`·`utils/indicators.py`·`utils/llm.py`·`docs/`뿐입니다.
 
 ## 🗺️ 로드맵 — 인터넷 웹앱 · NAS 통합
 
-이 앱을 ① 폰에서 열리는 인터넷 웹페이지(**GitHub Pages 정적 웹 + JSON 스냅샷**)로 넓히고, ② 시놀로지 NAS `n8n` 실시간 알림과 기술적 지표를 하나로 맞추고, ③ `SweetHome`(부동산)과 합쳐 **총자산·내집마련 준비도**를 관리하는 4단계 계획은 **[`ROADMAP_NAS_WEB.md`](ROADMAP_NAS_WEB.md)** 에 정리되어 있습니다.
+이 앱을 ① 폰에서 열리는 인터넷 웹페이지(**GitHub Pages 정적 웹 + JSON 스냅샷**)로 넓히고, ② 시놀로지 NAS `n8n` 실시간 알림과 기술적 지표를 하나로 맞추고, ③ `SweetHome`(부동산)과 합쳐 **총자산·내집마련 준비도**를 관리하는 4단계 계획은 **[`archive/ROADMAP_NAS_WEB.md`](archive/ROADMAP_NAS_WEB.md)** 에 정리되어 있습니다(완료 기록 · 참고용).
 
 > 🌐 **웹 버전 (GitHub Pages)**: [https://hyosungkwon.github.io/stock-platform/](https://hyosungkwon.github.io/stock-platform/) — 평일 장중 30분마다(장전 07:37 · 장중 09:07~14:37 · 마감 15:47 KST) GitHub Actions가 갱신하며, 공개 페이지에는 지표·신호·가상 모의투자(L1)만 올리고 실제 보유·자산 금액(L2)은 공개하지 않습니다.
 
@@ -21,44 +25,43 @@
 
 ## 주요 기능
 
-- **🌐 시장 분석**: 주요 거시 시장 지표 대시보드, 조건별 종목 스크리너, 테마·지표 기반 종목 추천
-- **📊 주가 분석**: 국내(KRX 종목 검색 지원)·미국 주식 차트, 기술적 지표 분석 및 뉴스 감성 분석
-- **⭐ 즐겨찾기**: 관심 종목 관리 및 빠른 조회
-- **💼 포트폴리오**: 보유 종목 수익률 대시보드, 가격 알림 관리(텔레그램 연동), 주간 리포트, 엑셀/OCR 기반 데이터 입출력
-- **💰 자산관리**: 총자산 현황, 목표 자산 트래킹 및 자산 추이 시각화
-- **🎮 전략 테스트**: 모의 투자 시뮬레이션 및 과거 데이터 기반 전략 백테스팅
-- **🤖 AI 자율 매매**: 기술적 지표 + 뉴스 감성 + Ollama 로컬 LLM 판단을 결합한 자율 매매 데몬(`ai_trader_daemon.py`) 및 대시보드
+- **📋 요약 탭**: ⚡ 오늘 확인할 액션(보유 익절·손절 근접 최우선) → 지금 시장(지수·흐름·분포) → 지금 살 만한 후보(🇰🇷 국내 기본 / 🇺🇸 미국) → 오늘 이슈(관심 종목 공시·수급·왜 움직였나) → 섹터 히트맵·신호 상위 TOP 10 → 검증·통계(접힘) → AI 브리핑·3관점 요약(접힘)
+- **🎯 관심 탭**: 감시 종목 카드(기본 6장 · 점수·RSI·ATR·수급 배지 · 1차 매수선 거리) + 필터/정렬 + 내 관심종목(localStorage)
+- **📊 종목 탭**: 221종목(🇰🇷 101 · 🇺🇸 120) 검색·필터·정렬, 종목 상세(차트·다중 팩터 6요인·수급·공시·뉴스·검증·백테스트 아코디언)
+- **🎮 모의투자 탭**: 🏆 공식 자동 모의투자(GitHub Actions 정산 · 매매일지·리스크 점검) + 🙋 내 모의투자(localStorage 가상 계좌)
+- **🤖 AI 분석**: Gemini(기본 `gemini-3.6-flash`, `LLM_PROVIDER=gemini`) 시장 브리핑·종목 코멘트·3관점 토론(실패 시 규칙 기반 폴백)
+- **📡 n8n 알림**: `watchlist.json` 실시간 매수선·익절·손절 알림, 모의투자 체결·주간·월간 리포트 (`docs/n8n/`)
 
 ## 기술 스택
 
-- **Frontend / App**: Streamlit, Plotly
-- **Data & Finance**: yfinance, FinanceDataReader, Pandas, NumPy, OpenPyXL
-- **AI / OCR**: Ollama (로컬 LLM), EasyOCR, Pillow
-- **Notification & Utilities**: Telegram Bot API, python-dotenv, filelock
+- **Frontend**: 정적 HTML/CSS + 바닐라 JS ES 모듈(`docs/app.js` · `docs/js/*.js`) + Chart.js, PWA Service Worker
+- **Pipeline**: Python 3.12 · yfinance · pandas · numpy · requests · GitHub Actions
+- **AI**: Gemini REST API (`utils/llm.py`), 규칙 기반 폴백
+- **NAS**: `hub/` FastAPI 경량 허브(DS920+ Docker), `n8n` 워크플로(텔레그램 `@Stock_Kwonbot`)
 
 ## 프로젝트 구조
 
 ```text
 stock-platform/
-├── main.py                      # Streamlit 메인 앱 엔트리포인트 (PC 전체 기능)
-├── ROADMAP_NAS_WEB.md           # 웹앱·NAS(n8n) 통합 4단계 로드맵
 ├── config.py                    # 종목 후보군, 매핑, 환경변수 설정
-├── watchlist.json               # n8n 실시간 감시 기준선 (웹 PAT 직접 편집 지원)
+├── universe.json                # 221종목 유니버스 SSOT (국내 101 · 미국 120)
+├── watchlist.json               # 감시 종목 기준선 (현재 17종목 → P2에서 22종목 예정 · 웹 PAT 직접 편집 지원)
 ├── sim_config.json              # 모의투자 전략·상한(max_order_krw)·초기화 토큰 설정 (웹 PAT 직접 저장 지원)
 ├── sim_orders.json              # 모의투자 수동 주문 큐 입력 (텔레그램·웹 적재 → Actions 정산, 선택)
-├── core/                        # Streamlit 의존 없는 계산·스냅샷·다중팩터(mf_v1)·주문엔진(orders.py) 계층
-├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산)
-├── scripts/                     # build_snapshot.py, backtest_strategies.py, validate_orders.py, build_ai_brief.py, build_stock_ai_briefs.py, validate_snapshot.py, reset_sim.py, backtest_multifactor.py, check_tickers.py
-├── docs/                        # GitHub Pages 정적 웹앱(app.js + js/*.js ES 모듈) + n8n 워크플로(docs/n8n/) + score_model.json(SSOT)
-├── .github/workflows/           # Actions 정기 스냅샷 워크플로 (snapshot.yml)
-├── ai_trader_daemon.py          # AI 자율 매매 백그라운드 엔진
-├── data/                        # 포트폴리오·자산·알림·시뮬레이션 데이터 모듈
-├── utils/                       # 주가·지표·LLM(Gemini/Ollama)·뉴스·OCR·엑셀·알림 유틸리티
-├── views/                       # Streamlit 탭별 UI 페이지
-├── .env.example                 # 환경변수 설정 템플릿
-├── requirements.txt             # PC 전체 Python 의존성
+├── config/krx_holidays.json     # KRX 휴장일 (2026~2027)
+├── core/                        # 계산·스냅샷·다중팩터(mf_v1)·주문엔진·리스크·매매일지·성적표 계층
+├── scripts/                     # build_snapshot.py · build_investor_flow.py · build_event_alerts.py · build_macro.py · backtest_*.py · validate_snapshot.py · reset_sim.py · update_watchlist_buyline.py 등
+├── hub/                         # 시놀로지 NAS 24시간 경량 FastAPI 허브 (SweetHome × 총자산) — 유지
+├── utils/                       # indicators.py(기술적 지표 SSOT) · llm.py(Gemini/Ollama) 만 남김
+├── docs/                        # GitHub Pages 정적 웹앱(app.js + js/*.js ES 모듈)
+│   ├── data/                    # 스냅샷 JSON (signals.json · sim.json · macro.json 등)
+│   └── n8n/                     # n8n 워크플로 JSON·설명
+├── archive/                     # 완료된 단계 일지 (구 GEMINI_NEXT_TASKS·ROADMAP_NAS_WEB · Pages 미공개)
+├── tests/                       # pytest 단위·계약 테스트
+├── .github/workflows/           # snapshot.yml · buyline-auto.yml · ci.yml
+├── .env.example                 # 환경변수 설정 템플릿 (기본 LLM_PROVIDER=gemini)
 ├── requirements-snapshot.txt    # Actions 스냅샷 경량 의존성
-└── requirements-nas.txt         # NAS 경량판 의존성 (ollama·easyocr 제외)
+└── requirements-nas.txt         # NAS 경량판 의존성
 ```
 
 ## 시작하기
@@ -72,39 +75,33 @@ python -m venv .venv
 # macOS / Linux
 source .venv/bin/activate
 
-pip install -r requirements.txt
+pip install -r requirements-snapshot.txt
+pip install pytest fastapi httpx   # 테스트·hub
 ```
 
 ### 2. 환경변수 설정
 
-`.env.example`을 `.env`로 복사한 뒤 필요한 값을 입력합니다.
+`.env.example`을 `.env`로 복사한 뒤 필요한 값을 입력합니다(운영 기본 LLM은 Gemini).
 
 ```env
-TELEGRAM_TOKEN=여기에_봇_토큰_입력
-TELEGRAM_CHAT_ID=여기에_chat_id_입력
-AI_MODEL=llama3.1:latest
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=여기에_GEMINI_API_KEY_입력
+GEMINI_MODEL=gemini-3.6-flash
 ```
-
-> AI 분석·자율 매매 기능을 사용하려면 [Ollama](https://ollama.com/)가 설치 및 실행 중이어야 합니다.
 
 ### 3. 실행
 
-**웹 대시보드 실행**
+**정적 웹 스냅샷 생성 및 로컬 미리보기 (운영과 같은 방식)**
 ```bash
-streamlit run main.py
-```
-
-**AI 자율 매매 데몬 실행 (선택)**
-```bash
-python ai_trader_daemon.py
-```
-
-**정적 웹 스냅샷 생성 및 로컬 미리보기 (Streamlit 불필요)**
-```bash
-pip install -r requirements-snapshot.txt
-python scripts/build_snapshot.py --out docs/data --max-tickers 35
+python scripts/build_snapshot.py --out docs/data
 python scripts/validate_snapshot.py --dir docs/data
 python -m http.server -d docs 8000
+```
+
+**테스트**
+```bash
+pytest -q tests
+python scripts/check_es_modules.py
 ```
 
 ## 📈 매수선 자동 재세팅 — 평일 09:15 KST ATR 자동 갱신 (2026-12-23)
@@ -115,7 +112,7 @@ python -m http.server -d docs 8000
 
 ## 🧭 Phase 17 — 몬테카를로 목표·손절 도달 확률 · 핵심 종목 3관점 AI 토론 · RSI-2 눌림목 신호 (17-A·17-B·17-C 완료 · 2026-12-14)
 
-- **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 16종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
+- **① 몬테카를로 목표·손절 도달 확률 (`core/montecarlo.py` · `docs/data/montecarlo.json` · `docs/js/montecarlo.js`)**: 관심 17종목 ∪ 모의보유(최대 25종목)의 최근 60거래일 로그수익률(종가 61개) 기반 GBM 10,000경로 × 20거래일 일 단위 first-touch 시뮬레이션(동시 도달 시 손절 보수 집계, `mu` ±0.2% 클립, `sigma<0.0005`·표본 부족·방향 오류 시 `null + reason`)을 신규 네트워크 호출 0으로 산출합니다(`14.7 KB < 40 KB`). 관심 카드 `wl-row-3` 아래 1줄 배지(390px 카드 높이 증가 `+15.4px ≤ 20px`)·관심 하단 면책 문구·종목 상세 `#mc-details` summary 배지("서버 10,000회") 및 `#mc-server-probs` 2칸 지표를 표시하며, 기존 브라우저 200경로 시뮬레이터와 라벨을 분리했습니다. 테스트 `tests/test_phase17_montecarlo.py` 10건.
 - **② 핵심 종목 3관점 AI 토론 (`scripts/build_ai_debate.py` · `docs/data/ai_debate.json` · `docs/js/ai.js`)**: 관심 ∪ 모의보유 중 `final_score` 최대·최소·보유 비중 최대(중복 제거 후 `|final_score|` 차순위) 최대 3종목을 선정해 종목당 LLM 1회(하루 최대 3콜, `sha256` 캐시, 한도·오류·키 부재 시 규칙 기반 폴백 `source:"rule"`, 항상 `exit 0`)로 강세·약세(매도 논리)·리스크(손절선 타당성)·블라인드 점수를 생성합니다(`3.1 KB < 40 KB`). 요약 탭 `#ai-debate-section`과 종목 상세 접이식 `#detail-debate-card`(선정 종목만)에 표시하며 `.github/workflows/snapshot.yml`에 스텝 1개를 배선했습니다. 테스트 `tests/test_phase17_ai_debate.py` 8건.
 - **③ 래리 코너스 RSI-2 눌림목 신호 · 한국장 10년 백테스트 (`core/rsi2.py` · `scripts/backtest_rsi2.py` · `docs/data/rsi2_signals.json` · `docs/data/rsi2_backtest.json` · `docs/js/rsi2.js`)**: 국내(KR) 101종목 대상 200일선 위 + `RSI(2) ≤ 10` 눌림목 신호를 기존 차트 종가(신규 네트워크 0)로 산출합니다(`10.8 KB < 20 KB`, 미국 종목 제외). 10년 일봉 백테스트(`101/101종목 · 14,070건 · 승률 60.2% · 평균 -0.08% · MDD -13.5% · 평균 보유 3.0일 · 8.0 KB < 40 KB`)를 실측해 요약 탭 `#rsi2-backtest-section`에 표시하고, 관심 카드 `.wl-rsi2-line`(390px 카드 높이 증가 `+17px ≤ 18px`)·종목 탭 `📉 RSI-2` 필터 칩 및 `RSI-2 낮은순` 정렬·종목 상세 `#detail-rsi2-card`를 추가했습니다. 테스트 `tests/test_phase17_rsi2.py` 12건.
 
@@ -159,17 +156,17 @@ python -m http.server -d docs 8000
 
 로그인·GitHub 토큰 없이 **방문자마다 자기 것**을 쓰는 방식(방식 A)입니다. 모든 개인 데이터는 그 사람 브라우저의 `localStorage`에만 저장되고 서버·공개 JSON으로 가지 않습니다.
 
-- **① 내 관심종목 & 매수선 (`docs/js/personal.js` · `state.js`)**: 관심 탭 `＋ 내 종목`에서 200종목 유니버스를 검색해 추가하고 1차/2차 매수선·보유 표시를 행 안에서 바로 고칩니다(최대 50종목). 첫 방문은 저장소 `watchlist.json`(16종목)을 기본 시드로 쓰고, 수정하는 순간 `내 맞춤 목록 사용 중` 배지 + `기본 목록으로 초기화` 버튼이 나타납니다. 관심 탭 카드·종목 탭 `🎯 감시` 필터·상세의 감시 바가 모두 내 목록을 따릅니다.
-- **② 내 모의투자 (localStorage 개인 계좌)**: 모의투자 탭 상단 토글 `🏆 공식 자동` / `🙋 내 모의투자`. 공식 `sim.json`(GitHub Actions 정기 정산)은 **벤치마크로 그대로** 두고, 내 계좌는 시드(기본 1,000만 원, 자유 설정) · 200종목 현재가 기준 가상 매수/매도 · 평가손익·수익률·보유내역·거래이력을 브라우저에 기록하며 공식 수익률과 나란히 비교(`내 계좌 +x.xx%p`)합니다. 비용은 공식과 같은 토스증권 기준(수수료 0.015% · 국내 매도 거래세 0.20%)이고, 미국 종목은 `sim.json`의 `usdkrw`로 원화 환산합니다.
+- **① 내 관심종목 & 매수선 (`docs/js/personal.js` · `state.js`)**: 관심 탭 `＋ 내 종목`에서 221종목 유니버스를 검색해 추가하고 1차/2차 매수선·보유 표시를 행 안에서 바로 고칩니다(최대 50종목). 첫 방문은 저장소 `watchlist.json`(17종목 · P2에서 22종목 예정)을 기본 시드로 쓰고, 수정하는 순간 `내 맞춤 목록 사용 중` 배지 + `기본 목록으로 초기화` 버튼이 나타납니다. 관심 탭 카드·종목 탭 `🎯 감시` 필터·상세의 감시 바가 모두 내 목록을 따릅니다.
+- **② 내 모의투자 (localStorage 개인 계좌)**: 모의투자 탭 상단 토글 `🏆 공식 자동` / `🙋 내 모의투자`. 공식 `sim.json`(GitHub Actions 정기 정산)은 **벤치마크로 그대로** 두고, 내 계좌는 시드(기본 1,000만 원, 자유 설정) · 221종목 현재가 기준 가상 매수/매도 · 평가손익·수익률·보유내역·거래이력을 브라우저에 기록하며 공식 수익률과 나란히 비교(`내 계좌 +x.xx%p`)합니다. 비용은 공식과 같은 토스증권 기준(수수료 0.015% · 국내 매도 거래세 0.20%)이고, 미국 종목은 `sim.json`의 `usdkrw`로 원화 환산합니다.
 - **③ 내 텔레그램 봇 + 맞춤 n8n JSON**: `내 설정` 모달에서 내 봇 토큰·Chat ID를 저장하고 `테스트 알림 발송`으로 `api.telegram.org` 직접 호출(401·chat not found·403 차단 등 원인별 한국어 안내)을 확인합니다. `n8n 워크플로 JSON`은 **내 관심종목·매수선 + 토큰/Chat ID가 주입된** 파일을 원클릭 다운로드/클립보드 복사로 만들고(토큰 미입력 시 자리표시자), 국내 종목을 10분마다 네이버 현재가로 확인해 매수선 도달 시 텔레그램으로 보냅니다. 예시는 [`docs/n8n/n8n-personal-buyline-sample.json`](docs/n8n/n8n-personal-buyline-sample.json).
 - **④ 백업·복원·초기화**: 관심종목 + 내 모의투자 + 봇 설정을 JSON 한 장으로 내보내고 불러오며, `전체 초기화`로 이 브라우저의 개인 데이터를 지웁니다(서버 `watchlist.json`·`sim.json`은 건드리지 않음).
 - **검증**: 순수 로직을 `docs/js/personal_core.js`로 분리해 node로 직접 실행하는 단위 테스트(`tests/test_phase11_personal.py`, 7건 — 매수/매도·수수료·거래세·환율·평가손익·상한·검색·봇 검증·n8n JSON·백업 라운드트립)와 `index.html` id 정합성 검사를 추가했습니다. 기존 관리자용 `watchlist.json` 커밋(PAT) 모달은 `고급: 서버`로 분리해 그대로 유지합니다.
 
-## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 200종목) · 지연 로딩 데이터 분리 (2026-12-07)
+## 🌍 Phase 10 — 유니버스 확장(국내 101 + 미국 99 = 221종목) · 지연 로딩 데이터 분리 (2026-12-07)
 
-- **유니버스 SSOT `universe.json`**: 국내 101 + 미국 99 = **200종목**(대형주·2차전지·바이오·방산·조선·반도체장비·엔터 + 미국 빅테크/반도체/AI/헬스케어/금융/배당/ETF)을 파일 하나로 관리합니다. `universe.json.max_tickers`가 종목 수의 단일 기준이고, `.github/workflows/snapshot.yml`의 레거시 `--max-tickers 35`는 이 값이 있으면 무시됩니다(로그에 남김).
-- **배치 시세 조회 `fetch_ohlcv_batch`**: 종목당 1회씩 `yf.download` 하던 방식을 40종목 청크 배치로 바꿔 **200종목 OHLCV를 약 12초**에 받습니다(실패 종목은 단건 1회 폴백). 전체 파이프라인 실측: 백테스트 **23.6초** + 스냅샷 **26초**(네트워크 포함) — 30분 주기 스케줄과 월 2,000분 한도에 여유가 있습니다.
-- **초기 로딩 절감(지연 로딩 3분할)**: 목록용 `signals.json`은 200종목 **175KB**(이전 35종목 132KB), `charts.json`은 매니페스트 10KB로 줄이고 무거운 필드는 종목을 열 때만 받습니다 — `detail/<코드>.json`(요인·근거·전체 스냅샷) · `charts/<코드>.json`(1년 일봉) · `bt/<코드>.json`(전략 백테스트). 첫 화면 데이터가 오히려 가벼워졌습니다.
+- **유니버스 SSOT `universe.json`**: 국내 101 + 미국 99 = **221종목**(대형주·2차전지·바이오·방산·조선·반도체장비·엔터 + 미국 빅테크/반도체/AI/헬스케어/금융/배당/ETF)을 파일 하나로 관리합니다. `universe.json.max_tickers`가 종목 수의 단일 기준이고, `.github/workflows/snapshot.yml`의 레거시 `--max-tickers 35`는 이 값이 있으면 무시됩니다(로그에 남김).
+- **배치 시세 조회 `fetch_ohlcv_batch`**: 종목당 1회씩 `yf.download` 하던 방식을 40종목 청크 배치로 바꿔 **221종목 OHLCV를 약 12초**에 받습니다(실패 종목은 단건 1회 폴백). 전체 파이프라인 실측: 백테스트 **23.6초** + 스냅샷 **26초**(네트워크 포함) — 30분 주기 스케줄과 월 2,000분 한도에 여유가 있습니다.
+- **초기 로딩 절감(지연 로딩 3분할)**: 목록용 `signals.json`은 221종목 **175KB**(이전 35종목 132KB), `charts.json`은 매니페스트 10KB로 줄이고 무거운 필드는 종목을 열 때만 받습니다 — `detail/<코드>.json`(요인·근거·전체 스냅샷) · `charts/<코드>.json`(1년 일봉) · `bt/<코드>.json`(전략 백테스트). 첫 화면 데이터가 오히려 가벼워졌습니다.
 - **웹 UI**: 종목 탭 상단에 **시장 구분(전체/🇰🇷 국내/🇺🇸 미국)** 세그먼트와 종목 수, 목록 **40개 단위 더 보기**(200행 렌더 부담 제거), 요약 탭에 **국내·미국 장 상태 시계**(`🟢 🇰🇷 장중 · 09:00~15:30 | ⚫ 🇺🇸 개장 전 · 23:30~06:00 KST`, 서머타임 자동 반영), 원화(₩)/달러($) 표기는 기존 `fmtPrice` 그대로 종목별 통화로 표시합니다.
 - **n8n 호환**: `signals.json` 목록에는 NAS 알림·챗봇이 읽는 `final_score`·`composite`·`factors(점수·가중치)`·`daily.snapshot(rsi·stoch_k·bb_lower·price·vol_ratio·breakout_52w)`·`risk_reward.rr`·`signals[0]`을 유지했습니다(근거 문장 전체·요인 notes는 `detail/`로 이동).
 
@@ -208,7 +205,7 @@ python -m http.server -d docs 8000
 - **모바일 마스터-디테일**: 768px 미만 종목 탭이 목록 ↔ 상세 화면 전환으로 동작하며, `← 목록` 및 브라우저/안드로이드 뒤로가기 시 목록 스크롤 위치를 복원합니다.
 - **모의투자 v2 (`docs/data/sim.json`)**: 매수·매도 전략 규칙(`strategy`), 엔진 메타(`engine`), 토스증권 기준 수수료(0.015%)·국내 거래세(0.20%) 반영 세후손익, 체결 사유(`reason_code`/`signal`), 통계(`stats`)를 포함하며 `scripts/reset_sim.py --token now --commit`으로 콜드 스타트 초기화할 수 있습니다.
 - **로컬 백테스트 & n8n 체결 알림**: 모의투자 `전략·설정` 탭에서 1년 종가 기반 즉시 백테스트와 `sim_config.json` 복사를 지원하며, `docs/n8n/n8n-sim-trade-alert.json`으로 신규 체결을 `@Stock_Kwonbot` 텔레그램으로 받을 수 있습니다.
-- **전문가형 6요인 다중 팩터(`mf_v1`)**: `core/factors.py`가 추세·눌림목(0.25), 거래량·수급(0.20), 상대강도(0.20), 손익비(0.15), 모멘텀(0.10), 변동성 리스크(0.10)를 `0~100` 종합점수로 산출하고 기존 `-10~+10` 계약으로 호환 매핑합니다. 단일 기준 가중치표는 `docs/data/score_model.json`이며 웹 스코어보드·모의투자·`docs/n8n/n8n-stock-chatbot-v5.json`이 공통으로 읽습니다.
+- **전문가형 6요인 다중 팩터(`mf_v1`)**: `core/factors.py`가 추세·눌림목(0.25), 거래량·수급(0.20), 상대강도(0.20), 손익비(0.15), 모멘텀(0.10), 변동성 리스크(0.10)를 `0~100` 종합점수로 산출하고 기존 `-10~+10` 계약으로 호환 매핑합니다. 단일 기준 가중치표는 `docs/data/score_model.json`이며 웹 스코어보드·모의투자·NAS `Stock_K 챗봇 v9`(`docs/n8n/n8n-stock-chatbot-v9.json` 예시본)이 공통으로 읽습니다.
 
 ## 🏠 NAS 허브 — SweetHome 3년 실거래 연동 (Phase 3)
 
@@ -220,7 +217,7 @@ python -m http.server -d docs 8000
 | `tx_41463.json` (기흥구 3년, 약 789KB) | 3개월 중위·전분기 대비·연도별 중위·최근 3건·52주 최저 (`home.market`) | 직전 캐시 → 캐시도 없으면 `latest.json` 값 유지 |
 
 - 캐시: `HUB_DATA_DIR/cache/tx_41463.json` (NAS 기본 `/volume1/docker/hub/data/cache`), **24시간 TTL**. 다운로드는 `POST /refresh` 때 하루 1회만 발생합니다.
-- 계산 규칙(LTV 40% · 최대 대출 3.88억 · 필요자본 6.16억)은 `ROADMAP_NAS_WEB.md` §5.2 그대로이며, tx 연동은 **필드 추가만** 합니다.
+- 계산 규칙(LTV 40% · 최대 대출 3.88억 · 필요자본 6.16억)은 `archive/ROADMAP_NAS_WEB.md` §5.2 그대로이며, tx 연동은 **필드 추가만** 합니다.
 - 금액은 L2(`networth.json`, NAS 내부)에만 두고 `networth_public.json`에는 넣지 않습니다(준비도 %·구간 표기만).
 
 ```bash
