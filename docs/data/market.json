@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T07:38:21+09:00",
-  "usdkrw": 1330.3,
+  "generated_at": "2027-01-01T09:08:34+09:00",
+  "usdkrw": 1333.61,
   "indices": [
     {
       "key": "KOSPI",
@@ -44,9 +44,9 @@
       "symbol": "USDKRW=X",
       "name": "USD/KRW",
       "unit": "KRW",
-      "price": 1330.3,
-      "change_pct_1d": -0.02,
-      "change_pct_1w": -0.45
+      "price": 1333.61,
+      "change_pct_1d": 0.23,
+      "change_pct_1w": -0.2
     },
     {
       "key": "VIX",
@@ -68,7 +68,7 @@
     }
   ],
   "regimes": {
-    "usdkrw": 1330.3,
+    "usdkrw": 1333.61,
     "KOSPI": {
       "trend": "neutral",
       "index_rsi": 46.8,
@@ -466,7 +466,7 @@
   ],
   "top_picks": {
     "schema": 1,
-    "generated_at": "2027-01-01T07:38:21+09:00",
+    "generated_at": "2027-01-01T09:08:34+09:00",
     "rule_note": "추천 엔진 v2: 점수 ≥5 · RSI <70 · 거래량 ≥0.6배 · ATR ≤3.5% · 급락·거짓반등·과열 제외 · 섹터 1종목 · 갭 +2% 이상 보류 · 약세장(KOSPI 20일선 하회) → 국내 전 종목 -5 보정",
     "market_weak_kr": true,
     "kr": [
