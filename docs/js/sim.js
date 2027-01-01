@@ -54,8 +54,8 @@ export function renderSimStrategy() {
         fee_policy: { buy_bps: 1.5, sell_bps: 1.5, tax_bps_kr: 20, tax_bps_us: 0 },
       };
 
-  const buyTxt = (st.buy || []).map((r) => esc(r.label)).join(" · ") || "종합 점수 ≥ 5";
-  const sellTxt = (st.sell || []).filter((r) => !(r.code === "EXIT_TRAILING" && Number(r.value) === 0)).map((r) => esc(r.label)).join(" · ");
+  const buyTxt = (st.buy || []).map((r) => r.label).join(" · ") || "종합 점수 ≥ 5";
+  const sellTxt = (st.sell || []).filter((r) => !(r.code === "EXIT_TRAILING" && Number(r.value) === 0)).map((r) => r.label).join(" · ");
   const capMan = Math.round((st.initial_capital_krw || 10000000) / 10000);
   const perMan = Math.round(((st.initial_capital_krw || 10000000) * ((st.position_weight_pct || 18) / 100)) / 10000);
   const fp = st.fee_policy || {};
