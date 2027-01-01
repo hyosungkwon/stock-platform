@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-01T11:08:16+09:00",
+  "generated_at": "2027-01-01T11:38:22+09:00",
   "usdkrw": 1333.61,
   "indices": [
     {
@@ -82,101 +82,101 @@
       "description": "KOSDAQ 강세 (RSI 66, 주간 4.7%)"
     },
     "SPY": {
-      "trend": "neutral",
-      "index_rsi": 53.3,
+      "trend": "bearish",
+      "index_rsi": 61.7,
       "index_ma_above": false,
-      "description": "SPY 중립 (RSI 53, 주간 0.1%)"
+      "description": "SPY 약세 (RSI 62, 주간 -1.5%)"
     }
   },
   "sectors": {
     "us": [
       {
-        "symbol": "XLV",
-        "name": "헬스케어",
-        "price": 180.7,
-        "d1": -0.56,
-        "w1": 1.21,
-        "m1": 0.35
-      },
-      {
-        "symbol": "XLY",
-        "name": "임의소비재",
-        "price": 117.68,
-        "d1": -0.62,
-        "w1": -0.34,
-        "m1": -2.85
-      },
-      {
-        "symbol": "XLK",
-        "name": "기술",
-        "price": 165.25,
-        "d1": -0.63,
-        "w1": 0.31,
-        "m1": -0.02
-      },
-      {
         "symbol": "XLE",
         "name": "에너지",
-        "price": 62.67,
-        "d1": -0.7,
-        "w1": 1.99,
-        "m1": -0.0
-      },
-      {
-        "symbol": "XLI",
-        "name": "산업재",
-        "price": 167.89,
-        "d1": -0.73,
-        "w1": 0.87,
-        "m1": -0.93
-      },
-      {
-        "symbol": "XLF",
-        "name": "금융",
-        "price": 55.43,
-        "d1": -0.96,
-        "w1": 0.33,
-        "m1": -2.1
+        "price": 62.74,
+        "d1": 0.11,
+        "w1": 1.95,
+        "m1": 0.11
       },
       {
         "symbol": "XLP",
         "name": "필수소비재",
-        "price": 88.1,
-        "d1": -1.28,
-        "w1": 0.16,
-        "m1": -1.69
-      },
-      {
-        "symbol": "XLRE",
-        "name": "부동산",
-        "price": 44.29,
-        "d1": -1.29,
-        "w1": 0.11,
-        "m1": 2.67
-      },
-      {
-        "symbol": "XLC",
-        "name": "통신",
-        "price": 114.5,
-        "d1": -1.31,
-        "w1": -1.49,
-        "m1": 3.59
-      },
-      {
-        "symbol": "XLU",
-        "name": "유틸리티",
-        "price": 43.0,
-        "d1": -1.35,
-        "w1": -0.21,
-        "m1": -1.22
+        "price": 87.88,
+        "d1": -0.25,
+        "w1": -0.55,
+        "m1": -1.94
       },
       {
         "symbol": "XLB",
         "name": "소재",
-        "price": 49.13,
-        "d1": -1.7,
-        "w1": 0.49,
-        "m1": -4.19
+        "price": 48.92,
+        "d1": -0.43,
+        "w1": -0.79,
+        "m1": -4.6
+      },
+      {
+        "symbol": "XLC",
+        "name": "통신",
+        "price": 113.92,
+        "d1": -0.51,
+        "w1": -2.32,
+        "m1": 3.07
+      },
+      {
+        "symbol": "XLV",
+        "name": "헬스케어",
+        "price": 179.66,
+        "d1": -0.58,
+        "w1": -0.06,
+        "m1": -0.22
+      },
+      {
+        "symbol": "XLY",
+        "name": "임의소비재",
+        "price": 116.83,
+        "d1": -0.72,
+        "w1": -1.32,
+        "m1": -3.55
+      },
+      {
+        "symbol": "XLU",
+        "name": "유틸리티",
+        "price": 42.62,
+        "d1": -0.88,
+        "w1": -1.68,
+        "m1": -2.1
+      },
+      {
+        "symbol": "XLF",
+        "name": "금융",
+        "price": 54.9,
+        "d1": -0.96,
+        "w1": -1.12,
+        "m1": -3.04
+      },
+      {
+        "symbol": "XLRE",
+        "name": "부동산",
+        "price": 43.7,
+        "d1": -1.33,
+        "w1": -2.11,
+        "m1": 1.3
+      },
+      {
+        "symbol": "XLK",
+        "name": "기술",
+        "price": 162.99,
+        "d1": -1.37,
+        "w1": -2.29,
+        "m1": -1.39
+      },
+      {
+        "symbol": "XLI",
+        "name": "산업재",
+        "price": 165.39,
+        "d1": -1.49,
+        "w1": -1.89,
+        "m1": -2.4
       }
     ],
     "kr": [
@@ -334,17 +334,17 @@
   },
   "top_candidates": [
     {
-      "ticker": "GE",
-      "code": "GE",
-      "name": "GE Aerospace",
+      "ticker": "CVX",
+      "code": "CVX",
+      "name": "Chevron",
       "market": "US",
       "currency": "USD",
-      "price": 351.43,
-      "price_pct_1d": -0.86,
+      "price": 215.87,
+      "price_pct_1d": 1.29,
       "final_score": 8,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 52.91
+      "rsi": 56.14
     },
     {
       "ticker": "003550.KS",
@@ -360,17 +360,56 @@
       "rsi": 43.38
     },
     {
-      "ticker": "HON",
-      "code": "HON",
-      "name": "Honeywell",
+      "ticker": "ABBV",
+      "code": "ABBV",
+      "name": "AbbVie",
       "market": "US",
       "currency": "USD",
-      "price": 233.21,
-      "price_pct_1d": -1.26,
+      "price": 290.78,
+      "price_pct_1d": -0.41,
       "final_score": 7,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 47.11
+      "rsi": 46.39
+    },
+    {
+      "ticker": "IBM",
+      "code": "IBM",
+      "name": "IBM",
+      "market": "US",
+      "currency": "USD",
+      "price": 279.22,
+      "price_pct_1d": -2.23,
+      "final_score": 7,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 50.89
+    },
+    {
+      "ticker": "RTX",
+      "code": "RTX",
+      "name": "RTX",
+      "market": "US",
+      "currency": "USD",
+      "price": 207.66,
+      "price_pct_1d": -0.78,
+      "final_score": 7,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 54.91
+    },
+    {
+      "ticker": "META",
+      "code": "META",
+      "name": "Meta Platforms",
+      "market": "US",
+      "currency": "USD",
+      "price": 703.13,
+      "price_pct_1d": -0.29,
+      "final_score": 7,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 64.78
     },
     {
       "ticker": "PG",
@@ -378,51 +417,12 @@
       "name": "Procter & Gamble",
       "market": "US",
       "currency": "USD",
-      "price": 173.85,
-      "price_pct_1d": -0.83,
+      "price": 172.63,
+      "price_pct_1d": -0.7,
       "final_score": 6,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 41.72
-    },
-    {
-      "ticker": "SBUX",
-      "code": "SBUX",
-      "name": "Starbucks",
-      "market": "US",
-      "currency": "USD",
-      "price": 107.37,
-      "price_pct_1d": -0.42,
-      "final_score": 6,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "rsi": 48.35
-    },
-    {
-      "ticker": "UPS",
-      "code": "UPS",
-      "name": "UPS",
-      "market": "US",
-      "currency": "USD",
-      "price": 114.45,
-      "price_pct_1d": -1.22,
-      "final_score": 6,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "rsi": 51.85
-    },
-    {
-      "ticker": "ISRG",
-      "code": "ISRG",
-      "name": "Intuitive Surgical",
-      "market": "US",
-      "currency": "USD",
-      "price": 429.76,
-      "price_pct_1d": -0.63,
-      "final_score": 6,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "rsi": 60.04
+      "rsi": 46.23
     },
     {
       "ticker": "112040.KQ",
@@ -438,35 +438,35 @@
       "rsi": 61.69
     },
     {
-      "ticker": "META",
-      "code": "META",
-      "name": "Meta Platforms",
-      "market": "US",
-      "currency": "USD",
-      "price": 705.19,
-      "price_pct_1d": -2.34,
-      "final_score": 6,
-      "status": "매수 검토",
-      "color": "#ff4b4b",
-      "rsi": 64.86
-    },
-    {
-      "ticker": "SCHD",
-      "code": "SCHD",
-      "name": "배당 ETF",
-      "market": "US",
-      "currency": "USD",
-      "price": 34.71,
-      "price_pct_1d": -0.74,
+      "ticker": "097950.KS",
+      "code": "097950",
+      "name": "CJ제일제당",
+      "market": "KR",
+      "currency": "KRW",
+      "price": 190300,
+      "price_pct_1d": 1.71,
       "final_score": 5,
       "status": "매수 검토",
       "color": "#ff4b4b",
-      "rsi": 44.57
+      "rsi": 48.5
+    },
+    {
+      "ticker": "HON",
+      "code": "HON",
+      "name": "Honeywell",
+      "market": "US",
+      "currency": "USD",
+      "price": 227.27,
+      "price_pct_1d": -2.55,
+      "final_score": 5,
+      "status": "매수 검토",
+      "color": "#ff4b4b",
+      "rsi": 50.13
     }
   ],
   "top_picks": {
     "schema": 1,
-    "generated_at": "2027-01-01T11:08:16+09:00",
+    "generated_at": "2027-01-01T11:38:22+09:00",
     "rule_note": "추천 엔진 v2: 점수 ≥5 · RSI <70 · 거래량 ≥0.6배 · ATR ≤3.5% · 급락·거짓반등·과열 제외 · 섹터 1종목 · 갭 +2% 이상 보류 · 약세장(KOSPI 20일선 하회) → 국내 전 종목 -5 보정",
     "market_weak_kr": true,
     "kr": [
@@ -521,52 +521,52 @@
     ],
     "us": [
       {
-        "ticker": "GE",
-        "code": "GE",
-        "name": "GE Aerospace",
-        "sector": "산업재",
-        "price": 351.43,
+        "ticker": "CVX",
+        "code": "CVX",
+        "name": "Chevron",
+        "sector": "에너지",
+        "price": 215.87,
         "currency": "USD",
-        "price_pct_1d": -0.86,
+        "price_pct_1d": 1.29,
         "final_score": 8,
-        "composite": 88.1,
-        "rsi": 52.91,
-        "atr_ratio": 0.0201,
-        "vol_ratio": 0.81,
-        "gap_open_pct": -0.27,
-        "reason": "ATR 2.0% · RSI 53 · 거래량 0.81배 · 상승 추세 눌림목"
+        "composite": 89.2,
+        "rsi": 56.14,
+        "atr_ratio": 0.0156,
+        "vol_ratio": 1.63,
+        "gap_open_pct": 0.91,
+        "reason": "ATR 1.6% · RSI 56 · 거래량 1.63배 · 거래량 동반"
       },
       {
         "ticker": "META",
         "code": "META",
         "name": "Meta Platforms",
         "sector": "빅테크",
-        "price": 705.19,
+        "price": 703.13,
         "currency": "USD",
-        "price_pct_1d": -2.34,
-        "final_score": 6,
-        "composite": 82.3,
-        "rsi": 64.86,
-        "atr_ratio": 0.0186,
-        "vol_ratio": 0.88,
-        "gap_open_pct": -0.11,
-        "reason": "ATR 1.9% · RSI 65 · 거래량 0.88배"
+        "price_pct_1d": -0.29,
+        "final_score": 7,
+        "composite": 84.8,
+        "rsi": 64.78,
+        "atr_ratio": 0.0187,
+        "vol_ratio": 1.05,
+        "gap_open_pct": -0.16,
+        "reason": "ATR 1.9% · RSI 65 · 거래량 1.05배"
       },
       {
-        "ticker": "UPS",
-        "code": "UPS",
-        "name": "UPS",
-        "sector": "물류",
-        "price": 114.45,
+        "ticker": "RTX",
+        "code": "RTX",
+        "name": "RTX",
+        "sector": "방산",
+        "price": 207.66,
         "currency": "USD",
-        "price_pct_1d": -1.22,
-        "final_score": 6,
-        "composite": 81.2,
-        "rsi": 51.85,
-        "atr_ratio": 0.0109,
-        "vol_ratio": 0.66,
-        "gap_open_pct": 0.12,
-        "reason": "ATR 1.1% · RSI 52 · 거래량 0.66배 · 상승 추세 눌림목"
+        "price_pct_1d": -0.78,
+        "final_score": 7,
+        "composite": 83.7,
+        "rsi": 54.91,
+        "atr_ratio": 0.0103,
+        "vol_ratio": 0.8,
+        "gap_open_pct": -0.12,
+        "reason": "ATR 1.0% · RSI 55 · 거래량 0.80배 · 상승 추세 눌림목"
       }
     ],
     "waiting": {
@@ -575,7 +575,7 @@
     },
     "eligible_count": {
       "kr": 3,
-      "us": 6
+      "us": 7
     }
   },
   "market_gate": {
